@@ -8,25 +8,57 @@ Open decisions are marked **⟶ Decide**.
 
 ---
 
-## 1. The game in one paragraph
+## 1. The game in one paragraph: The Inventor's Heist
 
-Two apprentices inherit the workshop of a famously eccentric clockmaker and inventor. Her
-will says the estate goes to whoever can *find* it: every room of her house is a mechanism,
-and each one opens only for people who work together. You play as the two apprentices
-(or one, solo), room by room, chapter by chapter, uncovering why she built the house this
-way and what's at its centre.
+Two small-time thieves have heard that a famously paranoid inventor keeps his greatest
+creation, the **Perpetual Engine**, somewhere inside his mansion. Every room of the house is a
+security contraption he designed to stop *exactly one* burglar. Good thing there are two of
+you. You break in room by room, layer by layer, from the garden gate down to the vault, while
+a rival thief always seems to be one room ahead.
+
+Tone: **playful, light caper.** Banter, charm and clever contraptions; no violence, no guards
+to fight. The inventor is never met in person until late. He's a presence through his
+security systems, his smug recorded warnings and his notes to himself.
 
 Why this frame works:
-- **Every room is a contraption.** Puzzles feel like part of the world, not arbitrary locks.
+- **Every room is a security contraption.** Puzzles feel like part of the world, and "built to
+  stop one burglar" is a reason, inside the story, why rooms need two people.
 - **It fits the look we already have:** warm lamplight, brass, dark wood, glass and clockwork.
-- **It gives chapters natural themes.** Each wing of the house belongs to a different passion
-  of hers (clocks, optics, music, the garden and greenhouse, the observatory, the automaton
-  workshop).
-- **There's a light mystery** that pulls players forward without cutscenes: letters, diary
-  pages and recordings found in each room.
+- **Natural escalation:** each chapter is a deeper layer of security, so difficulty and
+  stakes rise together.
+- **Built-in personality:**
+  - The inventor's recorded warnings: *"If you can hear this, you have made a grave error."*
+  - The rival's taunting calling cards left in rooms you haven't reached yet.
+  - The two thieves' own lines.
+- **Rewards fit naturally:** you're thieves, so the collectibles are loot (§4).
 
-**⟶ Decide:** this story frame (or another), and a title. Working candidates: *Tick & Tumbler*,
-*The Tinker's Will*, *Two Turns of the Key*, *Clockwise*.
+### Story beats (draft)
+
+| Part | Beat |
+|---|---|
+| Opening | The two of you slip in through the study window. The window locks behind you. Only way out is through. |
+| Chapters 1–3 | Each layer of security gets more elaborate. Calling cards from the rival appear ahead of you; the inventor's recordings get more rattled. |
+| Midpoint twist | You catch up with the rival, who is trapped in a one-person room they couldn't solve alone. Or the rival turns out to be the inventor's estranged former apprentice, and the Engine was theirs first. |
+| Finale | The vault: the biggest two-person contraption in the game. What's inside is not quite what everyone expected. |
+
+### Chapters = layers of security (draft)
+
+1. **The Study & Library:** clocks, locks and hidden compartments (the vertical slice).
+2. **The Gallery of Optics:** lenses, mirrors, light beams, a camera obscura.
+3. **The Music Room & Conservatory:** music boxes, tuned pipes, a mechanical orchestra.
+4. **The Greenhouse & Gardens:** water, valves, the hedge maze seen from the observatory.
+5. **The Automaton Workshop & Vault:** clockwork guards to outwit, then the Engine.
+
+### Characters (to develop)
+
+- **The two thieves.** Distinct silhouettes and personalities (e.g. one cautious planner, one
+  reckless charmer). Names TBD. Each player picks one.
+- **The inventor.** Paranoid, vain, brilliant. Voice in recordings and notes.
+- **The rival.** Always a step ahead. Calling cards with a signature symbol.
+
+**⟶ Decide later:** title (working title "PuzzleGame" for now; candidates with no existing
+game found: *The Tinker's Will* (fits the old frame less now), *Tick & Tumbler*, *Two Turns
+of the Key*). Thieves' names and personalities.
 
 ---
 
@@ -36,7 +68,7 @@ Why this frame works:
 |---|---|
 | **Room** | 20–40 minutes, 5–8 linked puzzles, 2–3 parallel threads, 1 "together" moment |
 | **Chapter** | 3–4 rooms in one wing of the house, ending in a bigger set-piece room |
-| **Hub** | The workshop/foyer between rooms: trophy shelf, cosmetics, room select, replay |
+| **Hub** | The thieves' hideout between rooms: loot shelf, gear, the heist board (room select), replay |
 | **Game** | 4–5 chapters (about 15–20 rooms, 8–12 hours) for launch, scoped after the slice |
 
 Rooms save automatically at each solved puzzle, so a couch session can stop anywhere.
@@ -117,7 +149,9 @@ version.
 - **The right tool (P).** A magnet on a string fishes a key out of a grate; tongs take a coal.
 - **Trade between threads (P).** Thread A's reward is what thread B needs, and vice versa.
 
-### Vertical slice: "The Clockmaker's Study" puzzle chain
+### Vertical slice: "The Inventor's Study" puzzle chain
+
+The break-in starts here: you climb in through the study window and it locks behind you.
 
 Builds on the test room. Two threads cross-feed, then join at the door.
 
@@ -130,7 +164,8 @@ Builds on the test room. Two threads cross-feed, then join at the door.
 | 5 | Shelf | Lantern projector: insert the slide, focus, aim | Slide | A clock face projected on the wall: the **time** |
 | 6 | Both | Exit: one holds the counterweight lever while the other sets the clock hands to the projected time | Time (B) + clock (A) | Door opens |
 
-Plus **3 hidden cogs**: behind a painting, inside the globe, taped under the desk (see §4).
+Plus **3 hidden valuables**: behind a painting, inside the globe, taped under the desk (see §4).
+And the first of the rival's calling cards, tucked in the lockbox: *"Two of you? Cute."*
 
 ---
 
@@ -139,26 +174,31 @@ Plus **3 hidden cogs**: behind a painting, inside the globe, taped under the des
 Puzzle games reward through the puzzles themselves. Currency should add **curiosity and
 replay**, never grind and never pay-to-skip.
 
-### Brass cogs (secrets)
+### Loot (secrets)
 
-- Each room hides **3 cogs** in optional, clever spots: a false book spine, a clock that only
-  opens at one time, behind a painting that swings out.
-- Cogs are shared by the pair (no fighting over loot).
-- Shown on the room select screen: "2/3 cogs found". Replaying a room to find the last cog is
+- Each room hides **3 valuables** in optional, clever spots: a jewelled pocket watch in a false
+  book spine, a gold snuffbox in a clock that only opens at one time, a cameo behind a painting
+  that swings out.
+- Loot is shared by the pair (no fighting over it).
+- On the heist board (room select): "2/3 valuables". Replaying a room to find the last one is
   the main replay hook.
+- Loot has a value; your hideout tracks the **take** (total value), which is what you spend.
+- Missed loot sometimes turns up later with the rival's calling card attached: "*Too slow.*"
 
-### Room ratings: "the Clockmaker's seal"
+### Room ratings: "the job sheet"
 
-After each room, three stamps: **Finished**, **No hints**, **All cogs**. Optional speed time.
+After each room, three stamps: **Clean job** (finished), **No help** (no hints), **Cleaned out**
+(all loot). Optional speed time ("in and out in 18:42").
 
-### What cogs buy (in the hub workshop)
+### What the take buys (in the hideout)
 
 | Spend on | Examples | Why it's good |
 |---|---|---|
-| **Cosmetics** | Hats, goggles, aprons, gloves (visible in close-ups), tool belts, character colours | Visible on your partner's screen: shared fun |
-| **Workshop decor** | Furniture, a gramophone, a cat that wanders around | Makes the hub feel like yours |
-| **Bonus rooms** | Short "challenge boxes": tricky single puzzle boxes, The Room style | Extra content for puzzle fans |
-| **Lore** | The Clockmaker's diary pages, blueprints of each room's mechanism | Rewards curious players |
+| **Disguises & outfits** | Hats, masks, goggles, gloves (visible in close-ups), coats, colour schemes | Visible on your partner's screen: shared fun |
+| **Gadget skins** | Fancy lockpick set, engraved magnifier, glowing lantern (cosmetic only) | Seen constantly in close-ups |
+| **Hideout decor** | Every valuable you steal goes on display; buy furniture, a safe, a cat | The hideout fills up as you progress |
+| **Bonus jobs** | Short "safe-cracking" challenges: single tricky puzzle boxes, The Room style | Extra content for puzzle fans |
+| **Intel** | The inventor's private notes, blueprints of each room's mechanism, rival dossiers | Rewards curious players with story |
 | **Gallery** | Concept art and "how it was built" notes | Nice extra for fans |
 
 Not for sale: hints (always free), progress, or anything bought with real money.
@@ -171,10 +211,10 @@ At the end of each room, a playful summary of how you played together:
 
 ### Achievements (Steam)
 
-Per chapter, plus fun ones: finish a room with no hints, find every cog, solve the lockbox in
+Per chapter, plus fun ones: finish a room with no hints, find every valuable, solve the lockbox in
 under 30 seconds, hand items back and forth 20 times, finish the game solo.
 
-**⟶ Decide:** cogs yes/no; which spend categories; whether bonus rooms are in scope for launch.
+**⟶ Decide:** loot system yes/no; which spend categories; whether bonus jobs are in scope for launch.
 
 ---
 
@@ -210,11 +250,11 @@ team can build it; real enough that a gear *feels* heavy.
 3. **Mechanism kit.** Script-generated gears, dials, levers, hinges, locks, clock parts.
 4. **Prop kit.** Furniture and clutter sourced and converted to the material library.
 5. **Lighting pass.** Baked lighting, reflection probes, fog, depth of field in close-ups.
-6. **Feedback visuals.** Hover outline, solved-puzzle glow, dust particles, sparkle on cogs.
-7. **Characters.** Two apprentices with distinct silhouettes, plus first-person hands in close-ups.
+6. **Feedback visuals.** Hover outline, solved-puzzle glow, dust particles, glint on hidden loot.
+7. **Characters.** Two thieves with distinct silhouettes, plus first-person hands in close-ups.
 8. **Performance.** Target 60 fps in split screen at 1080p on a mid-range PC and Steam Deck.
 
-**⟶ Decide:** visible player bodies (apprentice characters) vs. a simpler floating-hands
+**⟶ Decide:** visible player bodies (the two thieves) vs. a simpler floating-hands
 look; whether to budget for a commissioned artist later for characters and key art.
 
 ---
@@ -226,7 +266,7 @@ look; whether to budget for a commissioned artist later for characters and key a
 | **Mechanical foley** | The heart of the game. Layered clicks, ratchets, slides and clunks, with random pitch and variations so nothing repeats exactly. Sources: Sonniss GDC bundles (royalty-free), CC0 Freesound clips, plus recordings you could make of real objects. |
 | **Room ambience** | Ticking clocks, rain on windows, a crackling fire, creaking wood: one bed per room. |
 | **Music** | Calm, adaptive: a quiet base track per room, with an extra layer that fades in as you progress and a short sting on each solve. Needs a composer or a licensed library. |
-| **Voice** | Text letters at first. Optional later: the Clockmaker's voice on wax cylinders you play on a phonograph. |
+| **Voice** | Text notes at first. Later: the inventor's smug recorded security warnings on wax cylinders and gramophones, and short lines for the two thieves. |
 | **Split-screen mix** | Your own interactions are always clear and centred; your partner's are quieter and positional. |
 
 Steps: replace placeholder sounds part by part → ambience per room → music direction (pick
@@ -254,14 +294,14 @@ We'll test it.
 
 **Platform**
 - **Steam Deck:** controller-first already; add a top/bottom split option for the small screen.
-- **Steam:** achievements, cloud saves, rich presence ("Solving the Clockmaker's Study").
+- **Steam:** achievements, cloud saves, rich presence ("Breaking into the Inventor's Study").
 
 **Accessibility**
 - Colour-blind-safe clues, subtitles for all audio clues, text size, remappable controls,
   sensitivity and invert, head-bob and motion-blur off, field of view slider.
 
 **Replay & extras**
-- Room select with cog counts and stamps; photo mode; speedrun timer; chapter select.
+- Heist board with loot counts and job stamps; photo mode; speedrun timer; chapter select.
 
 **Later, if the game does well:** daily or weekly puzzle box, user-made puzzle boxes
 built from the toolkit, extra chapters as free updates.
@@ -277,11 +317,11 @@ Each milestone ends with a check-in with you. "Me" = Claude, "You" = you.
 | ✅ 1 | **Foundation** | Split screen, devices, inspect, lockbox, tests, screenshots | Playtested |
 | ✅ 2 | **Puzzle toolkit** | Items, inventory, parts, two-person lock, sound hooks | Playtesting now |
 | 3 | **Toolkit 2** | Ping, journal, hints, save/checkpoints, item combining, keypad, rotating rings, sliding tiles, light beam/mirror, hold-to-toggle | Quick playtest |
-| 4 | **Study, graybox** | The full slice puzzle chain (§3) with solo variants, 3 cogs, a test that plays the whole room in both modes | **Playtest with your girlfriend: is it fun?** |
+| 4 | **Study, graybox** | The full slice puzzle chain (§3) with solo variants, 3 valuables, a test that plays the whole room in both modes | **Playtest with your girlfriend: is it fun?** |
 | 5 | **Fixes from playtest** | Tune difficulty, clues, pacing | Re-check |
 | 6 | **Style frame** | One fully dressed and lit corner of the Study | **Approve the look** |
 | 7 | **Art & sound pass** | The whole Study at final quality: props, materials, lighting, characters, foley, ambience | Review |
-| 8 | **Game shell** | Main menu, settings, hub v1, room select, save slots, cogs and report card | Review |
+| 8 | **Game shell** | Main menu, settings, hub v1, room select, save slots, loot and report card | Review |
 | 9 | **Slice polish** | Bug fixing, performance, Steam Deck check, Remote Play Together test | **Is this a demo?** |
 | 10 | **Chapter 1** | Three more rooms plus the chapter finale, using the toolkit | Playtest each room |
 | 11 | **Steam page** | Capsule art, trailer captures, store text, demo for Steam Next Fest | Approve and publish |

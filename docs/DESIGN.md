@@ -76,11 +76,15 @@ Devices:
 - **Co-op:** each player owns one device; **Pause → "Switch my input device"** and press a button
   on the new one. A device owned by the partner can't be stolen.
 
-## Vertical slice — "The Clockmaker's Study" (working title)
+## Vertical slice — "The Inventor's Study" (working title)
 
 Goal: one polished room, 5–6 linked puzzles, proving the look and the co-op loop.
 
-Setting: a lamplit study of a reclusive clockmaker. Warm practical lights, dark wood, brass.
+Story frame: **The Inventor's Heist**: two thieves break into a paranoid inventor's mansion
+where every room is a security contraption built to stop one burglar (see ROADMAP.md §1).
+
+Setting: the inventor's lamplit study, the first room of the break-in. Warm practical lights,
+dark wood, brass.
 
 Threads (draft):
 - **A — Desk:** 3-dial lockbox (code clue is on the far wall, i.e. the B side) → brass gear →

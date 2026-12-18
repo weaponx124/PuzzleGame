@@ -16,7 +16,7 @@ mesh = SubResource("sheet")
 [node name="Text" type="Label3D" parent="."]
 position = Vector3(0, 0, 0.0015)
 pixel_size = 0.00025
-text = "The clockmaker's order:
+text = "The inventor's order:
 
 Green wakes first,
 red follows after,
