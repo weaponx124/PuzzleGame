@@ -14,6 +14,8 @@ enum State { WALK, INSPECT, EXAMINE, READ, JOURNAL }
 
 const INTERACT_MASK := 2
 const WORLD_MASK := 1
+## The two thieves: P1 the man in the flat cap, P2 the woman in the corset.
+const THIEVES := [preload("res://scenes/player/thief_man.tscn"), preload("res://scenes/player/thief_woman.tscn")]
 const PLAYER_COLORS := [Color(0.85, 0.45, 0.2), Color(0.25, 0.55, 0.85)]
 const EXAMINE_DISTANCE := 0.38
 const EXAMINE_RADIANS_PER_PIXEL := 0.012
@@ -46,13 +48,16 @@ var _rotating_item := false
 
 @onready var head: Node3D = $Head
 @onready var eye: Node3D = $Head/Eye
-@onready var avatar: PlayerAvatar = $Avatar
+var avatar: PlayerAvatar  ## This player's thief, seen only by the other player.
 @onready var handoff_body: StaticBody3D = $Handoff/Body
 
 
 func _ready() -> void:
 	# Each player's own body is hidden from their own camera (render layers 11/12).
-	avatar.setup(player_index, 1 << (10 + player_index))
+	avatar = (THIEVES[player_index % THIEVES.size()] as PackedScene).instantiate() as PlayerAvatar
+	avatar.name = "Avatar"
+	add_child(avatar)
+	avatar.setup(1 << (10 + player_index))
 	examine_stage = Node3D.new()
 	examine_stage.name = "ExamineStage"
 	examine_stage.position = Vector3(0, -0.03, -EXAMINE_DISTANCE)

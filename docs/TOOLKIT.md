@@ -133,11 +133,20 @@ Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSock
   panel; `Rivets` (MultiMesh: size, spacing, radius) studs a rectangle's edge. Rule of thumb: no
   bare flat board or plain cylinder in view: give it a frame, rim, collar or plinth, and use
   brass / polished wood for anything the players handle.
-- **Player bodies:** `scenes/player/avatar.tscn` (`PlayerAvatar`) wraps the rigged
-  `assets/models/crew_suit` model. It tints the suit per player (`SUIT_TINTS`), plays idle / walk
-  / run from ground speed and tilts the head with the player's pitch. Each body renders only on
-  its player's layer (11/12), so you never see your own. Capture scenarios: `crew`, `crew_walk`,
-  `crew_look`.
+- **Player bodies (the two thieves):** `scenes/player/thief_man.tscn` (P1, flat cap) and
+  `thief_woman.tscn` (P2), both `PlayerAvatar`. Models are imported with Godot humanoid
+  retargeting: each `.glb.import` points at a `bone_map.tres` next to the model and renames the
+  skeleton `GeneralSkeleton`, so all thieves share bone names and animations. The woman borrows the
+  man's idle / walk / run (`anim_source`). The avatar fits its "Model" child to `head_height` from
+  the idle pose, picks idle / walk / run from ground speed and tilts the head with the player's
+  pitch. Each body renders only on its player's layer (11/12), so you never see your own. To add
+  a thief: import the rigged model, write a BoneMap (profile `SkeletonProfileHumanoid`) and set it
+  in the import like the others. Capture scenarios: `crew`, `crew_walk`, `crew_look`.
+  Retargeting uses `fix_silhouette` off: with it on, the woman stood on tiptoe with bent knees.
+  Her T-pose rig holds borrowed A-pose animations with arms out, so she sets `arm_drop`.
+  The man's red mohawk is flattened in the mesh (under the cap) and his hair and forearms
+  repainted in `thief_man_0.jpg`; `tools/glb_replace_image.py` writes such a repainted texture
+  back into the .glb so a fresh import keeps it.
 - **FX:** `FlickerLight` (firelight / candles), `scenes/fx/dust.tscn` (motes in the air),
   `Glint` (added automatically to loot pickups), `Highlight` (rim glow in the player's colour on
   whatever they aim at, also in close-ups; automatic).

@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd8bcoxy4eysf"
-path.s3tc="res://.godot/imported/crew_suit_1.png-288e9fea227d917627fa6c6bad3a9be1.s3tc.ctex"
+uid="uid://dkmvvoo5fp5h"
+path.s3tc="res://.godot/imported/thief_woman_1.jpg-8711c6145e7045b44695848acd4baa81.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "55596fb328c8988c5171f8f5cf529db3"
+"md5": "27c4bfe8806f6d1b62baf757df284eac"
 }
 
 [deps]
 
-source_file="res://assets/models/crew_suit/crew_suit_1.png"
-dest_files=["res://.godot/imported/crew_suit_1.png-288e9fea227d917627fa6c6bad3a9be1.s3tc.ctex"]
+source_file="res://assets/models/thief_woman/thief_woman_1.jpg"
+dest_files=["res://.godot/imported/thief_woman_1.jpg-8711c6145e7045b44695848acd4baa81.s3tc.ctex"]
 
 [params]
 
@@ -30,7 +30,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://assets/models/crew_suit/crew_suit_2.jpg"
+roughness/src_normal="res://assets/models/thief_woman/thief_woman_2.jpg"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

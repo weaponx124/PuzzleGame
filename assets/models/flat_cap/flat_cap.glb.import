@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://qyn4bo8g77t"
-path="res://.godot/imported/crew_suit.glb-7b35eab9f6080a46d4eb592652a96655.scn"
+uid="uid://bdsgunekb6t3s"
+path="res://.godot/imported/flat_cap.glb-a5fe9aa981272143d704a91101de9960.scn"
 
 [deps]
 
-source_file="res://assets/models/crew_suit/crew_suit.glb"
-dest_files=["res://.godot/imported/crew_suit.glb-7b35eab9f6080a46d4eb592652a96655.scn"]
+source_file="res://assets/models/flat_cap/flat_cap.glb"
+dest_files=["res://.godot/imported/flat_cap.glb-a5fe9aa981272143d704a91101de9960.scn"]
 
 [params]
 

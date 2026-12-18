@@ -2,7 +2,9 @@
 
 ## 3D models (Sketchfab)
 
-- **Business Man - Low Polygon game character** by manoeldarochadeoliveira (https://sketchfab.com/3d-models/business-man-low-polygon-game-character-b6f6740f883b4749abac47af0045a9dd), CC BY 4.0. Used as `assets/models/crew_suit/`.
+- **Flat Cap** by Fridge (https://sketchfab.com/3d-models/flat-cap-bd196ab9e2d8441798177839b9e66e09), CC BY 4.0. Used as `assets/models/flat_cap/`.
+- **Girl  character walk** by vaess (https://sketchfab.com/3d-models/girl-character-walk-80061724b79c456195cd47a88d89e9a3), CC BY 4.0. Used as `assets/models/thief_woman/`.
+- **Male Adventurer** by manoeldarochadeoliveira (https://sketchfab.com/3d-models/male-adventurer-3f5f7d12c07445fe9b8c4958935970e2), CC BY 4.0. Used as `assets/models/thief_man/`.
 - **Owl Statue** by dgedwards (https://sketchfab.com/3d-models/owl-statue-a54789d8d7944633a2e34a32350d7d1b), CC BY 4.0. Used as `assets/models/owl_statue/`.
 - **Ornate Medieval Royal Heraldic Shield** by mana5677 (https://sketchfab.com/3d-models/ornate-medieval-royal-heraldic-shield-e24ded896c5e4799b1dfcb2815751e7b), CC BY 4.0. Used as `assets/models/crest_shield/`.
 - **Victorian side table** by Abdullah Mohammed (https://sketchfab.com/3d-models/victorian-side-table-12e059dd5bf74029a916147e3331e72d), CC BY 4.0. Used as `assets/models/side_table/`.

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_avatar.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/thief_man/thief_man.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/flat_cap/flat_cap.glb" id="3"]
+
+[node name="ThiefMan" type="Node3D"]
+script = ExtResource("1")
+roughness = 0.8
+head_height = 1.56
+
+[node name="Model" parent="." instance=ExtResource("2")]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CapMount" type="BoneAttachment3D" parent="Model/Sketchfab_model/Root/Rig/GeneralSkeleton"]
+bone_name = "Head"
+
+[node name="Cap" parent="Model/Sketchfab_model/Root/Rig/GeneralSkeleton/CapMount" instance=ExtResource("3")]
+position = Vector3(0, 0.205, 0.0)
+scale = Vector3(0.093, 0.093, 0.093)

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_avatar.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/thief_woman/thief_woman.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/thief_man/thief_man.glb" id="3"]
+
+[node name="ThiefWoman" type="Node3D"]
+script = ExtResource("1")
+anim_source = ExtResource("3")
+roughness = 0.8
+head_height = 1.47
+arm_drop = 30.0
+
+
+[node name="Model" parent="." instance=ExtResource("2")]
+rotation_degrees = Vector3(0, 180, 0)
