@@ -31,7 +31,17 @@ func _process(_delta: float) -> void:
 	if player == null or player.input == null:
 		return
 	var inp := player.input
+	if inp.device == InputRouter.NONE:
+		tag.text = "P%d · test partner (F3 / Back to take control)" % (player.player_index + 1)
+		hint.text = ""
+		return
 	tag.text = "P%d · %s" % [player.player_index + 1, "Keyboard & Mouse" if inp.using_mouse else "Controller"]
+	if GameState.solo and OS.is_debug_build():
+		var main := get_tree().get_first_node_in_group(&"main")
+		if main and main.test_partner:
+			tag.text += "  ◀ you"
+		elif main:
+			tag.text += "  ·  F2 / Back: add test partner"
 	tag.modulate = Player.PLAYER_COLORS[player.player_index].lightened(0.3)
 	var text := ""
 	if player.state == Player.State.WALK:

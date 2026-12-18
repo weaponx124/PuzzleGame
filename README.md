@@ -7,7 +7,16 @@ Local co-op escape-room puzzle game (working title). Godot 4.8, GDScript. See [d
 Open the folder in Godot 4.8 and press F5, or `godot --path .`.
 
 In the lobby, player 1 presses any key, click or controller button to join. Player 2 joins the same way
-on another device. Player 1 presses Enter or Start to begin.
+on another device. Player 1 presses Enter or Start to begin; with nobody else joined, that's a solo game.
+
+Solo testing shortcuts:
+
+```bash
+godot --path . -- --solo        # skip the lobby, straight into a solo game
+```
+
+In a solo game (debug builds), **F2** / controller **Back** adds a test partner body and **F3** / **Back**
+swaps which body you control, so two-person puzzles can be tested alone.
 
 ## Automation
 

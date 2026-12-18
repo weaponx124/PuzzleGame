@@ -4,6 +4,9 @@ extends Node
 signal flag_changed(flag: StringName, value: Variant)
 
 var flags: Dictionary = {}
+## True when one person is playing. Two-person puzzles check this to switch to their
+## solo variant (see docs/DESIGN.md, "Solo play").
+var solo := false
 
 
 func set_flag(flag: StringName, value: Variant = true) -> void:

@@ -1,5 +1,6 @@
 extends Node
 ## Command-line hooks for automation (all after `--` on the godot command line):
+##   --solo               skip the lobby, start solo on your real devices
 ##   --players=N          skip the lobby, start with N scripted players
 ##   --run-tests          run every res://tests/test_*.gd and exit (code 1 on failure)
 ##   --capture=PATH       run --scenario=NAME, save a screenshot to PATH and exit
@@ -7,6 +8,7 @@ extends Node
 
 var args: Dictionary = {}
 var requested_players := 0
+var solo := false
 
 
 func _ready() -> void:
@@ -16,6 +18,7 @@ func _ready() -> void:
 			var kv := a.substr(2).split("=", true, 1)
 			args[kv[0]] = kv[1] if kv.size() > 1 else "true"
 	requested_players = int(args.get("players", "0"))
+	solo = args.has("solo")
 	if args.has("run-tests"):
 		requested_players = 2
 		_run_tests.call_deferred()

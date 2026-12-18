@@ -1,6 +1,6 @@
 # Design — working doc
 
-Local co-op (2 players, one PC) first-person escape-room puzzle game.
+Local co-op (2 players, one PC) first-person escape-room puzzle game, also fully playable solo.
 Touchstones: **Escape Academy** (split-screen co-op, everyone always has a job) and
 **The Room** (tactile close-up puzzle boxes, mechanisms hiding mechanisms).
 Target: PC / Steam. Engine: Godot 4.8, GDScript.
@@ -30,6 +30,24 @@ Rules of thumb:
 - Each puzzle can be solved by either player (no player-locked roles), except separated set-pieces.
 - Inspecting is one player per object; the partner can walk up and watch and sees "Your partner is using this".
 
+## Solo play
+
+Solo is a first-class mode, not an afterthought. **Every room must be completable by one player.**
+
+- **Parallel threads** need nothing special: a solo player just works through them one after another.
+- **Together puzzles** each get a solo variant, switched on by `GameState.solo`. Typical tricks:
+  the lever has a ratchet or can be wedged with a found item, a weight holds the pressure plate, or a
+  timer gives one person long enough to run between the two controls.
+- **Separated set-pieces** let a solo player do both halves in turn: both spaces stay reachable and
+  whatever was seen or set on one side stays that way.
+- Clues that rely on "your partner is across the room" work the same: you walk over and look.
+
+**Testing two-person puzzles alone (debug builds only).** In a solo game press **F2** (or the
+controller's **Back/View** button) to add a *test partner*: a second body with its own half of the
+split screen. **F3 / Back** swaps which body you control. The body you leave stays exactly where it
+is, so it can keep holding a lever, standing on a plate or sitting at a close-up while you go do the
+other half. F2 again removes it. This lets one person test the co-op version of any puzzle.
+
 ## Controls
 
 The same actions work on both devices. Every interaction supports **drag** (mouse or stick) and
@@ -46,7 +64,9 @@ The same actions work on both devices. Every interaction supports **drag** (mous
 
 Devices:
 - **Lobby:** each player presses any button on their device to join.
-- **Solo:** player 1 listens to *all* devices at once, so you can switch between pad and mouse freely.
+- **Solo:** if only player 1 joins, Enter/Start begins a solo game. Player 1 listens to *all*
+  devices at once, so you can switch between pad and mouse freely. For testing,
+  `godot --path . -- --solo` skips the lobby.
 - **Co-op:** each player owns one device; **Pause → "Switch my input device"** and press a button
   on the new one. A device owned by the partner can't be stolen.
 
@@ -69,6 +89,7 @@ Threads (draft):
 ## Status
 
 - [x] Split-screen 2 players, solo mode, lobby join, pause menu
+- [x] Solo test partner (F2 / F3) for testing two-person puzzles alone
 - [x] Per-player input routing, controller and keyboard & mouse, device switching
 - [x] Walk / focus / close-up inspect, virtual cursor, drag + step interactions
 - [x] Dial part, combination lockbox puzzle, global puzzle flags

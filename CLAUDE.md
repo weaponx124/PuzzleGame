@@ -8,6 +8,8 @@
 - Input: never read Godot InputMap actions in gameplay code. Read the player's `PlayerInput`
   (`just_pressed`, `move`, `look`, `cursor`, `nudge`) so per-device routing keeps working.
 - Every new PuzzlePart must work with both drag and `nudge()` steps, so it's playable on a controller.
+- Every room must be completable solo. Two-person puzzles read `GameState.solo` to enable their solo
+  variant, and need a test for both modes (tests/test_solo.gd shows how to start a solo session).
 - Interaction colliders go on physics layer 2 ("interact"); world collision is layer 1.
 - Scenes are hand-written .tscn: use `position` / `rotation_degrees` instead of raw Transform3D.
 - Compare StringNames with `String(a) < String(b)` when sorting; `<` on StringName is not alphabetical.
