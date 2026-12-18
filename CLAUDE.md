@@ -1,6 +1,6 @@
 # Project notes for Claude
 
-- Godot 4.8 + GDScript, Forward+ renderer. Local 2-player split-screen co-op puzzle game; see docs/DESIGN.md.
+- Godot 4.7.2 + GDScript, Forward+ renderer. Local 2-player split-screen co-op puzzle game; see docs/DESIGN.md.
 - Run `tools/run_tests.sh` after every change; add a test in `tests/test_*.gd` (extends TestCase) for new
   puzzle logic. Tests drive players through virtual input (`player.input.v_down`, `v_cursor`, `v_move`).
 - Visual check: `tools/capture.sh <scenario>` then look at captures/<scenario>.png. Add scenarios in

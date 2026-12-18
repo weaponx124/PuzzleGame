@@ -3,7 +3,7 @@
 Local co-op (2 players, one PC) first-person escape-room puzzle game, also fully playable solo.
 Touchstones: **Escape Academy** (split-screen co-op, everyone always has a job) and
 **The Room** (tactile close-up puzzle boxes, mechanisms hiding mechanisms).
-Target: PC / Steam. Engine: Godot 4.8, GDScript.
+Target: PC / Steam. Engine: Godot 4.7.2, GDScript.
 
 ## Pillars
 

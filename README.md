@@ -1,10 +1,10 @@
 # PuzzleGame
 
-Local co-op escape-room puzzle game (working title). Godot 4.8, GDScript. See [docs/DESIGN.md](docs/DESIGN.md).
+Local co-op escape-room puzzle game (working title). Godot 4.7.2, GDScript. See [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Play
 
-Open the folder in Godot 4.8 and press F5, or `godot --path .`.
+Open the folder in Godot 4.7.2 (or newer) and press F5, or `godot --path .`.
 
 In the lobby, player 1 presses any key, click or controller button to join. Player 2 joins the same way
 on another device. Player 1 presses Enter or Start to begin; with nobody else joined, that's a solo game.
