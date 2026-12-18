@@ -62,11 +62,13 @@ The same actions work on both devices. Every interaction supports **drag** (mous
 | Interact, grab, drag | E or left click (hold to drag) | A (hold to drag) |
 | Back / leave close-up | Q or right click | B |
 | Step a dial etc. | Scroll wheel, ← → | LB / RB, d-pad |
-| Examine items (turn them over) | Tab | Y |
-| Switch held item | Scroll wheel | LB / RB |
-| Drop held item | Q | B |
+| Pockets (inventory panel) | Tab | Y |
+| Pick an item in the panel | Mouse / scroll / WASD | Left stick / LB RB |
+| Examine it (turn it over) | E / click in the panel | A in the panel |
+| Combine it with a matching item | C in the panel | X in the panel |
+| Drop it (deliberately) | Hold Q in the panel | Hold B in the panel |
+| Switch held item while walking | Scroll wheel | LB / RB |
 | Give held item | Look at partner + E | Look at partner + A |
-| Combine held item (while examining) | C | X |
 | Ping a spot for your partner | F or middle click | D-pad ↑ |
 | Journal (shared clues) | J | D-pad ↓ |
 | Pause (hints, settings) | Esc | Start |

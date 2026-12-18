@@ -47,6 +47,16 @@ func tap(p: Player, button: StringName) -> void:
 	await frames(2)
 
 
+## Open the inventory panel and hold Back until the selected item drops.
+func hold_to_drop(p: Player) -> void:
+	if p.state != Player.State.INVENTORY:
+		await tap(p, &"inventory")
+	p.input.v_down[&"back"] = true
+	await tree.create_timer(Player.DROP_HOLD + 0.3).timeout
+	p.input.v_down[&"back"] = false
+	await frames(2)
+
+
 ## Stand a player `distance` metres in front of a target (on its +Z side) facing it.
 func stand_before(p: Player, target: Node3D, distance := 0.9) -> void:
 	var t := target.global_position

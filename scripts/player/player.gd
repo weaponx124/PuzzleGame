@@ -10,7 +10,7 @@ extends CharacterBody3D
 signal state_changed(state: State)
 signal notified(text: String)
 
-enum State { WALK, INSPECT, EXAMINE, READ, JOURNAL }
+enum State { WALK, INSPECT, EXAMINE, READ, JOURNAL, INVENTORY }
 
 const INTERACT_MASK := 2
 const WORLD_MASK := 1
@@ -20,6 +20,7 @@ const PLAYER_COLORS := [Color(0.85, 0.45, 0.2), Color(0.25, 0.55, 0.85)]
 const EXAMINE_DISTANCE := 0.38
 const EXAMINE_RADIANS_PER_PIXEL := 0.012
 const PING_RANGE := 15.0
+const DROP_HOLD := 0.7  ## Seconds to hold Back in the inventory panel to drop an item.
 
 @export var move_speed := 3.0
 @export var reach := 2.3
@@ -43,6 +44,7 @@ var examine_light: OmniLight3D  ## Soft key light so held items are always reada
 var reading_title := ""
 var reading_text := ""
 var journal_index := 0  ## Selected entry while the journal is open.
+var drop_progress := -1.0  ## 0..1 while Back is held in the inventory panel; -1 when not.
 
 var _rotating_item := false
 
@@ -133,6 +135,9 @@ func end_inspect() -> void:
 func reset_to_walk() -> void:
 	if state == State.EXAMINE:
 		end_examine()
+		_set_state(State.WALK)
+	elif state == State.INVENTORY:
+		close_inventory()
 	else:
 		end_inspect()
 
@@ -226,12 +231,30 @@ func open_journal() -> void:
 	_set_state(State.JOURNAL)
 
 
+## The inventory panel: every item you carry, with the selected one in hand.
+func open_inventory() -> void:
+	if inventory.held < 0 and not inventory.is_empty():
+		inventory.held = 0
+	focused = null
+	drop_progress = -1.0
+	_inv_stick_held = true  # the stick may still be pushed from walking
+	_center_cursor()
+	_set_state(State.INVENTORY)
+
+
+func close_inventory() -> void:
+	drop_progress = -1.0
+	_set_state(State.WALK)
+
+
+## Turn the selected item over in close-up. Back returns to the panel.
 func begin_examine() -> void:
 	if inventory.is_empty():
 		notify("Your pockets are empty.")
 		return
 	if inventory.held < 0:
 		inventory.held = 0
+	drop_progress = -1.0
 	_center_cursor()
 	_set_state(State.EXAMINE)
 	_build_examine_model()
@@ -241,7 +264,7 @@ func end_examine() -> void:
 	_release_drag()
 	_rotating_item = false
 	_clear_examine_model()
-	_set_state(State.WALK)
+	_set_state(State.INVENTORY)
 
 
 func _build_examine_model() -> void:
@@ -270,6 +293,7 @@ func _on_inventory_changed() -> void:
 	if state == State.EXAMINE:
 		if inventory.is_empty():
 			end_examine()
+			close_inventory()
 		else:
 			_build_examine_model()
 
@@ -295,6 +319,8 @@ func _process(delta: float) -> void:
 			_process_inspect()
 		State.EXAMINE:
 			_process_examine()
+		State.INVENTORY:
+			_process_inventory(delta)
 		State.READ:
 			if input.just_pressed(&"back") or input.just_pressed(&"interact") or input.just_pressed(&"journal"):
 				_set_state(State.WALK)
@@ -344,11 +370,9 @@ func _process_walk() -> void:
 	if input.just_pressed(&"interact") and focused and focused.can_interact(self):
 		focused.interact(self)
 	elif input.just_pressed(&"inventory"):
-		begin_examine()
+		open_inventory()
 	elif input.just_pressed(&"journal"):
 		open_journal()
-	elif input.just_pressed(&"back") and inventory.held_item():
-		drop_held()
 	elif input.nudge != 0 and inventory.size() > 1:
 		inventory.cycle(input.nudge)
 
@@ -362,7 +386,11 @@ func _process_inspect() -> void:
 
 
 func _process_examine() -> void:
-	if input.just_pressed(&"back") or input.just_pressed(&"inventory"):
+	if input.just_pressed(&"inventory"):
+		end_examine()
+		close_inventory()
+		return
+	if input.just_pressed(&"back"):
 		end_examine()
 		return
 	_move_cursor()
@@ -407,6 +435,62 @@ func _work_parts() -> bool:
 			dragging_part = part
 			part.begin_drag(self)
 	return true
+
+
+func _process_inventory(delta: float) -> void:
+	if input.just_pressed(&"inventory"):
+		close_inventory()
+		return
+	# Back: a tap closes the panel, a deliberate hold drops the selected item.
+	if input.just_pressed(&"back"):
+		drop_progress = 0.0
+	elif drop_progress >= 0.0:
+		if not input.is_down(&"back"):
+			close_inventory()
+			return
+		drop_progress += delta / DROP_HOLD
+		if drop_progress >= 1.0:
+			drop_progress = -1.0
+			var item := inventory.held_item()
+			if item:
+				drop_held()
+				notify("Dropped: " + item.display_name)
+			if inventory.is_empty():
+				close_inventory()
+			return
+	if inventory.is_empty():
+		return
+	_move_cursor()
+	var n := inventory.size()
+	var sel := inventory.held
+	if input.using_mouse and input.cursor != Vector2.ZERO and view:
+		var hover := PlayerHud.inventory_slot_at(cursor, n, view.size)
+		if hover >= 0:
+			sel = hover
+	if input.nudge != 0:
+		sel = posmod(sel + input.nudge, n)
+	var mv := input.move
+	if mv.length() > 0.6 and not _inv_stick_held:
+		_inv_stick_held = true
+		if absf(mv.x) > absf(mv.y):
+			sel = clampi(sel + (1 if mv.x > 0 else -1), 0, n - 1)
+		else:
+			var step := -PlayerHud.INV_COLUMNS if mv.y > 0 else PlayerHud.INV_COLUMNS
+			if sel + step >= 0 and sel + step < n:
+				sel += step
+	elif mv.length() < 0.3:
+		_inv_stick_held = false
+	if sel != inventory.held:
+		inventory.held = sel
+		inventory.changed.emit()
+		Sfx.play_at(&"tick", self)
+	if input.just_pressed(&"combine"):
+		combine_held()
+	elif input.just_pressed(&"interact"):
+		begin_examine()
+
+
+var _inv_stick_held := false
 
 
 func _process_journal() -> void:

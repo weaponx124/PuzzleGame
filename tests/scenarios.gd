@@ -52,6 +52,19 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 				player(1).input.v_move = Vector2(0.6, 0)
 			await tree.create_timer(0.6).timeout
 			await frames(2)
+		"pockets":
+			var a := player(0)
+			for id in ["lens", "brass_tube", "poem", "brass_key", "brass_gear"]:
+				a.inventory.add(item(id))
+			a.inventory.held = 0
+			player(1).inventory.add(item("pocket_watch"))
+			player(1).inventory.add(item("brass_key"))
+			a.input.using_mouse = true
+			await tap(a, &"inventory")
+			player(1).inventory.add(item("lens"))
+			player(1).input.using_mouse = false  # P2 walks: the hotbar under the hint
+			await tree.create_timer(0.3).timeout
+			await frames(2)
 		"gadget_beam":
 			GameState.set_flag(&"keypad_open")
 			L.get_node("MirrorA").step = 3

@@ -13,6 +13,45 @@ var paper_title: Label
 var paper_body: Label
 var paper_foot: Label
 
+const INV_COLUMNS := 4
+const LEATHER := Color(0.11, 0.085, 0.065, 0.94)
+const BRASS := Color(0.78, 0.6, 0.32)
+const CREAM := Color(0.95, 0.9, 0.8)
+
+
+## Where the inventory panel and its slots sit in a view of this size.
+static func inventory_layout(n: int, view_size: Vector2) -> Dictionary:
+	var s := clampf(view_size.x * 0.1, 64.0, 112.0)
+	var gap := roundf(s * 0.14)
+	var pad := 22.0
+	var rows := maxi(1, ceili(n / float(INV_COLUMNS)))
+	var grid := Vector2(INV_COLUMNS * s + (INV_COLUMNS - 1) * gap, rows * s + (rows - 1) * gap)
+	var header := 40.0
+	var details := 118.0
+	var w := maxf(grid.x + pad * 2, minf(view_size.x - 40.0, 560.0))
+	var h := pad + header + grid.y + pad + details + pad
+	var panel := Rect2(Vector2((view_size.x - w) * 0.5, maxf(16.0, (view_size.y - h) * 0.5 - 30.0)), Vector2(w, h))
+	var origin := panel.position + Vector2((w - grid.x) * 0.5, pad + header)
+	var slots: Array[Rect2] = []
+	for i in n:
+		var c := i % INV_COLUMNS
+		var r := i / INV_COLUMNS
+		slots.append(Rect2(origin + Vector2(c * (s + gap), r * (s + gap)), Vector2(s, s)))
+	return {
+		"panel": panel,
+		"slots": slots,
+		"details": Rect2(panel.position.x + pad, origin.y + grid.y + pad, w - pad * 2, details),
+	}
+
+
+## The slot index under a point in the panel, or -1.
+static func inventory_slot_at(pos: Vector2, n: int, view_size: Vector2) -> int:
+	var slots: Array[Rect2] = inventory_layout(n, view_size).slots
+	for i in slots.size():
+		if slots[i].grow(4.0).has_point(pos):
+			return i
+	return -1
+
 
 func _ready() -> void:
 	hint = _label(22)
@@ -129,11 +168,20 @@ func _process(_delta: float) -> void:
 				text = player.focused.get_hint(player)
 			if item:
 				var n := player.inventory.size()
-				held.text = "Holding: %s%s    %sItems    %sDrop" % [item.display_name,
+				held.text = "Holding: %s%s    %sPockets" % [item.display_name,
 					(" (%d/%d)" % [player.inventory.held + 1, n]) if n > 1 else "",
-					Interactable.glyph(player, &"inventory"), Interactable.glyph(player, &"back")]
+					Interactable.glyph(player, &"inventory")]
 			else:
 				held.text = ""
+		Player.State.INVENTORY:
+			held.text = ""
+			if item:
+				text = Interactable.glyph(player, &"interact") + "Examine"
+				if not player.inventory.find_recipe(item).is_empty():
+					text += "    " + Interactable.glyph(player, &"combine") + "Combine"
+				text += "    " + Interactable.glyph(player, &"back") + "Close  (hold: drop)"
+			else:
+				text = Interactable.glyph(player, &"back") + "Close"
 		Player.State.INSPECT:
 			held.text = ("Holding: " + item.display_name) if item else ""
 			text = _part_hint()
@@ -148,8 +196,8 @@ func _process(_delta: float) -> void:
 			if player.inventory.size() > 1:
 				text += "    " + ("Scroll" if m else "LB/RB") + ": other items"
 			if not player.inventory.find_recipe(item).is_empty():
-				text += "    " + ("[C] " if m else "(X) ") + "Combine"
-			text += "    " + Interactable.glyph(player, &"back") + "Put away"
+				text += "    " + Interactable.glyph(player, &"combine") + "Combine"
+			text += "    " + Interactable.glyph(player, &"back") + "Back to pockets"
 		Player.State.READ:
 			held.text = ""
 			paper_title.text = player.reading_title
@@ -190,6 +238,12 @@ func _draw() -> void:
 		var r := 4.0 if player.focused else 2.5
 		draw_circle(size * 0.5, r + 1.5, Color(0, 0, 0, 0.5))
 		draw_circle(size * 0.5, r, Color(1, 1, 1, 0.9))
+		_draw_hotbar()
+	elif player.state == Player.State.INVENTORY:
+		_draw_inventory()
+		if player.input and player.input.using_mouse:
+			draw_arc(player.cursor, 9.0, 0, TAU, 24, Color(0, 0, 0, 0.6), 4.0)
+			draw_arc(player.cursor, 9.0, 0, TAU, 24, CREAM, 2.0)
 	else:
 		var c := player.cursor
 		var active := player.hovered_part != null or player.dragging_part != null
@@ -200,6 +254,92 @@ func _draw() -> void:
 			draw_circle(c, 6.0, col)
 		elif active:
 			draw_circle(c, 3.0, col)
+
+
+## Small icons of everything carried, above the "Holding" line; the one in hand is lit.
+func _draw_hotbar() -> void:
+	var inv := player.inventory
+	if inv.is_empty() or player.input == null or player.input.device == InputRouter.NONE:
+		return
+	var s := 44.0
+	var gap := 6.0
+	var right := size.x - 20.0
+	var y := size.y - 44.0 - s
+	for i in inv.size():
+		var r := Rect2(Vector2(right - (inv.size() - i) * (s + gap) + gap, y), Vector2(s, s))
+		var sel := i == inv.held
+		draw_rect(r, Color(0, 0, 0, 0.55 if sel else 0.35))
+		_draw_item_picture(inv.items[i], r.grow(-3), 11, 1.0 if sel else 0.6)
+		draw_rect(r, BRASS if sel else Color(1, 1, 1, 0.2), false, 2.0 if sel else 1.0)
+
+
+func _draw_inventory() -> void:
+	var inv := player.inventory
+	var font := get_theme_default_font()
+	var lay := inventory_layout(inv.size(), size)
+	var panel: Rect2 = lay.panel
+	draw_rect(Rect2(panel.position + Vector2(6, 8), panel.size), Color(0, 0, 0, 0.35))
+	draw_rect(panel, LEATHER)
+	draw_rect(panel.grow(-5), BRASS.darkened(0.45), false, 1.0)
+	draw_rect(panel, BRASS, false, 2.0)
+	var head := "Pockets  ·  P%d" % (player.player_index + 1)
+	draw_string(font, panel.position + Vector2(0, 42), head, HORIZONTAL_ALIGNMENT_CENTER, panel.size.x, 24, BRASS.lightened(0.25))
+	var held := inv.held_item()
+	var partner_of := inv.find_recipe(held)
+	var slots: Array[Rect2] = lay.slots
+	for i in slots.size():
+		var r := slots[i]
+		var it := inv.items[i]
+		var sel := i == inv.held
+		draw_rect(r, Color(0.25, 0.2, 0.15, 0.95) if sel else Color(0.05, 0.04, 0.03, 0.8))
+		_draw_item_picture(it, r.grow(-6), 13, 1.0)
+		if not partner_of.is_empty() and partner_of[0] == it:
+			draw_string(font, r.position + Vector2(r.size.x - 22, 22), "+", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.6, 0.95, 0.6))
+		draw_rect(r, BRASS.lightened(0.2) if sel else BRASS.darkened(0.5), false, 3.0 if sel else 1.0)
+		if sel and player.drop_progress >= 0.0:
+			var c := r.get_center()
+			var rad := r.size.x * 0.5 + 8.0
+			draw_arc(c, rad, -PI / 2, -PI / 2 + TAU * clampf(player.drop_progress, 0.0, 1.0), 48, Color(1.0, 0.45, 0.3), 4.0)
+	var d: Rect2 = lay.details
+	if held:
+		draw_string(font, d.position + Vector2(0, 26), held.display_name, HORIZONTAL_ALIGNMENT_CENTER, d.size.x, 24, CREAM)
+		if player.drop_progress >= 0.0:
+			draw_string(font, d.position + Vector2(0, 58), "Keep holding to drop it…", HORIZONTAL_ALIGNMENT_CENTER, d.size.x, 18, Color(1.0, 0.55, 0.4))
+		else:
+			var desc := held.description
+			if not partner_of.is_empty():
+				desc += "  It might fit together with the %s." % (partner_of[0] as ItemDef).display_name.to_lower()
+			draw_multiline_string(font, d.position + Vector2(0, 56), desc, HORIZONTAL_ALIGNMENT_CENTER, d.size.x, 17, 3, CREAM.darkened(0.15))
+	else:
+		draw_string(font, d.position + Vector2(0, 26), "Your pockets are empty.", HORIZONTAL_ALIGNMENT_CENTER, d.size.x, 22, CREAM.darkened(0.2))
+	var partner := _partner_items()
+	if partner != "":
+		draw_string(font, d.position + Vector2(0, d.size.y - 4), partner, HORIZONTAL_ALIGNMENT_CENTER, d.size.x, 15, CREAM.darkened(0.4))
+
+
+## The item's rendered icon, or its name when it has no model.
+func _draw_item_picture(it: ItemDef, r: Rect2, font_size: int, alpha: float) -> void:
+	var tex := ItemIcons.icon(it)
+	if tex:
+		draw_texture_rect(tex, r, false, Color(1, 1, 1, alpha))
+	else:
+		draw_multiline_string(get_theme_default_font(), r.position + Vector2(0, r.size.y * 0.45), it.display_name,
+			HORIZONTAL_ALIGNMENT_CENTER, r.size.x, font_size, 3, Color(CREAM, alpha))
+
+
+func _partner_items() -> String:
+	var main := get_tree().get_first_node_in_group(&"main")
+	if main == null:
+		return ""
+	for p in main.players:
+		var other := p as Player
+		if other == null or other == player or other.inventory.is_empty():
+			continue
+		var names: PackedStringArray = []
+		for it in other.inventory.items:
+			names.append(it.display_name)
+		return "P%d carries: %s" % [other.player_index + 1, ", ".join(names)]
+	return ""
 
 
 ## Pings from anyone: a marker where they land, pinned to the screen edge when off-screen.

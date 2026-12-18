@@ -68,7 +68,7 @@ func test_combine_lens_and_tube_into_spyglass() -> void:
 	p.inventory.add(item("lens"))
 	p.inventory.add(item("brass_tube"))
 	await tap(p, &"inventory")
-	check_eq(p.state, Player.State.EXAMINE, "examining")
+	check_eq(p.state, Player.State.INVENTORY, "pockets open")
 	await tap(p, &"combine")
 	check_eq(p.inventory.size(), 1, "two items became one")
 	check(p.inventory.has(&"spyglass"), "made a spyglass")

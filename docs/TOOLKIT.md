@@ -66,9 +66,13 @@ shared take instead of your pockets. Every room should hide three.
 An item is an `ItemDef` resource in `items/` (`id`, `display_name`, `description`, `model`).
 Optional: `clue_text` (journal entry when examined), `combine_with` + `combine_result` (examine
 it and press Combine, C / X, while carrying the partner item), `loot_value`.
-Models are scenes in `scenes/items/` built facing +Z. Players can pick items up, examine them
-(Tab / Y; drag or right stick to turn them over), switch which one they hold (scroll / LB-RB),
-give the held item to their partner (look at them + interact) or drop it (Q / B).
+Models are scenes in `scenes/items/` built facing +Z. Players can pick items up, open their
+pockets (Tab / Y: a panel of every item with icons, its description, a "+" on whatever it combines
+with, and what the partner carries), examine the selected one (drag or right stick to turn it
+over), switch which one they hold (scroll / LB-RB), give the held item to their partner (look at
+them + interact) or drop it by holding Back for `Player.DROP_HOLD` seconds in the panel. A tap of
+Back never drops anything. Icons are rendered from `model` by the `ItemIcons` autoload, so a new
+item needs no icon art.
 
 ## Sound
 
