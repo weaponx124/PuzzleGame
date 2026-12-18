@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Synthesize placeholder sound effects into audio/sfx/*.wav (stdlib only).
+
+These are stand-ins so every interaction has audible feedback during playtests.
+Replace any file with a real recording of the same name; nothing else needs to change.
+"""
+import math
+import os
+import random
+import struct
+import wave
+
+RATE = 44100
+OUT = os.path.join(os.path.dirname(__file__), "..", "audio", "sfx")
+
+
+def env(t, attack, decay):
+    return min(1.0, t / attack) * math.exp(-t / decay) if attack > 0 else math.exp(-t / decay)
+
+
+def render(dur, fn):
+    return [fn(i / RATE) for i in range(int(dur * RATE))]
+
+
+def noise():
+    return random.uniform(-1, 1)
+
+
+def lowpass(samples, a):
+    out, y = [], 0.0
+    for x in samples:
+        y += a * (x - y)
+        out.append(y)
+    return out
+
+
+def tone(f, t):
+    return math.sin(2 * math.pi * f * t)
+
+
+def click(pitch=3200, decay=0.004, body=900, gain=0.8):
+    return render(0.06, lambda t: gain * env(t, 0.0003, decay) * (0.6 * noise() + 0.4 * tone(pitch, t))
+                  + 0.3 * gain * env(t, 0.0005, decay * 4) * tone(body, t))
+
+
+def thunk(f=110, decay=0.06, dur=0.3, gain=0.9):
+    n = lowpass([noise() for _ in range(int(dur * RATE))], 0.08)
+    return [gain * env(i / RATE, 0.001, decay) * (0.7 * tone(f * (1 - 0.3 * i / len(n)), i / RATE) + 0.6 * n[i])
+            for i in range(len(n))]
+
+
+def slide(dur=0.35, gain=0.5):
+    n = lowpass([noise() for _ in range(int(dur * RATE))], 0.05)
+    return [gain * n[i] * math.sin(math.pi * i / len(n)) * (0.6 + 0.4 * tone(23, i / RATE)) for i in range(len(n))]
+
+
+def chime(freqs, dur=1.2, decay=0.35, gain=0.35):
+    return render(dur, lambda t: gain * env(t, 0.002, decay) * sum(tone(f, t) / (k + 1) for k, f in enumerate(freqs)))
+
+
+def seq(*parts, gap=0.0):
+    out = []
+    for p in parts:
+        out += p + [0.0] * int(gap * RATE)
+    return out
+
+
+def mix(a, b):
+    n = max(len(a), len(b))
+    a = a + [0.0] * (n - len(a))
+    b = b + [0.0] * (n - len(b))
+    return [x + y for x, y in zip(a, b)]
+
+
+def save(name, samples):
+    peak = max(1e-6, max(abs(s) for s in samples))
+    scale = 0.9 / peak if peak > 0.9 else 1.0
+    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, s * scale)) * 32767)) for s in samples))
+
+
+def main():
+    random.seed(7)
+    os.makedirs(OUT, exist_ok=True)
+    save("tick", click(4200, 0.002, 1500, 0.5))
+    save("button", seq(click(2600, 0.003, 700), click(2000, 0.003, 600, 0.5), gap=0.07))
+    save("lever", mix(thunk(90, 0.08), click(1500, 0.006, 400)))
+    save("latch", seq(click(3000, 0.003, 900), click(3500, 0.004, 1200), gap=0.04))
+    save("slide", slide())
+    save("socket", mix(thunk(160, 0.04, 0.2, 0.6), click(2400, 0.005, 800)))
+    save("pickup", seq(chime([660, 1320], 0.12, 0.05, 0.3), chime([880, 1760], 0.2, 0.08, 0.3)))
+    save("give", seq(chime([523, 1046], 0.12, 0.05, 0.3), chime([784, 1568], 0.25, 0.1, 0.3)))
+    save("drop", thunk(140, 0.05, 0.25, 0.7))
+    save("deny", render(0.25, lambda t: 0.3 * env(t, 0.005, 0.08) * (tone(120, t) + 0.5 * tone(127, t))))
+    save("locked", seq(thunk(200, 0.02, 0.1, 0.6), thunk(190, 0.02, 0.1, 0.5), gap=0.05))
+    save("unlock", seq(click(2200, 0.005, 700), chime([587, 880, 1175], 1.0, 0.3, 0.3), gap=0.05))
+    save("reveal", mix(slide(0.6, 0.4), chime([392, 587], 1.0, 0.4, 0.2)))
+    save("door", mix(thunk(70, 0.3, 1.2, 0.8), slide(1.5, 0.3)))
+
+
+if __name__ == "__main__":
+    main()

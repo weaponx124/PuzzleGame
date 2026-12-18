@@ -12,7 +12,7 @@ var is_solved := false
 var dials: Array[Dial] = []
 
 @onready var lid: Node3D = $LidPivot
-@onready var reward: Node3D = get_node_or_null("Reward")
+@onready var reward: PuzzlePart = get_node_or_null("Reward")
 
 
 func _ready() -> void:
@@ -23,6 +23,7 @@ func _ready() -> void:
 		d.value_changed.connect(_on_dial_changed.unbind(1))
 	if reward:
 		reward.visible = false
+		reward.enabled = false
 
 
 func _on_dial_changed() -> void:
@@ -38,8 +39,10 @@ func _solve() -> void:
 	is_solved = true
 	for d in dials:
 		d.enabled = false
-	if reward:
+	if is_instance_valid(reward):
 		reward.visible = true
+		reward.enabled = true
+	Sfx.play_at(&"unlock", self)
 	var t := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_interval(0.25)
 	t.tween_property(lid, "rotation_degrees:x", -105.0, 1.1)

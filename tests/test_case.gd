@@ -65,3 +65,60 @@ func aim_cursor_at(p: Player, node: Node3D) -> void:
 	p.view.snap_camera()
 	p.cursor = p.view.camera.unproject_position(node.global_position)
 	await frames(2)
+
+
+func item(id: String) -> ItemDef:
+	return load("res://items/%s.tres" % id)
+
+
+func node(path: String) -> Node:
+	return level().get_node(path)
+
+
+## Walk up to a target and look straight at it from `distance` metres along its +Z side.
+func walk_to(p: Player, target: Node3D, distance := 0.8, height := 0.0) -> void:
+	var t := target.global_position
+	var fwd := target.global_basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	p.global_position = Vector3(t.x, 0.0, t.z) + fwd * distance
+	p.velocity = Vector3.ZERO
+	await physics_frames(2)
+	p.face_point(t + Vector3(0, height, 0))
+	await physics_frames(1)
+	await frames(2)
+
+
+## Enter an Inspectable's close-up (standing in front of it).
+func inspect(p: Player, target: Inspectable) -> void:
+	await walk_to(p, target, 0.8)
+	await tap(p, &"interact")
+	p.view.snap_camera()
+	await frames(1)
+
+
+## Click a part in the current close-up.
+func click_part(p: Player, part: Node3D) -> void:
+	await aim_cursor_at(p, part)
+	await tap(p, &"interact")
+
+
+## Press-and-drag a part by `total` pixels over `steps` frames, optionally keeping hold.
+func drag_part(p: Player, part: Node3D, total: Vector2, steps := 10, release := true) -> void:
+	await aim_cursor_at(p, part)
+	p.input.v_down[&"interact"] = true
+	await frames(2)
+	for i in steps:
+		p.input.v_cursor = total / steps
+		await frames(1)
+	if release:
+		p.input.v_down[&"interact"] = false
+		await frames(2)
+
+
+func solve_lockbox() -> void:
+	var box: CombinationLockbox = node("Lockbox")
+	for i in box.dials.size():
+		box.dials[i].value = box.code[i]
+	box._on_dial_changed()
+	await frames(2)

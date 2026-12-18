@@ -23,6 +23,7 @@ swaps which body you control, so two-person puzzles can be tested alone.
 ```bash
 tools/run_tests.sh              # headless test suite (tests/test_*.gd)
 tools/capture.sh inspect        # render a scenario screenshot to captures/inspect.png
+python3 tools/gen_placeholder_sfx.py   # regenerate placeholder sounds in audio/sfx/
 ```
 
 Screenshot capture works without a GPU (xvfb + Mesa lavapipe). Scenarios are in `tests/scenarios.gd`.
@@ -33,7 +34,11 @@ Screenshot capture works without a GPU (xvfb + Mesa lavapipe). Scenarios are in 
 scripts/core/         autoloads: InputRouter, PlayerInput, GameState, DevTools
 scripts/player/       Player controller, split-screen PlayerView, HUD
 scripts/interaction/  Interactable, Inspectable, PuzzlePart, Dial
-scripts/puzzles/      puzzle logic (CombinationLockbox)
+scripts/interaction/  also Pickup, ItemSocket, PushButton, Lever, Drawer, FlagMover (docs/TOOLKIT.md)
+scripts/items/        ItemDef, Inventory, ProceduralGear
+scripts/puzzles/      puzzle logic (CombinationLockbox, TwoPartLock)
+items/                item definitions (.tres)
+audio/sfx/            sound effects (placeholders for now)
 scenes/               main, player, props, levels
 tests/                test cases, test runner, capture scenarios
 tools/                shell entry points

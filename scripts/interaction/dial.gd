@@ -30,11 +30,11 @@ func _ready() -> void:
 
 
 func is_draggable() -> bool:
-	return enabled
+	return can_use()
 
 
-func get_hint(using_mouse: bool) -> String:
-	return "Drag or scroll to turn" if using_mouse else "Hold (A) + stick, or LB/RB to turn"
+func get_hint(player: Node) -> String:
+	return "Drag or scroll to turn" if uses_mouse(player) else "Hold (A) + stick, or LB/RB to turn"
 
 
 func begin_drag(_player: Node) -> void:
@@ -43,7 +43,7 @@ func begin_drag(_player: Node) -> void:
 
 
 func drag(_player: Node, delta: Vector2) -> void:
-	if not enabled:
+	if not can_use():
 		return
 	_angle += delta.x * DRAG_RADIANS_PER_PIXEL
 	_apply_angle()
@@ -55,7 +55,7 @@ func end_drag(_player: Node) -> void:
 
 
 func nudge(_player: Node, steps: int) -> void:
-	if not enabled:
+	if not can_use():
 		return
 	_angle = roundf(_angle / _step()) * _step() + steps * _step()
 	_set_value_from_angle()
@@ -73,6 +73,7 @@ func _set_value_from_angle() -> void:
 		value = v  # the setter snaps the angle; keep the free drag angle
 		_angle = free_angle
 		_apply_angle()
+		Sfx.play_at(&"tick", self, -4.0)
 		value_changed.emit(value)
 
 

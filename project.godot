@@ -12,6 +12,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 GameState="*res://scripts/core/game_state.gd"
 InputRouter="*res://scripts/core/input_router.gd"
+Sfx="*res://scripts/core/sfx.gd"
 DevTools="*res://scripts/core/dev_tools.gd"
 
 [display]

@@ -68,3 +68,41 @@ func test_idle_body_keeps_inspecting() -> void:
 	await frames(5)
 	check_eq(player(0).state, Player.State.INSPECT, "body 1 stays at the lockbox after swap")
 	check_eq(box.occupant, player(0), "lockbox still held by body 1")
+
+
+func test_spring_lever_latches_in_solo() -> void:
+	await _start_solo()
+	var p := player(0)
+	var lever: Lever = node("LeverPanel/Lever")
+	await inspect(p, node("LeverPanel"))
+	await drag_part(p, lever, Vector2(0, 260))
+	await tree.create_timer(0.4).timeout
+	check(lever.latched, "lever latched")
+	check(lever.is_on, "stays on after release")
+	await tap(p, &"back")
+	await inspect(p, node("ButtonPanel"))
+	await click_part(p, node("ButtonPanel/Button"))
+	check(GameState.get_flag(&"exit_open"), "solo player opens the two-person door")
+
+
+func test_test_partner_can_hold_lever() -> void:
+	await _start_solo()
+	var m := main()
+	m.set_test_partner(true)
+	await frames(2)
+	var a := player(0)
+	var b := player(1)
+	var lever: Lever = node("LeverPanel/Lever")
+	lever.latch_in_solo = false  # test the co-op version of the puzzle alone
+	await inspect(a, node("LeverPanel"))
+	await drag_part(a, lever, Vector2(0, 260), 10, false)
+	m.swap_control()  # A is parked, still gripping the lever
+	b.input.v_down[&"interact"] = false  # you let go of the real button; A keeps holding
+	await frames(5)
+	check(lever.is_on, "parked body keeps holding")
+	await inspect(b, node("ButtonPanel"))
+	await click_part(b, node("ButtonPanel/Button"))
+	check(GameState.get_flag(&"exit_open"), "opened with the test partner holding")
+	m.swap_control()
+	await tree.create_timer(0.4).timeout
+	check(not lever.is_on, "lever springs back once you return and let go")

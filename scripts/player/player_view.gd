@@ -30,7 +30,7 @@ func _init(player_index: int) -> void:
 
 	viewport = SubViewport.new()
 	viewport.msaa_3d = Viewport.MSAA_2X
-	viewport.audio_listener_enable_3d = player_index == 0
+	viewport.audio_listener_enable_3d = true  # each player hears from their own camera
 	container.add_child(viewport)
 
 	camera = Camera3D.new()

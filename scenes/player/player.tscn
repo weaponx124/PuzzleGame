@@ -1,10 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/handoff_target.gd" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 radius = 0.3
 height = 1.75
+
+[sub_resource type="CapsuleShape3D" id="handoff_shape"]
+radius = 0.36
+height = 1.8
 
 [sub_resource type="CapsuleMesh" id="mesh"]
 radius = 0.28
@@ -27,3 +32,15 @@ mesh = SubResource("mesh")
 position = Vector3(0, 1.6, 0)
 
 [node name="Eye" type="Node3D" parent="Head"]
+
+[node name="Handoff" type="Node3D" parent="."]
+script = ExtResource("2")
+prompt = "Give"
+
+[node name="Body" type="StaticBody3D" parent="Handoff"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Handoff/Body"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("handoff_shape")

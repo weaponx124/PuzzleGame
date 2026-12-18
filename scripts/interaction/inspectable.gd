@@ -21,10 +21,10 @@ func interact(player: Node) -> void:
 		player.begin_inspect(self)
 
 
-func get_hint(using_mouse: bool) -> String:
-	if occupant != null:
+func get_hint(player: Node) -> String:
+	if occupant != null and occupant != player:
 		return "Your partner is using this"
-	return ("[E / Click] " if using_mouse else "(A) ") + prompt
+	return glyph(player) + prompt
 
 
 func get_view_transform() -> Transform3D:

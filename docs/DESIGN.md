@@ -59,7 +59,10 @@ The same actions work on both devices. Every interaction supports **drag** (mous
 | Interact, grab, drag | E or left click (hold to drag) | A (hold to drag) |
 | Back / leave close-up | Q or right click | B |
 | Step a dial etc. | Scroll wheel, ← → | LB / RB, d-pad |
-| Inventory | Tab | Y |
+| Examine items (turn them over) | Tab | Y |
+| Switch held item | Scroll wheel | LB / RB |
+| Drop held item | Q | B |
+| Give held item | Look at partner + E | Look at partner + A |
 | Pause | Esc | Start |
 
 Devices:
@@ -95,8 +98,9 @@ Threads (draft):
 - [x] Dial part, combination lockbox puzzle, global puzzle flags
 - [x] Graybox test room with lighting pass
 - [x] Automated tests and headless screenshot capture
-- [ ] Inventory and item hand-off between players
-- [ ] More part types: button, lever, drawer, slider, socket (place an item)
-- [ ] Interaction audio
+- [x] Inventory, examine items in hand, give to partner, drop and pick up
+- [x] Part types: dial, button (momentary/toggle), lever (normal/spring/solo latch), drawer/slider,
+      item socket, pickup; flag-driven reveals (FlagMover); two-person lock. See docs/TOOLKIT.md
+- [x] Interaction audio hooks with synthesized placeholder sounds
 - [ ] Slice room layout and art pass (Poly Haven / Sketchfab / generated props)
 - [ ] Steam export preset

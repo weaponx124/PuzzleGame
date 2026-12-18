@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" path="res://scripts/levels/level.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/props/lockbox.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/interaction/inspectable.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/interaction/item_socket.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/interaction/flag_mover.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="6"]
+[ext_resource type="Resource" path="res://items/brass_key.tres" id="7"]
+[ext_resource type="Script" path="res://scripts/interaction/drawer.gd" id="8"]
+[ext_resource type="Resource" path="res://items/poem.tres" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/lever.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/push_button.tscn" id="11"]
+[ext_resource type="Script" path="res://scripts/puzzles/two_part_lock.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/items/procedural_gear.gd" id="13"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -52,6 +63,99 @@ emission_energy_multiplier = 2.0
 [sub_resource type="StandardMaterial3D" id="books"]
 albedo_color = Color(0.3, 0.08, 0.06, 1)
 roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.85, 0.66, 0.36, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.12, 0.11, 0.1, 1)
+metallic = 0.7
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="void"]
+albedo_color = Color(0.02, 0.02, 0.02, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="clock_case"]
+material = SubResource("wood")
+size = Vector3(0.5, 0.7, 0.12)
+
+[sub_resource type="CylinderMesh" id="clock_face"]
+material = SubResource("paper")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.01
+radial_segments = 48
+
+[sub_resource type="BoxMesh" id="hand_long"]
+material = SubResource("iron")
+size = Vector3(0.008, 0.14, 0.004)
+
+[sub_resource type="BoxMesh" id="hand_short"]
+material = SubResource("iron")
+size = Vector3(0.01, 0.09, 0.004)
+
+[sub_resource type="BoxMesh" id="compartment"]
+material = SubResource("void")
+size = Vector3(0.17, 0.17, 0.01)
+
+[sub_resource type="BoxMesh" id="comp_door"]
+material = SubResource("wainscot")
+size = Vector3(0.18, 0.18, 0.012)
+
+[sub_resource type="CylinderMesh" id="axle"]
+material = SubResource("iron")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.03
+
+[sub_resource type="BoxShape3D" id="clock_shape"]
+size = Vector3(0.5, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="socket_shape"]
+size = Vector3(0.1, 0.1, 0.04)
+
+[sub_resource type="BoxMesh" id="drawer_front"]
+material = SubResource("wood")
+size = Vector3(0.4, 0.2, 0.02)
+
+[sub_resource type="BoxMesh" id="drawer_pull"]
+material = SubResource("brass")
+size = Vector3(0.1, 0.014, 0.018)
+
+[sub_resource type="BoxMesh" id="drawer_tray"]
+material = SubResource("wainscot")
+size = Vector3(0.38, 0.02, 0.44)
+
+[sub_resource type="BoxShape3D" id="drawer_shape"]
+size = Vector3(0.4, 0.2, 0.04)
+
+[sub_resource type="BoxMesh" id="lock_plate"]
+material = SubResource("brass")
+size = Vector3(0.05, 0.06, 0.006)
+
+[sub_resource type="BoxShape3D" id="keyhole_shape"]
+size = Vector3(0.08, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="panel_board"]
+material = SubResource("wainscot")
+size = Vector3(0.36, 0.46, 0.04)
+
+[sub_resource type="BoxShape3D" id="panel_shape"]
+size = Vector3(0.36, 0.46, 0.04)
+
+[sub_resource type="BoxMesh" id="door_mesh"]
+material = SubResource("wainscot")
+size = Vector3(1.0, 2.1, 0.08)
+
+[sub_resource type="BoxMesh" id="doorway"]
+material = SubResource("void")
+size = Vector3(1.0, 2.1, 0.02)
+
+[sub_resource type="BoxShape3D" id="door_shape"]
+size = Vector3(1.0, 2.1, 0.08)
 
 [node name="TestRoom" type="Node3D"]
 script = ExtResource("1")
@@ -228,10 +332,246 @@ font_size = 64
 modulate = Color(0.15, 0.1, 0.07, 1)
 outline_size = 0
 
-[node name="Door" type="CSGBox3D" parent="."]
-position = Vector3(1.2, 1.05, 2.48)
-size = Vector3(1.0, 2.1, 0.08)
-material = SubResource("wainscot")
+[node name="Doorway" type="MeshInstance3D" parent="."]
+position = Vector3(1.2, 1.05, 2.495)
+mesh = SubResource("doorway")
+
+[node name="ExitDoor" type="Node3D" parent="."]
+position = Vector3(0.7, 0, 2.46)
+script = ExtResource("5")
+flag = &"exit_open"
+rotate_by_degrees = Vector3(0, 95, 0)
+duration = 2.0
+sfx = &"door"
+
+[node name="Mesh" type="MeshInstance3D" parent="ExitDoor"]
+position = Vector3(0.5, 1.05, 0)
+mesh = SubResource("door_mesh")
+
+[node name="Body" type="StaticBody3D" parent="ExitDoor"]
+
+[node name="Shape" type="CollisionShape3D" parent="ExitDoor/Body"]
+position = Vector3(0.5, 1.05, 0)
+shape = SubResource("door_shape")
+
+[node name="ClockPanel" type="Node3D" parent="."]
+position = Vector3(1.8, 1.4, -2.5)
+script = ExtResource("3")
+view_offset = Vector3(0, 0, 0.62)
+prompt = "Inspect clock"
+
+[node name="Case" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0, 0, 0.06)
+mesh = SubResource("clock_case")
+
+[node name="Face" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0, 0.13, 0.125)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("clock_face")
+
+[node name="HandLong" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0.03, 0.19, 0.133)
+rotation_degrees = Vector3(0, 0, -30)
+mesh = SubResource("hand_long")
+
+[node name="HandShort" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(-0.03, 0.14, 0.133)
+rotation_degrees = Vector3(0, 0, 70)
+mesh = SubResource("hand_short")
+
+[node name="FixedGear" type="Node3D" parent="ClockPanel"]
+position = Vector3(-0.17, -0.17, 0.125)
+script = ExtResource("13")
+radius = 0.04
+teeth = 10
+material = SubResource("brass")
+
+[node name="GearSocket" type="Node3D" parent="ClockPanel"]
+position = Vector3(-0.08, -0.2, 0.125)
+script = ExtResource("4")
+accepts = &"brass_gear"
+filled_flag = &"gear_placed"
+empty_hint = "An empty axle. A gear is missing."
+
+[node name="Axle" type="MeshInstance3D" parent="ClockPanel/GearSocket"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("axle")
+
+[node name="Anchor" type="Node3D" parent="ClockPanel/GearSocket"]
+position = Vector3(0, 0, 0.008)
+rotation_degrees = Vector3(0, 0, 15)
+
+[node name="Hitbox" type="StaticBody3D" parent="ClockPanel/GearSocket"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="ClockPanel/GearSocket/Hitbox"]
+position = Vector3(0, 0, 0.01)
+shape = SubResource("socket_shape")
+
+[node name="Compartment" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0.12, -0.2, 0.121)
+mesh = SubResource("compartment")
+
+[node name="CompartmentDoor" type="Node3D" parent="ClockPanel"]
+position = Vector3(0.03, -0.2, 0.14)
+script = ExtResource("5")
+flag = &"gear_placed"
+rotate_by_degrees = Vector3(0, -110, 0)
+duration = 0.8
+delay = 0.6
+
+[node name="Mesh" type="MeshInstance3D" parent="ClockPanel/CompartmentDoor"]
+position = Vector3(0.09, 0, 0)
+mesh = SubResource("comp_door")
+
+[node name="BrassKey" type="Node3D" parent="ClockPanel"]
+position = Vector3(0.12, -0.2, 0.128)
+rotation_degrees = Vector3(0, 0, 35)
+script = ExtResource("6")
+item = ExtResource("7")
+require_inspect = true
+requires_flag = &"gear_placed"
+pick_radius = 0.05
+
+[node name="Shell" type="StaticBody3D" parent="ClockPanel"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="ClockPanel/Shell"]
+position = Vector3(0, 0, 0.06)
+shape = SubResource("clock_shape")
+
+[node name="DeskDrawer" type="Node3D" parent="."]
+position = Vector3(0.55, 0.47, -1.52)
+script = ExtResource("8")
+require_inspect = false
+requires_flag = &"drawer_unlocked"
+travel = 0.32
+open_flag = &"drawer_open"
+
+[node name="Moving" type="Node3D" parent="DeskDrawer"]
+
+[node name="Front" type="MeshInstance3D" parent="DeskDrawer/Moving"]
+position = Vector3(0, 0, 0.01)
+mesh = SubResource("drawer_front")
+
+[node name="Pull" type="MeshInstance3D" parent="DeskDrawer/Moving"]
+position = Vector3(0, 0, 0.028)
+mesh = SubResource("drawer_pull")
+
+[node name="Tray" type="MeshInstance3D" parent="DeskDrawer/Moving"]
+position = Vector3(0, -0.08, -0.22)
+mesh = SubResource("drawer_tray")
+
+[node name="Poem" type="Node3D" parent="DeskDrawer/Moving"]
+position = Vector3(0, -0.068, -0.12)
+rotation_degrees = Vector3(-90, 0, 10)
+script = ExtResource("6")
+item = ExtResource("9")
+pick_radius = 0.09
+
+[node name="Hitbox" type="StaticBody3D" parent="DeskDrawer/Moving"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DeskDrawer/Moving/Hitbox"]
+position = Vector3(0, 0, 0.01)
+shape = SubResource("drawer_shape")
+
+[node name="Keyhole" type="Node3D" parent="."]
+position = Vector3(0.55, 0.65, -1.525)
+script = ExtResource("4")
+require_inspect = false
+accepts = &"brass_key"
+filled_flag = &"drawer_unlocked"
+empty_hint = "A keyhole"
+sfx_place = &"unlock"
+
+[node name="Plate" type="MeshInstance3D" parent="Keyhole"]
+position = Vector3(0, 0, 0.003)
+mesh = SubResource("lock_plate")
+
+[node name="Anchor" type="Node3D" parent="Keyhole"]
+position = Vector3(0.035, 0, 0.01)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="Keyhole"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Keyhole/Hitbox"]
+position = Vector3(0, 0, 0.015)
+shape = SubResource("keyhole_shape")
+
+[node name="LeverPanel" type="Node3D" parent="."]
+position = Vector3(-2.98, 1.25, 1.6)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("3")
+view_offset = Vector3(0, 0.06, 0.55)
+focus_offset = Vector3(0, 0.02, 0)
+prompt = "Inspect lever"
+
+[node name="Board" type="MeshInstance3D" parent="LeverPanel"]
+position = Vector3(0, 0, 0.02)
+mesh = SubResource("panel_board")
+
+[node name="Sign" type="Label3D" parent="LeverPanel"]
+position = Vector3(0, 0.18, 0.042)
+pixel_size = 0.0006
+text = "HOLD"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.5, 1)
+
+[node name="Lever" parent="LeverPanel" instance=ExtResource("10")]
+position = Vector3(0, -0.01, 0.04)
+spring_return = true
+
+[node name="Shell" type="StaticBody3D" parent="LeverPanel"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LeverPanel/Shell"]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("panel_shape")
+
+[node name="ButtonPanel" type="Node3D" parent="."]
+position = Vector3(2.98, 1.25, 1.6)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("3")
+view_offset = Vector3(0, 0.04, 0.45)
+prompt = "Inspect button"
+
+[node name="Board" type="MeshInstance3D" parent="ButtonPanel"]
+position = Vector3(0, 0, 0.02)
+mesh = SubResource("panel_board")
+
+[node name="Sign" type="Label3D" parent="ButtonPanel"]
+position = Vector3(0, 0.15, 0.042)
+pixel_size = 0.0006
+text = "RELEASE"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.5, 1)
+
+[node name="Button" parent="ButtonPanel" instance=ExtResource("11")]
+position = Vector3(0, -0.02, 0.04)
+prompt = "Press"
+
+[node name="Shell" type="StaticBody3D" parent="ButtonPanel"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="ButtonPanel/Shell"]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("panel_shape")
+
+[node name="ExitLock" type="Node" parent="."]
+script = ExtResource("12")
+hold_part = NodePath("../LeverPanel/Lever")
+trigger_part = NodePath("../ButtonPanel/Button")
+solved_flag = &"exit_open"
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="."]
 position = Vector3(0, 1.5, 0)
