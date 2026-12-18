@@ -538,8 +538,8 @@ size = Vector3(0.05, 1, 6)
 material = ExtResource("mat_wainscot")
 
 [node name="Bench" type="CSGBox3D" parent="Room"]
-position = Vector3(-2.3, 0.45, 2.62)
-size = Vector3(1.6, 0.9, 0.7)
+position = Vector3(-2.3, 0.43, 2.62)
+size = Vector3(1.6, 0.86, 0.7)
 material = ExtResource("mat_wood_world")
 
 [node name="BenchDrawerHole" type="CSGBox3D" parent="Room"]

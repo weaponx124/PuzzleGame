@@ -35,6 +35,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(0, 0.7, -4.1))
 			await tree.create_timer(4.0).timeout
 			await frames(2)
+		"gadget_bench":
+			player(0).global_position = Vector3(-2.0, 0, 1.4)
+			player(0).face_point(Vector3(-2.3, 0.9, 2.6))
+			player(1).global_position = Vector3(-1.2, 0, 1.6)
+			player(1).face_point(Vector3(-2.6, 0.9, 2.6))
+			await physics_frames(2)
+			await frames(4)
 		"gadget_beam":
 			GameState.set_flag(&"keypad_open")
 			L.get_node("MirrorA").step = 3
