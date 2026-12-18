@@ -15,6 +15,13 @@ signal value_changed(value: int)
 		value = posmod(v, positions)
 		_angle = value * _step()
 		_apply_angle()
+## Text for each position instead of numbers (letters, symbols). Sets `positions`.
+@export var symbols: PackedStringArray = []
+## Labels turn with the knob (a cipher ring) instead of being printed on the plate.
+@export var labels_on_knob := false
+@export var label_radius := 0.05
+@export var label_size := 48
+@export var label_color := Color(0.95, 0.85, 0.6)
 
 const DRAG_RADIANS_PER_PIXEL := 0.012
 
@@ -25,8 +32,19 @@ var _tween: Tween
 
 
 func _ready() -> void:
+	if not symbols.is_empty():
+		positions = symbols.size()
+	add_to_group(&"persist")
 	_build_ring()
 	_apply_angle()
+
+
+func save_state() -> Dictionary:
+	return {"value": value}
+
+
+func load_state(d: Dictionary) -> void:
+	value = int(d.get("value", value))
 
 
 func is_draggable() -> bool:
@@ -97,19 +115,24 @@ func _apply_angle() -> void:
 
 
 func _build_ring() -> void:
-	var ring := get_node_or_null("Ring")
+	var ring: Node3D = get_node_or_null("Ring")
+	if labels_on_knob:
+		ring = get_node_or_null("Knob/Labels")
 	if ring == null:
 		return
 	for c in ring.get_children():
 		c.queue_free()
-	var radius := 0.05
 	for i in positions:
-		var a := i * _step()
+		# On the plate, numbers run clockwise so the notch points at the value. On a
+		# turning ring, the label for value v must sit where the ring brings it to the top.
+		var a := i * _step() * (-1.0 if labels_on_knob else 1.0)
 		var l := Label3D.new()
-		l.text = str(i)
-		l.font_size = 48
+		l.text = symbols[i] if i < symbols.size() else str(i)
+		l.font_size = label_size
 		l.pixel_size = 0.0004
 		l.outline_size = 0
-		l.modulate = Color(0.95, 0.85, 0.6)
-		l.position = Vector3(sin(a) * radius, cos(a) * radius, 0.0)
+		l.modulate = label_color
+		l.position = Vector3(sin(a) * label_radius, cos(a) * label_radius, 0.0)
+		if labels_on_knob:
+			l.rotation.z = -a
 		ring.add_child(l)

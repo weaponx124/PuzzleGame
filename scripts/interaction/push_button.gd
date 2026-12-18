@@ -27,6 +27,19 @@ func _ready() -> void:
 	if moving:
 		_rest_pos = moving.position
 		_rest_rot = moving.rotation_degrees
+	if toggle:
+		add_to_group(&"persist")
+
+
+func save_state() -> Dictionary:
+	return {"on": is_on}
+
+
+func load_state(d: Dictionary) -> void:
+	is_on = bool(d.get("on", false))
+	if moving:
+		moving.position = _rest_pos + (press_offset if is_on else Vector3.ZERO)
+		moving.rotation_degrees = _rest_rot + (press_rotation_degrees if is_on else Vector3.ZERO)
 
 
 func get_hint(player: Node) -> String:

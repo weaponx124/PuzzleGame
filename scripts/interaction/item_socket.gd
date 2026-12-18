@@ -15,6 +15,32 @@ var placed: ItemDef
 @onready var anchor: Node3D = get_node_or_null("Anchor") if has_node("Anchor") else self
 
 
+func _ready() -> void:
+	add_to_group(&"persist")
+
+
+func save_state() -> Dictionary:
+	return {"placed": placed.resource_path if placed else ""}
+
+
+func load_state(d: Dictionary) -> void:
+	var path: String = d.get("placed", "")
+	if path != "" and placed == null:
+		var it: ItemDef = load(path)
+		placed = it
+		if it.model:
+			anchor.add_child(it.model.instantiate())
+		_retire_hitbox()
+
+
+## A filled socket stops catching the focus ray, so whatever it's part of
+## (e.g. a telescope) can be used.
+func _retire_hitbox() -> void:
+	var hb := get_node_or_null("Hitbox") as CollisionObject3D
+	if hb:
+		hb.collision_layer = 0
+
+
 func is_pickable() -> bool:
 	return enabled and placed == null
 
@@ -47,6 +73,7 @@ func place(what: ItemDef) -> void:
 	placed = what
 	if what.model:
 		anchor.add_child(what.model.instantiate())
+	_retire_hitbox()
 	Sfx.play_at(sfx_place, self)
 	if filled_flag != &"":
 		GameState.set_flag(filled_flag, true)

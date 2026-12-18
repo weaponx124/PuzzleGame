@@ -1,7 +1,9 @@
 extends Node
-## Game root: lobby (players join with any device), split-screen session, pause menu.
+## Game root: lobby (players join with any device), split-screen session, pause menu,
+## moving between rooms and saving.
 
-const LEVEL_SCENE := preload("res://scenes/levels/test_room.tscn")
+const FIRST_LEVEL := "res://scenes/levels/test_room.tscn"
+const AUTOSAVE_DELAY := 1.0
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 
 enum Mode { LOBBY, PLAYING, PAUSED }
@@ -10,6 +12,8 @@ var mode := Mode.LOBBY
 var players: Array[Player] = []
 var views: Array[PlayerView] = []
 var level: Level
+var level_path := ""
+var _save_in := -1.0  ## Countdown to an autosave after progress; < 0 when nothing is pending.
 var player_count := 0  ## Real players: 1 = solo, 2 = co-op.
 var paused_by := -1
 var paused_input: PlayerInput
@@ -27,6 +31,8 @@ var pause_menu: Control
 var pause_title: Label
 var pause_buttons: Array[Button] = []
 var switch_button: Button
+var pause_pages: Dictionary = {}  ## "main" / "hints" / "settings" -> VBoxContainer
+var hints_list: VBoxContainer
 
 
 func _ready() -> void:
@@ -34,7 +40,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
 	InputRouter.device_claimed.connect(_on_device_claimed)
-	if DevTools.requested_players > 0:
+	GameState.flag_changed.connect(func(_f: StringName, _v: Variant) -> void: _queue_save())
+	GameState.journal_added.connect(func(_e: Dictionary) -> void: _queue_save())
+	GameState.loot_added.connect(func(_i: ItemDef) -> void: _queue_save())
+	if DevTools.args.has("continue") and SaveSystem.exists():
+		start_game(1, false, SaveSystem.read())
+	elif DevTools.requested_players > 0:
 		start_game(DevTools.requested_players, true)
 	elif DevTools.solo:
 		start_game(1)
@@ -55,7 +66,8 @@ func show_lobby() -> void:
 
 
 ## Start a session. With virtual=true the players are driven by scripts (tests/captures).
-func start_game(count: int, virtual := false) -> void:
+## Pass save data (SaveSystem.read()) to continue a heist instead of starting fresh.
+func start_game(count: int, virtual := false, save: Dictionary = {}) -> void:
 	_clear_session()
 	player_count = count
 	InputRouter.cancel_claim()
@@ -63,19 +75,73 @@ func start_game(count: int, virtual := false) -> void:
 		for i in count:
 			InputRouter.assign(i, InputRouter.VIRTUAL)
 	InputRouter.solo_any_device = count == 1 and not virtual
-	GameState.reset()
+	if save.is_empty():
+		GameState.reset()
+	else:
+		SaveSystem.restore_game_state(save)
 	GameState.solo = count == 1
 
-	level = LEVEL_SCENE.instantiate()
-	views[0].viewport.add_child(level)
+	var path: String = save.get("level", DevTools.args.get("level", FIRST_LEVEL))
+	if not path.begins_with("res://"):
+		path = "res://scenes/levels/%s.tscn" % path  # --level=gadget_room
+	if not ResourceLoader.exists(path):
+		path = FIRST_LEVEL
+	_load_level(path, save)
 	for i in count:
 		_spawn_player(i, InputRouter.player(i))
+	if not save.is_empty():
+		SaveSystem.restore_players(players, save)
 	views[1].visible = count > 1
 
 	lobby.visible = false
 	split.visible = true
 	mode = Mode.PLAYING
 	_update_mouse_mode()
+
+
+func _load_level(path: String, save: Dictionary = {}) -> void:
+	level_path = path
+	level = (load(path) as PackedScene).instantiate()
+	SaveSystem.prepare_level(level)
+	views[0].viewport.add_child(level)
+	SaveSystem.restore_level(level, save)
+
+
+## Move everyone to the next room. Pockets are emptied (items belong to their room);
+## loot, journal and flags carry on. Saves straight away.
+func change_level(path: String) -> void:
+	if level == null or not ResourceLoader.exists(path):
+		push_error("change_level: no level at " + path)
+		return
+	for p in players:
+		p.reset_to_walk()
+		p.inventory.items.clear()
+		p.inventory.held = -1
+		p.inventory.changed.emit()
+		level.remove_child(p)
+	for ping in get_tree().get_nodes_in_group(&"pings"):
+		ping.queue_free()
+	level.get_parent().remove_child(level)
+	level.queue_free()
+	_load_level(path)
+	for p in players:
+		level.add_child(p)
+		p.set_spawn(level.get_spawn(p.player_index))
+	for v in views:
+		if v.player:
+			v.snap_camera()
+	save_now()
+
+
+func save_now() -> void:
+	_save_in = -1.0
+	if level and mode != Mode.LOBBY:
+		SaveSystem.write(SaveSystem.capture(level, players))
+
+
+func _queue_save() -> void:
+	if mode != Mode.LOBBY and level:
+		_save_in = AUTOSAVE_DELAY
 
 
 func _spawn_player(i: int, inp: PlayerInput) -> Player:
@@ -144,6 +210,7 @@ func _clear_session() -> void:
 	controlled = 0
 	get_tree().paused = false
 	pause_menu.visible = false
+	_save_in = -1.0
 	players.clear()  # players are children of the level
 	if level:
 		# Detach now so a new session started this frame never overlaps the old one.
@@ -155,7 +222,11 @@ func _clear_session() -> void:
 		v.hud.player = null
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _save_in >= 0.0 and mode == Mode.PLAYING:
+		_save_in -= delta
+		if _save_in < 0.0:
+			save_now()
 	match mode:
 		Mode.LOBBY:
 			_update_lobby()
@@ -166,8 +237,13 @@ func _process(_delta: float) -> void:
 					break
 		Mode.PAUSED:
 			if InputRouter.claiming_for < 0 and paused_input:
-				if paused_input.just_pressed(&"pause") or paused_input.just_pressed(&"back"):
+				if paused_input.just_pressed(&"pause"):
 					resume()
+				elif paused_input.just_pressed(&"back"):
+					if pause_pages.main.visible:
+						resume()
+					else:
+						show_pause_page("main")
 
 
 func _update_mouse_mode() -> void:
@@ -195,10 +271,20 @@ func _update_lobby() -> void:
 	else:
 		lines.append("Player 2 — %s" % InputRouter.device_name(p2.device))
 	lines.append("")
-	lines.append("Player 1: press Enter / Start to begin" + (" (solo)" if p2.device == InputRouter.NONE else ""))
+	var solo_tag := " (solo)" if p2.device == InputRouter.NONE else ""
+	var count := 1 if p2.device == InputRouter.NONE else 2
+	var keys := p1.device == InputRouter.KBM
+	if SaveSystem.exists():
+		lines.append("Player 1: %s continue the heist%s" % ["Enter —" if keys else "Start —", solo_tag])
+		lines.append("%s start a new heist (erases the save)" % ["Tab —" if keys else "Y —"])
+	else:
+		lines.append("Player 1: press %s to begin%s" % ["Enter" if keys else "Start", solo_tag])
 	lobby_label.text = "\n".join(lines)
 	if p1.just_pressed(&"start"):
-		start_game(1 if p2.device == InputRouter.NONE else 2)
+		start_game(count, false, SaveSystem.read())
+	elif p1.just_pressed(&"inventory") and SaveSystem.exists():
+		SaveSystem.erase()
+		start_game(count)
 
 
 # --- Pause / device switching --------------------------------------------------
@@ -211,9 +297,85 @@ func open_pause(player_index: int) -> void:
 	pause_title.text = "Paused — Player %d" % (player_index + 1)
 	switch_button.visible = player_count > 1
 	pause_menu.visible = true
+	show_pause_page("main")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	pause_buttons[0].grab_focus()
 	paused_input.suppress_held()
+	save_now()
+
+
+func show_pause_page(page: String) -> void:
+	for k in pause_pages:
+		pause_pages[k].visible = k == page
+	if page == "hints":
+		_fill_hints()
+	var first := _first_focusable(pause_pages[page])
+	if first:
+		first.grab_focus()
+
+
+func _first_focusable(n: Node) -> Control:
+	for c in n.get_children():
+		if c is BaseButton or c is Range:
+			if (c as Control).visible:
+				return c
+		var deeper := _first_focusable(c)
+		if deeper:
+			return deeper
+	return null
+
+
+## Hints for the puzzles that are open right now. Each tier is a separate reveal.
+func active_hints() -> Array[Hint]:
+	var out: Array[Hint] = []
+	for h in get_tree().get_nodes_in_group(&"hints"):
+		if level and level.is_ancestor_of(h) and (h as Hint).is_active():
+			out.append(h)
+	return out
+
+
+func _fill_hints() -> void:
+	for c in hints_list.get_children():
+		hints_list.remove_child(c)
+		c.queue_free()
+	var hints := active_hints()
+	if hints.is_empty():
+		_note(hints_list, "Nothing to hint at right now — look around!")
+	for h in hints:
+		var head := _note(hints_list, h.title)
+		head.add_theme_font_size_override("font_size", 24)
+		head.add_theme_color_override("font_color", Color(0.95, 0.8, 0.55))
+		for t in h.revealed():
+			_note(hints_list, "• " + t)
+		var shown := h.revealed().size()
+		if shown < h.tiers.size():
+			var label := "Show a hint" if shown == 0 else ("Show the answer" if shown == h.tiers.size() - 1 else "Show another hint")
+			var b := _menu_button(hints_list, "%s  (%d/%d)" % [label, shown + 1, h.tiers.size()], func() -> void:
+				h.reveal_next()
+				_fill_hints.call_deferred()
+				_refocus_hints.call_deferred(h))
+			b.set_meta(&"hint", h)
+	if GameState.hints_used > 0:
+		_note(hints_list, "Hints used this heist: %d" % GameState.hints_used)
+
+
+func _refocus_hints(h: Hint) -> void:
+	for c in hints_list.get_children():
+		if c is Button and c.get_meta(&"hint", null) == h:
+			c.grab_focus()
+			return
+	var b := _first_focusable(pause_pages.hints)
+	if b:
+		b.grab_focus()
+
+
+func _note(parent: Control, text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 560
+	l.add_theme_font_size_override("font_size", 20)
+	parent.add_child(l)
+	return l
 
 
 func resume() -> void:
@@ -293,11 +455,69 @@ func _build_ui() -> void:
 	pause_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pause_title.add_theme_font_size_override("font_size", 28)
 	pv.add_child(pause_title)
-	pause_buttons.append(_menu_button(pv, "Resume", resume))
-	switch_button = _menu_button(pv, "Switch my input device", _begin_device_switch)
+	var pages := VBoxContainer.new()
+	pv.add_child(pages)
+	var main_page := VBoxContainer.new()
+	main_page.add_theme_constant_override("separation", 12)
+	pages.add_child(main_page)
+	pause_pages["main"] = main_page
+	pause_buttons.append(_menu_button(main_page, "Resume", resume))
+	pause_buttons.append(_menu_button(main_page, "Hints", show_pause_page.bind("hints")))
+	pause_buttons.append(_menu_button(main_page, "Settings", show_pause_page.bind("settings")))
+	switch_button = _menu_button(main_page, "Switch my input device", _begin_device_switch)
 	pause_buttons.append(switch_button)
-	pause_buttons.append(_menu_button(pv, "Back to lobby", show_lobby))
-	pause_buttons.append(_menu_button(pv, "Quit", get_tree().quit))
+	pause_buttons.append(_menu_button(main_page, "Save and go to lobby", func() -> void:
+		save_now()
+		show_lobby()))
+	pause_buttons.append(_menu_button(main_page, "Save and quit", func() -> void:
+		save_now()
+		get_tree().quit()))
+
+	var hints_page := VBoxContainer.new()
+	hints_page.add_theme_constant_override("separation", 10)
+	pages.add_child(hints_page)
+	pause_pages["hints"] = hints_page
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(600, 420)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	hints_page.add_child(scroll)
+	hints_list = VBoxContainer.new()
+	hints_list.add_theme_constant_override("separation", 8)
+	scroll.add_child(hints_list)
+	_menu_button(hints_page, "Back", show_pause_page.bind("main"))
+
+	var settings_page := VBoxContainer.new()
+	settings_page.add_theme_constant_override("separation", 12)
+	pages.add_child(settings_page)
+	pause_pages["settings"] = settings_page
+	_toggle(settings_page, "Levers: press once to hold, again to let go", &"hold_toggle")
+	_toggle(settings_page, "Invert look up/down", &"invert_y")
+	var sens_label := _note(settings_page, "")
+	var slider := HSlider.new()
+	slider.min_value = 0.3
+	slider.max_value = 2.5
+	slider.step = 0.1
+	slider.custom_minimum_size = Vector2(420, 32)
+	slider.value = Settings.look_sensitivity
+	sens_label.text = "Look sensitivity: %.1f" % slider.value
+	slider.value_changed.connect(func(v: float) -> void:
+		Settings.set_option(&"look_sensitivity", v)
+		sens_label.text = "Look sensitivity: %.1f" % v)
+	settings_page.add_child(slider)
+	_menu_button(settings_page, "Back", show_pause_page.bind("main"))
+	for k in pause_pages:
+		pause_pages[k].visible = k == "main"
+
+
+func _toggle(parent: Control, text: String, option: StringName) -> CheckButton:
+	var b := CheckButton.new()
+	b.text = text
+	b.button_pressed = Settings.get(option)
+	b.add_theme_font_size_override("font_size", 22)
+	b.toggled.connect(func(on: bool) -> void: Settings.set_option(option, on))
+	parent.add_child(b)
+	return b
 
 
 func _menu_button(parent: Control, text: String, action: Callable) -> Button:

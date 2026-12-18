@@ -36,6 +36,12 @@ func is_draggable() -> bool:
 	return false
 
 
+## True for parts the player must keep holding (two-person holds). With the
+## hold-to-toggle setting, these stay gripped until the button is pressed again.
+func is_hold_part() -> bool:
+	return false
+
+
 func press(_player: Node) -> void:
 	pass
 

@@ -15,6 +15,10 @@ Inspectable shells use layers 1+2 (value 3) so they also block walking and line 
 | `Inspectable` | Something you zoom into. Parts under it are worked with the cursor. | `view_offset`, `focus_offset` (camera placement), `prompt` |
 | `CombinationLockbox` | Inspectable with N dials and a lid. | `code`, `solved_flag`; child `Reward` (a Pickup) unlocks on solve |
 
+`Inspectable` also has `requires_flag` + `locked_hint` (can't be used yet), `view_fov` (a small
+value zooms, e.g. 3 for a telescope) and `clue_title` / `clue_text` (copied to the journal the
+first time someone looks).
+
 ## Parts (`PuzzlePart`)
 
 Every part has `require_inspect` (only usable inside a close-up) and `requires_flag`
@@ -29,6 +33,12 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `Drawer` | Slides `Moving` along an axis: drawers, panels, hatches | `travel`, `axis`, `drag_direction`, `open_flag` | `opened`, `closed` |
 | `ItemSocket` | Takes a specific item (gear on axle, key in lock) | `accepts` (item id), `filled_flag`, `empty_hint`; child `Anchor` | `filled` |
 | `Pickup` | An item lying in the world | `item` (an `ItemDef`) | `taken` |
+| `RingStack` + `CodeLock` | Concentric letter/symbol rings, built in code; the lock is solved when every dial under it shows `code` | `rings` (one symbol list per ring); lock: `code`, `solved_flag` | flag |
+| `Keypad` | 12-key pad with a display; ✓ checks the entry | `code` (string), `solved_flag` | `solved`, flag |
+| `SlidingTiles` | N×N sliding-tile puzzle, seeded legal shuffle | `size`, `labels`, `tile_size`, `shuffle_seed`, `solved_flag` | `solved`, flag |
+| `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
+
+A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
 
 ## Reactions
 
@@ -36,10 +46,26 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 |---|---|---|
 | `FlagMover` | Moves/rotates itself when a flag turns on: hidden panels, doors | `flag`, `move_by`, `rotate_by_degrees`, `duration`, `delay`, `sfx` |
 | `TwoPartLock` | Together puzzle: a lever must be held while a button is pressed | `hold_part`, `trigger_part`, `solved_flag` |
+| `LightEmitter` | Beam along its -Z; bounces off Mirrors (kept level), blocked by walls and people | `requires_flag` (beam off until set), `color` |
+| `LightTarget` | Lights up and sets a flag when a beam reaches its layer-3 body; optional `Glow` mesh | `lit_flag` |
+| `LevelExit` (Area3D) | When every player stands inside and the flag is set, go to the next room | `next_level`, `requires_flag` |
+
+## Clues, hints and loot
+
+| Script | Behaviour | Key settings |
+|---|---|---|
+| `Readable` | A note or card. Read it full-screen; it's copied to the shared journal (J / D-pad ↓). Needs a layer-2 hitbox | `title`, `text`, `add_to_journal` |
+| `Hint` (plain Node, put them under a `Hints` node) | Tiered hints in the pause menu while the puzzle is open: `requires_flag` set and `done_flag` not | `title`, `tiers`, `requires_flag`, `done_flag` |
+| `Ping` | Placed by players (F / D-pad ↑); the partner sees it through walls and as an edge arrow | — |
+
+Valuables are ordinary `Pickup`s whose `ItemDef.loot_value` is above 0: taking one adds to the
+shared take instead of your pockets. Every room should hide three.
 
 ## Items
 
 An item is an `ItemDef` resource in `items/` (`id`, `display_name`, `description`, `model`).
+Optional: `clue_text` (journal entry when examined), `combine_with` + `combine_result` (examine
+it and press Combine, C / X, while carrying the partner item), `loot_value`.
 Models are scenes in `scenes/items/` built facing +Z. Players can pick items up, examine them
 (Tab / Y; drag or right stick to turn them over), switch which one they hold (scroll / LB-RB),
 give the held item to their partner (look at them + interact) or drop it (Q / B).
@@ -54,6 +80,21 @@ drop a real recording in with the same name to replace one.
 
 Two-person parts check `GameState.solo`. Today: `Lever.latch_in_solo` (a spring lever clicks into
 place in solo). Every room must be finishable solo; see docs/DESIGN.md.
+
+## Saving
+
+Progress autosaves a second after any flag, journal entry or loot changes, on entering a room,
+and on pausing. Parts that hold state join the `persist` group and implement
+`save_state() -> Dictionary` / `load_state(d)`; `SaveSystem` keys them by their path in the level,
+so **don't rename nodes in a shipped room**. Taken pickups are removed by path; dropped items are
+saved with their position. FlagMovers and locks restore themselves from flags in `_ready`.
+
+## Example chain (gadget room)
+
+Calling card + crest → ring lock (O-W-L, `rings_open`) → brass tube; lens on the workbench;
+combine → spyglass → telescope cradle (`telescope_ready`) → telescope reads the courtyard plaque
+(1867) → wall-safe keypad (`keypad_open`: signet ring + lamp on) → three mirrors steer the beam
+into the vault door's eye (`vault_open`). Optional: sliding tiles → bench drawer (cufflinks).
 
 ## Example chain (test room)
 

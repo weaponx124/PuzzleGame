@@ -19,7 +19,10 @@ func run_all() -> void:
 			if String(m.name).begins_with("test_"):
 				names.append(m.name)
 		names.sort()
+		var only: String = DevTools.args.get("test", "")
 		for n in names:
+			if only != "" and not (only in f or only in n):
+				continue
 			await _reset_world()
 			tc.current = "%s::%s" % [f, n]
 			var before := tc.failures.size()
@@ -40,6 +43,8 @@ func run_all() -> void:
 func _reset_world() -> void:
 	get_tree().paused = false
 	GameState.reset()
+	Settings.reset_defaults()
+	SaveSystem.erase()
 	InputRouter.reset()
 	get_tree().reload_current_scene()
 	for i in 4:

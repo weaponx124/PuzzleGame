@@ -24,6 +24,14 @@ func _ready() -> void:
 	if reward:
 		reward.visible = false
 		reward.enabled = false
+	if GameState.get_flag(solved_flag):  # loaded from a save
+		is_solved = true
+		for d in dials:
+			d.enabled = false
+		lid.rotation_degrees.x = -105.0
+		if reward:
+			reward.visible = true
+			reward.enabled = true
 
 
 func _on_dial_changed() -> void:

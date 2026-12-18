@@ -3,7 +3,7 @@ extends RefCounted
 ## One player's input for the current frame, independent of which device produced it.
 ## Filled every frame by InputRouter; read by Player and UI.
 
-const BUTTONS: Array[StringName] = [&"interact", &"back", &"pause", &"start", &"inventory", &"nudge_left", &"nudge_right"]
+const BUTTONS: Array[StringName] = [&"interact", &"back", &"pause", &"start", &"inventory", &"nudge_left", &"nudge_right", &"ping", &"journal", &"combine"]
 
 var index: int
 var device: int = -3  # InputRouter.NONE

@@ -10,6 +10,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
+Settings="*res://scripts/core/settings.gd"
 GameState="*res://scripts/core/game_state.gd"
 InputRouter="*res://scripts/core/input_router.gd"
 Sfx="*res://scripts/core/sfx.gd"
@@ -26,6 +27,7 @@ window/size/window_height_override=900
 
 3d_physics/layer_1="world"
 3d_physics/layer_2="interact"
+3d_physics/layer_3="light"
 3d_render/layer_11="player1_body"
 3d_render/layer_12="player2_body"
 

@@ -66,7 +66,12 @@ The same actions work on both devices. Every interaction supports **drag** (mous
 | Switch held item | Scroll wheel | LB / RB |
 | Drop held item | Q | B |
 | Give held item | Look at partner + E | Look at partner + A |
-| Pause | Esc | Start |
+| Combine held item (while examining) | C | X |
+| Ping a spot for your partner | F or middle click | D-pad ↑ |
+| Journal (shared clues) | J | D-pad ↓ |
+| Pause (hints, settings) | Esc | Start |
+
+Settings (pause menu): hold-to-toggle for levers, invert look, look sensitivity.
 
 Devices:
 - **Lobby:** each player presses any button on their device to join.
@@ -109,5 +114,8 @@ Threads (draft):
 - [x] Part types: dial, button (momentary/toggle), lever (normal/spring/solo latch), drawer/slider,
       item socket, pickup; flag-driven reveals (FlagMover); two-person lock. See docs/TOOLKIT.md
 - [x] Interaction audio hooks with synthesized placeholder sounds
+- [x] Toolkit 2: ping, shared journal and readables, tiered hints, item combining, loot/take,
+      settings, keypad, ring lock, sliding tiles, mirrors and light beams, room exits, save and continue
+- [x] Second room (gadget room) in graybox: rings → spyglass → telescope → keypad → mirrors → vault
 - [ ] Slice room layout and art pass (Poly Haven / Sketchfab / generated props)
 - [ ] Steam export preset

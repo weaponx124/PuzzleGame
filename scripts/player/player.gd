@@ -4,17 +4,20 @@ extends CharacterBody3D
 ##   WALK:    move, look, focus things with the centre dot, interact, give/drop items.
 ##   INSPECT: camera moves to an Inspectable's close-up; a cursor works its PuzzleParts.
 ##   EXAMINE: hold an inventory item up to your face, turn it over, work its parts.
+##   READ:    a note fills your half of the screen.
+##   JOURNAL: the shared clue log is open.
 
 signal state_changed(state: State)
 signal notified(text: String)
 
-enum State { WALK, INSPECT, EXAMINE }
+enum State { WALK, INSPECT, EXAMINE, READ, JOURNAL }
 
 const INTERACT_MASK := 2
 const WORLD_MASK := 1
 const PLAYER_COLORS := [Color(0.85, 0.45, 0.2), Color(0.25, 0.55, 0.85)]
 const EXAMINE_DISTANCE := 0.38
 const EXAMINE_RADIANS_PER_PIXEL := 0.012
+const PING_RANGE := 15.0
 
 @export var move_speed := 3.0
 @export var reach := 2.3
@@ -35,6 +38,9 @@ var message := ""
 var message_time := 0.0
 var examine_stage: Node3D  ## Holds the examined item's model, in front of the eyes.
 var examine_light: OmniLight3D  ## Soft key light so held items are always readable.
+var reading_title := ""
+var reading_text := ""
+var journal_index := 0  ## Selected entry while the journal is open.
 
 var _rotating_item := false
 
@@ -66,6 +72,7 @@ func _ready() -> void:
 	examine_light.visible = false
 	eye.add_child(examine_light)
 	inventory.changed.connect(_on_inventory_changed)
+	GameState.journal_added.connect(func(e: Dictionary) -> void: notify("Journal: " + e.title))
 
 
 func set_spawn(xform: Transform3D) -> void:
@@ -87,6 +94,12 @@ func get_camera_transform() -> Transform3D:
 	if state == State.INSPECT and inspecting:
 		return inspecting.get_view_transform()
 	return eye.global_transform
+
+
+func get_camera_fov() -> float:
+	if state == State.INSPECT and inspecting and inspecting.view_fov > 0.0:
+		return inspecting.view_fov
+	return 70.0
 
 
 func notify(text: String) -> void:
@@ -115,12 +128,30 @@ func end_inspect() -> void:
 	_set_state(State.WALK)
 
 
+## Drop whatever you're doing (level changes, loading a save).
+func reset_to_walk() -> void:
+	if state == State.EXAMINE:
+		end_examine()
+	else:
+		end_inspect()
+
+
 # --- Items ---------------------------------------------------------------------
 
 func take(pickup: Pickup) -> void:
-	inventory.add(pickup.item)
-	Sfx.play_at(&"pickup", pickup)
-	notify("Picked up: " + pickup.item.display_name)
+	var it := pickup.item
+	if it.loot_value > 0:
+		GameState.add_loot(it)
+		Sfx.play_at(&"loot", pickup)
+		notify("Loot! %s  (+£%d)" % [it.display_name, it.loot_value])
+	else:
+		inventory.add(it)
+		Sfx.play_at(&"pickup", pickup)
+		notify("Picked up: " + it.display_name)
+	if not pickup.is_in_group(&"dropped"):
+		var level := get_tree().get_first_node_in_group(&"level")
+		if level and level.is_ancestor_of(pickup):
+			GameState.mark_taken(level.scene_file_path, String(level.get_path_to(pickup)))
 	pickup.taken.emit(self)
 	pickup.queue_free()
 	if hovered_part == pickup:
@@ -146,8 +177,57 @@ func drop_held() -> void:
 	Sfx.play_at(&"drop", p)
 
 
+## Combine the held item with another in the inventory, if a recipe exists.
+func combine_held() -> bool:
+	var held := inventory.held_item()
+	var recipe := inventory.find_recipe(held)
+	if recipe.is_empty():
+		if held:
+			notify("That doesn't combine with anything you're carrying.")
+		return false
+	var other: ItemDef = recipe[0]
+	var result: ItemDef = recipe[1]
+	inventory.remove(held)
+	inventory.remove(other)
+	inventory.add(result)
+	Sfx.play_at(&"combine", self)
+	notify("Combined into: " + result.display_name)
+	return true
+
+
+# --- Ping, reading, journal ------------------------------------------------------
+
+## Mark a spot for your partner: where the centre dot (or close-up cursor) points.
+func ping() -> void:
+	var from: Vector3
+	var dir: Vector3
+	if state in [State.INSPECT, State.EXAMINE] and view:
+		var cam: Camera3D = view.camera
+		from = cam.project_ray_origin(cursor)
+		dir = cam.project_ray_normal(cursor)
+	else:
+		from = eye.global_position
+		dir = -eye.global_basis.z
+	var hit := _ray(from, from + dir * PING_RANGE, [get_rid(), handoff_body.get_rid()], WORLD_MASK | INTERACT_MASK)
+	var at: Vector3 = hit.position if not hit.is_empty() else from + dir * 4.0
+	var level := get_tree().get_first_node_in_group(&"level")
+	Ping.place(level if level else get_parent(), at, player_index, PLAYER_COLORS[player_index])
+
+
+func begin_reading(title: String, text: String) -> void:
+	reading_title = title
+	reading_text = text
+	_set_state(State.READ)
+
+
+func open_journal() -> void:
+	journal_index = maxi(0, GameState.journal.size() - 1)  # newest first in view
+	_set_state(State.JOURNAL)
+
+
 func begin_examine() -> void:
 	if inventory.is_empty():
+		notify("Your pockets are empty.")
 		return
 	if inventory.held < 0:
 		inventory.held = 0
@@ -171,6 +251,8 @@ func _build_examine_model() -> void:
 	examine_stage.rotation = Vector3.ZERO
 	if item.model:
 		examine_stage.add_child(item.model.instantiate())
+	if item.clue_text != "":
+		GameState.add_journal("item:" + String(item.id), item.display_name, item.clue_text)
 	examine_stage.visible = true
 	examine_light.visible = true
 
@@ -212,6 +294,13 @@ func _process(delta: float) -> void:
 			_process_inspect()
 		State.EXAMINE:
 			_process_examine()
+		State.READ:
+			if input.just_pressed(&"back") or input.just_pressed(&"interact") or input.just_pressed(&"journal"):
+				_set_state(State.WALK)
+		State.JOURNAL:
+			_process_journal()
+	if input.just_pressed(&"ping") and state in [State.WALK, State.INSPECT, State.EXAMINE]:
+		ping()
 
 
 func _physics_process(delta: float) -> void:
@@ -238,6 +327,8 @@ func _process_walk() -> void:
 		focused.interact(self)
 	elif input.just_pressed(&"inventory"):
 		begin_examine()
+	elif input.just_pressed(&"journal"):
+		open_journal()
 	elif input.just_pressed(&"back") and inventory.held_item():
 		drop_held()
 	elif input.nudge != 0 and inventory.size() > 1:
@@ -260,6 +351,9 @@ func _process_examine() -> void:
 	if dragging_part == null and not _rotating_item and input.nudge != 0:
 		inventory.cycle(input.nudge)
 		return
+	if input.just_pressed(&"combine"):
+		combine_held()
+		return
 	var rot := Vector2.ZERO
 	if not input.using_mouse:
 		rot += Vector2(input.look.x, -input.look.y)  # right stick turns the item directly
@@ -279,7 +373,8 @@ func _process_examine() -> void:
 func _work_parts() -> bool:
 	if dragging_part:
 		dragging_part.drag(self, input.cursor)
-		if not input.is_down(&"interact"):
+		var toggle_hold := Settings.hold_toggle and dragging_part.is_hold_part()
+		if (toggle_hold and input.just_pressed(&"interact")) or (not toggle_hold and not input.is_down(&"interact")):
 			_release_drag()
 		return true
 	hovered_part = pick_part(cursor)
@@ -294,6 +389,28 @@ func _work_parts() -> bool:
 			dragging_part = part
 			part.begin_drag(self)
 	return true
+
+
+func _process_journal() -> void:
+	if input.just_pressed(&"back") or input.just_pressed(&"journal"):
+		_set_state(State.WALK)
+		return
+	var n := GameState.journal.size()
+	if n == 0:
+		return
+	var step := input.nudge
+	if input.just_pressed(&"interact"):
+		step += 1
+	# Move-stick / WASD up and down also flick through entries.
+	if absf(input.move.y) > 0.6 and not _journal_stick_held:
+		step += 1 if input.move.y > 0 else -1
+		_journal_stick_held = true
+	elif absf(input.move.y) < 0.3:
+		_journal_stick_held = false
+	journal_index = clampi(journal_index + step, 0, n - 1)
+
+
+var _journal_stick_held := false
 
 
 func _release_drag() -> void:

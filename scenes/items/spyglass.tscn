@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.82, 0.64, 0.34, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="leather"]
+albedo_color = Color(0.25, 0.12, 0.06, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.7, 0.85, 0.95, 0.45)
+transparency = 1
+metallic = 0.2
+roughness = 0.05
+
+[sub_resource type="CylinderMesh" id="m0"]
+material = SubResource("brass")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.16
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="m1"]
+material = SubResource("leather")
+top_radius = 0.0215
+bottom_radius = 0.0215
+height = 0.03
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="m2"]
+material = SubResource("brass")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.03
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="m3"]
+material = SubResource("brass")
+inner_radius = 0.019
+outer_radius = 0.025
+rings = 24
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="m4"]
+material = SubResource("glass")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.003
+radial_segments = 32
+
+[node name="Spyglass" type="Node3D"]
+
+[node name="Tube" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("m0")
+
+[node name="BandA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.04, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("m1")
+
+[node name="Eyepiece" type="MeshInstance3D" parent="."]
+position = Vector3(-0.093, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("m2")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0.08, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("m3")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+position = Vector3(0.081, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("m4")

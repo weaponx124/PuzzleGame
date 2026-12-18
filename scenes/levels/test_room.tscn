@@ -13,6 +13,9 @@
 [ext_resource type="PackedScene" path="res://scenes/props/push_button.tscn" id="11"]
 [ext_resource type="Script" path="res://scripts/puzzles/two_part_lock.gd" id="12"]
 [ext_resource type="Script" path="res://scripts/items/procedural_gear.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/interaction/hint.gd" id="15"]
+[ext_resource type="Resource" path="res://items/silver_snuffbox.tres" id="16"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -156,6 +159,9 @@ size = Vector3(1.0, 2.1, 0.02)
 
 [sub_resource type="BoxShape3D" id="door_shape"]
 size = Vector3(1.0, 2.1, 0.08)
+
+[sub_resource type="BoxShape3D" id="exit_zone"]
+size = Vector3(1.0, 2.0, 0.9)
 
 [node name="TestRoom" type="Node3D"]
 script = ExtResource("1")
@@ -586,3 +592,48 @@ position = Vector3(-0.6, 0, 1.2)
 
 [node name="Spawn2" type="Marker3D" parent="Spawns"]
 position = Vector3(0.6, 0, 1.2)
+
+[node name="Exit" type="Area3D" parent="."]
+position = Vector3(1.2, 1, 2.05)
+script = ExtResource("14")
+next_level = "res://scenes/levels/gadget_room.tscn"
+requires_flag = &"exit_open"
+
+[node name="Shape" type="CollisionShape3D" parent="Exit"]
+shape = SubResource("exit_zone")
+
+[node name="Snuffbox" type="Node3D" parent="."]
+position = Vector3(-2.72, 1.18, -0.65)
+rotation_degrees = Vector3(0, 70, 0)
+script = ExtResource("6")
+require_inspect = false
+item = ExtResource("16")
+pick_radius = 0.06
+
+[node name="Hints" type="Node" parent="."]
+
+[node name="Lockbox" type="Node" parent="Hints"]
+script = ExtResource("15")
+title = "The lockbox"
+done_flag = &"lockbox_open"
+tiers = PackedStringArray("The lockbox on the desk has three number dials.", "There's a note pinned to the east wall.", "\"Every circle begins the same\" — think of the number every circle shares.", "Pi: set the dials to 3, 1, 4.")
+
+[node name="Clock" type="Node" parent="Hints"]
+script = ExtResource("15")
+title = "The clock"
+requires_flag = &"lockbox_open"
+done_flag = &"gear_placed"
+tiers = PackedStringArray("The gear from the lockbox belongs somewhere mechanical.", "Look closely at the clock on the north wall: an axle is empty.", "Hold the gear and use it on the empty axle in the clock.")
+
+[node name="Drawer" type="Node" parent="Hints"]
+script = ExtResource("15")
+title = "The desk drawer"
+requires_flag = &"gear_placed"
+done_flag = &"drawer_open"
+tiers = PackedStringArray("The clock gave you a key.", "There's a keyhole on the right-hand desk drawer.", "Use the key on the keyhole, then pull the drawer open.")
+
+[node name="ExitDoor" type="Node" parent="Hints"]
+script = ExtResource("15")
+title = "The door out"
+done_flag = &"exit_open"
+tiers = PackedStringArray("A lever on the west wall and a button on the east wall. They're far apart.", "The lever springs back when you let go. Someone has to hold it while the other presses the button.", "Playing alone? The lever latches in place in solo play: pull it all the way, then go press the button.")

@@ -52,3 +52,17 @@ func cycle(steps: int) -> void:
 	else:
 		held = posmod(held + steps, items.size())
 	changed.emit()
+
+
+## For a held item, the [other item, result] it can combine with right now, or [].
+func find_recipe(item: ItemDef) -> Array:
+	if item == null:
+		return []
+	for other in items:
+		if other == item:
+			continue
+		if item.combine_with != &"" and other.id == item.combine_with and item.combine_result:
+			return [other, item.combine_result]
+		if other.combine_with != &"" and other.combine_with == item.id and other.combine_result:
+			return [other, other.combine_result]
+	return []

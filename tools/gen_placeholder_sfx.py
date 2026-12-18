@@ -99,6 +99,12 @@ def main():
     save("unlock", seq(click(2200, 0.005, 700), chime([587, 880, 1175], 1.0, 0.3, 0.3), gap=0.05))
     save("reveal", mix(slide(0.6, 0.4), chime([392, 587], 1.0, 0.4, 0.2)))
     save("door", mix(thunk(70, 0.3, 1.2, 0.8), slide(1.5, 0.3)))
+    save("ping", seq(chime([1175, 2350], 0.1, 0.04, 0.3), chime([1568, 3136], 0.35, 0.12, 0.3)))
+    save("combine", seq(click(1800, 0.004, 500), slide(0.2, 0.3), mix(thunk(220, 0.03, 0.15, 0.5), click(3000, 0.004, 1000)), gap=0.02))
+    save("loot", seq(chime([784, 1568], 0.08, 0.04, 0.3), chime([988, 1976], 0.08, 0.04, 0.3),
+                     chime([1319, 2637, 3951], 0.7, 0.25, 0.3)))
+    save("buzz", render(0.35, lambda t: 0.25 * env(t, 0.005, 0.15) * (1 if tone(90, t) > 0 else -1)))
+    save("hum", render(0.8, lambda t: 0.2 * env(t, 0.05, 0.4) * (tone(110, t) + 0.5 * tone(220, t) + 0.25 * tone(331, t))))
 
 
 if __name__ == "__main__":

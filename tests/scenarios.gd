@@ -5,8 +5,47 @@ extends TestCase
 func run(scenario: String, scene_tree: SceneTree) -> void:
 	tree = scene_tree
 	await frames(3)
-	var lockbox: Node3D = level().get_node("Lockbox")
+	if scenario.begins_with("gadget") or scenario == "reading":
+		main().change_level("res://scenes/levels/gadget_room.tscn")
+		await frames(3)
+	var lockbox: Node3D = level().get_node_or_null("Lockbox")
+	var L := level()
 	match scenario:
+		"gadget":
+			player(0).face_point(Vector3(0, 1.3, -3))
+			player(1).face_point(Vector3(-3.6, 1.6, 0.4))
+		"gadget_back":
+			await walk_to(player(0), L.get_node("MirrorC"), 0.0, 1.4)
+			player(0).face_point(Vector3(-2.0, 1.0, 2.8))
+			await walk_to(player(1), L.get_node("MirrorB"), -0.8, 0.9)
+			player(1).face_point(Vector3(2.6, 1.4, 0.4))
+		"gadget_rings":
+			await inspect(player(0), L.get_node("RingCabinet"))
+			await aim_cursor_at(player(0), L.get_node("RingCabinet/Rings/Ring2"))
+			await inspect(player(1), L.get_node("Crest"))
+		"gadget_scope":
+			L.get_node("Cradle").place(item("spyglass"))
+			await inspect(player(0), L.get_node("TelescopeView"))
+			await inspect(player(1), L.get_node("SafePanel"))
+			await aim_cursor_at(player(1), L.get_node("SafePanel/Keypad/Key_7"))
+		"gadget_beam":
+			GameState.set_flag(&"keypad_open")
+			L.get_node("MirrorA").step = 3
+			L.get_node("MirrorB").step = 1
+			L.get_node("MirrorC").step = 1
+			await tree.create_timer(3.5).timeout
+			player(0).global_position = Vector3(0.9, 0, 0.6)
+			player(0).face_point(Vector3(1.0, 1.1, -1.8))
+			player(1).global_position = Vector3(-2.6, 0, 2.3)
+			player(1).face_point(Vector3(2.0, 1.2, 1.5))
+			await physics_frames(2)
+			await frames(2)
+		"reading":
+			await stand_before(player(0), L.get_node("CallingCard"))
+			await tap(player(0), &"interact")
+			L.get_node("Crest").interact(player(1))
+			player(1).end_inspect()
+			player(1).open_journal()
 		"overview":
 			player(0).face_point(lockbox.global_position)
 			player(1).face_point(Vector3(2.9, 1.5, -0.4))

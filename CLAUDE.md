@@ -17,4 +17,9 @@
 - tools/run_tests.sh also fails on any SCRIPT ERROR in the log. GDScript can't infer `:=` from
   untyped loop vars or Variant returns; give those an explicit type.
 - Scenes are hand-written .tscn: use `position` / `rotation_degrees` instead of raw Transform3D.
+- Parts with state join group "persist" with save_state()/load_state(); saves key them by node path,
+  so don't rename nodes in existing rooms. Add a Hint (tiered) for every new puzzle and three
+  loot Pickups (ItemDef.loot_value > 0) per room. Saves from scripted runs go to user://save_test.json.
+- Run a subset of tests: `godot --headless --path . -- --run-tests --test=<file or name part>`.
+- Tweens run in real time, faster than headless frames: wait with tree.create_timer in tests.
 - Compare StringNames with `String(a) < String(b)` when sorting; `<` on StringName is not alphabetical.

@@ -30,8 +30,26 @@ func _init() -> void:
 	prompt = "Pull"
 
 
+func _ready() -> void:
+	add_to_group(&"persist")
+
+
 func is_draggable() -> bool:
 	return can_use() and not latched
+
+
+func is_hold_part() -> bool:
+	return spring_return
+
+
+func save_state() -> Dictionary:
+	# A spring lever someone was holding is let go when the game is saved and reloaded.
+	return {"amount": 0.0 if spring_return and not latched else amount, "latched": latched}
+
+
+func load_state(d: Dictionary) -> void:
+	latched = bool(d.get("latched", false))
+	_set_amount(float(d.get("amount", 0.0)))
 
 
 func get_hint(player: Node) -> String:
@@ -42,6 +60,8 @@ func get_hint(player: Node) -> String:
 	var m := uses_mouse(player)
 	if spring_return:
 		var h := "Hold click and drag down to pull" if m else "Hold (A) and push the stick down to pull"
+		if Settings.hold_toggle:
+			h = ("Click, drag down, click again to let go" if m else "(A), stick down, (A) again to let go")
 		if GameState.solo and latch_in_solo:
 			h += " (it latches)"
 		return h

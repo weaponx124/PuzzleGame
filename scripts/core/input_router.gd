@@ -26,10 +26,14 @@ const KEY_MAP := {
 	&"inventory": [KEY_TAB, KEY_I],
 	&"nudge_left": [KEY_LEFT, KEY_Z],
 	&"nudge_right": [KEY_RIGHT, KEY_X],
+	&"ping": [KEY_F],
+	&"journal": [KEY_J],
+	&"combine": [KEY_C],
 }
 const MOUSE_MAP := {
 	&"interact": MOUSE_BUTTON_LEFT,
 	&"back": MOUSE_BUTTON_RIGHT,
+	&"ping": MOUSE_BUTTON_MIDDLE,
 }
 const JOY_MAP := {
 	&"interact": [JOY_BUTTON_A],
@@ -39,6 +43,9 @@ const JOY_MAP := {
 	&"inventory": [JOY_BUTTON_Y],
 	&"nudge_left": [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_DPAD_LEFT],
 	&"nudge_right": [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_RIGHT],
+	&"ping": [JOY_BUTTON_DPAD_UP],
+	&"journal": [JOY_BUTTON_DPAD_DOWN],
+	&"combine": [JOY_BUTTON_X],
 }
 
 var players: Array[PlayerInput] = []
@@ -183,7 +190,7 @@ func _poll_kbm(p: PlayerInput, _delta: float) -> void:
 	var any := mv != Vector2.ZERO or _mouse_accum != Vector2.ZERO or _wheel_accum != 0
 	if mv.length() > p.move.length():
 		p.move = mv.limit_length(1.0)
-	p.look += Vector2(_mouse_accum.x, -_mouse_accum.y) * MOUSE_LOOK_SENS
+	p.look += Vector2(_mouse_accum.x, -_mouse_accum.y * _invert()) * MOUSE_LOOK_SENS * Settings.look_sensitivity
 	p.cursor += _mouse_accum
 	for b in KEY_MAP:
 		var down := false
@@ -206,7 +213,7 @@ func _poll_joy(p: PlayerInput, joy: int, delta: float) -> void:
 	var mv := Vector2(ls.x, -ls.y)
 	if mv.length() > p.move.length():
 		p.move = mv
-	p.look += Vector2(rs.x, -rs.y) * STICK_LOOK_SPEED * delta
+	p.look += Vector2(rs.x, -rs.y * _invert()) * STICK_LOOK_SPEED * Settings.look_sensitivity * delta
 	# Either stick moves the inspect cursor; left is the natural one, right feels like a mouse.
 	var cur := ls if ls.length() >= rs.length() else rs
 	p.cursor += cur * STICK_CURSOR_SPEED * delta
@@ -220,6 +227,10 @@ func _poll_joy(p: PlayerInput, joy: int, delta: float) -> void:
 		p.set_down(b, down)
 	if any:
 		p.using_mouse = false
+
+
+func _invert() -> float:
+	return -1.0 if Settings.invert_y else 1.0
 
 
 func _finish_nudge(p: PlayerInput, wheel: int) -> void:

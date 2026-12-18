@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1.0, 0.78, 0.3, 1)
+metallic = 0.95
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="face"]
+albedo_color = Color(0.92, 0.88, 0.78, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="m0"]
+material = SubResource("gold")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.01
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="m1"]
+material = SubResource("face")
+top_radius = 0.021
+bottom_radius = 0.021
+height = 0.002
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="m2"]
+material = SubResource("gold")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.008
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="m3"]
+material = SubResource("gold")
+inner_radius = 0.006
+outer_radius = 0.009
+rings = 16
+ring_segments = 6
+
+[node name="PocketWatch" type="Node3D"]
+
+[node name="Case" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("m0")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.005)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("m1")
+
+[node name="Crown" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.029, 0)
+mesh = SubResource("m2")
+
+[node name="Bow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.037, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("m3")

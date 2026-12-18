@@ -50,6 +50,7 @@ static func spawn(what: ItemDef, parent: Node, at: Vector3) -> Pickup:
 	var p := Pickup.new()
 	p.item = what
 	p.name = "Dropped_%s" % what.id
+	p.add_to_group(&"dropped")  # saved by SaveSystem; authored pickups are tracked by path
 	parent.add_child(p, true)
 	p.global_position = at + Vector3.UP * 0.015
 	p.rotation_degrees = Vector3(-90, randf_range(-180, 180), 0)

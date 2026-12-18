@@ -30,6 +30,15 @@ func _init() -> void:
 
 func _ready() -> void:
 	_rest = moving.position
+	add_to_group(&"persist")
+
+
+func save_state() -> Dictionary:
+	return {"amount": amount}
+
+
+func load_state(d: Dictionary) -> void:
+	_set_amount(float(d.get("amount", 0.0)))
 
 
 func get_hint(player: Node) -> String:

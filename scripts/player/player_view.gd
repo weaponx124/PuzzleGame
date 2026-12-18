@@ -13,6 +13,7 @@ var camera: Camera3D
 var hud: PlayerHud
 
 var _from := Transform3D.IDENTITY
+var _from_fov := 70.0
 var _t := 1.0
 var _last_state := -1
 
@@ -58,18 +59,24 @@ func snap_camera() -> void:
 	_t = 1.0
 	if player:
 		camera.global_transform = player.get_camera_transform()
+		camera.fov = player.get_camera_fov()
 
 
 func _process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	var target := player.get_camera_transform()
+	var fov := player.get_camera_fov()
 	if player.state != _last_state:
 		_last_state = player.state
 		_from = camera.global_transform
+		_from_fov = camera.fov
 		_t = 0.0
 	if _t < 1.0:
 		_t = minf(1.0, _t + delta / TRANSITION_SEC)
-		camera.global_transform = _from.interpolate_with(target, smoothstep(0.0, 1.0, _t))
+		var k := smoothstep(0.0, 1.0, _t)
+		camera.global_transform = _from.interpolate_with(target, k)
+		camera.fov = lerpf(_from_fov, fov, k)
 	else:
 		camera.global_transform = target
+		camera.fov = fov
