@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1.0, 0.78, 0.3, 1)
+metallic = 0.95
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="emerald"]
+albedo_color = Color(0.05, 0.6, 0.25, 1)
+metallic = 0.3
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.0, 0.35, 0.12, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="CylinderMesh" id="disc"]
+material = SubResource("gold")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.004
+radial_segments = 32
+
+[sub_resource type="TorusMesh" id="rope"]
+material = SubResource("gold")
+inner_radius = 0.02
+outer_radius = 0.025
+rings = 24
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="gem"]
+material = SubResource("emerald")
+radius = 0.011
+height = 0.022
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="bead"]
+material = SubResource("gold")
+radius = 0.004
+height = 0.008
+radial_segments = 16
+rings = 8
+
+[node name="EmeraldBrooch" type="Node3D"]
+
+[node name="Disc" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("disc")
+
+[node name="Rope" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0000, 0.0020)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("rope")
+
+[node name="Gem" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0000, 0.0060)
+scale = Vector3(1, 1, 0.6)
+mesh = SubResource("gem")
+
+[node name="Bead0" type="MeshInstance3D" parent="."]
+position = Vector3(0.0160, 0.0000, 0.0040)
+mesh = SubResource("bead")
+
+[node name="Bead1" type="MeshInstance3D" parent="."]
+position = Vector3(0.0113, 0.0113, 0.0040)
+mesh = SubResource("bead")
+
+[node name="Bead2" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0160, 0.0040)
+mesh = SubResource("bead")
+
+[node name="Bead3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0113, 0.0113, 0.0040)
+mesh = SubResource("bead")
+
+[node name="Bead4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0160, 0.0000, 0.0040)
+mesh = SubResource("bead")
+
+[node name="Bead5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0113, -0.0113, 0.0040)
+mesh = SubResource("bead")
+
+[node name="Bead6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0000, -0.0160, 0.0040)
+mesh = SubResource("bead")
+
+[node name="Bead7" type="MeshInstance3D" parent="."]
+position = Vector3(0.0113, -0.0113, 0.0040)
+mesh = SubResource("bead")

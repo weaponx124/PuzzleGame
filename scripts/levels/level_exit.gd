@@ -37,6 +37,9 @@ func _physics_process(_delta: float) -> void:
 	if main == null:
 		return
 	var everyone: Array = main.players
+	for p in _inside:
+		if p.state != Player.State.WALK:
+			return  # let them finish reading the last note first
 	for p in everyone:
 		if not _inside.has(p):
 			if not _nagged:

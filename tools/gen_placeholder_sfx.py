@@ -11,6 +11,7 @@ import struct
 import wave
 
 RATE = 44100
+NOTES = [523.25, 587.33, 659.26, 783.99, 880.0, 1046.5]
 OUT = os.path.join(os.path.dirname(__file__), "..", "audio", "sfx")
 
 
@@ -105,6 +106,12 @@ def main():
                      chime([1319, 2637, 3951], 0.7, 0.25, 0.3)))
     save("buzz", render(0.35, lambda t: 0.25 * env(t, 0.005, 0.15) * (1 if tone(90, t) > 0 else -1)))
     save("hum", render(0.8, lambda t: 0.2 * env(t, 0.05, 0.4) * (tone(110, t) + 0.5 * tone(220, t) + 0.25 * tone(331, t))))
+    # Six notes of a pentatonic scale (C D E G A C): music-box bells and organ pipes.
+    for i, f in enumerate(NOTES):
+        save("note_%d" % i, chime([f, f * 2.0, f * 4.01], 1.4, 0.45, 0.35))
+        g = f / 2.0
+        save("organ_%d" % i, render(1.1, lambda t, g=g: 0.22 * min(1.0, t / 0.04) * min(1.0, (1.1 - t) / 0.25)
+                                     * (tone(g, t) + 0.6 * tone(g * 2, t) + 0.35 * tone(g * 3, t) + 0.2 * tone(g * 4, t))))
 
 
 if __name__ == "__main__":

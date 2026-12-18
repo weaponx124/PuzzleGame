@@ -17,6 +17,7 @@ TEXTURED = {
     "floor_parquet": ("herringbone_parquet", (0.75, 0.62, 0.5), 0.55, True, {}),
     "wall_study": ("beige_wall_001", (0.48, 0.52, 0.4), 0.5, True, {}),
     "wall_workshop": ("beige_wall_001", (0.62, 0.52, 0.4), 0.5, True, {}),
+    "wall_music": ("beige_wall_001", (0.5, 0.26, 0.28), 0.5, True, {}),
     "ceiling": ("white_plaster_02", (0.85, 0.8, 0.72), 0.4, True, {}),
     # Woods are graded (less red, a bit lighter) to sit with the Sketchfab furniture's browns.
     "wainscot": ("wooden_panels", (0.85, 0.8, 0.75), 0.9, True, {"grade": (0.55, 1.15)}),

@@ -119,5 +119,7 @@ Threads (draft):
 - [x] Toolkit 2: ping, shared journal and readables, tiered hints, item combining, loot/take,
       settings, keypad, ring lock, sliding tiles, mirrors and light beams, room exits, save and continue
 - [x] Second room (gadget room) in graybox: rings → spyglass → telescope → keypad → mirrors → vault
+- [x] Third room (music room): portrait → cabinet → winding key; programme → bench → cylinder;
+      music box tune → organ duet with the bellows → conservatory
 - [ ] Slice room layout and art pass (Poly Haven / Sketchfab / generated props)
 - [ ] Steam export preset

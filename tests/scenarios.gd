@@ -8,9 +8,45 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 	if scenario.begins_with("gadget") or scenario == "reading":
 		main().change_level("res://scenes/levels/gadget_room.tscn")
 		await frames(3)
+	elif scenario.begins_with("music"):
+		main().change_level("res://scenes/levels/music_room.tscn")
+		await frames(3)
 	var lockbox: Node3D = level().get_node_or_null("Lockbox")
 	var L := level()
 	match scenario:
+		"music":  # from the trapdoor: organ ahead, and the west wall
+			player(0).global_position = Vector3(2.2, 0, 2.6)
+			player(0).face_point(Vector3(-0.6, 1.4, -3.2))
+			player(1).global_position = Vector3(1.0, 0, 0.5)
+			player(1).face_point(Vector3(-3.6, 1.0, 0.3))
+			await physics_frames(2)
+			await frames(4)
+		"music_east":
+			player(0).global_position = Vector3(1.2, 0, -0.4)
+			player(0).face_point(Vector3(3.6, 0.8, 0.0))
+			player(1).global_position = Vector3(-1.5, 0, 1.0)
+			player(1).face_point(Vector3(2.9, 1.0, -3.6))
+			await physics_frames(2)
+			await frames(4)
+		"music_box":  # P1 at the music box mid-tune, P2 holding the bellows at the organ
+			L.get_node("MusicBox/CylinderBed").place(item("music_cylinder"))
+			L.get_node("MusicBox/Winder/Crank/KeyHole").place(item("winding_key"))
+			await inspect(player(0), L.get_node("MusicBox"))
+			(L.get_node("MusicBox/Winder") as MusicBox).play()
+			await inspect(player(1), L.get_node("OrganKeys"))
+			await tree.create_timer(1.0).timeout
+			await frames(2)
+		"music_bench":  # opened: bench, cabinet drawer, portrait, conservatory doors
+			for f in [&"bench_open", &"cabinet_unlocked", &"portrait_moved", &"organ_solved"]:
+				GameState.set_flag(f)
+			(L.get_node("Cabinet/Drawer") as Drawer).nudge(player(0), 1)
+			(L.get_node("PortraitSlide") as Drawer).nudge(player(1), 1)
+			player(0).global_position = Vector3(1.9, 0, 0.6)
+			player(0).face_point(Vector3(3.3, 0.6, 0.6))
+			player(1).global_position = Vector3(-2.3, 0, 1.0)
+			player(1).face_point(Vector3(-4.0, 1.45, 1.9))
+			await tree.create_timer(2.5).timeout
+			await frames(2)
 		"gadget":
 			player(0).face_point(Vector3(0, 1.3, -3))
 			player(1).face_point(Vector3(-3.6, 1.6, 0.4))

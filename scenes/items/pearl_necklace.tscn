@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="pearl"]
+albedo_color = Color(0.95, 0.93, 0.88, 1)
+roughness = 0.15
+clearcoat_enabled = true
+rim_enabled = true
+rim = 0.4
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1.0, 0.78, 0.3, 1)
+metallic = 0.95
+roughness = 0.2
+
+[sub_resource type="SphereMesh" id="pearl_mesh"]
+material = SubResource("pearl")
+radius = 0.0055
+height = 0.011
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="clasp"]
+material = SubResource("gold")
+size = Vector3(0.012, 0.006, 0.008)
+
+[node name="PearlNecklace" type="Node3D"]
+
+[node name="P0" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0055, 0.0400)
+mesh = SubResource("pearl_mesh")
+
+[node name="P1" type="MeshInstance3D" parent="."]
+position = Vector3(0.0114, 0.0055, 0.0391)
+mesh = SubResource("pearl_mesh")
+
+[node name="P2" type="MeshInstance3D" parent="."]
+position = Vector3(0.0224, 0.0055, 0.0365)
+mesh = SubResource("pearl_mesh")
+
+[node name="P3" type="MeshInstance3D" parent="."]
+position = Vector3(0.0323, 0.0055, 0.0324)
+mesh = SubResource("pearl_mesh")
+
+[node name="P4" type="MeshInstance3D" parent="."]
+position = Vector3(0.0409, 0.0055, 0.0268)
+mesh = SubResource("pearl_mesh")
+
+[node name="P5" type="MeshInstance3D" parent="."]
+position = Vector3(0.0476, 0.0055, 0.0200)
+mesh = SubResource("pearl_mesh")
+
+[node name="P6" type="MeshInstance3D" parent="."]
+position = Vector3(0.0523, 0.0055, 0.0124)
+mesh = SubResource("pearl_mesh")
+
+[node name="P7" type="MeshInstance3D" parent="."]
+position = Vector3(0.0547, 0.0055, 0.0042)
+mesh = SubResource("pearl_mesh")
+
+[node name="P8" type="MeshInstance3D" parent="."]
+position = Vector3(0.0547, 0.0055, -0.0042)
+mesh = SubResource("pearl_mesh")
+
+[node name="P9" type="MeshInstance3D" parent="."]
+position = Vector3(0.0523, 0.0055, -0.0124)
+mesh = SubResource("pearl_mesh")
+
+[node name="P10" type="MeshInstance3D" parent="."]
+position = Vector3(0.0476, 0.0055, -0.0200)
+mesh = SubResource("pearl_mesh")
+
+[node name="P11" type="MeshInstance3D" parent="."]
+position = Vector3(0.0409, 0.0055, -0.0268)
+mesh = SubResource("pearl_mesh")
+
+[node name="P12" type="MeshInstance3D" parent="."]
+position = Vector3(0.0323, 0.0055, -0.0324)
+mesh = SubResource("pearl_mesh")
+
+[node name="P13" type="MeshInstance3D" parent="."]
+position = Vector3(0.0224, 0.0055, -0.0365)
+mesh = SubResource("pearl_mesh")
+
+[node name="P14" type="MeshInstance3D" parent="."]
+position = Vector3(0.0114, 0.0055, -0.0391)
+mesh = SubResource("pearl_mesh")
+
+[node name="P15" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0055, -0.0400)
+mesh = SubResource("pearl_mesh")
+
+[node name="P16" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0114, 0.0055, -0.0391)
+mesh = SubResource("pearl_mesh")
+
+[node name="P17" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0224, 0.0055, -0.0365)
+mesh = SubResource("pearl_mesh")
+
+[node name="P18" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0323, 0.0055, -0.0324)
+mesh = SubResource("pearl_mesh")
+
+[node name="P19" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0409, 0.0055, -0.0268)
+mesh = SubResource("pearl_mesh")
+
+[node name="P20" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0476, 0.0055, -0.0200)
+mesh = SubResource("pearl_mesh")
+
+[node name="P21" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0523, 0.0055, -0.0124)
+mesh = SubResource("pearl_mesh")
+
+[node name="P22" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0547, 0.0055, -0.0042)
+mesh = SubResource("pearl_mesh")
+
+[node name="P23" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0547, 0.0055, 0.0042)
+mesh = SubResource("pearl_mesh")
+
+[node name="P24" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0523, 0.0055, 0.0124)
+mesh = SubResource("pearl_mesh")
+
+[node name="P25" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0476, 0.0055, 0.0200)
+mesh = SubResource("pearl_mesh")
+
+[node name="P26" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0409, 0.0055, 0.0268)
+mesh = SubResource("pearl_mesh")
+
+[node name="P27" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0323, 0.0055, 0.0324)
+mesh = SubResource("pearl_mesh")
+
+[node name="P28" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0224, 0.0055, 0.0365)
+mesh = SubResource("pearl_mesh")
+
+[node name="P29" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0114, 0.0055, 0.0391)
+mesh = SubResource("pearl_mesh")
+
+[node name="Clasp" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0060, -0.0420)
+mesh = SubResource("clasp")

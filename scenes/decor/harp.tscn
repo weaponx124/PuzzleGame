@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/harp/harp.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(0.45, 1.4, 0.8)
+
+[node name="Harp" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+scale = Vector3(2.3, 2.3, 2.3)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.7, 0)
+shape = SubResource("box")

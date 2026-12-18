@@ -36,6 +36,8 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `RingStack` + `CodeLock` | Concentric letter/symbol rings, built in code; the lock is solved when every dial under it shows `code` | `rings` (one symbol list per ring); lock: `code`, `solved_flag` | flag |
 | `Keypad` | 12-key pad with a display; ✓ checks the entry | `code` (string), `solved_flag` | `solved`, flag |
 | `SlidingTiles` | N×N sliding-tile puzzle, seeded legal shuffle | `size`, `labels`, `tile_size`, `shuffle_seed`, `solved_flag` | `solved`, flag |
+| `NoteKeys` | A row of six gem-coloured keys (Ruby, Amber, Emerald, Sapphire, Amethyst, Pearl), built in code; each press plays `sound_prefix`+index. Solved when the last notes played match `tune` | `tune` (key indices), `solved_flag`, `requires_flag` (keys are mute until set) | flag |
+| `MusicBox` (the winding crank) | Click or nudge to play `tune`: rings `note_<i>`, spins a `Crank` child and flashes the matching jewel in a row built at `jewels_path`. Plays nothing until `cylinder_flag` is set. First full play writes the tune into the journal | `tune`, `cylinder_flag`, `heard_flag`, `note_gap`, `jewels_path` | `played`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -48,13 +50,13 @@ A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be
 | `TwoPartLock` | Together puzzle: a lever must be held while a button is pressed | `hold_part`, `trigger_part`, `solved_flag` |
 | `LightEmitter` | Beam along its -Z; bounces off Mirrors (kept level), blocked by walls and people | `requires_flag` (beam off until set), `color` |
 | `LightTarget` | Lights up and sets a flag when a beam reaches its layer-3 body; optional `Glow` mesh | `lit_flag` |
-| `LevelExit` (Area3D) | When every player stands inside and the flag is set, go to the next room | `next_level`, `requires_flag` |
+| `LevelExit` (Area3D) | When every player stands inside, none is still reading or inspecting, and the flag is set, go to the next room | `next_level`, `requires_flag` |
 
 ## Clues, hints and loot
 
 | Script | Behaviour | Key settings |
 |---|---|---|
-| `Readable` | A note or card. Read it full-screen; it's copied to the shared journal (J / D-pad ↓). Needs a layer-2 hitbox | `title`, `text`, `add_to_journal` |
+| `Readable` | A note or card. Read it full-screen; it's copied to the shared journal (J / D-pad ↓). Needs a layer-2 hitbox | `title`, `text`, `add_to_journal`, `read_flag` (set when first read) |
 | `Hint` (plain Node, put them under a `Hints` node) | Tiered hints in the pause menu while the puzzle is open: `requires_flag` set and `done_flag` not | `title`, `tiers`, `requires_flag`, `done_flag` |
 | `Ping` | Placed by players (F / D-pad ↑); the partner sees it through walls and as an edge arrow | — |
 
@@ -77,7 +79,8 @@ item needs no icon art.
 ## Sound
 
 `Sfx.play_at(&"name", node)` plays `audio/sfx/name.ogg` or `.wav` at that node; missing files are
-silently skipped. Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
+silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_0`..`organ_5`, one
+per gem key. Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
 ## Solo variants
@@ -95,6 +98,17 @@ players first entered each room (`room_starts`, saved with the heist): pause →
 room from that snapshot (later progress is undone) or starts a new heist. Give every Level a
 `title` for that list. Taken pickups are removed by path; dropped items are
 saved with their position. FlagMovers and locks restore themselves from flags in `_ready`.
+
+## Example chain (music room)
+
+Portrait on the west wall slides aside (`portrait_moved`) → cabinet key → cabinet keyhole
+(`cabinet_unlocked`) → drawer → winding key. Concert programme (Owl 1, Nightingale 4, Lark 3) →
+bird dials on the piano bench (`bench_open`) → music cylinder. Cylinder + winding key in the
+music box → play it (`tune_heard`): the journal lists the jewels in order → organ keys, played
+while the partner holds the bellows lever (`bellows_on`; it latches solo) → conservatory doors
+(`organ_solved`). Valuables: pearls (music box drawer), emerald brooch (organ drawer), silver baton
+(on the piano). Reached by the ladder in the gadget vault once the vault card is read
+(`final_card_read`).
 
 ## Example chain (gadget room)
 

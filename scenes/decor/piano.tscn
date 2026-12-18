@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/piano/piano.glb" id="1"]
+[ext_resource type="Material" path="res://materials/wood_polished.tres" id="wood"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(1.6, 1.15, 0.62)
+
+[node name="Piano" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, -0.32)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Circle" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode"]
+visible = false
+
+[node name="Stool_Legs" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode"]
+visible = false
+
+[node name="Stool_Body" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode"]
+visible = false
+
+[node name="Main_Body_Main_Body_Piano_0" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode/Main_Body"]
+surface_material_override/0 = ExtResource("wood")
+
+[node name="Main_Body_Legs_Main_Body_Piano_0" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode/Main_Body_Legs"]
+surface_material_override/0 = ExtResource("wood")
+
+[node name="Cube_Main_Body_Piano_0" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode/Cube"]
+surface_material_override/0 = ExtResource("wood")
+
+[node name="Cube1_Main_Body_Piano_0" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode/Cube1"]
+surface_material_override/0 = ExtResource("wood")
+
+[node name="Cube2_Main_Body_Piano_0" parent="Model/Sketchfab_model/a7f3175ae7d8448ba537bd7b911c088c_fbx/RootNode/Cube2"]
+surface_material_override/0 = ExtResource("wood")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.575, 0)
+shape = SubResource("box")

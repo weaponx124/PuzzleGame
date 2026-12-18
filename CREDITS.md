@@ -2,6 +2,9 @@
 
 ## 3D models (Sketchfab)
 
+- **Harp** by AlfonsoToro (https://sketchfab.com/3d-models/harp-30eb1bb7c1ae48fa97a500fe4e8faf66), CC BY 4.0. Used as `assets/models/harp/`.
+- **Gramophone** by Nikolas Gaertling (https://sketchfab.com/3d-models/gramophone-dea5557997d74b75bf651de920891480), CC BY 4.0. Used as `assets/models/gramophone/`.
+- **Vintage Upright Piano** by Zack_Hawley (https://sketchfab.com/3d-models/vintage-upright-piano-535d2c6465d243c4a17dd87650fa2c88), CC BY 4.0. Used as `assets/models/piano/`.
 - **Flat Cap** by Fridge (https://sketchfab.com/3d-models/flat-cap-bd196ab9e2d8441798177839b9e66e09), CC BY 4.0. Used as `assets/models/flat_cap/`.
 - **Girl  character walk** by vaess (https://sketchfab.com/3d-models/girl-character-walk-80061724b79c456195cd47a88d89e9a3), CC BY 4.0. Used as `assets/models/thief_woman/`.
 - **Male Adventurer** by manoeldarochadeoliveira (https://sketchfab.com/3d-models/male-adventurer-3f5f7d12c07445fe9b8c4958935970e2), CC BY 4.0. Used as `assets/models/thief_man/`.

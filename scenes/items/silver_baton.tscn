@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.88, 0.88, 0.9, 1)
+metallic = 1.0
+roughness = 0.18
+
+[sub_resource type="StandardMaterial3D" id="ebony"]
+albedo_color = Color(0.06, 0.04, 0.03, 1)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="rod"]
+material = SubResource("silver")
+top_radius = 0.0018
+bottom_radius = 0.0035
+height = 0.3
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="grip"]
+material = SubResource("ebony")
+top_radius = 0.006
+bottom_radius = 0.0045
+height = 0.06
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="cap"]
+material = SubResource("silver")
+radius = 0.0065
+height = 0.013
+radial_segments = 16
+rings = 8
+
+[node name="SilverBaton" type="Node3D"]
+
+[node name="Rod" type="MeshInstance3D" parent="."]
+position = Vector3(0.0400, 0.0000, 0.0000)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("rod")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1350, 0.0000, 0.0000)
+rotation_degrees = Vector3(0, 0, -90)
+mesh = SubResource("grip")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1660, 0.0000, 0.0000)
+mesh = SubResource("cap")

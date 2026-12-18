@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.25, 0.24, 0.23, 1)
+metallic = 0.8
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="shaft"]
+material = SubResource("iron")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.05
+radial_segments = 12
+
+[sub_resource type="TorusMesh" id="bow"]
+material = SubResource("iron")
+inner_radius = 0.007
+outer_radius = 0.013
+rings = 24
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="bit"]
+material = SubResource("iron")
+size = Vector3(0.01, 0.012, 0.003)
+
+[node name="CabinetKey" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+position = Vector3(0.0080, 0.0000, 0.0000)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shaft")
+
+[node name="Bow" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0270, 0.0000, 0.0000)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("bow")
+
+[node name="Bit" type="MeshInstance3D" parent="."]
+position = Vector3(0.0260, -0.0080, 0.0000)
+mesh = SubResource("bit")
