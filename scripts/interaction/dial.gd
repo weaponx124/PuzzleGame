@@ -1,0 +1,114 @@
+class_name Dial
+extends PuzzlePart
+## Numbered rotary dial. Drag left/right (mouse or stick), scroll, or use the
+## shoulder buttons / d-pad to step it. Notch at the top points at the current value.
+
+signal value_changed(value: int)
+
+@export_range(2, 36) var positions := 10:
+	set(v):
+		positions = v
+		if is_node_ready():
+			_build_ring()
+@export var value := 0:
+	set(v):
+		value = posmod(v, positions)
+		_angle = value * _step()
+		_apply_angle()
+
+const DRAG_RADIANS_PER_PIXEL := 0.012
+
+@onready var knob: Node3D = $Knob
+
+var _angle := 0.0  # clockwise, as seen from the front
+var _tween: Tween
+
+
+func _ready() -> void:
+	_build_ring()
+	_apply_angle()
+
+
+func is_draggable() -> bool:
+	return enabled
+
+
+func get_hint(using_mouse: bool) -> String:
+	return "Drag or scroll to turn" if using_mouse else "Hold (A) + stick, or LB/RB to turn"
+
+
+func begin_drag(_player: Node) -> void:
+	if _tween:
+		_tween.kill()
+
+
+func drag(_player: Node, delta: Vector2) -> void:
+	if not enabled:
+		return
+	_angle += delta.x * DRAG_RADIANS_PER_PIXEL
+	_apply_angle()
+	_set_value_from_angle()
+
+
+func end_drag(_player: Node) -> void:
+	_snap()
+
+
+func nudge(_player: Node, steps: int) -> void:
+	if not enabled:
+		return
+	_angle = roundf(_angle / _step()) * _step() + steps * _step()
+	_set_value_from_angle()
+	_snap()
+
+
+func _step() -> float:
+	return TAU / positions
+
+
+func _set_value_from_angle() -> void:
+	var v := posmod(int(roundf(_angle / _step())), positions)
+	if v != value:
+		var free_angle := _angle
+		value = v  # the setter snaps the angle; keep the free drag angle
+		_angle = free_angle
+		_apply_angle()
+		value_changed.emit(value)
+
+
+func _snap() -> void:
+	var target := roundf(_angle / _step()) * _step()
+	if _tween:
+		_tween.kill()
+	if not is_inside_tree():
+		_angle = target
+		_apply_angle()
+		return
+	_tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.tween_method(func(a: float) -> void:
+		_angle = a
+		_apply_angle(), _angle, target, 0.18)
+
+
+func _apply_angle() -> void:
+	if knob:
+		knob.rotation.z = -_angle
+
+
+func _build_ring() -> void:
+	var ring := get_node_or_null("Ring")
+	if ring == null:
+		return
+	for c in ring.get_children():
+		c.queue_free()
+	var radius := 0.05
+	for i in positions:
+		var a := i * _step()
+		var l := Label3D.new()
+		l.text = str(i)
+		l.font_size = 48
+		l.pixel_size = 0.0004
+		l.outline_size = 0
+		l.modulate = Color(0.95, 0.85, 0.6)
+		l.position = Vector3(sin(a) * radius, cos(a) * radius, 0.0)
+		ring.add_child(l)

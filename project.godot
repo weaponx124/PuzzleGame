@@ -1,0 +1,34 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="PuzzleGame"
+config/description="Local co-op escape-room puzzle game."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+GameState="*res://scripts/core/game_state.gd"
+InputRouter="*res://scripts/core/input_router.gd"
+DevTools="*res://scripts/core/dev_tools.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="interact"
+3d_render/layer_11="player1_body"
+3d_render/layer_12="player2_body"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
