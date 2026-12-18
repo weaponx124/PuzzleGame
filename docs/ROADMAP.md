@@ -256,7 +256,7 @@ partly done (SSIL, firelight flicker, aim glow, dust, loot glint). Tools: docs/T
 6. **Feedback visuals.** Hover outline, solved-puzzle glow, dust particles, glint on hidden loot.
 7. **Characters.** Two thieves with distinct silhouettes, plus first-person hands in close-ups.
    Started: both players are a rigged, animated man in a suit (Sketchfab, CC BY) tinted per
-   player (P1 navy, P2 brown), with idle / walk / run and head tilt. Distinct silhouettes and
+   player (P1 brown, P2 navy, matching their orange and blue UI colours), with idle / walk / run and head tilt. Distinct silhouettes and
    first-person hands still to do.
 8. **Performance.** Target 60 fps in split screen at 1080p on a mid-range PC and Steam Deck.
 
