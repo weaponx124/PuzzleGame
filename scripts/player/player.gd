@@ -46,17 +46,13 @@ var _rotating_item := false
 
 @onready var head: Node3D = $Head
 @onready var eye: Node3D = $Head/Eye
-@onready var body_mesh: MeshInstance3D = $Body
+@onready var avatar: PlayerAvatar = $Avatar
 @onready var handoff_body: StaticBody3D = $Handoff/Body
 
 
 func _ready() -> void:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = PLAYER_COLORS[player_index % PLAYER_COLORS.size()]
-	mat.roughness = 0.6
-	body_mesh.material_override = mat
 	# Each player's own body is hidden from their own camera (render layers 11/12).
-	body_mesh.layers = 1 << (10 + player_index)
+	avatar.setup(player_index, 1 << (10 + player_index))
 	examine_stage = Node3D.new()
 	examine_stage.name = "ExamineStage"
 	examine_stage.position = Vector3(0, -0.03, -EXAMINE_DISTANCE)
@@ -329,6 +325,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+	var flat := get_real_velocity()
+	flat.y = 0.0
+	avatar.set_ground_speed(flat.length())
+	avatar.pitch = pitch
 
 
 func _process_walk() -> void:

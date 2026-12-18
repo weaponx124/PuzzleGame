@@ -2,6 +2,7 @@
 
 ## 3D models (Sketchfab)
 
+- **Business Man - Low Polygon game character** by manoeldarochadeoliveira (https://sketchfab.com/3d-models/business-man-low-polygon-game-character-b6f6740f883b4749abac47af0045a9dd), CC BY 4.0. Used as `assets/models/crew_suit/`.
 - **Owl Statue** by dgedwards (https://sketchfab.com/3d-models/owl-statue-a54789d8d7944633a2e34a32350d7d1b), CC BY 4.0. Used as `assets/models/owl_statue/`.
 - **Ornate Medieval Royal Heraldic Shield** by mana5677 (https://sketchfab.com/3d-models/ornate-medieval-royal-heraldic-shield-e24ded896c5e4799b1dfcb2815751e7b), CC BY 4.0. Used as `assets/models/crest_shield/`.
 - **Victorian side table** by Abdullah Mohammed (https://sketchfab.com/3d-models/victorian-side-table-12e059dd5bf74029a916147e3331e72d), CC BY 4.0. Used as `assets/models/side_table/`.

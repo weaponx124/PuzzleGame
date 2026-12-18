@@ -133,6 +133,11 @@ Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSock
   panel; `Rivets` (MultiMesh: size, spacing, radius) studs a rectangle's edge. Rule of thumb: no
   bare flat board or plain cylinder in view: give it a frame, rim, collar or plinth, and use
   brass / polished wood for anything the players handle.
+- **Player bodies:** `scenes/player/avatar.tscn` (`PlayerAvatar`) wraps the rigged
+  `assets/models/crew_suit` model. It tints the suit per player (`SUIT_TINTS`), plays idle / walk
+  / run from ground speed and tilts the head with the player's pitch. Each body renders only on
+  its player's layer (11/12), so you never see your own. Capture scenarios: `crew`, `crew_walk`,
+  `crew_look`.
 - **FX:** `FlickerLight` (firelight / candles), `scenes/fx/dust.tscn` (motes in the air),
   `Glint` (added automatically to loot pickups), `Highlight` (rim glow in the player's colour on
   whatever they aim at, also in close-ups; automatic).

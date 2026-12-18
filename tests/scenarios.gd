@@ -42,6 +42,16 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(-2.6, 0.9, 2.6))
 			await physics_frames(2)
 			await frames(4)
+		"crew", "crew_walk", "crew_look":
+			player(0).global_position = Vector3(0.3, 0, 1.2)
+			player(1).global_position = Vector3(-0.3, 0, -0.9)
+			player(0).face_point(Vector3(-0.3, 1.2 if scenario != "crew_look" else 0.1, -0.9))
+			player(1).face_point(Vector3(0.3, 1.9 if scenario != "crew_look" else 3.5, 1.2))
+			if scenario == "crew_walk":
+				player(0).input.v_move = Vector2(-1, 0.3)
+				player(1).input.v_move = Vector2(0.6, 0)
+			await tree.create_timer(0.6).timeout
+			await frames(2)
 		"gadget_beam":
 			GameState.set_flag(&"keypad_open")
 			L.get_node("MirrorA").step = 3
