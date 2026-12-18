@@ -5,6 +5,9 @@ Touchstones: **Escape Academy** (split-screen co-op, everyone always has a job) 
 **The Room** (tactile close-up puzzle boxes, mechanisms hiding mechanisms).
 Target: PC / Steam. Engine: Godot 4.7.2, GDScript.
 
+Full step-by-step plan (story, puzzles, rewards, art, sound, features, milestones):
+[ROADMAP.md](ROADMAP.md).
+
 ## Pillars
 
 1. **Two pairs of hands, always busy.** Most rooms have 2–3 *parallel puzzle threads*

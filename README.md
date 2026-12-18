@@ -1,6 +1,6 @@
 # PuzzleGame
 
-Local co-op escape-room puzzle game (working title). Godot 4.7.2, GDScript. See [docs/DESIGN.md](docs/DESIGN.md).
+Local co-op escape-room puzzle game (working title). Godot 4.7.2, GDScript. See [docs/DESIGN.md](docs/DESIGN.md) and the plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Play
 

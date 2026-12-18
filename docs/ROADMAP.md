@@ -1,0 +1,298 @@
+# Roadmap
+
+From today's graybox toolkit to a finished game on Steam. Each milestone ends with something
+you can play and a check-in before the next one starts. Design rules live in
+[DESIGN.md](DESIGN.md); the building blocks in [TOOLKIT.md](TOOLKIT.md).
+
+Open decisions are marked **⟶ Decide**.
+
+---
+
+## 1. The game in one paragraph
+
+Two apprentices inherit the workshop of a famously eccentric clockmaker and inventor. Her
+will says the estate goes to whoever can *find* it: every room of her house is a mechanism,
+and each one opens only for people who work together. You play as the two apprentices
+(or one, solo), room by room, chapter by chapter, uncovering why she built the house this
+way and what's at its centre.
+
+Why this frame works:
+- **Every room is a contraption.** Puzzles feel like part of the world, not arbitrary locks.
+- **It fits the look we already have:** warm lamplight, brass, dark wood, glass and clockwork.
+- **It gives chapters natural themes.** Each wing of the house belongs to a different passion
+  of hers (clocks, optics, music, the garden and greenhouse, the observatory, the automaton
+  workshop).
+- **There's a light mystery** that pulls players forward without cutscenes: letters, diary
+  pages and recordings found in each room.
+
+**⟶ Decide:** this story frame (or another), and a title. Working candidates: *Tick & Tumbler*,
+*The Tinker's Will*, *Two Turns of the Key*, *Clockwise*.
+
+---
+
+## 2. Structure
+
+| Layer | What it is |
+|---|---|
+| **Room** | 20–40 minutes, 5–8 linked puzzles, 2–3 parallel threads, 1 "together" moment |
+| **Chapter** | 3–4 rooms in one wing of the house, ending in a bigger set-piece room |
+| **Hub** | The workshop/foyer between rooms: trophy shelf, cosmetics, room select, replay |
+| **Game** | 4–5 chapters (about 15–20 rooms, 8–12 hours) for launch, scoped after the slice |
+
+Rooms save automatically at each solved puzzle, so a couch session can stop anywhere.
+
+---
+
+## 3. Puzzles
+
+### Principles
+
+1. **Physical and fair.** Every answer is in the room. No outside knowledge, no moon logic.
+2. **Two hands, two heads.** Clues for one thread live on the other thread's side of the room.
+3. **Never colour alone.** Colour clues always pair with a shape or symbol (colour-blind safe).
+4. **Satisfying "click".** Each solve gets a sound, a motion and something new opening.
+5. **Escalate inside a room.** Early puzzles teach a mechanic, later ones twist it.
+6. **Every puzzle has a solo version** and an automated test that solves it.
+
+### Puzzle catalogue
+
+Ideas to draw from across chapters. **P** = parallel (either player), **T** = together
+(both at once), **S** = separated (players apart, must talk). Each T/S idea lists its solo
+version.
+
+**Clockwork & mechanisms**
+- **Gear train (P).** Fit gears of different sizes on axles so the output turns at the right
+  speed or direction. A clock hand must sweep exactly once per pendulum swing.
+- **Nested puzzle box (P).** A box inside a box inside a box. Each layer uses a different
+  mechanism (sliding panels, hidden button, rotating lid, magnetic catch).
+- **Escapement timing (T).** One player releases the pendulum while the other must insert a
+  pin at the right moment. *Solo:* a slow-motion lever slows the pendulum.
+- **Counterweight lift (T).** One holds a winch so a platform stays up while the other
+  retrieves something. *Solo:* a ratchet pawl holds it.
+- **Automaton (P).** A clockwork figure performs a sequence. Reproduce it on a control panel,
+  or fix it so it finishes its routine and hands you something.
+
+**Light & optics**
+- **Shadow sculpture (P).** Rotate odd objects on a turntable until their shadow on the wall
+  forms a symbol.
+- **Mirror relay (S).** One player turns mirrors along a corridor; only the other player,
+  at the far end, can see where the beam lands. *Solo:* a periscope lets you see the target.
+- **Lantern slides (P).** Insert glass slides and focus a projector to reveal a hidden image.
+  Layering two slides combines into the real clue.
+- **Anamorphic painting (P).** Scattered painted lines on walls and furniture only line up
+  into a word from one exact spot.
+- **Invisible ink (T).** One holds the UV lamp steady on a page while the other reads and acts
+  on what it reveals. *Solo:* a lamp stand.
+- **Camera obscura (S).** A dark room shows an upside-down live view of the garden. The player
+  inside describes what the statue is pointing at; the other turns the statue.
+
+**Sound & music**
+- **Music box drum (P).** Place pins in a drum so it plays a melody heard elsewhere in the room.
+- **Tuned pipes (S).** One player strikes pipes behind a wall; the other matches the notes on
+  a keyboard by ear and by a sheet of symbols. *Solo:* a speaking tube carries the sound.
+- **Hollow panel (P).** Knock on panels; the one that sounds different hides a compartment.
+- **Echo phone (S).** Two candlestick phones connect two rooms. Each player has half of a
+  cipher wheel.
+
+**Logic & codes**
+- **Cipher wheel (S).** Each player has one ring of a two-ring cipher; they read off pairs.
+- **Weighing scale (P).** Balance a scale with odd weights to find which one is hollow.
+- **Pressure plates (T).** Stand on plates in the right combination; tiles show symbols only
+  while weighted. *Solo:* movable weights.
+- **Spot the difference (S).** Two near-identical rooms on either side of a wall. Talk through
+  the differences to find what changed.
+- **Telegraph (S).** Tap Morse code on a key; the other player's lamp flashes it out.
+  Codebook on one side only. *Solo:* a paper tape records the flashes.
+
+**Space & movement**
+- **Dumbwaiter (S).** Send items between floors in a little lift. One player upstairs, one
+  downstairs, each with what the other needs.
+- **Rotating room (T).** One player cranks the room's floor round while the other watches
+  which doorway lines up with which corridor. *Solo:* a crank-side viewing window.
+- **Hedge maze from above (S).** One player is up in the observatory with a telescope and the
+  maze map; the other walks the maze. *Solo:* a periscope on a pole.
+
+**Item puzzles**
+- **Combine items (P).** Key bow plus key shaft makes a key. Lens plus tube makes a spyglass.
+- **The right tool (P).** A magnet on a string fishes a key out of a grate; tongs take a coal.
+- **Trade between threads (P).** Thread A's reward is what thread B needs, and vice versa.
+
+### Vertical slice: "The Clockmaker's Study" puzzle chain
+
+Builds on the test room. Two threads cross-feed, then join at the door.
+
+| # | Thread | Puzzle | Needs | Gives |
+|---|---|---|---|---|
+| 1 | Desk | Lockbox: three dials | Code painted on the B-side wall | Brass gear |
+| 2 | Desk | Wall clock gear train: place the gear so the hands run | Brass gear | Hidden compartment opens → key |
+| 3 | Desk | Locked desk drawer | Key | Poem (books' order by **colour and symbol**) |
+| 4 | Shelf | Bookshelf: pull books in the poem's order | Poem from the A side | Cabinet opens → lantern + glass slide |
+| 5 | Shelf | Lantern projector: insert the slide, focus, aim | Slide | A clock face projected on the wall: the **time** |
+| 6 | Both | Exit: one holds the counterweight lever while the other sets the clock hands to the projected time | Time (B) + clock (A) | Door opens |
+
+Plus **3 hidden cogs**: behind a painting, inside the globe, taped under the desk (see §4).
+
+---
+
+## 4. Rewards & currency
+
+Puzzle games reward through the puzzles themselves. Currency should add **curiosity and
+replay**, never grind and never pay-to-skip.
+
+### Brass cogs (secrets)
+
+- Each room hides **3 cogs** in optional, clever spots: a false book spine, a clock that only
+  opens at one time, behind a painting that swings out.
+- Cogs are shared by the pair (no fighting over loot).
+- Shown on the room select screen: "2/3 cogs found". Replaying a room to find the last cog is
+  the main replay hook.
+
+### Room ratings: "the Clockmaker's seal"
+
+After each room, three stamps: **Finished**, **No hints**, **All cogs**. Optional speed time.
+
+### What cogs buy (in the hub workshop)
+
+| Spend on | Examples | Why it's good |
+|---|---|---|
+| **Cosmetics** | Hats, goggles, aprons, gloves (visible in close-ups), tool belts, character colours | Visible on your partner's screen: shared fun |
+| **Workshop decor** | Furniture, a gramophone, a cat that wanders around | Makes the hub feel like yours |
+| **Bonus rooms** | Short "challenge boxes": tricky single puzzle boxes, The Room style | Extra content for puzzle fans |
+| **Lore** | The Clockmaker's diary pages, blueprints of each room's mechanism | Rewards curious players |
+| **Gallery** | Concept art and "how it was built" notes | Nice extra for fans |
+
+Not for sale: hints (always free), progress, or anything bought with real money.
+
+### Partner report card
+
+At the end of each room, a playful summary of how you played together:
+"*Gear Whisperer*: placed 4 gears", "*Butterfingers*: dropped the key 6 times",
+"*The Hand*: held the lever for 47 seconds". Low effort, high charm, very couch-friendly.
+
+### Achievements (Steam)
+
+Per chapter, plus fun ones: finish a room with no hints, find every cog, solve the lockbox in
+under 30 seconds, hand items back and forth 20 times, finish the game solo.
+
+**⟶ Decide:** cogs yes/no; which spend categories; whether bonus rooms are in scope for launch.
+
+---
+
+## 5. Graphics
+
+### Art direction
+
+**Warm, tactile, slightly stylized realism.** Think lamplight in a cluttered workshop:
+brass, dark wood, aged paper, glass, a little dust in the air. Stylized enough that a small
+team can build it; real enough that a gear *feels* heavy.
+
+- **Palette per chapter.** Study: amber and walnut. Optics wing: cool blues with brass.
+  Greenhouse: green glass and morning light. Observatory: deep night blues and star points.
+- **Lighting carries the mood.** Practical light sources everywhere (lamps, candles, windows,
+  glowing dials), baked global illumination for richness, dynamic lights for puzzle reveals.
+- **Close-ups are hero shots.** Depth of field, a soft key light, rich materials.
+
+### Sources
+
+| Need | Source | Notes |
+|---|---|---|
+| Textures, HDRIs, some props | **Poly Haven** | CC0, free, no attribution needed |
+| Furniture, decor, clutter | **Sketchfab** (already connected here) | Check every model's licence; track credits in `CREDITS.md` |
+| Filler props | **Kenney**, **Quaternius** | CC0 |
+| Puzzle mechanisms (gears, clocks, locks, lenses) | **Generated by me** in Blender with Python scripts | Exactly fit each puzzle; easy to change |
+| Player characters | Stylized CC0 base (Quaternius) to start, or a commission later | See decision below |
+| UI | Hand-built in Godot: brass-and-paper style | Fonts from Google Fonts (OFL) |
+
+### Steps
+
+1. **Style frame.** One corner of the Study fully dressed and lit. You approve the look.
+2. **Material library.** Wood, brass, iron, paper, glass, leather, plaster: shared everywhere.
+3. **Mechanism kit.** Script-generated gears, dials, levers, hinges, locks, clock parts.
+4. **Prop kit.** Furniture and clutter sourced and converted to the material library.
+5. **Lighting pass.** Baked lighting, reflection probes, fog, depth of field in close-ups.
+6. **Feedback visuals.** Hover outline, solved-puzzle glow, dust particles, sparkle on cogs.
+7. **Characters.** Two apprentices with distinct silhouettes, plus first-person hands in close-ups.
+8. **Performance.** Target 60 fps in split screen at 1080p on a mid-range PC and Steam Deck.
+
+**⟶ Decide:** visible player bodies (apprentice characters) vs. a simpler floating-hands
+look; whether to budget for a commissioned artist later for characters and key art.
+
+---
+
+## 6. Sound
+
+| Layer | Approach |
+|---|---|
+| **Mechanical foley** | The heart of the game. Layered clicks, ratchets, slides and clunks, with random pitch and variations so nothing repeats exactly. Sources: Sonniss GDC bundles (royalty-free), CC0 Freesound clips, plus recordings you could make of real objects. |
+| **Room ambience** | Ticking clocks, rain on windows, a crackling fire, creaking wood: one bed per room. |
+| **Music** | Calm, adaptive: a quiet base track per room, with an extra layer that fades in as you progress and a short sting on each solve. Needs a composer or a licensed library. |
+| **Voice** | Text letters at first. Optional later: the Clockmaker's voice on wax cylinders you play on a phonograph. |
+| **Split-screen mix** | Your own interactions are always clear and centred; your partner's are quieter and positional. |
+
+Steps: replace placeholder sounds part by part → ambience per room → music direction (pick
+references together) → composer or library → final mix pass.
+
+**⟶ Decide:** music budget: commission a composer (best and unique), license a library
+(cheaper), or keep it ambient-only for the slice.
+
+---
+
+## 7. Other features that make it appealing
+
+**Co-op quality of life**
+- **Ping.** Point at anything and press a button: a marker appears on your partner's screen.
+  Great even on a couch ("this one!").
+- **Journal.** Automatically keeps every clue you've seen: notes, symbols, codes. Shared between
+  the two players, so nobody has to walk back across the room.
+- **Hints.** Three levels per puzzle (a nudge, a direction, the answer), always free and
+  per player.
+- **Hold-to-toggle** option for two-person holds (accessibility and comfort).
+
+**Online via Steam Remote Play Together.** Local co-op games can be played online with a friend
+through Steam, free, with no networking code. A big selling point we get almost for nothing.
+We'll test it.
+
+**Platform**
+- **Steam Deck:** controller-first already; add a top/bottom split option for the small screen.
+- **Steam:** achievements, cloud saves, rich presence ("Solving the Clockmaker's Study").
+
+**Accessibility**
+- Colour-blind-safe clues, subtitles for all audio clues, text size, remappable controls,
+  sensitivity and invert, head-bob and motion-blur off, field of view slider.
+
+**Replay & extras**
+- Room select with cog counts and stamps; photo mode; speedrun timer; chapter select.
+
+**Later, if the game does well:** daily or weekly puzzle box, user-made puzzle boxes
+built from the toolkit, extra chapters as free updates.
+
+---
+
+## 8. Step-by-step plan
+
+Each milestone ends with a check-in with you. "Me" = Claude, "You" = you.
+
+| # | Milestone | What's in it | You |
+|---|---|---|---|
+| ✅ 1 | **Foundation** | Split screen, devices, inspect, lockbox, tests, screenshots | Playtested |
+| ✅ 2 | **Puzzle toolkit** | Items, inventory, parts, two-person lock, sound hooks | Playtesting now |
+| 3 | **Toolkit 2** | Ping, journal, hints, save/checkpoints, item combining, keypad, rotating rings, sliding tiles, light beam/mirror, hold-to-toggle | Quick playtest |
+| 4 | **Study, graybox** | The full slice puzzle chain (§3) with solo variants, 3 cogs, a test that plays the whole room in both modes | **Playtest with your girlfriend: is it fun?** |
+| 5 | **Fixes from playtest** | Tune difficulty, clues, pacing | Re-check |
+| 6 | **Style frame** | One fully dressed and lit corner of the Study | **Approve the look** |
+| 7 | **Art & sound pass** | The whole Study at final quality: props, materials, lighting, characters, foley, ambience | Review |
+| 8 | **Game shell** | Main menu, settings, hub v1, room select, save slots, cogs and report card | Review |
+| 9 | **Slice polish** | Bug fixing, performance, Steam Deck check, Remote Play Together test | **Is this a demo?** |
+| 10 | **Chapter 1** | Three more rooms plus the chapter finale, using the toolkit | Playtest each room |
+| 11 | **Steam page** | Capsule art, trailer captures, store text, demo for Steam Next Fest | Approve and publish |
+| 12 | **Chapters 2–4** | Production, about 3–4 weeks of my work per chapter including art | Playtest each room |
+| 13 | **Launch prep** | Achievements, cloud saves, localization pass, credits, beta testers | Price, date, launch |
+
+### Things only you can decide or do
+- Story frame, title, art approval and music budget (the **⟶ Decide** items above).
+- Playtesting, especially as a pair: whether something is *fun* is your call.
+- A Steamworks account and the store fee, when we get to milestone 11.
+- Any money spent: composer, artist, asset packs.
+
+### Next up
+Milestone 3 (Toolkit 2), after your playtest feedback on the current toolkit.
