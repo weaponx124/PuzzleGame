@@ -1,10 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Material" path="res://materials/paper.tres" id="mat_paper"]
+[ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
+[ext_resource type="FontFile" path="res://assets/fonts/NothingYouCouldDo-Regular.ttf" id="font_hand"]
 
-[sub_resource type="BoxMesh" id="sheet"]
+[sub_resource type="ArrayMesh" id="sheet"]
+script = ExtResource("bevel")
 material = ExtResource("mat_paper")
 size = Vector3(0.15, 0.2, 0.002)
+bevel = 0.00024
 
 [node name="Poem" type="Node3D"]
 
@@ -12,6 +16,7 @@ size = Vector3(0.15, 0.2, 0.002)
 mesh = SubResource("sheet")
 
 [node name="Text" type="Label3D" parent="."]
+font = ExtResource("font_hand")
 position = Vector3(0, 0, 0.0015)
 pixel_size = 0.00025
 text = "The inventor's order:
@@ -27,6 +32,7 @@ autowrap_mode = 3
 width = 500.0
 
 [node name="Back" type="Label3D" parent="."]
+font = ExtResource("font_hand")
 position = Vector3(0, -0.07, -0.0015)
 rotation_degrees = Vector3(0, 180, 0)
 pixel_size = 0.00025

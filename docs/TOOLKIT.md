@@ -86,7 +86,10 @@ place in solo). Every room must be finishable solo; see docs/DESIGN.md.
 Progress autosaves a second after any flag, journal entry or loot changes, on entering a room,
 and on pausing. Parts that hold state join the `persist` group and implement
 `save_state() -> Dictionary` / `load_state(d)`; `SaveSystem` keys them by their path in the level,
-so **don't rename nodes in a shipped room**. Taken pickups are removed by path; dropped items are
+so **don't rename nodes in a shipped room**. Main also keeps a GameState snapshot from when the
+players first entered each room (`room_starts`, saved with the heist): pause → Restart replays a
+room from that snapshot (later progress is undone) or starts a new heist. Give every Level a
+`title` for that list. Taken pickups are removed by path; dropped items are
 saved with their position. FlagMovers and locks restore themselves from flags in `_ready`.
 
 ## Example chain (gadget room)
@@ -121,6 +124,11 @@ Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSock
   `tools/gen_decor.py` and run it, then `python3 tools/fix_imports.py` so a fresh clone imports
   its textures in one pass (commit the .import files it updates). `tools/model_lineup.gd` renders all models side by side to
   check facing. `NO_SHADOW` there is for models that wrap a light (chandelier) or lie flat.
+- **Prop kit:** `BevelBoxMesh` (scripts/art/) is a box with chamfered edges, usable anywhere a
+  BoxMesh is (`tools/bevel_boxes.py scene.tscn` converts a scene's boxes). Generated textures
+  (clock dial, aged paper) come from `tools/gen_textures.py`. Notes use the handwriting font
+  (`assets/fonts/NothingYouCouldDo-Regular.ttf`), engraved signs LibreBaskerville. Each room has a
+  ReflectionProbe (box projection, interior) so brass and glass reflect the room.
 - **FX:** `FlickerLight` (firelight / candles), `scenes/fx/dust.tscn` (motes in the air),
   `Glint` (added automatically to loot pickups), `Highlight` (rim glow in the player's colour on
   whatever they aim at, also in close-ups; automatic).

@@ -16,12 +16,13 @@ TEXTURED = {
     # name: (texture id, tint, scale, world, extra)
     "floor_parquet": ("herringbone_parquet", (0.75, 0.62, 0.5), 0.55, True, {}),
     "wall_study": ("beige_wall_001", (0.48, 0.52, 0.4), 0.5, True, {}),
-    "wall_workshop": ("beige_wall_001", (0.62, 0.6, 0.55), 0.5, True, {}),
+    "wall_workshop": ("beige_wall_001", (0.62, 0.52, 0.4), 0.5, True, {}),
     "ceiling": ("white_plaster_02", (0.85, 0.8, 0.72), 0.4, True, {}),
-    "wainscot": ("wooden_panels", (0.8, 0.7, 0.62), 0.9, True, {}),
-    "wood": ("dark_wood", (0.9, 0.8, 0.75), 1.6, False, {}),
-    "wood_world": ("dark_wood", (0.9, 0.8, 0.75), 1.0, True, {}),
-    "wood_polished": ("wood_table_001", (0.75, 0.6, 0.5), 1.2, False, {"roughness": 0.6}),
+    # Woods are graded (less red, a bit lighter) to sit with the Sketchfab furniture's browns.
+    "wainscot": ("wooden_panels", (0.85, 0.8, 0.75), 0.9, True, {"grade": (0.55, 1.15)}),
+    "wood": ("dark_wood", (0.9, 0.85, 0.8), 1.6, False, {"grade": (0.55, 1.1)}),
+    "wood_world": ("dark_wood", (0.9, 0.85, 0.8), 1.0, True, {"grade": (0.55, 1.1)}),
+    "wood_polished": ("wood_table_001", (0.95, 0.88, 0.8), 1.2, False, {"roughness": 0.55, "grade": (0.55, 1.35)}),
     "leather": ("brown_leather", (0.9, 0.85, 0.8), 3.0, False, {}),
     "iron": ("metal_plate_02", (0.35, 0.34, 0.33), 2.0, False, {"metallic": 0.8}),
     "stone": ("old_stone_wall", (0.75, 0.72, 0.7), 0.6, True, {}),
@@ -29,10 +30,9 @@ TEXTURED = {
 
 # name: (albedo, metallic, roughness, noise roughness variation, extra lines)
 PLAIN = {
-    "brass": ((0.8, 0.6, 0.3), 1.0, 0.32, True, []),
-    "brass_dark": ((0.52, 0.38, 0.18), 1.0, 0.45, True, []),
+    "brass": ((0.8, 0.6, 0.3), 1.0, 0.42, True, []),
+    "brass_dark": ((0.55, 0.4, 0.2), 1.0, 0.5, True, []),
     "silver": ((0.86, 0.86, 0.88), 1.0, 0.22, True, []),
-    "paper": ((0.88, 0.82, 0.68), 0.0, 0.95, False, []),
     "velvet": ((0.33, 0.04, 0.06), 0.0, 1.0, False, ["rim_enabled = true", "rim = 0.6", "rim_tint = 0.8"]),
     "void": ((0.015, 0.012, 0.01), 0.0, 1.0, False, []),
 }
@@ -42,12 +42,27 @@ def col(c):
     return "Color(%g, %g, %g, 1)" % c
 
 
+def graded(tid, sat, bright):
+    """Write <id>_diff_graded.jpg: saturation and brightness scaled. Returns its suffix."""
+    from PIL import Image, ImageEnhance
+    src = os.path.join(ROOT, "assets", "textures", tid, f"{tid}_diff.jpg")
+    suffix = "_diff_s%02d_b%03d" % (round(sat * 100), round(bright * 100))
+    dst = src.replace("_diff.jpg", suffix + ".jpg")
+    if not os.path.exists(dst):
+        im = Image.open(src).convert("RGB")
+        im = ImageEnhance.Color(im).enhance(sat)
+        im = ImageEnhance.Brightness(im).enhance(bright)
+        im.save(dst, quality=90)
+    return suffix
+
+
 def textured(name, tid, tint, scale, world, extra):
     t = f"res://assets/textures/{tid}/{tid}"
+    diff = graded(tid, *extra["grade"]) if "grade" in extra else "_diff"
     lines = [
         '[gd_resource type="ORMMaterial3D" load_steps=4 format=3]',
         "",
-        f'[ext_resource type="Texture2D" path="{t}_diff.jpg" id="1"]',
+        f'[ext_resource type="Texture2D" path="{t}{diff}.jpg" id="1"]',
         f'[ext_resource type="Texture2D" path="{t}_nor_gl.jpg" id="2"]',
         f'[ext_resource type="Texture2D" path="{t}_arm.jpg" id="3"]',
         "",
@@ -83,15 +98,37 @@ def plain(name, albedo, metallic, rough, noise, extra):
     return "\n".join(head + body + extra) + "\n"
 
 
+# Materials on generated textures (tools/gen_textures.py).
+GENERATED = {
+    # name: (texture file, albedo tint, triplanar scale or None for mesh UVs, extra lines)
+    "paper": ("paper.jpg", (1, 0.97, 0.92), 1.4, ["roughness = 0.95"]),
+    "clock_dial": ("clock_dial.png", (1, 1, 1), None, ["roughness = 0.35", "transparency = 2",
+                                                       "alpha_scissor_threshold = 0.5"]),
+}
+
+
+def generated(name, tex, tint, scale, extra):
+    lines = ['[gd_resource type="StandardMaterial3D" load_steps=2 format=3]', "",
+             f'[ext_resource type="Texture2D" path="res://assets/textures/generated/{tex}" id="1"]', "",
+             "[resource]", f'resource_name = "{name}"', f"albedo_color = {col(tint)}",
+             'albedo_texture = ExtResource("1")']
+    if scale:
+        lines += [f"uv1_scale = Vector3({scale}, {scale}, {scale})", "uv1_triplanar = true"]
+    return "\n".join(lines + extra) + "\n"
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    for name, args in GENERATED.items():
+        with open(os.path.join(OUT, name + ".tres"), "w") as f:
+            f.write(generated(name, *args))
     for name, (tid, tint, scale, world, extra) in TEXTURED.items():
         with open(os.path.join(OUT, name + ".tres"), "w") as f:
             f.write(textured(name, tid, tint, scale, world, extra))
     for name, (albedo, metallic, rough, noise, extra) in PLAIN.items():
         with open(os.path.join(OUT, name + ".tres"), "w") as f:
             f.write(plain(name, albedo, metallic, rough, noise, extra))
-    print("wrote", len(TEXTURED) + len(PLAIN), "materials")
+    print("wrote", len(TEXTURED) + len(PLAIN) + len(GENERATED), "materials")
 
 
 if __name__ == "__main__":

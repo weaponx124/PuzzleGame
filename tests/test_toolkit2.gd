@@ -189,3 +189,57 @@ func test_autosave_after_progress() -> void:
 	GameState.set_flag(&"lockbox_open")
 	await tree.create_timer(main().AUTOSAVE_DELAY + 0.3).timeout
 	check(SaveSystem.exists(), "autosaved shortly after progress")
+
+
+func test_replay_room_rolls_back() -> void:
+	solve_lockbox()
+	await tree.create_timer(0.5).timeout
+	var study := level().scene_file_path
+	GameState.set_flag(&"exit_open")
+	(node("Snuffbox") as Pickup).press(player(0))
+	check_eq(GameState.take, 120, "snuffbox taken")
+	await _to_gadget()
+	GameState.set_flag(&"rings_open")
+	check_eq(main().room_starts.keys(), [study, GADGET], "both rooms listed in the order reached")
+	main().save_now()
+	check(SaveSystem.read().get("room_starts", {}).has(GADGET), "room starts are saved")
+
+	main().replay_room(GADGET)
+	await frames(3)
+	check_eq(level().scene_file_path, GADGET, "still in the gadget room")
+	check(not GameState.get_flag(&"rings_open"), "gadget room progress undone")
+	check(GameState.get_flag(&"exit_open"), "study progress kept")
+	check_eq(GameState.take, 120, "earlier loot kept")
+
+	main().replay_room(study)
+	await frames(3)
+	await physics_frames(2)
+	check_eq(level().scene_file_path, study, "back in the study")
+	check(not GameState.get_flag(&"exit_open"), "study progress undone")
+	check_eq(GameState.take, 0, "study loot returned")
+	check(level().get_node_or_null("Snuffbox") != null, "snuffbox back on the table")
+	check_eq(main().room_starts.keys(), [study], "later rooms dropped from the list")
+	check_eq(main().mode, main().Mode.PLAYING, "game unpaused")
+
+
+func test_new_heist_from_pause() -> void:
+	GameState.set_flag(&"exit_open")
+	main().save_now()
+	main().open_pause(0)
+	main().new_heist()
+	await frames(3)
+	check(not GameState.get_flag(&"exit_open"), "fresh state")
+	check_eq(main().player_count, 2, "same players")
+	check_eq(main().mode, main().Mode.PLAYING, "playing")
+
+
+func test_restart_page_lists_rooms() -> void:
+	await _to_gadget()
+	main().open_pause(0)
+	main().show_pause_page("restart")
+	var labels: Array = []
+	for c in main().restart_page.get_children():
+		if c is Button:
+			labels.append((c as Button).text)
+	check(labels.has("Replay The Study") and labels.has("Replay The Gadget Room"), "rooms listed: %s" % [labels])
+	main().resume()

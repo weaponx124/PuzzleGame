@@ -38,8 +38,9 @@ static func _collect(n: Node, out: Array, root: bool) -> void:
 	# already carrying another overlay (the other player's glow wins until they look away).
 	if not root and n is PuzzlePart:
 		return
-	if n is SpriteBase3D or n is Label3D:
-		pass  # text and sprites would glow as solid rectangles
+	var flat := n is MeshInstance3D and ((n as MeshInstance3D).mesh is PlaneMesh or (n as MeshInstance3D).mesh is QuadMesh)
+	if n is SpriteBase3D or n is Label3D or flat:
+		pass  # text, sprites and printed decals (clock dial) would glow as solid rectangles
 	elif n is GeometryInstance3D and (n as GeometryInstance3D).material_overlay == null and (n as Node3D).visible:
 		out.append(n)
 	for c in n.get_children():

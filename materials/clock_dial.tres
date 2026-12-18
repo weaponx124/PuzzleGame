@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/generated/clock_dial.png" id="1"]
+
+[resource]
+resource_name = "clock_dial"
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.35
+transparency = 2
+alpha_scissor_threshold = 0.5

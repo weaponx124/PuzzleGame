@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+[ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
 
 [sub_resource type="CylinderMesh" id="shaft"]
 material = ExtResource("mat_brass")
@@ -16,9 +17,11 @@ outer_radius = 0.017
 rings = 20
 ring_segments = 8
 
-[sub_resource type="BoxMesh" id="bit"]
+[sub_resource type="ArrayMesh" id="bit"]
+script = ExtResource("bevel")
 material = ExtResource("mat_brass")
 size = Vector3(0.014, 0.018, 0.004)
+bevel = 0.00048
 
 [node name="BrassKey" type="Node3D"]
 

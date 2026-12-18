@@ -9,6 +9,7 @@ Open the folder in Godot 4.7.2 (or newer) and press F5, or `godot --path .`.
 In the lobby, player 1 presses any key, click or controller button to join. Player 2 joins the same way
 on another device. Player 1 presses Enter or Start to begin; with nobody else joined, that's a solo game. If there's a
 save, Enter / Start continues it and Tab / Y starts a new heist (erasing the save).
+In game, pause → Restart replays any room you've reached from its start, or starts a new heist.
 
 Solo testing shortcuts:
 

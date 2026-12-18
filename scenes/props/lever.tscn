@@ -3,10 +3,13 @@
 [ext_resource type="Script" path="res://scripts/interaction/lever.gd" id="1"]
 [ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
 [ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+[ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
 
-[sub_resource type="BoxMesh" id="base"]
+[sub_resource type="ArrayMesh" id="base"]
+script = ExtResource("bevel")
 material = ExtResource("mat_iron")
 size = Vector3(0.07, 0.22, 0.03)
+bevel = 0.0036
 
 [sub_resource type="CylinderMesh" id="stick"]
 material = ExtResource("mat_iron")

@@ -42,6 +42,11 @@
 [ext_resource type="Script" path="res://scripts/fx/flicker_light.gd" id="flicker"]
 [ext_resource type="Material" path="res://materials/wood_polished.tres" id="mat_wood_polished"]
 [ext_resource type="PackedScene" path="res://scenes/fx/dust.tscn" id="fx_dust"]
+[ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
+[ext_resource type="Material" path="res://materials/clock_dial.tres" id="mat_clock_dial"]
+[ext_resource type="Material" path="res://materials/brass_dark.tres" id="mat_brass_dark"]
+[ext_resource type="FontFile" path="res://assets/fonts/NothingYouCouldDo-Regular.ttf" id="font_hand"]
+[ext_resource type="FontFile" path="res://assets/fonts/LibreBaskerville-Regular.ttf" id="font_serif"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -66,9 +71,11 @@ volumetric_fog_albedo = Color(0.9, 0.85, 0.75, 1)
 adjustment_enabled = true
 adjustment_saturation = 1.05
 
-[sub_resource type="BoxMesh" id="clock_case"]
+[sub_resource type="ArrayMesh" id="clock_case"]
+script = ExtResource("bevel")
 material = ExtResource("mat_wood")
 size = Vector3(0.5, 0.7, 0.12)
+bevel = 0.0144
 
 [sub_resource type="CylinderMesh" id="clock_face"]
 material = ExtResource("mat_paper")
@@ -77,21 +84,27 @@ bottom_radius = 0.17
 height = 0.01
 radial_segments = 48
 
-[sub_resource type="BoxMesh" id="hand_long"]
+[sub_resource type="ArrayMesh" id="hand_long"]
+script = ExtResource("bevel")
 material = ExtResource("mat_iron")
 size = Vector3(0.008, 0.14, 0.004)
+bevel = 0.00048
 
-[sub_resource type="BoxMesh" id="hand_short"]
+[sub_resource type="ArrayMesh" id="hand_short"]
+script = ExtResource("bevel")
 material = ExtResource("mat_iron")
 size = Vector3(0.01, 0.09, 0.004)
+bevel = 0.00048
 
 [sub_resource type="BoxMesh" id="compartment"]
 material = ExtResource("mat_void")
 size = Vector3(0.17, 0.17, 0.01)
 
-[sub_resource type="BoxMesh" id="comp_door"]
+[sub_resource type="ArrayMesh" id="comp_door"]
+script = ExtResource("bevel")
 material = ExtResource("mat_wainscot")
 size = Vector3(0.18, 0.18, 0.012)
+bevel = 0.00144
 
 [sub_resource type="CylinderMesh" id="axle"]
 material = ExtResource("mat_iron")
@@ -105,38 +118,50 @@ size = Vector3(0.5, 0.7, 0.12)
 [sub_resource type="BoxShape3D" id="socket_shape"]
 size = Vector3(0.1, 0.1, 0.04)
 
-[sub_resource type="BoxMesh" id="drawer_front"]
+[sub_resource type="ArrayMesh" id="drawer_front"]
+script = ExtResource("bevel")
 material = ExtResource("mat_wood")
 size = Vector3(0.4, 0.2, 0.02)
+bevel = 0.0024
 
-[sub_resource type="BoxMesh" id="drawer_pull"]
+[sub_resource type="ArrayMesh" id="drawer_pull"]
+script = ExtResource("bevel")
 material = ExtResource("mat_brass")
 size = Vector3(0.1, 0.014, 0.018)
+bevel = 0.00168
 
-[sub_resource type="BoxMesh" id="drawer_tray"]
+[sub_resource type="ArrayMesh" id="drawer_tray"]
+script = ExtResource("bevel")
 material = ExtResource("mat_wainscot")
 size = Vector3(0.38, 0.02, 0.44)
+bevel = 0.0024
 
 [sub_resource type="BoxShape3D" id="drawer_shape"]
 size = Vector3(0.4, 0.2, 0.04)
 
-[sub_resource type="BoxMesh" id="lock_plate"]
+[sub_resource type="ArrayMesh" id="lock_plate"]
+script = ExtResource("bevel")
 material = ExtResource("mat_brass")
 size = Vector3(0.05, 0.06, 0.006)
+bevel = 0.00072
 
 [sub_resource type="BoxShape3D" id="keyhole_shape"]
 size = Vector3(0.08, 0.08, 0.04)
 
-[sub_resource type="BoxMesh" id="panel_board"]
-material = ExtResource("mat_wainscot")
+[sub_resource type="ArrayMesh" id="panel_board"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
 size = Vector3(0.36, 0.46, 0.04)
+bevel = 0.0048
 
 [sub_resource type="BoxShape3D" id="panel_shape"]
 size = Vector3(0.36, 0.46, 0.04)
 
-[sub_resource type="BoxMesh" id="door_mesh"]
-material = ExtResource("mat_wainscot")
+[sub_resource type="ArrayMesh" id="door_mesh"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
 size = Vector3(1.0, 2.1, 0.08)
+bevel = 0.0096
 
 [sub_resource type="BoxMesh" id="doorway"]
 material = ExtResource("mat_void")
@@ -148,8 +173,118 @@ size = Vector3(1.0, 2.1, 0.08)
 [sub_resource type="BoxShape3D" id="exit_zone"]
 size = Vector3(1.0, 2.0, 0.9)
 
+[sub_resource type="PlaneMesh" id="dial"]
+material = ExtResource("mat_clock_dial")
+size = Vector2(0.34, 0.34)
+
+[sub_resource type="TorusMesh" id="bezel"]
+material = ExtResource("mat_brass")
+inner_radius = 0.165
+outer_radius = 0.19
+rings = 48
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="hand_cap"]
+material = ExtResource("mat_brass")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.008
+
+[sub_resource type="ArrayMesh" id="clock_crown"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.58, 0.05, 0.17)
+bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="clock_cap"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.5, 0.06, 0.13)
+bevel = 0.015
+
+[sub_resource type="ArrayMesh" id="clock_base"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.56, 0.05, 0.16)
+bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="door_panel"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.32, 0.72, 0.03)
+bevel = 0.012
+
+[sub_resource type="SphereMesh" id="knob"]
+material = ExtResource("mat_brass")
+radius = 0.032
+height = 0.05
+
+[sub_resource type="ArrayMesh" id="jamb"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 2.2, 0.05)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="door_head"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(1.34, 0.12, 0.06)
+bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="desk_top"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(1.66, 0.05, 0.84)
+bevel = 0.015
+
+[sub_resource type="ArrayMesh" id="desk_apron"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(1.56, 0.03, 0.78)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="pedestal"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.45, 0.66, 0.74)
+bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="plinth"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.49, 0.06, 0.78)
+bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="modesty"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.66, 0.5, 0.025)
+bevel = 0.008
+
+[sub_resource type="ArrayMesh" id="fake_drawer"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.4, 0.2, 0.02)
+bevel = 0.006
+
+[sub_resource type="BoxShape3D" id="desk_top_shape"]
+size = Vector3(1.66, 0.05, 0.84)
+
+[sub_resource type="BoxShape3D" id="pedestal_shape"]
+size = Vector3(0.49, 0.72, 0.78)
+
 [node name="TestRoom" type="Node3D"]
 script = ExtResource("1")
+title = "The Study"
+
+[node name="Reflections" type="ReflectionProbe" parent="."]
+position = Vector3(0, 1.5, 0)
+size = Vector3(6, 3, 5)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 1023
+mesh_lod_threshold = 4.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -228,8 +363,13 @@ size = Vector3(6.2, 0.05, 0.06)
 material = ExtResource("mat_wood")
 
 [node name="RailS" type="CSGBox3D" parent="Room"]
-position = Vector3(0, 1.0, 2.44)
-size = Vector3(6.2, 0.05, 0.06)
+position = Vector3(-1.21, 1.0, 2.44)
+size = Vector3(3.78, 0.05, 0.06)
+material = ExtResource("mat_wood")
+
+[node name="RailS2" type="CSGBox3D" parent="Room"]
+position = Vector3(2.46, 1.0, 2.44)
+size = Vector3(1.28, 0.05, 0.06)
 material = ExtResource("mat_wood")
 
 [node name="RailE" type="CSGBox3D" parent="Room"]
@@ -242,24 +382,82 @@ position = Vector3(-2.94, 1.0, 0)
 size = Vector3(0.06, 0.05, 5)
 material = ExtResource("mat_wood")
 
-[node name="Desk" type="CSGCombiner3D" parent="."]
+[node name="Desk" type="Node3D" parent="."]
 position = Vector3(0, 0, -1.9)
-use_collision = true
 
-[node name="Top" type="CSGBox3D" parent="Desk"]
-position = Vector3(0, 0.75, 0)
-size = Vector3(1.6, 0.06, 0.8)
-material = ExtResource("mat_wood_polished")
+[node name="Top" type="MeshInstance3D" parent="Desk"]
+position = Vector3(0, 0.755, 0.01)
+mesh = SubResource("desk_top")
 
-[node name="DrawersL" type="CSGBox3D" parent="Desk"]
+[node name="Apron" type="MeshInstance3D" parent="Desk"]
+position = Vector3(0, 0.715, 0)
+mesh = SubResource("desk_apron")
+
+[node name="DrawersL" type="MeshInstance3D" parent="Desk"]
+position = Vector3(-0.55, 0.39, 0)
+mesh = SubResource("pedestal")
+
+[node name="DrawersR" type="MeshInstance3D" parent="Desk"]
+position = Vector3(0.55, 0.39, 0)
+mesh = SubResource("pedestal")
+
+[node name="PlinthL" type="MeshInstance3D" parent="Desk"]
+position = Vector3(-0.55, 0.03, 0)
+mesh = SubResource("plinth")
+
+[node name="PlinthR" type="MeshInstance3D" parent="Desk"]
+position = Vector3(0.55, 0.03, 0)
+mesh = SubResource("plinth")
+
+[node name="Modesty" type="MeshInstance3D" parent="Desk"]
+position = Vector3(0, 0.45, -0.33)
+mesh = SubResource("modesty")
+
+[node name="DrawerL1" type="MeshInstance3D" parent="Desk"]
+position = Vector3(-0.55, 0.57, 0.38)
+mesh = SubResource("fake_drawer")
+
+[node name="PullL1" type="MeshInstance3D" parent="Desk/DrawerL1"]
+position = Vector3(0, 0, 0.018)
+mesh = SubResource("drawer_pull")
+
+[node name="DrawerL2" type="MeshInstance3D" parent="Desk"]
+position = Vector3(-0.55, 0.35, 0.38)
+mesh = SubResource("fake_drawer")
+
+[node name="PullL2" type="MeshInstance3D" parent="Desk/DrawerL2"]
+position = Vector3(0, 0, 0.018)
+mesh = SubResource("drawer_pull")
+
+[node name="DrawerL3" type="MeshInstance3D" parent="Desk"]
+position = Vector3(-0.55, 0.15, 0.38)
+mesh = SubResource("fake_drawer")
+
+[node name="PullL3" type="MeshInstance3D" parent="Desk/DrawerL3"]
+position = Vector3(0, 0, 0.018)
+mesh = SubResource("drawer_pull")
+
+[node name="DrawerR3" type="MeshInstance3D" parent="Desk"]
+position = Vector3(0.55, 0.15, 0.38)
+mesh = SubResource("fake_drawer")
+
+[node name="PullR3" type="MeshInstance3D" parent="Desk/DrawerR3"]
+position = Vector3(0, 0, 0.018)
+mesh = SubResource("drawer_pull")
+
+[node name="Body" type="StaticBody3D" parent="Desk"]
+
+[node name="TopShape" type="CollisionShape3D" parent="Desk/Body"]
+position = Vector3(0, 0.755, 0.01)
+shape = SubResource("desk_top_shape")
+
+[node name="LeftShape" type="CollisionShape3D" parent="Desk/Body"]
 position = Vector3(-0.55, 0.36, 0)
-size = Vector3(0.45, 0.72, 0.74)
-material = ExtResource("mat_wood")
+shape = SubResource("pedestal_shape")
 
-[node name="DrawersR" type="CSGBox3D" parent="Desk"]
+[node name="RightShape" type="CollisionShape3D" parent="Desk/Body"]
 position = Vector3(0.55, 0.36, 0)
-size = Vector3(0.45, 0.72, 0.74)
-material = ExtResource("mat_wood")
+shape = SubResource("pedestal_shape")
 
 [node name="Lockbox" parent="." instance=ExtResource("2")]
 position = Vector3(0, 0.78, -1.75)
@@ -289,6 +487,7 @@ size = Vector3(0.01, 0.5, 0.7)
 material = ExtResource("mat_paper")
 
 [node name="NoteText" type="Label3D" parent="."]
+font = ExtResource("font_hand")
 position = Vector3(2.97, 1.55, -0.4)
 rotation_degrees = Vector3(0, -90, 0)
 pixel_size = 0.0012
@@ -303,6 +502,20 @@ outline_size = 0
 position = Vector3(1.2, 1.05, 2.495)
 mesh = SubResource("doorway")
 
+[node name="DoorFrame" type="Node3D" parent="."]
+
+[node name="JambL" type="MeshInstance3D" parent="DoorFrame"]
+position = Vector3(0.63, 1.1, 2.47)
+mesh = SubResource("jamb")
+
+[node name="JambR" type="MeshInstance3D" parent="DoorFrame"]
+position = Vector3(1.77, 1.1, 2.47)
+mesh = SubResource("jamb")
+
+[node name="Head" type="MeshInstance3D" parent="DoorFrame"]
+position = Vector3(1.2, 2.2, 2.465)
+mesh = SubResource("door_head")
+
 [node name="ExitDoor" type="Node3D" parent="."]
 position = Vector3(0.7, 0, 2.46)
 script = ExtResource("5")
@@ -314,6 +527,46 @@ sfx = &"door"
 [node name="Mesh" type="MeshInstance3D" parent="ExitDoor"]
 position = Vector3(0.5, 1.05, 0)
 mesh = SubResource("door_mesh")
+
+[node name="PanelIn0" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(-0.19, 0.48, -0.045)
+mesh = SubResource("door_panel")
+
+[node name="PanelOut0" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(-0.19, 0.48, 0.045)
+mesh = SubResource("door_panel")
+
+[node name="PanelIn1" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(0.19, 0.48, -0.045)
+mesh = SubResource("door_panel")
+
+[node name="PanelOut1" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(0.19, 0.48, 0.045)
+mesh = SubResource("door_panel")
+
+[node name="PanelIn2" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(-0.19, -0.42, -0.045)
+mesh = SubResource("door_panel")
+
+[node name="PanelOut2" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(-0.19, -0.42, 0.045)
+mesh = SubResource("door_panel")
+
+[node name="PanelIn3" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(0.19, -0.42, -0.045)
+mesh = SubResource("door_panel")
+
+[node name="PanelOut3" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(0.19, -0.42, 0.045)
+mesh = SubResource("door_panel")
+
+[node name="KnobIn" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(0.4, -0.05, -0.06)
+mesh = SubResource("knob")
+
+[node name="KnobOut" type="MeshInstance3D" parent="ExitDoor/Mesh"]
+position = Vector3(0.4, -0.05, 0.06)
+mesh = SubResource("knob")
 
 [node name="Body" type="StaticBody3D" parent="ExitDoor"]
 
@@ -332,9 +585,31 @@ position = Vector3(0, 0, 0.06)
 mesh = SubResource("clock_case")
 
 [node name="Face" type="MeshInstance3D" parent="ClockPanel"]
-position = Vector3(0, 0.13, 0.125)
+position = Vector3(0, 0.13, 0.122)
 rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("clock_face")
+mesh = SubResource("dial")
+
+[node name="Bezel" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0, 0.13, 0.124)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("bezel")
+
+[node name="HandCap" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0, 0.13, 0.137)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("hand_cap")
+
+[node name="Crown" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0, 0.375, 0.065)
+mesh = SubResource("clock_crown")
+
+[node name="CrownCap" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0, 0.425, 0.06)
+mesh = SubResource("clock_cap")
+
+[node name="Base" type="MeshInstance3D" parent="ClockPanel"]
+position = Vector3(0, -0.375, 0.065)
+mesh = SubResource("clock_base")
 
 [node name="HandLong" type="MeshInstance3D" parent="ClockPanel"]
 position = Vector3(0.03, 0.19, 0.133)
@@ -484,6 +759,7 @@ position = Vector3(0, 0, 0.02)
 mesh = SubResource("panel_board")
 
 [node name="Sign" type="Label3D" parent="LeverPanel"]
+font = ExtResource("font_serif")
 position = Vector3(0, 0.18, 0.042)
 pixel_size = 0.0006
 text = "HOLD"
@@ -515,6 +791,7 @@ position = Vector3(0, 0, 0.02)
 mesh = SubResource("panel_board")
 
 [node name="Sign" type="Label3D" parent="ButtonPanel"]
+font = ExtResource("font_serif")
 position = Vector3(0, 0.15, 0.042)
 pixel_size = 0.0006
 text = "RELEASE"

@@ -2,6 +2,8 @@ class_name Level
 extends Node3D
 ## Base for playable rooms. Provides spawn points: Spawns/Spawn1, Spawns/Spawn2.
 
+@export var title := ""  ## Shown in the pause menu's Restart page.
+
 
 func _ready() -> void:
 	add_to_group(&"level")

@@ -25,3 +25,10 @@ metal plate 02, old stone wall. Fetched with `tools/fetch_polyhaven.py`.
 ## Sound
 
 Placeholder sound effects are synthesized by `tools/gen_placeholder_sfx.py`.
+
+## Fonts
+
+- **Libre Baskerville** (clock dial, engraved signs) by Impallari Type, SIL Open Font License 1.1
+  (`assets/fonts/LibreBaskerville-OFL.txt`).
+- **Nothing You Could Do** (handwritten notes) by Kimberly Geswein, SIL Open Font License 1.1
+  (`assets/fonts/NothingYouCouldDo-OFL.txt`).

@@ -6,7 +6,7 @@
 
 [resource]
 resource_name = "wall_workshop"
-albedo_color = Color(0.62, 0.6, 0.55, 1)
+albedo_color = Color(0.62, 0.52, 0.4, 1)
 albedo_texture = ExtResource("1")
 orm_texture = ExtResource("3")
 normal_enabled = true

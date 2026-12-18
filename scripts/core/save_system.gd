@@ -46,15 +46,27 @@ static func capture(level: Node, players: Array) -> Dictionary:
 		for it in p.inventory.items:
 			items.append(it.resource_path)
 		ps.append({"pos": _v(p.global_position), "yaw": p.yaw, "items": items, "held": p.inventory.held})
+	var data := snapshot_state()
+	data.merge({
+		"version": VERSION,
+		"level": level.scene_file_path,
+		"parts": parts,
+		"dropped": dropped,
+		"players": ps,
+	})
+	return data
+
+
+## GameState alone (flags, journal, loot, hints, taken pickups), as JSON-safe data.
+## Main keeps one per room, taken on entering it, so a room can be replayed from its start.
+static func snapshot_state() -> Dictionary:
 	var flags := {}
 	for k in GameState.flags:
 		flags[String(k)] = GameState.flags[k]
 	var hints := {}
 	for k in GameState.hints_revealed:
 		hints[String(k)] = GameState.hints_revealed[k]
-	return {
-		"version": VERSION,
-		"level": level.scene_file_path,
+	return JSON.parse_string(JSON.stringify({
 		"flags": flags,
 		"journal": GameState.journal,
 		"loot": GameState.loot,
@@ -62,10 +74,7 @@ static func capture(level: Node, players: Array) -> Dictionary:
 		"hints": hints,
 		"hints_used": GameState.hints_used,
 		"taken": GameState.taken_pickups,
-		"parts": parts,
-		"dropped": dropped,
-		"players": ps,
-	}
+	}))
 
 
 static func write(data: Dictionary) -> void:
@@ -89,7 +98,7 @@ static func restore_game_state(data: Dictionary) -> void:
 	for k in hints:
 		GameState.hints_revealed[StringName(k)] = int(hints[k])
 	GameState.hints_used = int(data.get("hints_used", 0))
-	GameState.taken_pickups = data.get("taken", {})
+	GameState.taken_pickups = (data.get("taken", {}) as Dictionary).duplicate(true)
 
 
 ## Remove taken pickups and drop restored ones (call before the level enters the tree).
