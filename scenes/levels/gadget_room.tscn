@@ -44,6 +44,11 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/dust.tscn" id="fx_dust"]
 [ext_resource type="Material" path="res://materials/wood_polished.tres" id="mat_wood_polished"]
 [ext_resource type="Material" path="res://materials/wood_world.tres" id="mat_wood_world"]
+[ext_resource type="PackedScene" path="res://scenes/decor/crest_shield.tscn" id="decor_crest_shield"]
+[ext_resource type="PackedScene" path="res://scenes/decor/owl_statue.tscn" id="decor_owl_statue"]
+[ext_resource type="Material" path="res://materials/brass_dark.tres" id="mat_brass_dark"]
+[ext_resource type="Script" path="res://scripts/art/panel_frame.gd" id="panel_frame"]
+[ext_resource type="Script" path="res://scripts/art/rivets.gd" id="rivets"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -110,12 +115,12 @@ material = ExtResource("mat_iron")
 size = Vector3(1.2, 2.2, 0.12)
 bevel = 0.0144
 
-[sub_resource type="CylinderMesh" id="vault_wheel"]
+[sub_resource type="TorusMesh" id="vault_wheel"]
 material = ExtResource("mat_brass")
-top_radius = 0.2
-bottom_radius = 0.2
-height = 0.04
-radial_segments = 32
+inner_radius = 0.17
+outer_radius = 0.21
+rings = 48
+ring_segments = 12
 
 [sub_resource type="BoxShape3D" id="vault_shape"]
 size = Vector3(1.2, 2.2, 0.12)
@@ -139,7 +144,7 @@ size = Vector3(0.18, 0.18, 0.04)
 
 [sub_resource type="ArrayMesh" id="board"]
 script = ExtResource("bevel")
-material = ExtResource("mat_wainscot")
+material = ExtResource("mat_wood_polished")
 size = Vector3(0.5, 0.62, 0.04)
 bevel = 0.0048
 
@@ -174,12 +179,12 @@ bevel = 0.00024
 
 [sub_resource type="ArrayMesh" id="tile_board"]
 script = ExtResource("bevel")
-material = ExtResource("mat_wood")
-size = Vector3(0.24, 0.24, 0.02)
-bevel = 0.0024
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.27, 0.27, 0.02)
+bevel = 0.004
 
 [sub_resource type="BoxShape3D" id="tile_shape"]
-size = Vector3(0.24, 0.24, 0.03)
+size = Vector3(0.27, 0.27, 0.03)
 
 [sub_resource type="ArrayMesh" id="drawer_front"]
 script = ExtResource("bevel")
@@ -218,13 +223,13 @@ bevel = 0.00096
 size = Vector3(0.38, 0.32, 0.03)
 
 [sub_resource type="CylinderMesh" id="post"]
-material = ExtResource("mat_iron")
+material = ExtResource("mat_brass_dark")
 top_radius = 0.025
 bottom_radius = 0.025
 height = 1.04
 
 [sub_resource type="CylinderMesh" id="foot"]
-material = ExtResource("mat_iron")
+material = ExtResource("mat_brass_dark")
 top_radius = 0.12
 bottom_radius = 0.16
 height = 0.05
@@ -240,6 +245,39 @@ top_radius = 0.07
 bottom_radius = 0.09
 height = 0.22
 radial_segments = 24
+
+[sub_resource type="TorusMesh" id="lamp_bezel"]
+material = ExtResource("mat_brass_dark")
+inner_radius = 0.06
+outer_radius = 0.078
+rings = 24
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="lamp_fin"]
+material = ExtResource("mat_brass_dark")
+inner_radius = 0.07
+outer_radius = 0.095
+rings = 24
+ring_segments = 6
+
+[sub_resource type="ArrayMesh" id="lamp_bracket"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.12, 0.02, 0.06)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="lamp_arm"]
+script = ExtResource("bevel")
+material = ExtResource("mat_iron")
+size = Vector3(0.1, 0.025, 0.025)
+bevel = 0.004
+
+[sub_resource type="TorusMesh" id="pedestal_band"]
+material = ExtResource("mat_brass")
+inner_radius = 0.135
+outer_radius = 0.155
+rings = 32
+ring_segments = 8
 
 [sub_resource type="CylinderMesh" id="lamp_lens"]
 material = SubResource("lamp_glow")
@@ -307,9 +345,9 @@ size = Vector3(0.05, 0.07, 0.03)
 
 [sub_resource type="ArrayMesh" id="crest_frame"]
 script = ExtResource("bevel")
-material = ExtResource("mat_wood")
+material = ExtResource("mat_wood_polished")
 size = Vector3(0.8, 0.95, 0.04)
-bevel = 0.0048
+bevel = 0.018
 
 [sub_resource type="PrismMesh" id="crest_shield"]
 material = SubResource("shield")
@@ -364,6 +402,53 @@ script = ExtResource("bevel")
 material = ExtResource("mat_wood")
 size = Vector3(0.16, 0.05, 1.3)
 bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="crest_ledge"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.3, 0.035, 0.14)
+bevel = 0.008
+
+[sub_resource type="ArrayMesh" id="motto_plate"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.44, 0.07, 0.008)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="wheel_spoke"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.38, 0.022, 0.03)
+bevel = 0.006
+
+[sub_resource type="CylinderMesh" id="wheel_hub"]
+material = ExtResource("mat_brass")
+top_radius = 0.045
+bottom_radius = 0.055
+height = 0.07
+
+[sub_resource type="SphereMesh" id="wheel_knob"]
+material = ExtResource("mat_brass")
+radius = 0.028
+height = 0.056
+
+[sub_resource type="CylinderMesh" id="hinge"]
+material = ExtResource("mat_iron")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.3
+
+[sub_resource type="TorusMesh" id="foot_rim"]
+material = ExtResource("mat_brass")
+inner_radius = 0.13
+outer_radius = 0.165
+rings = 32
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="collar"]
+material = ExtResource("mat_brass")
+radius = 0.04
+height = 0.05
 
 [node name="GadgetRoom" type="Node3D"]
 script = ExtResource("1")
@@ -433,8 +518,13 @@ size = Vector3(0.2, 3, 6.4)
 material = ExtResource("mat_wall_workshop")
 
 [node name="WainscotS" type="CSGBox3D" parent="Room"]
-position = Vector3(0, 0.5, 2.98)
-size = Vector3(7, 1, 0.05)
+position = Vector3(-2.06, 0.5, 2.98)
+size = Vector3(2.88, 1, 0.05)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotS2" type="CSGBox3D" parent="Room"]
+position = Vector3(2.06, 0.5, 2.98)
+size = Vector3(2.88, 1, 0.05)
 material = ExtResource("mat_wainscot")
 
 [node name="WainscotE" type="CSGBox3D" parent="Room"]
@@ -641,6 +731,77 @@ position = Vector3(0.6, 0.7, 0.07)
 rotation_degrees = Vector3(90, 0, 0)
 mesh = SubResource("vault_wheel")
 
+[node name="Hub" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+mesh = SubResource("wheel_hub")
+
+[node name="Spoke0" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("wheel_spoke")
+
+[node name="Spoke1" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+rotation_degrees = Vector3(0, 60, 0)
+mesh = SubResource("wheel_spoke")
+
+[node name="Spoke2" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+rotation_degrees = Vector3(0, 120, 0)
+mesh = SubResource("wheel_spoke")
+
+[node name="Knob0" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+position = Vector3(0.2350, 0, 0.0000)
+mesh = SubResource("wheel_knob")
+
+[node name="Knob1" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+position = Vector3(0.1175, 0, 0.2035)
+mesh = SubResource("wheel_knob")
+
+[node name="Knob2" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+position = Vector3(-0.1175, 0, 0.2035)
+mesh = SubResource("wheel_knob")
+
+[node name="Knob3" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+position = Vector3(-0.2350, 0, 0.0000)
+mesh = SubResource("wheel_knob")
+
+[node name="Knob4" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+position = Vector3(-0.1175, 0, -0.2035)
+mesh = SubResource("wheel_knob")
+
+[node name="Knob5" type="MeshInstance3D" parent="VaultDoor/Wheel"]
+position = Vector3(0.1175, 0, -0.2035)
+mesh = SubResource("wheel_knob")
+
+[node name="Border" type="Node3D" parent="VaultDoor"]
+position = Vector3(0.6, 1.1, 0.07)
+script = ExtResource("panel_frame")
+size = Vector2(1.2, 2.2)
+width = 0.09
+depth = 0.025
+material = ExtResource("mat_iron")
+
+[node name="InnerBorder" type="Node3D" parent="VaultDoor"]
+position = Vector3(0.6, 1.1, 0.065)
+script = ExtResource("panel_frame")
+size = Vector2(0.88, 1.88)
+width = 0.04
+depth = 0.015
+material = ExtResource("mat_brass_dark")
+
+[node name="Rivets" type="MultiMeshInstance3D" parent="VaultDoor"]
+position = Vector3(0.6, 1.1, 0.083)
+script = ExtResource("rivets")
+size = Vector2(1.11, 2.11)
+spacing = 0.11
+radius = 0.013
+material = ExtResource("mat_iron")
+
+[node name="HingeTop" type="MeshInstance3D" parent="VaultDoor"]
+position = Vector3(0.02, 1.8, 0.05)
+mesh = SubResource("hinge")
+
+[node name="HingeBottom" type="MeshInstance3D" parent="VaultDoor"]
+position = Vector3(0.02, 0.4, 0.05)
+mesh = SubResource("hinge")
+
 [node name="Body" type="StaticBody3D" parent="VaultDoor"]
 
 [node name="Shape" type="CollisionShape3D" parent="VaultDoor/Body"]
@@ -679,10 +840,45 @@ The real prize is upstairs. Do try to keep up.
 
 [node name="Pedestal" type="CSGCylinder3D" parent="FinalCard"]
 position = Vector3(0, -0.5, 0)
-radius = 0.2
+radius = 0.14
 height = 1.0
+sides = 24
 use_collision = true
 material = ExtResource("mat_stone")
+
+[node name="Plinth" type="CSGCylinder3D" parent="FinalCard"]
+position = Vector3(0, -0.95, 0)
+radius = 0.24
+height = 0.1
+sides = 24
+use_collision = true
+material = ExtResource("mat_stone")
+
+[node name="PlinthStep" type="CSGCylinder3D" parent="FinalCard"]
+position = Vector3(0, -0.88, 0)
+radius = 0.19
+height = 0.05
+sides = 24
+material = ExtResource("mat_stone")
+
+[node name="Capital" type="CSGCylinder3D" parent="FinalCard"]
+position = Vector3(0, -0.035, 0)
+radius = 0.22
+height = 0.07
+sides = 24
+use_collision = true
+material = ExtResource("mat_stone")
+
+[node name="CapitalStep" type="CSGCylinder3D" parent="FinalCard"]
+position = Vector3(0, -0.09, 0)
+radius = 0.18
+height = 0.04
+sides = 24
+material = ExtResource("mat_stone")
+
+[node name="Band" type="MeshInstance3D" parent="FinalCard"]
+position = Vector3(0, -0.12, 0)
+mesh = SubResource("pedestal_band")
 
 [node name="Card" type="MeshInstance3D" parent="FinalCard"]
 position = Vector3(0, 0.002, 0)
@@ -706,6 +902,14 @@ prompt = "Inspect ring lock"
 [node name="Board" type="MeshInstance3D" parent="RingCabinet"]
 position = Vector3(0, 0, 0.02)
 mesh = SubResource("board")
+
+[node name="Frame" type="Node3D" parent="RingCabinet"]
+position = Vector3(0, 0, 0.05)
+script = ExtResource("panel_frame")
+size = Vector2(0.5, 0.62)
+width = 0.035
+depth = 0.02
+material = ExtResource("mat_wood")
 
 [node name="Rings" type="Node3D" parent="RingCabinet"]
 position = Vector3(0, 0.08, 0.045)
@@ -762,6 +966,14 @@ clue_text = "A note taped by the keypad: \"My club's founding year. I'd never fo
 [node name="Board" type="MeshInstance3D" parent="SafePanel"]
 position = Vector3(0, 0, 0.02)
 mesh = SubResource("board")
+
+[node name="Frame" type="Node3D" parent="SafePanel"]
+position = Vector3(0, 0, 0.05)
+script = ExtResource("panel_frame")
+size = Vector2(0.5, 0.62)
+width = 0.035
+depth = 0.02
+material = ExtResource("mat_wood")
 
 [node name="Keypad" type="Node3D" parent="SafePanel"]
 position = Vector3(-0.1, 0.02, 0.045)
@@ -831,6 +1043,34 @@ position = Vector3(0.215, 0, 0)
 rotation_degrees = Vector3(0, 0, 90)
 mesh = SubResource("lamp_lens")
 
+[node name="Bezel" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0.21, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("lamp_bezel")
+
+[node name="Fin1" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0.04, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("lamp_fin")
+
+[node name="Fin2" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0.08, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("lamp_fin")
+
+[node name="Fin3" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0.12, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("lamp_fin")
+
+[node name="Bracket" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0.1, -0.1, 0)
+mesh = SubResource("lamp_bracket")
+
+[node name="BracketArm" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0.03, -0.1, 0)
+mesh = SubResource("lamp_arm")
+
 [node name="Beam" type="Node3D" parent="Lamp"]
 position = Vector3(0.23, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
@@ -848,6 +1088,18 @@ mesh = SubResource("foot")
 [node name="Post" type="MeshInstance3D" parent="MirrorA"]
 position = Vector3(0, 0.52, 0)
 mesh = SubResource("post")
+
+[node name="FootRim" type="MeshInstance3D" parent="MirrorA"]
+position = Vector3(0, 0.035, 0)
+mesh = SubResource("foot_rim")
+
+[node name="Collar" type="MeshInstance3D" parent="MirrorA"]
+position = Vector3(0, 1.04, 0)
+mesh = SubResource("collar")
+
+[node name="Collar2" type="MeshInstance3D" parent="MirrorA"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("collar")
 
 [node name="Stand" type="StaticBody3D" parent="MirrorA"]
 
@@ -885,6 +1137,18 @@ mesh = SubResource("foot")
 position = Vector3(0, 0.52, 0)
 mesh = SubResource("post")
 
+[node name="FootRim" type="MeshInstance3D" parent="MirrorB"]
+position = Vector3(0, 0.035, 0)
+mesh = SubResource("foot_rim")
+
+[node name="Collar" type="MeshInstance3D" parent="MirrorB"]
+position = Vector3(0, 1.04, 0)
+mesh = SubResource("collar")
+
+[node name="Collar2" type="MeshInstance3D" parent="MirrorB"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("collar")
+
 [node name="Stand" type="StaticBody3D" parent="MirrorB"]
 
 [node name="Shape" type="CollisionShape3D" parent="MirrorB/Stand"]
@@ -921,6 +1185,18 @@ mesh = SubResource("foot")
 position = Vector3(0, 0.52, 0)
 mesh = SubResource("post")
 
+[node name="FootRim" type="MeshInstance3D" parent="MirrorC"]
+position = Vector3(0, 0.035, 0)
+mesh = SubResource("foot_rim")
+
+[node name="Collar" type="MeshInstance3D" parent="MirrorC"]
+position = Vector3(0, 1.04, 0)
+mesh = SubResource("collar")
+
+[node name="Collar2" type="MeshInstance3D" parent="MirrorC"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("collar")
+
 [node name="Stand" type="StaticBody3D" parent="MirrorC"]
 
 [node name="Shape" type="CollisionShape3D" parent="MirrorC/Stand"]
@@ -949,17 +1225,70 @@ position = Vector3(2.6, 0, 0.4)
 use_collision = true
 
 [node name="Leg1" type="CSGCylinder3D" parent="Telescope"]
-position = Vector3(0, 0.68, 0)
-radius = 0.025
-height = 1.36
-material = ExtResource("mat_wood")
+position = Vector3(0, 1.02, 0)
+radius = 0.022
+height = 0.8
+sides = 16
+material = ExtResource("mat_brass")
 
-[node name="Base" type="CSGCylinder3D" parent="Telescope"]
-position = Vector3(0, 0.03, 0)
-radius = 0.22
-height = 0.06
-sides = 24
-material = ExtResource("mat_iron")
+[node name="Hub" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(0, 0.64, 0)
+radius = 0.05
+height = 0.08
+sides = 16
+material = ExtResource("mat_brass_dark")
+
+[node name="Collar" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(0, 1.4, 0)
+radius = 0.035
+height = 0.04
+sides = 16
+material = ExtResource("mat_brass_dark")
+
+[node name="Tripod1" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(0.150, 0.31, -0.000)
+rotation_degrees = Vector3(0, 0, 25.8)
+radius = 0.016
+height = 0.69
+sides = 12
+material = ExtResource("mat_wood_polished")
+
+[node name="Foot1" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(0.310, 0.015, -0.000)
+radius = 0.024
+height = 0.03
+sides = 12
+material = ExtResource("mat_brass_dark")
+
+[node name="Tripod2" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(-0.075, 0.31, -0.130)
+rotation_degrees = Vector3(0, 120, 25.8)
+radius = 0.016
+height = 0.69
+sides = 12
+material = ExtResource("mat_wood_polished")
+
+[node name="Foot2" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(-0.155, 0.015, -0.268)
+radius = 0.024
+height = 0.03
+sides = 12
+material = ExtResource("mat_brass_dark")
+
+[node name="Tripod3" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(-0.075, 0.31, 0.130)
+rotation_degrees = Vector3(0, 240, 25.8)
+radius = 0.016
+height = 0.69
+sides = 12
+material = ExtResource("mat_wood_polished")
+
+[node name="Foot3" type="CSGCylinder3D" parent="Telescope"]
+position = Vector3(-0.155, 0.015, 0.268)
+radius = 0.024
+height = 0.03
+sides = 12
+material = ExtResource("mat_brass_dark")
 
 [node name="Cradle" type="Node3D" parent="."]
 position = Vector3(2.6, 1.45, 0.4)
@@ -1010,52 +1339,35 @@ script = ExtResource("2")
 view_offset = Vector3(0, 0, 1.0)
 prompt = "Look at crest"
 clue_title = "The Whitlock crest"
-clue_text = "A heraldic shield with a great horned owl, keys in its talons. Motto: SAPIENTIA NOCTIS."
+clue_text = "A heraldic shield on a polished mount, a stone owl keeping watch before it. Motto: SAPIENTIA NOCTIS."
 
 [node name="Frame" type="MeshInstance3D" parent="Crest"]
 position = Vector3(0, 0, -0.02)
 mesh = SubResource("crest_frame")
 
-[node name="Shield" type="MeshInstance3D" parent="Crest"]
-position = Vector3(0, 0.02, 0.01)
-rotation_degrees = Vector3(0, 0, 180)
-mesh = SubResource("crest_shield")
+[node name="Shield" parent="Crest" instance=ExtResource("decor_crest_shield")]
+position = Vector3(0, -0.36, 0.09)
+scale = Vector3(0.9, 0.9, 0.9)
 
-[node name="OwlBody" type="MeshInstance3D" parent="Crest"]
-position = Vector3(0, -0.02, 0.03)
-mesh = SubResource("owl_body")
+[node name="Ledge" type="MeshInstance3D" parent="Crest"]
+position = Vector3(0, -0.2, 0.24)
+mesh = SubResource("crest_ledge")
 
-[node name="OwlHead" type="MeshInstance3D" parent="Crest"]
-position = Vector3(0, 0.15, 0.04)
-mesh = SubResource("owl_head")
+[node name="Owl" parent="Crest" instance=ExtResource("decor_owl_statue")]
+position = Vector3(0, -0.183, 0.24)
+scale = Vector3(0.8, 0.8, 0.8)
 
-[node name="EyeL" type="MeshInstance3D" parent="Crest"]
-position = Vector3(-0.04, 0.16, 0.13)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("owl_eye_mesh")
-
-[node name="EyeR" type="MeshInstance3D" parent="Crest"]
-position = Vector3(0.04, 0.16, 0.13)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("owl_eye_mesh")
-
-[node name="TuftL" type="MeshInstance3D" parent="Crest"]
-position = Vector3(-0.06, 0.25, 0.04)
-rotation_degrees = Vector3(0, 0, 20)
-mesh = SubResource("owl_tuft")
-
-[node name="TuftR" type="MeshInstance3D" parent="Crest"]
-position = Vector3(0.06, 0.25, 0.04)
-rotation_degrees = Vector3(0, 0, -20)
-mesh = SubResource("owl_tuft")
+[node name="MottoPlate" type="MeshInstance3D" parent="Crest"]
+position = Vector3(0, -0.415, 0.006)
+mesh = SubResource("motto_plate")
 
 [node name="Motto" type="Label3D" parent="Crest"]
 font = ExtResource("font_serif")
-position = Vector3(0, -0.4, 0.005)
+position = Vector3(0, -0.415, 0.0115)
 pixel_size = 0.0006
 text = "SAPIENTIA NOCTIS"
-font_size = 64
-modulate = Color(0.9, 0.75, 0.45, 1)
+font_size = 56
+modulate = Color(0.98, 0.9, 0.7, 1)
 outline_size = 0
 
 [node name="Shell" type="StaticBody3D" parent="Crest"]
@@ -1104,6 +1416,14 @@ prompt = "Inspect tile puzzle"
 
 [node name="Board" type="MeshInstance3D" parent="TilePuzzle"]
 mesh = SubResource("tile_board")
+
+[node name="Frame" type="Node3D" parent="TilePuzzle"]
+position = Vector3(0, 0, 0.01)
+script = ExtResource("panel_frame")
+size = Vector2(0.27, 0.27)
+width = 0.024
+depth = 0.012
+material = ExtResource("mat_brass_dark")
 
 [node name="Tiles" type="Node3D" parent="TilePuzzle"]
 position = Vector3(0, 0, 0.012)
@@ -1288,3 +1608,19 @@ mesh = SubResource("frame_v")
 [node name="Right" type="MeshInstance3D" parent="Decor/WindowFrame"]
 position = Vector3(0, 0, 0.54)
 mesh = SubResource("frame_v")
+
+[node name="VaultSurround" type="Node3D" parent="Decor"]
+position = Vector3(0, 1.1, -2.985)
+script = ExtResource("panel_frame")
+size = Vector2(1.48, 2.44)
+width = 0.13
+depth = 0.04
+material = ExtResource("mat_iron")
+
+[node name="SurroundRivets" type="MultiMeshInstance3D" parent="Decor"]
+position = Vector3(0, 1.1, -2.96)
+script = ExtResource("rivets")
+size = Vector2(1.35, 2.31)
+spacing = 0.15
+radius = 0.012
+material = ExtResource("mat_iron")

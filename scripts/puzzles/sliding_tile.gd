@@ -9,15 +9,16 @@ var puzzle: SlidingTiles
 
 var _tween: Tween
 
+const TILE_MAT := preload("res://materials/brass.tres")
+const SERIF := preload("res://assets/fonts/LibreBaskerville-Regular.ttf")
+
 
 func _ready() -> void:
 	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
+	var box := BevelBoxMesh.new()
 	box.size = Vector3(edge, edge, 0.01)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.86, 0.78, 0.6)
-	mat.roughness = 0.7
-	box.material = mat
+	box.bevel = 0.0025
+	box.material = TILE_MAT
 	mesh.mesh = box
 	mesh.position.z = 0.005
 	add_child(mesh)
@@ -25,8 +26,9 @@ func _ready() -> void:
 	l.text = face
 	l.font_size = 64
 	l.pixel_size = 0.00045
+	l.font = SERIF
 	l.outline_size = 0
-	l.modulate = Color(0.2, 0.1, 0.05)
+	l.modulate = Color(0.14, 0.09, 0.04)
 	l.position.z = 0.0105
 	add_child(l)
 	var body := StaticBody3D.new()

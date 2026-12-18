@@ -47,6 +47,7 @@
 [ext_resource type="Material" path="res://materials/brass_dark.tres" id="mat_brass_dark"]
 [ext_resource type="FontFile" path="res://assets/fonts/NothingYouCouldDo-Regular.ttf" id="font_hand"]
 [ext_resource type="FontFile" path="res://assets/fonts/LibreBaskerville-Regular.ttf" id="font_serif"]
+[ext_resource type="Script" path="res://scripts/art/panel_frame.gd" id="panel_frame"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -486,6 +487,15 @@ position = Vector3(2.98, 1.55, -0.4)
 size = Vector3(0.01, 0.5, 0.7)
 material = ExtResource("mat_paper")
 
+[node name="NoteFrame" type="Node3D" parent="."]
+position = Vector3(2.955, 1.55, -0.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("panel_frame")
+size = Vector2(0.8, 0.6)
+width = 0.045
+depth = 0.03
+material = ExtResource("mat_wood")
+
 [node name="NoteText" type="Label3D" parent="."]
 font = ExtResource("font_hand")
 position = Vector3(2.97, 1.55, -0.4)
@@ -758,9 +768,17 @@ prompt = "Inspect lever"
 position = Vector3(0, 0, 0.02)
 mesh = SubResource("panel_board")
 
+[node name="Frame" type="Node3D" parent="LeverPanel"]
+position = Vector3(0, 0, 0.05)
+script = ExtResource("panel_frame")
+size = Vector2(0.36, 0.46)
+width = 0.03
+depth = 0.018
+material = ExtResource("mat_wood")
+
 [node name="Sign" type="Label3D" parent="LeverPanel"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0.18, 0.042)
+position = Vector3(0, 0.165, 0.042)
 pixel_size = 0.0006
 text = "HOLD"
 font_size = 64
@@ -789,6 +807,14 @@ prompt = "Inspect button"
 [node name="Board" type="MeshInstance3D" parent="ButtonPanel"]
 position = Vector3(0, 0, 0.02)
 mesh = SubResource("panel_board")
+
+[node name="Frame" type="Node3D" parent="ButtonPanel"]
+position = Vector3(0, 0, 0.05)
+script = ExtResource("panel_frame")
+size = Vector2(0.36, 0.46)
+width = 0.03
+depth = 0.018
+material = ExtResource("mat_wood")
 
 [node name="Sign" type="Label3D" parent="ButtonPanel"]
 font = ExtResource("font_serif")

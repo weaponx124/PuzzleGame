@@ -22,6 +22,7 @@ signal value_changed(value: int)
 @export var label_radius := 0.05
 @export var label_size := 48
 @export var label_color := Color(0.95, 0.85, 0.6)
+@export var label_font: Font  ## Leave empty for the default UI font.
 
 const DRAG_RADIANS_PER_PIXEL := 0.012
 
@@ -132,6 +133,8 @@ func _build_ring() -> void:
 		l.pixel_size = 0.0004
 		l.outline_size = 0
 		l.modulate = label_color
+		if label_font:
+			l.font = label_font
 		l.position = Vector3(sin(a) * label_radius, cos(a) * label_radius, 0.0)
 		if labels_on_knob:
 			l.rotation.z = -a

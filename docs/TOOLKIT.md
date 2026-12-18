@@ -129,6 +129,10 @@ Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSock
   (clock dial, aged paper) come from `tools/gen_textures.py`. Notes use the handwriting font
   (`assets/fonts/NothingYouCouldDo-Regular.ttf`), engraved signs LibreBaskerville. Each room has a
   ReflectionProbe (box projection, interior) so brass and glass reflect the room.
+  `PanelFrame` (Node3D: size, width, depth, material) puts a bevelled moulding round any flat
+  panel; `Rivets` (MultiMesh: size, spacing, radius) studs a rectangle's edge. Rule of thumb: no
+  bare flat board or plain cylinder in view: give it a frame, rim, collar or plinth, and use
+  brass / polished wood for anything the players handle.
 - **FX:** `FlickerLight` (firelight / candles), `scenes/fx/dust.tscn` (motes in the air),
   `Glint` (added automatically to loot pickups), `Highlight` (rim glow in the player's colour on
   whatever they aim at, also in close-ups; automatic).

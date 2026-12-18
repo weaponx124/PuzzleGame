@@ -2,6 +2,8 @@
 
 ## 3D models (Sketchfab)
 
+- **Owl Statue** by dgedwards (https://sketchfab.com/3d-models/owl-statue-a54789d8d7944633a2e34a32350d7d1b), CC BY 4.0. Used as `assets/models/owl_statue/`.
+- **Ornate Medieval Royal Heraldic Shield** by mana5677 (https://sketchfab.com/3d-models/ornate-medieval-royal-heraldic-shield-e24ded896c5e4799b1dfcb2815751e7b), CC BY 4.0. Used as `assets/models/crest_shield/`.
 - **Victorian side table** by Abdullah Mohammed (https://sketchfab.com/3d-models/victorian-side-table-12e059dd5bf74029a916147e3331e72d), CC BY 4.0. Used as `assets/models/side_table/`.
 - **Old Armchair** by MaX3Dd (https://sketchfab.com/3d-models/old-armchair-c20f084f29bd440197a18b4c750f69eb), CC BY 4.0. Used as `assets/models/armchair/`.
 - **Victorian Fireplace** by Matthew Grant Johnson (https://sketchfab.com/3d-models/victorian-fireplace-e8d352f2c3db47418db9e51fc22f897a), CC BY 4.0. Used as `assets/models/fireplace/`.

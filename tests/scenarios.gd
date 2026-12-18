@@ -28,6 +28,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await inspect(player(0), L.get_node("TelescopeView"))
 			await inspect(player(1), L.get_node("SafePanel"))
 			await aim_cursor_at(player(1), L.get_node("SafePanel/Keypad/Key_7"))
+		"gadget_tiles":
+			GameState.set_flag(&"vault_open")
+			await inspect(player(0), L.get_node("TilePuzzle"))
+			player(1).global_position = Vector3(0.4, 0, -2.2)
+			player(1).face_point(Vector3(0, 0.7, -4.1))
+			await tree.create_timer(4.0).timeout
+			await frames(2)
 		"gadget_beam":
 			GameState.set_flag(&"keypad_open")
 			L.get_node("MirrorA").step = 3

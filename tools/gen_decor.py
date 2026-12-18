@@ -25,6 +25,8 @@ DECOR = {
     "fireplace": ("fireplace/fireplace.glb", (3.033, 2.304, 1.377), (-1.515, -0.069, -0.102), 1.3, 0, True),
     "rug": ("rug/rug.glb", (1.524, 0.01, 2.438), (-0.762, -0.005, -1.219), ("s", 1.2), 90, False),
     "side_table": ("side_table/side_table.glb", (0.75, 0.518, 0.75), (-0.375, 0.0, -0.375), 0.56, 0, True),
+    "crest_shield": ("crest_shield/crest_shield.glb", (0.201, 1.0, 0.705), (-0.101, -0.5, -0.352), 0.85, -90, False),
+    "owl_statue": ("owl_statue/owl_statue.glb", (23.377, 32.57, 21.864), (-11.615, -15.467, 6.598), 0.42, 90, False),
     "quill": ("quill_parchment/quill_parchment.glb", (1.554, 2.144, 1.633), (-0.847, -0.022, -1.071), 0.26, 0, False),
 }
 

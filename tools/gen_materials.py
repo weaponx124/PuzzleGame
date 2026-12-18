@@ -91,10 +91,16 @@ def plain(name, albedo, metallic, rough, noise, extra):
     body = ["[resource]", f'resource_name = "{name}"', f"albedo_color = {col(albedo)}",
             f"metallic = {metallic}", f"roughness = {rough}"]
     if noise:
-        head += ['[sub_resource type="FastNoiseLite" id="n"]', "frequency = 0.04", "fractal_octaves = 4", "",
+        # Subtle wear: the noise is squeezed into a narrow band around the base roughness, so
+        # metal looks handled rather than blotchy in close-ups.
+        lo, hi = round(max(0.0, rough - 0.08), 3), round(min(1.0, rough + 0.1), 3)
+        head += ['[sub_resource type="FastNoiseLite" id="n"]', "frequency = 0.03", "fractal_octaves = 3", "",
+                 '[sub_resource type="Gradient" id="g"]', "offsets = PackedFloat32Array(0, 1)",
+                 f"colors = PackedColorArray({lo}, {lo}, {lo}, 1, {hi}, {hi}, {hi}, 1)", "",
                  '[sub_resource type="NoiseTexture2D" id="t"]', "width = 256", "height = 256",
-                 "seamless = true", 'noise = SubResource("n")', ""]
-        body += ['roughness_texture = SubResource("t")', "uv1_triplanar = true", "uv1_scale = Vector3(8, 8, 8)"]
+                 "seamless = true", 'color_ramp = SubResource("g")', 'noise = SubResource("n")', ""]
+        body = [b if not b.startswith("roughness = ") else "roughness = 1.0" for b in body]
+        body += ['roughness_texture = SubResource("t")', "uv1_triplanar = true", "uv1_scale = Vector3(4, 4, 4)"]
     return "\n".join(head + body + extra) + "\n"
 
 

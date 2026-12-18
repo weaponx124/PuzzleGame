@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/owl_statue/owl_statue.glb" id="1"]
+
+[node name="OwlStatue" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(-0.2261, 0.1995, 0.0009478)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.0129, 0.0129, 0.0129)

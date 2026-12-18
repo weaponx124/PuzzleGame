@@ -11,7 +11,13 @@ extends Node3D
 ]
 @export var outer_radius := 0.16
 @export var ring_width := 0.04
-@export var ring_colors: PackedColorArray = [Color(0.55, 0.38, 0.18), Color(0.35, 0.22, 0.12), Color(0.62, 0.48, 0.25)]
+## Ring faces, outermost first, repeating. Engraved letters are dark on light rings and light
+## on dark ones.
+@export var ring_materials: Array[Material] = [
+	preload("res://materials/brass.tres"), preload("res://materials/brass_dark.tres")]
+@export var rim_material: Material = preload("res://materials/brass.tres")
+
+const SERIF := preload("res://assets/fonts/LibreBaskerville-Regular.ttf")
 
 var built := false
 
@@ -28,18 +34,26 @@ func _build() -> void:
 			c.free()
 	var pointer := MeshInstance3D.new()
 	var pm := PrismMesh.new()
-	pm.size = Vector3(0.018, 0.016, 0.006)
-	var pmat := StandardMaterial3D.new()
-	pmat.albedo_color = Color(0.9, 0.9, 0.85)
-	pmat.emission_enabled = true
-	pmat.emission = Color(1, 0.95, 0.8)
-	pmat.emission_energy_multiplier = 0.3
-	pm.material = pmat
+	pm.size = Vector3(0.02, 0.02, 0.008)
+	pm.material = rim_material
 	pointer.mesh = pm
 	pointer.rotation_degrees.z = 180
 	pointer.position = Vector3(0, outer_radius + 0.012, 0.01 + rings.size() * 0.006)
 	pointer.set_meta(&"generated", true)
 	add_child(pointer)
+	# Fixed bezel around the whole stack.
+	var bezel := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = outer_radius - 0.002
+	tm.outer_radius = outer_radius + 0.012
+	tm.rings = 64
+	tm.ring_segments = 12
+	tm.material = rim_material
+	bezel.mesh = tm
+	bezel.rotation_degrees.x = 90
+	bezel.position.z = 0.002
+	bezel.set_meta(&"generated", true)
+	add_child(bezel)
 	for i in rings.size():
 		var r_out := outer_radius - i * ring_width
 		var dial := Dial.new()
@@ -48,7 +62,10 @@ func _build() -> void:
 		dial.symbols = rings[i]
 		dial.labels_on_knob = true
 		dial.label_radius = r_out - ring_width * 0.5
-		dial.label_size = 56
+		dial.label_size = 60
+		dial.label_font = SERIF
+		var face: Material = ring_materials[i % ring_materials.size()]
+		dial.label_color = Color(0.12, 0.08, 0.04) if i % 2 == 0 else Color(0.95, 0.86, 0.62)
 		var knob := Node3D.new()
 		knob.name = "Knob"
 		dial.add_child(knob)
@@ -58,14 +75,22 @@ func _build() -> void:
 		cyl.bottom_radius = r_out
 		cyl.height = 0.006
 		cyl.radial_segments = 48
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = ring_colors[i % ring_colors.size()]
-		mat.metallic = 0.6
-		mat.roughness = 0.4
-		cyl.material = mat
+		cyl.material = face
 		mesh.mesh = cyl
 		mesh.rotation_degrees.x = 90
 		knob.add_child(mesh)
+		# A thin raised rim on each ring's outer edge, so the rings read as separate pieces.
+		var rim := MeshInstance3D.new()
+		var rt := TorusMesh.new()
+		rt.inner_radius = r_out - 0.004
+		rt.outer_radius = r_out
+		rt.rings = 64
+		rt.ring_segments = 8
+		rt.material = rim_material
+		rim.mesh = rt
+		rim.rotation_degrees.x = 90
+		rim.position.z = 0.003
+		knob.add_child(rim)
 		var labels := Node3D.new()
 		labels.name = "Labels"
 		labels.position.z = 0.0035
