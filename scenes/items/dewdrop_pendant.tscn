@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.86, 0.86, 0.88, 1)
+metallic = 1
+roughness = 0.18
+
+[sub_resource type="StandardMaterial3D" id="diamond"]
+albedo_color = Color(0.92, 0.97, 1, 0.45)
+metallic = 0
+roughness = 0
+transparency = 1
+metallic_specular = 1
+rim_enabled = true
+rim = 0.8
+
+[sub_resource type="SphereMesh" id="stone"]
+material = SubResource("diamond")
+radius = 0.014
+height = 0.034
+radial_segments = 8
+rings = 4
+
+[sub_resource type="TorusMesh" id="bail"]
+material = SubResource("silver")
+inner_radius = 0.003
+outer_radius = 0.0045
+rings = 16
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="link"]
+material = SubResource("silver")
+inner_radius = 0.0022
+outer_radius = 0.0034
+rings = 12
+ring_segments = 5
+
+[node name="DewdropPendant" type="Node3D"]
+
+[node name="Stone" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.018, 0)
+mesh = SubResource("stone")
+
+[node name="Bail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.037, 0)
+mesh = SubResource("bail")
+
+[node name="Link0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.004, 0.005)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("link")
+
+[node name="Link1" type="MeshInstance3D" parent="."]
+position = Vector3(0.012, 0.004, 0.0035)
+rotation_degrees = Vector3(0, 104, 90)
+mesh = SubResource("link")
+
+[node name="Link2" type="MeshInstance3D" parent="."]
+position = Vector3(0.0232, 0.004, -0.0007)
+rotation_degrees = Vector3(0, 28, 0)
+mesh = SubResource("link")
+
+[node name="Link3" type="MeshInstance3D" parent="."]
+position = Vector3(0.0332, 0.004, -0.0076)
+rotation_degrees = Vector3(0, 132, 90)
+mesh = SubResource("link")
+
+[node name="Link4" type="MeshInstance3D" parent="."]
+position = Vector3(0.0411, 0.004, -0.0166)
+rotation_degrees = Vector3(0, 55, 0)
+mesh = SubResource("link")
+
+[node name="Link5" type="MeshInstance3D" parent="."]
+position = Vector3(0.0468, 0.004, -0.0273)
+rotation_degrees = Vector3(0, 159, 90)
+mesh = SubResource("link")
+
+[node name="Link6" type="MeshInstance3D" parent="."]
+position = Vector3(0.0496, 0.004, -0.039)
+rotation_degrees = Vector3(0, 83, 0)
+mesh = SubResource("link")
+
+[node name="Link7" type="MeshInstance3D" parent="."]
+position = Vector3(0.0496, 0.004, -0.051)
+rotation_degrees = Vector3(0, 187, 90)
+mesh = SubResource("link")
+
+[node name="Link8" type="MeshInstance3D" parent="."]
+position = Vector3(0.0468, 0.004, -0.0627)
+rotation_degrees = Vector3(0, 111, 0)
+mesh = SubResource("link")
+
+[node name="Link9" type="MeshInstance3D" parent="."]
+position = Vector3(0.0411, 0.004, -0.0734)
+rotation_degrees = Vector3(0, 215, 90)
+mesh = SubResource("link")
+
+[node name="Link10" type="MeshInstance3D" parent="."]
+position = Vector3(0.0332, 0.004, -0.0824)
+rotation_degrees = Vector3(0, 138, 0)
+mesh = SubResource("link")
+
+[node name="Link11" type="MeshInstance3D" parent="."]
+position = Vector3(0.0232, 0.004, -0.0893)
+rotation_degrees = Vector3(0, 242, 90)
+mesh = SubResource("link")
+
+[node name="Link12" type="MeshInstance3D" parent="."]
+position = Vector3(0.012, 0.004, -0.0935)
+rotation_degrees = Vector3(0, 166, 0)
+mesh = SubResource("link")
+
+[node name="Link13" type="MeshInstance3D" parent="."]
+position = Vector3(-0, 0.004, -0.095)
+rotation_degrees = Vector3(0, 270, 90)
+mesh = SubResource("link")
+
+[node name="Link14" type="MeshInstance3D" parent="."]
+position = Vector3(-0.012, 0.004, -0.0935)
+rotation_degrees = Vector3(0, 194, 0)
+mesh = SubResource("link")
+
+[node name="Link15" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0232, 0.004, -0.0893)
+rotation_degrees = Vector3(0, 298, 90)
+mesh = SubResource("link")
+
+[node name="Link16" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0332, 0.004, -0.0824)
+rotation_degrees = Vector3(0, 222, 0)
+mesh = SubResource("link")
+
+[node name="Link17" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0411, 0.004, -0.0734)
+rotation_degrees = Vector3(0, 325, 90)
+mesh = SubResource("link")
+
+[node name="Link18" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0468, 0.004, -0.0627)
+rotation_degrees = Vector3(0, 249, 0)
+mesh = SubResource("link")
+
+[node name="Link19" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0496, 0.004, -0.051)
+rotation_degrees = Vector3(0, 353, 90)
+mesh = SubResource("link")
+
+[node name="Link20" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0496, 0.004, -0.039)
+rotation_degrees = Vector3(0, 277, 0)
+mesh = SubResource("link")
+
+[node name="Link21" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0468, 0.004, -0.0273)
+rotation_degrees = Vector3(0, 381, 90)
+mesh = SubResource("link")
+
+[node name="Link22" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0411, 0.004, -0.0166)
+rotation_degrees = Vector3(0, 305, 0)
+mesh = SubResource("link")
+
+[node name="Link23" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0332, 0.004, -0.0076)
+rotation_degrees = Vector3(0, 408, 90)
+mesh = SubResource("link")
+
+[node name="Link24" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0232, 0.004, -0.0007)
+rotation_degrees = Vector3(0, 332, 0)
+mesh = SubResource("link")
+
+[node name="Link25" type="MeshInstance3D" parent="."]
+position = Vector3(-0.012, 0.004, 0.0035)
+rotation_degrees = Vector3(0, 436, 90)
+mesh = SubResource("link")

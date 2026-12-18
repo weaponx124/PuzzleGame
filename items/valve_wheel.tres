@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/valve_wheel.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"valve_wheel"
+display_name = "Valve wheel"
+description = "A red iron handwheel with a square socket, the sort that turns a water main."
+model = ExtResource("2")

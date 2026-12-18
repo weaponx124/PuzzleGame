@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/terracotta_pot/terracotta_pot.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(0.6009, 0.7, 0.6009)
+
+[node name="TerracottaPot" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0.000349, 0.3503, 0.000349)
+scale = Vector3(0.6979, 0.6979, 0.6979)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("box")

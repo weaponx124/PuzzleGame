@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/garden_bench/garden_bench.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(1.728, 0.9, 0.7507)
+
+[node name="GardenBench" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0.0004217, 0.3796, -0.03205)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.8435, 0.8435, 0.8435)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("box")

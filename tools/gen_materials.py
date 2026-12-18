@@ -27,6 +27,10 @@ TEXTURED = {
     "leather": ("brown_leather", (0.9, 0.85, 0.8), 3.0, False, {}),
     "iron": ("metal_plate_02", (0.35, 0.34, 0.33), 2.0, False, {"metallic": 0.8}),
     "stone": ("old_stone_wall", (0.75, 0.72, 0.7), 0.6, True, {}),
+    "brick": ("brick_wall_001", (0.85, 0.78, 0.72), 0.7, True, {}),
+    "floor_tiles": ("checkered_pavement_tiles", (0.9, 0.85, 0.8), 0.45, True, {"roughness": 0.6}),
+    "soil": ("brown_mud_leaves_01", (0.7, 0.62, 0.55), 1.2, True, {}),
+    "grass": ("leafy_grass", (0.8, 0.9, 0.75), 0.4, True, {}),
 }
 
 # name: (albedo, metallic, roughness, noise roughness variation, extra lines)
@@ -36,11 +40,16 @@ PLAIN = {
     "silver": ((0.86, 0.86, 0.88), 1.0, 0.22, True, []),
     "velvet": ((0.33, 0.04, 0.06), 0.0, 1.0, False, ["rim_enabled = true", "rim = 0.6", "rim_tint = 0.8"]),
     "void": ((0.015, 0.012, 0.01), 0.0, 1.0, False, []),
+    "copper": ((0.78, 0.42, 0.28), 1.0, 0.38, True, []),
+    "iron_painted": ((0.12, 0.17, 0.14), 0.3, 0.55, True, []),
+    "terracotta": ((0.62, 0.3, 0.18), 0.0, 0.85, False, []),
+    "glass": ((0.72, 0.86, 0.76, 0.18), 0.0, 0.04, False, ["transparency = 1", "metallic_specular = 0.7", "cull_mode = 2"]),
+    "water": ((0.12, 0.2, 0.17, 0.78), 0.0, 0.02, False, ["transparency = 1", "metallic_specular = 0.8"]),
 }
 
 
 def col(c):
-    return "Color(%g, %g, %g, 1)" % c
+    return "Color(%g, %g, %g, %g)" % (tuple(c) + (1,) * (4 - len(c)))
 
 
 def graded(tid, sat, bright):

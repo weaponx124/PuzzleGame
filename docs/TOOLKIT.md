@@ -38,6 +38,7 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `SlidingTiles` | N×N sliding-tile puzzle, seeded legal shuffle | `size`, `labels`, `tile_size`, `shuffle_seed`, `solved_flag` | `solved`, flag |
 | `NoteKeys` | A row of six gem-coloured keys (Ruby, Amber, Emerald, Sapphire, Amethyst, Pearl), built in code; each press plays `sound_prefix`+index. Solved when the last notes played match `tune` | `tune` (key indices), `solved_flag`, `requires_flag` (keys are mute until set) | flag |
 | `MusicBox` (the winding crank) | Click or nudge to play `tune`: rings `note_<i>`, spins a `Crank` child and flashes the matching jewel in a row built at `jewels_path`. Plays nothing until `cylinder_flag` is set. First full play writes the tune into the journal | `tune`, `cylinder_flag`, `heard_flag`, `note_gap`, `jewels_path` | `played`, flag |
+| `PipeGrid` (tiles: `PipeTile`) | A panel of pipe sections, built in code; click turns a section a quarter turn, nudge turns either way. Water enters at the source once `water_flag` is set; sight glasses light where it reaches; solved when it flows out of the sink | `layout` (rows of I/L/T/+, lower case = fixed), `rotations`, `source_cell`/`source_side`, `sink_cell`/`sink_side` (N 1, E 2, S 4, W 8), `water_flag`, `solved_flag` | `solved`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -50,6 +51,8 @@ A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be
 | `TwoPartLock` | Together puzzle: a lever must be held while a button is pressed | `hold_part`, `trigger_part`, `solved_flag` |
 | `LightEmitter` | Beam along its -Z; bounces off Mirrors (kept level), blocked by walls and people | `requires_flag` (beam off until set), `color` |
 | `LightTarget` | Lights up and sets a flag when a beam reaches its layer-3 body; optional `Glow` mesh | `lit_flag` |
+| `PressurePlate` (Area3D) | A stone that sinks while a player stands on it; `pressed_flag` follows it. Solo: `latch_in_solo` makes it stay down once stepped on. Needs a CollisionShape3D child and a `Stone` child | `pressed_flag`, `latch_in_solo`, `sink` |
+| `FlagGate` | Sets `result_flag` for good once all `flags` are on at the same time (two plates stood on together) | `flags`, `result_flag`, `sfx` |
 | `LevelExit` (Area3D) | When every player stands inside, none is still reading or inspecting, and the flag is set, go to the next room | `next_level`, `requires_flag` |
 
 ## Clues, hints and loot
@@ -80,13 +83,13 @@ item needs no icon art.
 
 `Sfx.play_at(&"name", node)` plays `audio/sfx/name.ogg` or `.wav` at that node; missing files are
 silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_0`..`organ_5`, one
-per gem key. Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
+per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
 ## Solo variants
 
 Two-person parts check `GameState.solo`. Today: `Lever.latch_in_solo` (a spring lever clicks into
-place in solo). Every room must be finishable solo; see docs/DESIGN.md.
+place in solo) and `PressurePlate.latch_in_solo` (a stepping stone stays down). Every room must be finishable solo; see docs/DESIGN.md.
 
 ## Saving
 
@@ -98,6 +101,18 @@ players first entered each room (`room_starts`, saved with the heist): pause →
 room from that snapshot (later progress is undone) or starts a new heist. Give every Level a
 `title` for that list. Taken pickups are removed by path; dropped items are
 saved with their position. FlagMovers and locks restore themselves from flags in `_ready`.
+
+## Example chain (greenhouse)
+
+Calling card ("the shears are in the pond") → both stand on the stepping stones at once
+(`plate_south` + `plate_north` → `FlagGate` → `pond_drained`; solo, they latch) → pruning shears
+from the pond bed → briars on the pump house gate (`briars_cut`). Separately: plant labels give
+each flower's opening hour (marigold IX, water lily VII, morning glory V), the almanac says which
+ring is which → flower clock (`RingStack` + `CodeLock`, `flower_clock_open`) → valve wheel → water
+main in the pump house (`valve_fitted`) → `PipeGrid` (`pipes_connected`) → the fountain fills and
+the iron flower opens → orchid key → orchid house door (`orchid_unlocked`). Valuables: jade frog
+(pond bed), gilded scarab (pump house shelf), dewdrop pendant (orchid house). Reached from the
+music room's vestibule once its card is read (`music_card_read`).
 
 ## Example chain (music room)
 
@@ -131,8 +146,12 @@ Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSock
   textures (`tools/fetch_polyhaven.py` downloads them to `assets/textures/`). Use them by
   ext_resource; `tools/use_materials.py scene.tscn sub_id=lib ...` swaps a scene's inline
   materials for library ones. Static architecture uses the world-triplanar variants
-  (`wood_world`, `floor_parquet`, walls), moving parts the object-triplanar ones (`wood`,
-  `wood_polished`, `brass`, `iron`, `leather`).
+  (`wood_world`, `floor_parquet`, `floor_tiles`, `brick`, `soil`, `grass`, walls), moving parts
+  the object-triplanar ones (`wood`, `wood_polished`, `brass`, `iron`, `leather`). Plain:
+  `copper`, `iron_painted`, `terracotta`, and the transparent `glass` and `water`.
+- **Rooms** are written by generators (`tools/gen_music_room.py`, `tools/gen_greenhouse.py`:
+  `python3 tools/gen_greenhouse.py scenes/levels/greenhouse.tscn`). Re-run after editing; add
+  nodes freely but never rename one in a shipped room.
 - **Decor** (furniture, clutter) is in `scenes/decor/`: wrappers around Sketchfab models in
   `assets/models/`, scaled to real size, facing +Z, base centre at the origin, big ones with a
   box collider on layer 1. Add one: `python3 tools/sketchfab.py search "victorian clock"`, then

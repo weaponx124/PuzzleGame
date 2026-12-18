@@ -28,6 +28,14 @@ DECOR = {
     "crest_shield": ("crest_shield/crest_shield.glb", (0.201, 1.0, 0.705), (-0.101, -0.5, -0.352), 0.85, -90, False),
     "owl_statue": ("owl_statue/owl_statue.glb", (23.377, 32.57, 21.864), (-11.615, -15.467, 6.598), 0.42, 90, False),
     "quill": ("quill_parchment/quill_parchment.glb", (1.554, 2.144, 1.633), (-0.847, -0.022, -1.071), 0.26, 0, False),
+    "potted_plant": ("potted_plant/potted_plant.glb", (0.797, 1.002, 0.831), (-0.399, -0.502, -0.416), 0.75, 0, False),
+    "terracotta_pot": ("terracotta_pot/terracotta_pot.glb", (0.861, 1.003, 0.861), (-0.431, -0.502, -0.431), 0.7, 0, True),
+    "shrub": ("shrub/shrub.glb", (0.83, 0.998, 0.823), (-0.419, -0.502, -0.414), 0.85, 0, True),
+    "palm": ("palm/palm.glb", (231.58, 254.282, 230.129), (-108.318, 0.055, -120.727), 1.9, 0, False),
+    "watering_can": ("watering_can/watering_can.glb", (33.582, 53.124, 76.067), (-16.791, 0.078, -29.511), 0.32, 0, False),
+    "orchid": ("orchid/orchid.glb", (41.415, 52.409, 41.713), (-26.341, -4.337, -27.776), 0.5, 0, False),
+    "fern": ("fern/fern.glb", (0.08, 0.028, 0.086), (-0.02, -0.009, -0.054), ("s", 11.0), 0, False),
+    "garden_bench": ("garden_bench/garden_bench.glb", (0.89, 1.067, 2.049), (-0.483, -0.45, -1.025), 0.9, 90, True),
 }
 
 

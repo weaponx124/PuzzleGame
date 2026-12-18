@@ -14,6 +14,7 @@ EXT = [
     ("Script", "res://scripts/interaction/drawer.gd", "drawer"),
     ("Script", "res://scripts/interaction/readable.gd", "readable"),
     ("Script", "res://scripts/interaction/hint.gd", "hint"),
+    ("Script", "res://scripts/levels/level_exit.gd", "level_exit"),
     ("Script", "res://scripts/puzzles/code_lock.gd", "code_lock"),
     ("Script", "res://scripts/puzzles/music_box.gd", "music_box"),
     ("Script", "res://scripts/puzzles/note_keys.gd", "note_keys"),
@@ -364,21 +365,26 @@ mesh("JambL", ".", "door_jamb", (2.36, 1.2, -3.47))
 mesh("JambR", ".", "door_jamb", (3.44, 1.2, -3.47))
 mesh("DoorHead", ".", "door_head", (2.9, 2.36, -3.46))
 
-# Beyond the doors: the rival's last card (end of the current content).
+# Beyond the doors: the rival's card, then on into the greenhouse.
 sub("vest_glass", "StandardMaterial3D", albedo_color=(0.3, 0.5, 0.55, 0.25), transparency=1, roughness=0.05)
 bevel("vest_pane", S("vest_glass"), (1.0, 1.4, 0.02), 0.002)
 mesh("VestGlass", ".", "vest_pane", (2.9, 1.4, -5.52))
 cyl("pedestal", E("mat_stone"), 0.14, 1.0, 24)
 cyl("plinth", E("mat_stone"), 0.22, 0.08, 24)
 N("FinalCard", "Node3D", position=(2.9, 1.0, -4.7), script=E("readable"), title=q("Calling card"),
-  text=q("Lovely playing. Pity about the audience.\n\nThe Engine's plans point to the greenhouse, and I have the only "
-         "key to the glass. Do keep up.\n\n— R.\n\n(To be continued: this is the end of the current build.)"))
+  read_flag=sn("music_card_read"),
+  text=q("Lovely playing. Pity about the audience.\n\nThe Engine's plans lead through the greenhouse. The old man's "
+         "lily pond keeps a secret, but it only gives it up to company. Do keep up.\n\n— R."))
 mesh("Pedestal", "FinalCard", "pedestal", (0, -0.5, 0))
 mesh("Plinth", "FinalCard", "plinth", (0, -0.96, 0))
 mesh("Card", "FinalCard", "card_mesh", (0, 0.002, 0), rot=(0, -15, 0))
 body("Hitbox", "FinalCard", "card_shape", (0, 0.07, 0), layer=2)
 sub("pedestal_shape", "CylinderShape3D", radius=0.2, height=1.0)
 body("Body", "FinalCard", "pedestal_shape", (0, -0.5, 0))
+boxshape("greenhouse_exit", (1.6, 2.0, 1.4))
+N("GreenhouseExit", "Area3D", position=(2.9, 1.0, -4.75), script=E("level_exit"),
+  next_level=q("res://scenes/levels/greenhouse.tscn"), requires_flag=sn("music_card_read"))
+N("Shape", "CollisionShape3D", "GreenhouseExit", shape=S("greenhouse_exit"))
 
 # ---------------------------------------------------------------- west: music box, programme, portrait
 N("SideTable", None, ".", inst="decor_side_table", position=(-3.35, 0, 0.3), scale=(1.29, 1.29, 1.29))

@@ -113,6 +113,18 @@ def main():
         save("organ_%d" % i, render(1.1, lambda t, g=g: 0.22 * min(1.0, t / 0.04) * min(1.0, (1.1 - t) / 0.25)
                                      * (tone(g, t) + 0.6 * tone(g * 2, t) + 0.35 * tone(g * 3, t) + 0.2 * tone(g * 4, t))))
 
+    # Greenhouse: stepping stones, pipes, water, briars.
+    save("plate", mix(thunk(70, 0.09, 0.4, 0.9), click(900, 0.01, 200, 0.4)))
+    save("pipe_turn", seq(click(1400, 0.006, 350, 0.7), mix(thunk(240, 0.03, 0.15, 0.4), click(2600, 0.004, 900, 0.4)),
+                          gap=0.05))
+    gurgle = lowpass([noise() for _ in range(int(2.2 * RATE))], 0.12)
+    save("water_flow", [0.5 * gurgle[i] * min(1.0, i / (0.3 * RATE)) * min(1.0, (len(gurgle) - i) / (0.6 * RATE))
+                        * (0.65 + 0.35 * tone(5.5, i / RATE) * tone(1.3, i / RATE)) for i in range(len(gurgle))])
+    drain = lowpass([noise() for _ in range(int(3.0 * RATE))], 0.06)
+    save("drain", [0.55 * drain[i] * min(1.0, i / (0.2 * RATE)) * (1 - i / len(drain)) ** 1.5
+                   * (0.5 + 0.5 * abs(tone(3 + 6 * i / len(drain), i / RATE))) for i in range(len(drain))])
+    save("snip", seq(click(5200, 0.002, 1800, 0.7), slide(0.12, 0.3), click(4800, 0.002, 1600, 0.6), gap=0.01))
+
 
 if __name__ == "__main__":
     main()

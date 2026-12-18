@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/orchid/orchid.glb" id="1"]
+
+[node name="Orchid" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0.05375, 0.04138, 0.06601)
+scale = Vector3(0.00954, 0.00954, 0.00954)

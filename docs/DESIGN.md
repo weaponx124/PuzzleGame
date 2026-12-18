@@ -121,5 +121,7 @@ Threads (draft):
 - [x] Second room (gadget room) in graybox: rings → spyglass → telescope → keypad → mirrors → vault
 - [x] Third room (music room): portrait → cabinet → winding key; programme → bench → cylinder;
       music box tune → organ duet with the bellows → conservatory
+- [x] Fourth room (greenhouse): stepping stones (together) → pond → shears → briars; plant labels →
+      flower clock → valve wheel → pipework → the iron flower → orchid house
 - [ ] Slice room layout and art pass (Poly Haven / Sketchfab / generated props)
 - [ ] Steam export preset

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/pruning_shears.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"pruning_shears"
+display_name = "Pruning shears"
+description = "Sharp, well-oiled secateurs. Fished out of the lily pond."
+model = ExtResource("2")

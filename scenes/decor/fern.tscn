@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/fern/fern.glb" id="1"]
+
+[node name="Fern" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(-0.22, 0.099, 0.121)
+scale = Vector3(11, 11, 11)

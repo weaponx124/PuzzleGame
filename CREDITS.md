@@ -2,6 +2,14 @@
 
 ## 3D models (Sketchfab)
 
+- **Classic Garden Bench** by Gerhald (https://sketchfab.com/3d-models/classic-garden-bench-97631dc363f54b0087fb16342e585892), CC BY 4.0. Used as `assets/models/garden_bench/`.
+- **fern grass 02** by POLYSCAN (https://sketchfab.com/3d-models/fern-grass-02-93d1f6a261e24b8394d0ea41cf985ef9), CC BY 4.0. Used as `assets/models/fern/`.
+- **Orchid** by puppet_lee (https://sketchfab.com/3d-models/orchid-f1091068cc89468f9c7f7490b3247238), CC BY 4.0. Used as `assets/models/orchid/`.
+- **Watering Can** by Toonz Media Group (https://sketchfab.com/3d-models/watering-can-2f2283cf4b5946488d05e744c86826ee), CC BY 4.0. Used as `assets/models/watering_can/`.
+- **Palm Plant** by SomeKevin (https://sketchfab.com/3d-models/palm-plant-fc5680053bb54ff6bacae64be12200ad), CC BY 4.0. Used as `assets/models/palm/`.
+- **Compact Provencal Shrub** by Stuffin3D.com (https://sketchfab.com/3d-models/compact-provencal-shrub-ba7e71eaea4d4848aed6106983440c0a), CC0 1.0. Used as `assets/models/shrub/`.
+- **Red Mediterranean Pot** by Stuffin3D.com (https://sketchfab.com/3d-models/red-mediterranean-pot-e18a545acf1c4c6b996a9e01a5664e45), CC0 1.0. Used as `assets/models/terracotta_pot/`.
+- **Potted Plant** by Stuffin3D.com (https://sketchfab.com/3d-models/potted-plant-510beedfd6e543cb89a8b48d22c883dd), CC0 1.0. Used as `assets/models/potted_plant/`.
 - **Harp** by AlfonsoToro (https://sketchfab.com/3d-models/harp-30eb1bb7c1ae48fa97a500fe4e8faf66), CC BY 4.0. Used as `assets/models/harp/`.
 - **Gramophone** by Nikolas Gaertling (https://sketchfab.com/3d-models/gramophone-dea5557997d74b75bf651de920891480), CC BY 4.0. Used as `assets/models/gramophone/`.
 - **Vintage Upright Piano** by Zack_Hawley (https://sketchfab.com/3d-models/vintage-upright-piano-535d2c6465d243c4a17dd87650fa2c88), CC BY 4.0. Used as `assets/models/piano/`.
@@ -28,7 +36,8 @@
 
 All textures in `assets/textures/` are from [Poly Haven](https://polyhaven.com) (CC0): herringbone
 parquet, beige wall 001, white plaster 02, wooden panels, dark wood, wood table 001, brown leather,
-metal plate 02, old stone wall. Fetched with `tools/fetch_polyhaven.py`.
+metal plate 02, old stone wall, brick wall 001, checkered pavement tiles, brown mud leaves 01, leafy
+grass. Fetched with `tools/fetch_polyhaven.py`.
 
 ## Sound
 

@@ -22,6 +22,10 @@ TEXTURES = {
     "brown_leather": "1k",
     "metal_plate_02": "1k",        # iron
     "old_stone_wall": "1k",        # vault, outside
+    "brick_wall_001": "1k",        # greenhouse knee walls, pump house
+    "checkered_pavement_tiles": "2k",  # greenhouse floor
+    "brown_mud_leaves_01": "1k",   # planter soil
+    "leafy_grass": "1k",           # the garden outside the glass
 }
 MAPS = {"Diffuse": "diff", "nor_gl": "nor_gl", "arm": "arm"}
 

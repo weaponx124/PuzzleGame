@@ -11,6 +11,9 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 	elif scenario.begins_with("music"):
 		main().change_level("res://scenes/levels/music_room.tscn")
 		await frames(3)
+	elif scenario.begins_with("greenhouse"):
+		main().change_level("res://scenes/levels/greenhouse.tscn")
+		await frames(3)
 	var lockbox: Node3D = level().get_node_or_null("Lockbox")
 	var L := level()
 	match scenario:
@@ -46,6 +49,45 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).global_position = Vector3(-2.3, 0, 1.0)
 			player(1).face_point(Vector3(-4.0, 1.45, 1.9))
 			await tree.create_timer(2.5).timeout
+			await frames(2)
+		"greenhouse":  # from the door: pond and fountain; P2 looks at the pump house and orchid house
+			player(0).global_position = Vector3(-2.2, 0, 3.4)
+			player(0).face_point(Vector3(-0.5, 1.0, -2.5))
+			player(1).global_position = Vector3(-1.0, 0, 1.4)
+			player(1).face_point(Vector3(3.4, 1.2, -1.0))
+			await physics_frames(2)
+			await frames(4)
+		"greenhouse_north":  # the flower clock and trellis; P2 at the pump house gate
+			player(0).global_position = Vector3(0.4, 0, -1.6)
+			player(0).face_point(Vector3(1.0, 1.0, -3.6))
+			player(1).global_position = Vector3(0.6, 0, 2.3)
+			player(1).face_point(Vector3(2.2, 1.0, 2.5))
+			await physics_frames(2)
+			await frames(4)
+		"greenhouse_drained":  # pond drained, flower clock open; the pump house open
+			for f in [&"pond_drained", &"briars_cut", &"flower_clock_open"]:
+				GameState.set_flag(f)
+			player(0).global_position = Vector3(-1.4, 0, -0.2)
+			player(0).face_point(Vector3(-2.8, 0.0, -0.6))
+			player(1).global_position = Vector3(0.5, 0, -2.2)
+			player(1).face_point(Vector3(0.4, 0.6, -3.1))
+			await tree.create_timer(8.0).timeout
+			await frames(2)
+		"greenhouse_pipes":  # P1 at the pipework with water on; P2 at the flower clock
+			GameState.set_flag(&"briars_cut")
+			GameState.set_flag(&"valve_fitted")
+			await inspect(player(0), L.get_node("PipePanel"))
+			await inspect(player(1), L.get_node("FlowerClock"))
+			await tree.create_timer(0.5).timeout
+			await frames(2)
+		"greenhouse_bloom":  # water in the fountain: the iron flower opens; orchid house unlocked
+			GameState.set_flag(&"pipes_connected")
+			GameState.set_flag(&"orchid_unlocked")
+			player(0).global_position = Vector3(-0.9, 0, 1.4)
+			player(0).face_point(Vector3(0.2, 1.3, 0.3))
+			player(1).global_position = Vector3(2.6, 0, 0.2)
+			player(1).face_point(Vector3(3.45, 0.9, -2.6))
+			await tree.create_timer(5.0).timeout
 			await frames(2)
 		"gadget":
 			player(0).face_point(Vector3(0, 1.3, -3))

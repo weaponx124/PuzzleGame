@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1, 0.77, 0.33, 1)
+metallic = 1
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="lapis"]
+albedo_color = Color(0.08, 0.15, 0.55, 1)
+metallic = 0
+roughness = 0.15
+
+[sub_resource type="SphereMesh" id="shell"]
+material = SubResource("lapis")
+radius = 0.016
+height = 0.014
+radial_segments = 20
+rings = 8
+
+[sub_resource type="SphereMesh" id="rim"]
+material = SubResource("gold")
+radius = 0.0175
+height = 0.012
+radial_segments = 24
+rings = 8
+
+[sub_resource type="SphereMesh" id="head"]
+material = SubResource("gold")
+radius = 0.007
+height = 0.008
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="leg"]
+material = SubResource("gold")
+top_radius = 0.0012
+bottom_radius = 0.0012
+height = 0.018
+radial_segments = 6
+
+[node name="GildedScarab" type="Node3D"]
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.004, 0)
+scale = Vector3(1, 1, 1.35)
+mesh = SubResource("rim")
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.007, -0.002)
+scale = Vector3(0.9, 1, 1.25)
+mesh = SubResource("shell")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 0.026)
+mesh = SubResource("head")
+
+[node name="LegL0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.018, 0.002, -0.012)
+rotation_degrees = Vector3(0, 0, 70)
+mesh = SubResource("leg")
+
+[node name="LegR0" type="MeshInstance3D" parent="."]
+position = Vector3(0.018, 0.002, -0.012)
+rotation_degrees = Vector3(0, 0, -70)
+mesh = SubResource("leg")
+
+[node name="LegL1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.018, 0.002, 0)
+rotation_degrees = Vector3(0, 0, 70)
+mesh = SubResource("leg")
+
+[node name="LegR1" type="MeshInstance3D" parent="."]
+position = Vector3(0.018, 0.002, 0)
+rotation_degrees = Vector3(0, 0, -70)
+mesh = SubResource("leg")
+
+[node name="LegL2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.018, 0.002, 0.012)
+rotation_degrees = Vector3(0, 0, 70)
+mesh = SubResource("leg")
+
+[node name="LegR2" type="MeshInstance3D" parent="."]
+position = Vector3(0.018, 0.002, 0.012)
+rotation_degrees = Vector3(0, 0, -70)
+mesh = SubResource("leg")

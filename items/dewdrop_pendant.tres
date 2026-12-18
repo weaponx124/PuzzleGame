@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/dewdrop_pendant.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"dewdrop_pendant"
+display_name = "Dewdrop pendant"
+description = "A diamond the size of a dewdrop on a fine silver chain, hung on the prize orchid."
+model = ExtResource("2")
+loot_value = 260
