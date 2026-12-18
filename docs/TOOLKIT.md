@@ -118,7 +118,8 @@ Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSock
   `get <uid> <folder>` (refuses anything but CC0 / CC-BY and adds the credit to CREDITS.md),
   `python3 tools/shrink_glb.py --max 1024 assets/models/<folder>/*.glb`, read its bounds with
   `godot --headless --path . --script tools/model_bounds.gd`, add a line to `DECOR` in
-  `tools/gen_decor.py` and run it. `tools/model_lineup.gd` renders all models side by side to
+  `tools/gen_decor.py` and run it, then `python3 tools/fix_imports.py` so a fresh clone imports
+  its textures in one pass (commit the .import files it updates). `tools/model_lineup.gd` renders all models side by side to
   check facing. `NO_SHADOW` there is for models that wrap a light (chandelier) or lie flat.
 - **FX:** `FlickerLight` (firelight / candles), `scenes/fx/dust.tscn` (motes in the air),
   `Glint` (added automatically to loot pickups), `Highlight` (rim glow in the player's colour on

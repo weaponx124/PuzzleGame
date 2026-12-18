@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://tffbfukc8fnj"
-path="res://.godot/imported/candlestick_0.jpg-1c5576fc703daaf5dcbd9cf19f894989.ctex"
+path.s3tc="res://.godot/imported/candlestick_0.jpg-1c5576fc703daaf5dcbd9cf19f894989.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "31a0229a059ed571e9d20d881508dcff"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/candlestick/candlestick_0.jpg"
-dest_files=["res://.godot/imported/candlestick_0.jpg-1c5576fc703daaf5dcbd9cf19f894989.ctex"]
+dest_files=["res://.godot/imported/candlestick_0.jpg-1c5576fc703daaf5dcbd9cf19f894989.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
