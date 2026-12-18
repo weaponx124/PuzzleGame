@@ -20,6 +20,16 @@
 [ext_resource type="Resource" path="res://items/pocket_watch.tres" id="18"]
 [ext_resource type="Resource" path="res://items/cufflinks.tres" id="19"]
 [ext_resource type="Resource" path="res://items/signet_ring.tres" id="20"]
+[ext_resource type="Material" path="res://materials/ceiling.tres" id="mat_ceiling"]
+[ext_resource type="Material" path="res://materials/floor_parquet.tres" id="mat_floor_parquet"]
+[ext_resource type="Material" path="res://materials/wall_workshop.tres" id="mat_wall_workshop"]
+[ext_resource type="Material" path="res://materials/wainscot.tres" id="mat_wainscot"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://materials/stone.tres" id="mat_stone"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://materials/void.tres" id="mat_void"]
+[ext_resource type="Material" path="res://materials/paper.tres" id="mat_paper"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -41,36 +51,6 @@ volumetric_fog_albedo = Color(0.9, 0.85, 0.75, 1)
 adjustment_enabled = true
 adjustment_saturation = 1.05
 
-[sub_resource type="StandardMaterial3D" id="floor"]
-albedo_color = Color(0.2, 0.14, 0.09, 1)
-roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="wall"]
-albedo_color = Color(0.3, 0.32, 0.3, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="wainscot"]
-albedo_color = Color(0.17, 0.09, 0.05, 1)
-roughness = 0.5
-
-[sub_resource type="StandardMaterial3D" id="wood"]
-albedo_color = Color(0.3, 0.16, 0.07, 1)
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="stone"]
-albedo_color = Color(0.25, 0.24, 0.27, 1)
-roughness = 0.95
-
-[sub_resource type="StandardMaterial3D" id="brass"]
-albedo_color = Color(0.85, 0.66, 0.36, 1)
-metallic = 0.85
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="iron"]
-albedo_color = Color(0.14, 0.14, 0.15, 1)
-metallic = 0.75
-roughness = 0.4
-
 [sub_resource type="StandardMaterial3D" id="mirror"]
 albedo_color = Color(0.85, 0.9, 0.95, 1)
 metallic = 1.0
@@ -81,14 +61,6 @@ albedo_color = Color(0.6, 0.7, 0.85, 0.12)
 transparency = 1
 roughness = 0.05
 metallic = 0.3
-
-[sub_resource type="StandardMaterial3D" id="void"]
-albedo_color = Color(0.02, 0.02, 0.02, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="paper"]
-albedo_color = Color(0.92, 0.88, 0.8, 1)
-roughness = 1.0
 
 [sub_resource type="StandardMaterial3D" id="shield"]
 albedo_color = Color(0.08, 0.12, 0.3, 1)
@@ -116,11 +88,11 @@ metallic = 0.5
 roughness = 0.1
 
 [sub_resource type="BoxMesh" id="vault_door"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 size = Vector3(1.2, 2.2, 0.12)
 
 [sub_resource type="CylinderMesh" id="vault_wheel"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 top_radius = 0.2
 bottom_radius = 0.2
 height = 0.04
@@ -137,7 +109,7 @@ height = 0.03
 radial_segments = 32
 
 [sub_resource type="TorusMesh" id="eye_rim"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 inner_radius = 0.07
 outer_radius = 0.09
 rings = 32
@@ -147,49 +119,49 @@ ring_segments = 8
 size = Vector3(0.18, 0.18, 0.04)
 
 [sub_resource type="BoxMesh" id="board"]
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 size = Vector3(0.5, 0.62, 0.04)
 
 [sub_resource type="BoxShape3D" id="board_shape"]
 size = Vector3(0.5, 0.62, 0.04)
 
 [sub_resource type="BoxMesh" id="cubby"]
-material = SubResource("void")
+material = ExtResource("mat_void")
 size = Vector3(0.24, 0.1, 0.01)
 
 [sub_resource type="BoxMesh" id="cubby_door"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.25, 0.11, 0.01)
 
 [sub_resource type="BoxMesh" id="safe_cubby"]
-material = SubResource("void")
+material = ExtResource("mat_void")
 size = Vector3(0.14, 0.14, 0.01)
 
 [sub_resource type="BoxMesh" id="safe_door"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 size = Vector3(0.15, 0.15, 0.012)
 
 [sub_resource type="BoxMesh" id="note_mesh"]
-material = SubResource("paper")
+material = ExtResource("mat_paper")
 size = Vector3(0.22, 0.13, 0.002)
 
 [sub_resource type="BoxMesh" id="tile_board"]
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.24, 0.24, 0.02)
 
 [sub_resource type="BoxShape3D" id="tile_shape"]
 size = Vector3(0.24, 0.24, 0.03)
 
 [sub_resource type="BoxMesh" id="drawer_front"]
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.5, 0.18, 0.02)
 
 [sub_resource type="BoxMesh" id="drawer_pull"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.1, 0.014, 0.018)
 
 [sub_resource type="BoxMesh" id="drawer_tray"]
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 size = Vector3(0.48, 0.02, 0.5)
 
 [sub_resource type="BoxShape3D" id="drawer_shape"]
@@ -200,20 +172,20 @@ material = SubResource("mirror")
 size = Vector3(0.36, 0.3, 0.012)
 
 [sub_resource type="BoxMesh" id="glass_frame"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.4, 0.34, 0.008)
 
 [sub_resource type="BoxShape3D" id="mirror_shape"]
 size = Vector3(0.38, 0.32, 0.03)
 
 [sub_resource type="CylinderMesh" id="post"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 top_radius = 0.025
 bottom_radius = 0.025
 height = 1.04
 
 [sub_resource type="CylinderMesh" id="foot"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 top_radius = 0.12
 bottom_radius = 0.16
 height = 0.05
@@ -224,7 +196,7 @@ radius = 0.14
 height = 1.0
 
 [sub_resource type="CylinderMesh" id="lamp_body"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 top_radius = 0.07
 bottom_radius = 0.09
 height = 0.22
@@ -238,7 +210,7 @@ height = 0.01
 radial_segments = 24
 
 [sub_resource type="BoxMesh" id="card_mesh"]
-material = SubResource("paper")
+material = ExtResource("mat_paper")
 size = Vector3(0.09, 0.002, 0.055)
 
 [sub_resource type="BoxShape3D" id="card_shape"]
@@ -248,14 +220,14 @@ size = Vector3(0.2, 0.16, 0.18)
 size = Vector3(0.34, 0.18, 0.32)
 
 [sub_resource type="BoxMesh" id="cradle_mesh"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.16, 0.02, 0.05)
 
 [sub_resource type="BoxShape3D" id="scope_shape"]
 size = Vector3(0.24, 0.1, 0.1)
 
 [sub_resource type="BoxMesh" id="plaque"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.02, 0.5, 1.3)
 
 [sub_resource type="BoxShape3D" id="window_block"]
@@ -287,7 +259,7 @@ material = SubResource("owl")
 size = Vector3(0.05, 0.07, 0.03)
 
 [sub_resource type="BoxMesh" id="crest_frame"]
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.8, 0.95, 0.04)
 
 [sub_resource type="PrismMesh" id="crest_shield"]
@@ -309,109 +281,109 @@ use_collision = true
 [node name="Floor" type="CSGBox3D" parent="Room"]
 position = Vector3(0, -0.1, -0.6)
 size = Vector3(7.4, 0.2, 7.4)
-material = SubResource("floor")
+material = ExtResource("mat_floor_parquet")
 
 [node name="Ceiling" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 3.1, -0.6)
 size = Vector3(7.4, 0.2, 7.4)
-material = SubResource("wall")
+material = ExtResource("mat_ceiling")
 
 [node name="WallN" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 1.5, -3.1)
 size = Vector3(7.4, 3, 0.2)
-material = SubResource("wall")
+material = ExtResource("mat_wall_workshop")
 
 [node name="VaultOpening" type="CSGBox3D" parent="Room"]
 operation = 2
 position = Vector3(0, 1.1, -3.1)
 size = Vector3(1.2, 2.2, 0.4)
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 
 [node name="VaultBack" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 1.5, -4.4)
 size = Vector3(2.0, 3, 0.2)
-material = SubResource("stone")
+material = ExtResource("mat_stone")
 
 [node name="VaultW" type="CSGBox3D" parent="Room"]
 position = Vector3(-0.9, 1.5, -3.75)
 size = Vector3(0.2, 3, 1.3)
-material = SubResource("stone")
+material = ExtResource("mat_stone")
 
 [node name="VaultE" type="CSGBox3D" parent="Room"]
 position = Vector3(0.9, 1.5, -3.75)
 size = Vector3(0.2, 3, 1.3)
-material = SubResource("stone")
+material = ExtResource("mat_stone")
 
 [node name="WallS" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 1.5, 3.1)
 size = Vector3(7.4, 3, 0.2)
-material = SubResource("wall")
+material = ExtResource("mat_wall_workshop")
 
 [node name="WallW" type="CSGBox3D" parent="Room"]
 position = Vector3(-3.6, 1.5, 0)
 size = Vector3(0.2, 3, 6.4)
-material = SubResource("wall")
+material = ExtResource("mat_wall_workshop")
 
 [node name="Window" type="CSGBox3D" parent="Room"]
 operation = 2
 position = Vector3(-3.6, 1.6, 0.4)
 size = Vector3(0.4, 1.0, 1.0)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="WallE" type="CSGBox3D" parent="Room"]
 position = Vector3(3.6, 1.5, 0)
 size = Vector3(0.2, 3, 6.4)
-material = SubResource("wall")
+material = ExtResource("mat_wall_workshop")
 
 [node name="WainscotS" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 0.5, 2.98)
 size = Vector3(7, 1, 0.05)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="WainscotE" type="CSGBox3D" parent="Room"]
 position = Vector3(3.48, 0.5, 0)
 size = Vector3(0.05, 1, 6)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="WainscotW" type="CSGBox3D" parent="Room"]
 position = Vector3(-3.48, 0.5, 0)
 size = Vector3(0.05, 1, 6)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="Bench" type="CSGBox3D" parent="Room"]
 position = Vector3(-2.3, 0.45, 2.62)
 size = Vector3(1.6, 0.9, 0.7)
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 
 [node name="BenchDrawerHole" type="CSGBox3D" parent="Room"]
 operation = 2
 position = Vector3(-2.3, 0.7, 2.5)
 size = Vector3(0.52, 0.2, 0.7)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="SideTable" type="CSGCylinder3D" parent="Room"]
 position = Vector3(-1.2, 0.36, 0.0)
 radius = 0.3
 height = 0.72
 sides = 24
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 
 [node name="EntryDoor" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 1.05, 2.99)
 size = Vector3(1.0, 2.1, 0.04)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="Outside" type="Node3D" parent="."]
 
 [node name="Ground" type="CSGBox3D" parent="Outside"]
 position = Vector3(-14, -1.5, 0.4)
 size = Vector3(20, 0.2, 30)
-material = SubResource("stone")
+material = ExtResource("mat_stone")
 
 [node name="Tower" type="CSGBox3D" parent="Outside"]
 position = Vector3(-19.5, 4, 0.4)
 size = Vector3(3, 12, 5)
-material = SubResource("stone")
+material = ExtResource("mat_stone")
 
 [node name="TowerClock" type="CSGCylinder3D" parent="Outside"]
 position = Vector3(-17.98, 6.5, 0.4)
@@ -419,7 +391,7 @@ rotation_degrees = Vector3(0, 0, 90)
 radius = 1.0
 height = 0.05
 sides = 32
-material = SubResource("paper")
+material = ExtResource("mat_paper")
 
 [node name="Plaque" type="MeshInstance3D" parent="Outside"]
 position = Vector3(-17.99, 2.9, 0.4)
@@ -556,7 +528,7 @@ position = Vector3(0, -0.5, 0)
 radius = 0.2
 height = 1.0
 use_collision = true
-material = SubResource("stone")
+material = ExtResource("mat_stone")
 
 [node name="Card" type="MeshInstance3D" parent="FinalCard"]
 position = Vector3(0, 0.002, 0)
@@ -825,14 +797,14 @@ use_collision = true
 position = Vector3(0, 0.68, 0)
 radius = 0.025
 height = 1.36
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 
 [node name="Base" type="CSGCylinder3D" parent="Telescope"]
 position = Vector3(0, 0.03, 0)
 radius = 0.22
 height = 0.06
 sides = 24
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 
 [node name="Cradle" type="Node3D" parent="."]
 position = Vector3(2.6, 1.45, 0.4)

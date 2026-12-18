@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/portrait_frame/portrait_frame.glb" id="1"]
+
+[node name="Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(-0, 0.375, -0)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(0.375, 0.375, 0.375)

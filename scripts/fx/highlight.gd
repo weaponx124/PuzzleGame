@@ -1,0 +1,56 @@
+class_name Highlight
+extends RefCounted
+## Rim glow on what each player is aiming at: the interactable under the centre dot while
+## walking, or the part under the cursor in a close-up. Tinted with the player's colour, and
+## visible to both players, which doubles as a "this is what I'm on" cue for the partner.
+
+static var _materials := {}  ## player index -> ShaderMaterial
+static var _lit := {}  ## player index -> Array of GeometryInstance3D we lit
+static var _targets := {}  ## player index -> Node
+
+
+static func show_on(player_index: int, target: Node) -> void:
+	if _targets.get(player_index) == target and (target == null or is_instance_valid(target)):
+		return
+	clear(player_index)
+	_targets[player_index] = target
+	if target == null or not is_instance_valid(target):
+		return
+	var mat := _material(player_index)
+	var lit: Array = []
+	_collect(target, lit, true)
+	for g: GeometryInstance3D in lit:
+		g.material_overlay = mat
+	_lit[player_index] = lit
+
+
+static func clear(player_index: int) -> void:
+	var mat: Material = _materials.get(player_index)
+	for g: Variant in _lit.get(player_index, []):
+		if is_instance_valid(g) and (g as GeometryInstance3D).material_overlay == mat:
+			(g as GeometryInstance3D).material_overlay = null
+	_lit.erase(player_index)
+	_targets.erase(player_index)
+
+
+static func _collect(n: Node, out: Array, root: bool) -> void:
+	# Don't light the inside of a nested interactable (a lockbox's lid button, say) or anything
+	# already carrying another overlay (the other player's glow wins until they look away).
+	if not root and n is PuzzlePart:
+		return
+	if n is SpriteBase3D or n is Label3D:
+		pass  # text and sprites would glow as solid rectangles
+	elif n is GeometryInstance3D and (n as GeometryInstance3D).material_overlay == null and (n as Node3D).visible:
+		out.append(n)
+	for c in n.get_children():
+		_collect(c, out, false)
+
+
+static func _material(player_index: int) -> ShaderMaterial:
+	if not _materials.has(player_index):
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/highlight.gdshader")
+		var c: Color = Player.PLAYER_COLORS[player_index % Player.PLAYER_COLORS.size()]
+		m.set_shader_parameter(&"tint", c.lightened(0.35))
+		_materials[player_index] = m
+	return _materials[player_index]

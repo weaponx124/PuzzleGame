@@ -1,0 +1,27 @@
+# Credits
+
+## 3D models (Sketchfab)
+
+- **Victorian side table** by Abdullah Mohammed (https://sketchfab.com/3d-models/victorian-side-table-12e059dd5bf74029a916147e3331e72d), CC BY 4.0. Used as `assets/models/side_table/`.
+- **Old Armchair** by MaX3Dd (https://sketchfab.com/3d-models/old-armchair-c20f084f29bd440197a18b4c750f69eb), CC BY 4.0. Used as `assets/models/armchair/`.
+- **Victorian Fireplace** by Matthew Grant Johnson (https://sketchfab.com/3d-models/victorian-fireplace-e8d352f2c3db47418db9e51fc22f897a), CC BY 4.0. Used as `assets/models/fireplace/`.
+- **Victorian Chandelier** by Matthew Grant Johnson (https://sketchfab.com/3d-models/victorian-chandelier-5326ffa3f2384f40a9bde2584f8dd268), CC BY 4.0. Used as `assets/models/chandelier/`.
+- **Victorian Rug** by Olivia Bultinck (https://sketchfab.com/3d-models/victorian-rug-f0f28354e2194404a4011a2771c6c95e), CC BY 4.0. Used as `assets/models/rug/`.
+- **Magnifying glass, Victorian, wooden handle** by Rylae Shylna (https://sketchfab.com/3d-models/magnifying-glass-victorian-wooden-handle-aa27d07ebf114ecbaebff69e3ba888ad), CC BY 4.0. Used as `assets/models/magnifier/`.
+- **Fancy Victorian Square Picture Frame** by Jamie McFarlane (https://sketchfab.com/3d-models/fancy-victorian-square-picture-frame-772e7ca1bdc64a2ea537c2d191ab8918), CC BY 4.0. Used as `assets/models/portrait_frame/`.
+- **Bookshelf, Dark Wood w/ books** by Tigrotto (https://sketchfab.com/3d-models/bookshelf-dark-wood-w-books-38e1654d4ec5464da1734dd315c61867), CC BY 4.0. Used as `assets/models/bookshelf/`.
+- **12 Old Books** by Pedro Belthori (https://sketchfab.com/3d-models/12-old-books-d845597f22d8454cb9775dc8018bc5a8), CC BY 4.0. Used as `assets/models/old_books/`.
+- **Quill, Parchment & Inkwell Objects** by Kade.Wolfe (https://sketchfab.com/3d-models/quill-parchment-inkwell-objects-8216aa35fc924b12babdd9195cacc354), CC BY 4.0. Used as `assets/models/quill_parchment/`.
+- **Chamber Candlestick** by owlik (https://sketchfab.com/3d-models/chamber-candlestick-2638fcd848c341d593dd0c5c5d4cf323), CC BY 4.0. Used as `assets/models/candlestick/`.
+- **Antique Globe** by Matthew Collings (https://sketchfab.com/3d-models/antique-globe-78b47132c6be42bcb664545a69b380d9), CC BY 4.0. Used as `assets/models/globe/`.
+- **Chesterfield Chair** by Tristan Miles (https://sketchfab.com/3d-models/chesterfield-chair-75bcbcc10d954e438f370db32179f51a), CC BY 4.0. Used as `assets/models/desk_chair/`.
+- **Vintage desk lamp** by dusan.lamos (https://sketchfab.com/3d-models/vintage-desk-lamp-c53c0856cea944b284ff97465823853e), CC BY 4.0. Used as `assets/models/bankers_lamp/`.
+## Textures
+
+All textures in `assets/textures/` are from [Poly Haven](https://polyhaven.com) (CC0): herringbone
+parquet, beige wall 001, white plaster 02, wooden panels, dark wood, wood table 001, brown leather,
+metal plate 02, old stone wall. Fetched with `tools/fetch_polyhaven.py`.
+
+## Sound
+
+Placeholder sound effects are synthesized by `tools/gen_placeholder_sfx.py`.

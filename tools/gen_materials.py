@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Write the shared material library (materials/*.tres) from the textures in assets/textures/.
+
+Edit the table below and re-run; scenes reference the .tres files, so every room picks up
+the change. Textured materials use triplanar mapping, so CSG walls and boxes of any size
+tile at a consistent real-world scale (`scale` = texture repeats per metre).
+  world=True  - mapping fixed in world space (static architecture)
+  world=False - mapping follows the object (anything that moves: drawers, doors, props)
+"""
+import os
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+OUT = os.path.join(ROOT, "materials")
+
+TEXTURED = {
+    # name: (texture id, tint, scale, world, extra)
+    "floor_parquet": ("herringbone_parquet", (0.75, 0.62, 0.5), 0.55, True, {}),
+    "wall_study": ("beige_wall_001", (0.48, 0.52, 0.4), 0.5, True, {}),
+    "wall_workshop": ("beige_wall_001", (0.62, 0.6, 0.55), 0.5, True, {}),
+    "ceiling": ("white_plaster_02", (0.85, 0.8, 0.72), 0.4, True, {}),
+    "wainscot": ("wooden_panels", (0.8, 0.7, 0.62), 0.9, True, {}),
+    "wood": ("dark_wood", (0.9, 0.8, 0.75), 1.6, False, {}),
+    "wood_world": ("dark_wood", (0.9, 0.8, 0.75), 1.0, True, {}),
+    "wood_polished": ("wood_table_001", (0.75, 0.6, 0.5), 1.2, False, {"roughness": 0.6}),
+    "leather": ("brown_leather", (0.9, 0.85, 0.8), 3.0, False, {}),
+    "iron": ("metal_plate_02", (0.35, 0.34, 0.33), 2.0, False, {"metallic": 0.8}),
+    "stone": ("old_stone_wall", (0.75, 0.72, 0.7), 0.6, True, {}),
+}
+
+# name: (albedo, metallic, roughness, noise roughness variation, extra lines)
+PLAIN = {
+    "brass": ((0.8, 0.6, 0.3), 1.0, 0.32, True, []),
+    "brass_dark": ((0.52, 0.38, 0.18), 1.0, 0.45, True, []),
+    "silver": ((0.86, 0.86, 0.88), 1.0, 0.22, True, []),
+    "paper": ((0.88, 0.82, 0.68), 0.0, 0.95, False, []),
+    "velvet": ((0.33, 0.04, 0.06), 0.0, 1.0, False, ["rim_enabled = true", "rim = 0.6", "rim_tint = 0.8"]),
+    "void": ((0.015, 0.012, 0.01), 0.0, 1.0, False, []),
+}
+
+
+def col(c):
+    return "Color(%g, %g, %g, 1)" % c
+
+
+def textured(name, tid, tint, scale, world, extra):
+    t = f"res://assets/textures/{tid}/{tid}"
+    lines = [
+        '[gd_resource type="ORMMaterial3D" load_steps=4 format=3]',
+        "",
+        f'[ext_resource type="Texture2D" path="{t}_diff.jpg" id="1"]',
+        f'[ext_resource type="Texture2D" path="{t}_nor_gl.jpg" id="2"]',
+        f'[ext_resource type="Texture2D" path="{t}_arm.jpg" id="3"]',
+        "",
+        "[resource]",
+        f'resource_name = "{name}"',
+        f"albedo_color = {col(tint)}",
+        'albedo_texture = ExtResource("1")',
+        'orm_texture = ExtResource("3")',
+        "normal_enabled = true",
+        'normal_texture = ExtResource("2")',
+        f"uv1_scale = Vector3({scale}, {scale}, {scale})",
+        "uv1_triplanar = true",
+        "uv1_triplanar_sharpness = 4.0",
+    ]
+    if world:
+        lines.append("uv1_world_triplanar = true")
+    if "roughness" in extra:
+        lines.append(f"roughness = {extra['roughness']}")
+    if "metallic" in extra:
+        lines.append(f"metallic = {extra['metallic']}")
+    return "\n".join(lines) + "\n"
+
+
+def plain(name, albedo, metallic, rough, noise, extra):
+    head = ['[gd_resource type="StandardMaterial3D" load_steps=3 format=3]', ""]
+    body = ["[resource]", f'resource_name = "{name}"', f"albedo_color = {col(albedo)}",
+            f"metallic = {metallic}", f"roughness = {rough}"]
+    if noise:
+        head += ['[sub_resource type="FastNoiseLite" id="n"]', "frequency = 0.04", "fractal_octaves = 4", "",
+                 '[sub_resource type="NoiseTexture2D" id="t"]', "width = 256", "height = 256",
+                 "seamless = true", 'noise = SubResource("n")', ""]
+        body += ['roughness_texture = SubResource("t")', "uv1_triplanar = true", "uv1_scale = Vector3(8, 8, 8)"]
+    return "\n".join(head + body + extra) + "\n"
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for name, (tid, tint, scale, world, extra) in TEXTURED.items():
+        with open(os.path.join(OUT, name + ".tres"), "w") as f:
+            f.write(textured(name, tid, tint, scale, world, extra))
+    for name, (albedo, metallic, rough, noise, extra) in PLAIN.items():
+        with open(os.path.join(OUT, name + ".tres"), "w") as f:
+            f.write(plain(name, albedo, metallic, rough, noise, extra))
+    print("wrote", len(TEXTURED) + len(PLAIN), "materials")
+
+
+if __name__ == "__main__":
+    main()

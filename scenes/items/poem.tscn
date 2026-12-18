@@ -1,11 +1,9 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="paper"]
-albedo_color = Color(0.88, 0.82, 0.66, 1)
-roughness = 1.0
+[ext_resource type="Material" path="res://materials/paper.tres" id="mat_paper"]
 
 [sub_resource type="BoxMesh" id="sheet"]
-material = SubResource("paper")
+material = ExtResource("mat_paper")
 size = Vector3(0.15, 0.2, 0.002)
 
 [node name="Poem" type="Node3D"]

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[resource]
+resource_name = "velvet"
+albedo_color = Color(0.33, 0.04, 0.06, 1)
+metallic = 0.0
+roughness = 1.0
+rim_enabled = true
+rim = 0.6
+rim_tint = 0.8

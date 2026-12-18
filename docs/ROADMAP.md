@@ -245,6 +245,9 @@ team can build it; real enough that a gear *feels* heavy.
 
 ### Steps
 
+Status: steps 1, 2 and 4 done for the Study (waiting for your approval of the look); 5 and 6
+partly done (SSIL, firelight flicker, aim glow, dust, loot glint). Tools: docs/TOOLKIT.md "Art".
+
 1. **Style frame.** One corner of the Study fully dressed and lit. You approve the look.
 2. **Material library.** Wood, brass, iron, paper, glass, leather, plaster: shared everywhere.
 3. **Mechanism kit.** Script-generated gears, dials, levers, hinges, locks, clock parts.

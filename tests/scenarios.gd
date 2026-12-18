@@ -46,6 +46,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			L.get_node("Crest").interact(player(1))
 			player(1).end_inspect()
 			player(1).open_journal()
+		"study_fire":
+			player(0).global_position = Vector3(1.2, 0, -0.6)
+			player(0).face_point(Vector3(-1.4, 0.7, 2.2))
+			player(1).global_position = Vector3(1.0, 0, 1.4)
+			player(1).face_point(Vector3(-2.8, 1.0, -0.4))
+			await physics_frames(2)
+			await frames(2)
 		"overview":
 			player(0).face_point(lockbox.global_position)
 			player(1).face_point(Vector3(2.9, 1.5, -0.4))

@@ -1,26 +1,23 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="brass"]
-albedo_color = Color(0.82, 0.64, 0.34, 1)
-metallic = 0.85
-roughness = 0.3
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
 
 [sub_resource type="CylinderMesh" id="shaft"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 top_radius = 0.0045
 bottom_radius = 0.0045
 height = 0.07
 radial_segments = 12
 
 [sub_resource type="TorusMesh" id="bow"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 inner_radius = 0.009
 outer_radius = 0.017
 rings = 20
 ring_segments = 8
 
 [sub_resource type="BoxMesh" id="bit"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.014, 0.018, 0.004)
 
 [node name="BrassKey" type="Node3D"]

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/quill_parchment/quill_parchment.glb" id="1"]
+
+[node name="Quill" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0.008489, 0.002668, 0.03086)
+scale = Vector3(0.1213, 0.1213, 0.1213)

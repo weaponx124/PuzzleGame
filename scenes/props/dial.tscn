@@ -1,18 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/interaction/dial.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="brass"]
-albedo_color = Color(0.85, 0.66, 0.36, 1)
-metallic = 0.85
-roughness = 0.35
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
 
 [sub_resource type="StandardMaterial3D" id="dark"]
 albedo_color = Color(0.08, 0.07, 0.06, 1)
 roughness = 0.5
 
 [sub_resource type="CylinderMesh" id="knob"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 top_radius = 0.032
 bottom_radius = 0.035
 height = 0.022

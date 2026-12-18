@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/magnifier/magnifier.glb" id="1"]
+
+[node name="Magnifier" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(-0.0042, -0.007, -0.0308)
+scale = Vector3(0.7, 0.7, 0.7)

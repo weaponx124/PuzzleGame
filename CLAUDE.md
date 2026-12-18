@@ -23,3 +23,6 @@
 - Run a subset of tests: `godot --headless --path . -- --run-tests --test=<file or name part>`.
 - Tweens run in real time, faster than headless frames: wait with tree.create_timer in tests.
 - Compare StringNames with `String(a) < String(b)` when sorting; `<` on StringName is not alphabetical.
+- Art: materials from `materials/`, props from `scenes/decor/`; adding either is described in
+  docs/TOOLKIT.md "Art". Every downloaded model must be CC0 or CC-BY and credited in CREDITS.md
+  (tools/sketchfab.py does both). Shrink GLB textures with tools/shrink_glb.py before committing.

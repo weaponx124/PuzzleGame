@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/bookshelf/bookshelf.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(1.765, 2.1, 0.5252)
+
+[node name="Bookshelf" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0.02885, -0.0009781, -0.05526)
+scale = Vector3(0.4891, 0.4891, 0.4891)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.05, 0)
+shape = SubResource("box")

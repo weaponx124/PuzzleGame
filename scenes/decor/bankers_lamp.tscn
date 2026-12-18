@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/bankers_lamp/bankers_lamp.glb" id="1"]
+
+[node name="BankersLamp" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(-0.004118, -0, -0.02574)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(2.059, 2.059, 2.059)

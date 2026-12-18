@@ -103,3 +103,23 @@ Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSock
 `requires_flag = gear_placed`) → desk keyhole (`ItemSocket`, sets `drawer_unlocked`) → drawer
 (`requires_flag = drawer_unlocked`) → poem. Separately: HOLD lever (west wall) + RELEASE button
 (east wall) → exit door (`TwoPartLock` → `exit_open` → `FlagMover`).
+
+## Art
+
+- **Materials** live in `materials/*.tres`, made by `tools/gen_materials.py` from Poly Haven
+  textures (`tools/fetch_polyhaven.py` downloads them to `assets/textures/`). Use them by
+  ext_resource; `tools/use_materials.py scene.tscn sub_id=lib ...` swaps a scene's inline
+  materials for library ones. Static architecture uses the world-triplanar variants
+  (`wood_world`, `floor_parquet`, walls), moving parts the object-triplanar ones (`wood`,
+  `wood_polished`, `brass`, `iron`, `leather`).
+- **Decor** (furniture, clutter) is in `scenes/decor/`: wrappers around Sketchfab models in
+  `assets/models/`, scaled to real size, facing +Z, base centre at the origin, big ones with a
+  box collider on layer 1. Add one: `python3 tools/sketchfab.py search "victorian clock"`, then
+  `get <uid> <folder>` (refuses anything but CC0 / CC-BY and adds the credit to CREDITS.md),
+  `python3 tools/shrink_glb.py --max 1024 assets/models/<folder>/*.glb`, read its bounds with
+  `godot --headless --path . --script tools/model_bounds.gd`, add a line to `DECOR` in
+  `tools/gen_decor.py` and run it. `tools/model_lineup.gd` renders all models side by side to
+  check facing. `NO_SHADOW` there is for models that wrap a light (chandelier) or lie flat.
+- **FX:** `FlickerLight` (firelight / candles), `scenes/fx/dust.tscn` (motes in the air),
+  `Glint` (added automatically to loot pickups), `Highlight` (rim glow in the player's colour on
+  whatever they aim at, also in close-ups; automatic).

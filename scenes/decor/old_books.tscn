@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/old_books/old_books.glb" id="1"]
+
+[node name="OldBooks" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0.002925, -0.00405, 0.0243)
+scale = Vector3(0.45, 0.45, 0.45)

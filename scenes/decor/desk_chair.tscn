@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/desk_chair/desk_chair.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(0.6824, 1, 0.7595)
+
+[node name="DeskChair" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(-0.000501, 0.001002, 0.06713)
+scale = Vector3(1.002, 1.002, 1.002)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("box")

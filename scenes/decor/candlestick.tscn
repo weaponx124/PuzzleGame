@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/candlestick/candlestick.glb" id="1"]
+
+[node name="Candlestick" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(0.0275, 0.04349, 0.3716)
+scale = Vector3(1.279, 1.279, 1.279)

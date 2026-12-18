@@ -1,11 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/interaction/push_button.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="brass"]
-albedo_color = Color(0.85, 0.66, 0.36, 1)
-metallic = 0.85
-roughness = 0.3
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
 
 [sub_resource type="StandardMaterial3D" id="red"]
 albedo_color = Color(0.6, 0.06, 0.04, 1)
@@ -15,7 +11,7 @@ emission = Color(0.8, 0.1, 0.05, 1)
 emission_energy_multiplier = 0.3
 
 [sub_resource type="CylinderMesh" id="ring"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 top_radius = 0.034
 bottom_radius = 0.036
 height = 0.012

@@ -301,6 +301,19 @@ func _process(delta: float) -> void:
 			_process_journal()
 	if input.just_pressed(&"ping") and state in [State.WALK, State.INSPECT, State.EXAMINE]:
 		ping()
+	_update_highlight()
+
+
+## Rim glow on what this player is aiming at (scripts/fx/highlight.gd).
+func _update_highlight() -> void:
+	var target: Node = null
+	match state:
+		State.WALK:
+			if focused and focused.can_interact(self):
+				target = focused
+		State.INSPECT, State.EXAMINE:
+			target = dragging_part if dragging_part else hovered_part
+	Highlight.show_on(player_index, target)
 
 
 func _physics_process(delta: float) -> void:
@@ -475,3 +488,7 @@ func _ray(from: Vector3, to: Vector3, exclude: Array[RID], mask := INTERACT_MASK
 	var q := PhysicsRayQueryParameters3D.create(from, to, mask, exclude)
 	q.collide_with_areas = true
 	return get_world_3d().direct_space_state.intersect_ray(q)
+
+
+func _exit_tree() -> void:
+	Highlight.clear(player_index)

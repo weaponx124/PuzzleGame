@@ -1,29 +1,21 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/interaction/lever.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="iron"]
-albedo_color = Color(0.12, 0.11, 0.1, 1)
-metallic = 0.7
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="brass"]
-albedo_color = Color(0.85, 0.66, 0.36, 1)
-metallic = 0.85
-roughness = 0.3
+[ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
 
 [sub_resource type="BoxMesh" id="base"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 size = Vector3(0.07, 0.22, 0.03)
 
 [sub_resource type="CylinderMesh" id="stick"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 top_radius = 0.008
 bottom_radius = 0.01
 height = 0.17
 
 [sub_resource type="SphereMesh" id="knob"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 radius = 0.022
 height = 0.044
 

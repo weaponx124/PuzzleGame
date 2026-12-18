@@ -30,6 +30,11 @@ func _ready() -> void:
 		cs.shape = sphere
 		body.add_child(cs)
 		add_child(body)
+	if item and item.loot_value > 0 and get_node_or_null("Glint") == null:
+		var g := Glint.new()
+		g.name = "Glint"
+		g.position = Vector3(0.02, 0.05, 0.01)
+		add_child(g)
 
 
 func is_pickable() -> bool:

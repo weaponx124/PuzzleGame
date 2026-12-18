@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 1.2, 2.1)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.005
+initial_velocity_max = 0.02
+gravity = Vector3(0, -0.002, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.3
+turbulence_noise_scale = 2.5
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.05
+scale_min = 0.5
+scale_max = 1.4
+color = Color(1, 0.9, 0.75, 1)
+
+[sub_resource type="Gradient" id="soft"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="dot"]
+gradient = SubResource("soft")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="mote"]
+transparency = 1
+blend_mode = 1
+shading_mode = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.92, 0.8, 0.35)
+albedo_texture = SubResource("dot")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("mote")
+size = Vector2(0.008, 0.008)
+
+[node name="Dust" type="GPUParticles3D"]
+cast_shadow = 0
+amount = 90
+lifetime = 14.0
+preprocess = 14.0
+visibility_aabb = AABB(-3, -1.5, -2.5, 6, 3, 5)
+process_material = SubResource("process")
+draw_pass_1 = SubResource("quad")

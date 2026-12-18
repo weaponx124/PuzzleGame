@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/side_table/side_table.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(0.8108, 0.56, 0.8108)
+
+[node name="SideTable" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+position = Vector3(-0, -0, -0)
+scale = Vector3(1.081, 1.081, 1.081)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.28, 0)
+shape = SubResource("box")

@@ -16,6 +16,32 @@
 [ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="14"]
 [ext_resource type="Script" path="res://scripts/interaction/hint.gd" id="15"]
 [ext_resource type="Resource" path="res://items/silver_snuffbox.tres" id="16"]
+[ext_resource type="Material" path="res://materials/ceiling.tres" id="mat_ceiling"]
+[ext_resource type="Material" path="res://materials/floor_parquet.tres" id="mat_floor_parquet"]
+[ext_resource type="Material" path="res://materials/wall_study.tres" id="mat_wall_study"]
+[ext_resource type="Material" path="res://materials/wainscot.tres" id="mat_wainscot"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://materials/paper.tres" id="mat_paper"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://materials/void.tres" id="mat_void"]
+[ext_resource type="PackedScene" path="res://scenes/decor/bankers_lamp.tscn" id="decor_bankers_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/decor/bookshelf.tscn" id="decor_bookshelf"]
+[ext_resource type="PackedScene" path="res://scenes/decor/candlestick.tscn" id="decor_candlestick"]
+[ext_resource type="PackedScene" path="res://scenes/decor/desk_chair.tscn" id="decor_desk_chair"]
+[ext_resource type="PackedScene" path="res://scenes/decor/globe.tscn" id="decor_globe"]
+[ext_resource type="PackedScene" path="res://scenes/decor/magnifier.tscn" id="decor_magnifier"]
+[ext_resource type="PackedScene" path="res://scenes/decor/old_books.tscn" id="decor_old_books"]
+[ext_resource type="PackedScene" path="res://scenes/decor/portrait.tscn" id="decor_portrait"]
+[ext_resource type="PackedScene" path="res://scenes/decor/quill.tscn" id="decor_quill"]
+[ext_resource type="PackedScene" path="res://scenes/decor/armchair.tscn" id="decor_armchair"]
+[ext_resource type="PackedScene" path="res://scenes/decor/chandelier.tscn" id="decor_chandelier"]
+[ext_resource type="PackedScene" path="res://scenes/decor/fireplace.tscn" id="decor_fireplace"]
+[ext_resource type="PackedScene" path="res://scenes/decor/rug.tscn" id="decor_rug"]
+[ext_resource type="PackedScene" path="res://scenes/decor/side_table.tscn" id="decor_side_table"]
+[ext_resource type="Script" path="res://scripts/fx/flicker_light.gd" id="flicker"]
+[ext_resource type="Material" path="res://materials/wood_polished.tres" id="mat_wood_polished"]
+[ext_resource type="PackedScene" path="res://scenes/fx/dust.tscn" id="fx_dust"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -28,6 +54,9 @@ tonemap_exposure = 1.1
 ssao_enabled = true
 ssao_radius = 0.8
 ssao_intensity = 2.5
+ssil_enabled = true
+ssil_radius = 3.0
+ssil_intensity = 1.2
 glow_enabled = true
 glow_intensity = 0.6
 glow_bloom = 0.05
@@ -37,79 +66,35 @@ volumetric_fog_albedo = Color(0.9, 0.85, 0.75, 1)
 adjustment_enabled = true
 adjustment_saturation = 1.05
 
-[sub_resource type="StandardMaterial3D" id="floor"]
-albedo_color = Color(0.22, 0.13, 0.07, 1)
-roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="wall"]
-albedo_color = Color(0.36, 0.3, 0.22, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="wainscot"]
-albedo_color = Color(0.17, 0.09, 0.05, 1)
-roughness = 0.5
-
-[sub_resource type="StandardMaterial3D" id="wood"]
-albedo_color = Color(0.26, 0.13, 0.06, 1)
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paper"]
-albedo_color = Color(0.85, 0.78, 0.62, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="lampshade"]
-albedo_color = Color(0.9, 0.7, 0.4, 1)
-emission_enabled = true
-emission = Color(1, 0.7, 0.35, 1)
-emission_energy_multiplier = 2.0
-
-[sub_resource type="StandardMaterial3D" id="books"]
-albedo_color = Color(0.3, 0.08, 0.06, 1)
-roughness = 0.8
-
-[sub_resource type="StandardMaterial3D" id="brass"]
-albedo_color = Color(0.85, 0.66, 0.36, 1)
-metallic = 0.85
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="iron"]
-albedo_color = Color(0.12, 0.11, 0.1, 1)
-metallic = 0.7
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="void"]
-albedo_color = Color(0.02, 0.02, 0.02, 1)
-roughness = 1.0
-
 [sub_resource type="BoxMesh" id="clock_case"]
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.5, 0.7, 0.12)
 
 [sub_resource type="CylinderMesh" id="clock_face"]
-material = SubResource("paper")
+material = ExtResource("mat_paper")
 top_radius = 0.17
 bottom_radius = 0.17
 height = 0.01
 radial_segments = 48
 
 [sub_resource type="BoxMesh" id="hand_long"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 size = Vector3(0.008, 0.14, 0.004)
 
 [sub_resource type="BoxMesh" id="hand_short"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 size = Vector3(0.01, 0.09, 0.004)
 
 [sub_resource type="BoxMesh" id="compartment"]
-material = SubResource("void")
+material = ExtResource("mat_void")
 size = Vector3(0.17, 0.17, 0.01)
 
 [sub_resource type="BoxMesh" id="comp_door"]
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 size = Vector3(0.18, 0.18, 0.012)
 
 [sub_resource type="CylinderMesh" id="axle"]
-material = SubResource("iron")
+material = ExtResource("mat_iron")
 top_radius = 0.006
 bottom_radius = 0.006
 height = 0.03
@@ -121,40 +106,40 @@ size = Vector3(0.5, 0.7, 0.12)
 size = Vector3(0.1, 0.1, 0.04)
 
 [sub_resource type="BoxMesh" id="drawer_front"]
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.4, 0.2, 0.02)
 
 [sub_resource type="BoxMesh" id="drawer_pull"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.1, 0.014, 0.018)
 
 [sub_resource type="BoxMesh" id="drawer_tray"]
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 size = Vector3(0.38, 0.02, 0.44)
 
 [sub_resource type="BoxShape3D" id="drawer_shape"]
 size = Vector3(0.4, 0.2, 0.04)
 
 [sub_resource type="BoxMesh" id="lock_plate"]
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 size = Vector3(0.05, 0.06, 0.006)
 
 [sub_resource type="BoxShape3D" id="keyhole_shape"]
 size = Vector3(0.08, 0.08, 0.04)
 
 [sub_resource type="BoxMesh" id="panel_board"]
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 size = Vector3(0.36, 0.46, 0.04)
 
 [sub_resource type="BoxShape3D" id="panel_shape"]
 size = Vector3(0.36, 0.46, 0.04)
 
 [sub_resource type="BoxMesh" id="door_mesh"]
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 size = Vector3(1.0, 2.1, 0.08)
 
 [sub_resource type="BoxMesh" id="doorway"]
-material = SubResource("void")
+material = ExtResource("mat_void")
 size = Vector3(1.0, 2.1, 0.02)
 
 [sub_resource type="BoxShape3D" id="door_shape"]
@@ -175,47 +160,87 @@ use_collision = true
 [node name="Floor" type="CSGBox3D" parent="Room"]
 position = Vector3(0, -0.1, 0)
 size = Vector3(7, 0.2, 6)
-material = SubResource("floor")
+material = ExtResource("mat_floor_parquet")
 
 [node name="Ceiling" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 3.1, 0)
 size = Vector3(7, 0.2, 6)
-material = SubResource("wall")
+material = ExtResource("mat_ceiling")
 
 [node name="WallN" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 1.5, -2.6)
 size = Vector3(7, 3, 0.2)
-material = SubResource("wall")
+material = ExtResource("mat_wall_study")
 
 [node name="WallS" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 1.5, 2.6)
 size = Vector3(7, 3, 0.2)
-material = SubResource("wall")
+material = ExtResource("mat_wall_study")
 
 [node name="WallW" type="CSGBox3D" parent="Room"]
 position = Vector3(-3.1, 1.5, 0)
 size = Vector3(0.2, 3, 6)
-material = SubResource("wall")
+material = ExtResource("mat_wall_study")
 
 [node name="WallE" type="CSGBox3D" parent="Room"]
 position = Vector3(3.1, 1.5, 0)
 size = Vector3(0.2, 3, 6)
-material = SubResource("wall")
+material = ExtResource("mat_wall_study")
 
 [node name="WainscotN" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 0.5, -2.48)
 size = Vector3(6.2, 1, 0.05)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="WainscotE" type="CSGBox3D" parent="Room"]
 position = Vector3(2.98, 0.5, 0)
 size = Vector3(0.05, 1, 5)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
 
 [node name="WainscotW" type="CSGBox3D" parent="Room"]
 position = Vector3(-2.98, 0.5, 0)
 size = Vector3(0.05, 1, 5)
-material = SubResource("wainscot")
+material = ExtResource("mat_wainscot")
+
+[node name="CorniceN" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 2.93, -2.45)
+size = Vector3(6.2, 0.14, 0.1)
+material = ExtResource("mat_wood")
+
+[node name="CorniceS" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 2.93, 2.45)
+size = Vector3(6.2, 0.14, 0.1)
+material = ExtResource("mat_wood")
+
+[node name="CorniceE" type="CSGBox3D" parent="Room"]
+position = Vector3(2.95, 2.93, 0)
+size = Vector3(0.1, 0.14, 5)
+material = ExtResource("mat_wood")
+
+[node name="CorniceW" type="CSGBox3D" parent="Room"]
+position = Vector3(-2.95, 2.93, 0)
+size = Vector3(0.1, 0.14, 5)
+material = ExtResource("mat_wood")
+
+[node name="RailN" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 1.0, -2.44)
+size = Vector3(6.2, 0.05, 0.06)
+material = ExtResource("mat_wood")
+
+[node name="RailS" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 1.0, 2.44)
+size = Vector3(6.2, 0.05, 0.06)
+material = ExtResource("mat_wood")
+
+[node name="RailE" type="CSGBox3D" parent="Room"]
+position = Vector3(2.94, 1.0, 0)
+size = Vector3(0.06, 0.05, 5)
+material = ExtResource("mat_wood")
+
+[node name="RailW" type="CSGBox3D" parent="Room"]
+position = Vector3(-2.94, 1.0, 0)
+size = Vector3(0.06, 0.05, 5)
+material = ExtResource("mat_wood")
 
 [node name="Desk" type="CSGCombiner3D" parent="."]
 position = Vector3(0, 0, -1.9)
@@ -224,17 +249,17 @@ use_collision = true
 [node name="Top" type="CSGBox3D" parent="Desk"]
 position = Vector3(0, 0.75, 0)
 size = Vector3(1.6, 0.06, 0.8)
-material = SubResource("wood")
+material = ExtResource("mat_wood_polished")
 
 [node name="DrawersL" type="CSGBox3D" parent="Desk"]
 position = Vector3(-0.55, 0.36, 0)
 size = Vector3(0.45, 0.72, 0.74)
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 
 [node name="DrawersR" type="CSGBox3D" parent="Desk"]
 position = Vector3(0.55, 0.36, 0)
 size = Vector3(0.45, 0.72, 0.74)
-material = SubResource("wood")
+material = ExtResource("mat_wood")
 
 [node name="Lockbox" parent="." instance=ExtResource("2")]
 position = Vector3(0, 0.78, -1.75)
@@ -242,22 +267,8 @@ position = Vector3(0, 0.78, -1.75)
 [node name="Lamp" type="Node3D" parent="."]
 position = Vector3(-0.6, 0.78, -2.05)
 
-[node name="Stem" type="CSGCylinder3D" parent="Lamp"]
-position = Vector3(0, 0.2, 0)
-radius = 0.015
-height = 0.4
-material = SubResource("wainscot")
-
-[node name="Shade" type="CSGCylinder3D" parent="Lamp"]
-position = Vector3(0, 0.42, 0)
-radius = 0.12
-height = 0.14
-cone = true
-cast_shadow = 0
-material = SubResource("lampshade")
-
 [node name="Light" type="OmniLight3D" parent="Lamp"]
-position = Vector3(0, 0.3, 0.08)
+position = Vector3(0, 0.3, 0.06)
 light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 2.2
 light_volumetric_fog_energy = 1.5
@@ -266,66 +277,16 @@ omni_range = 5.0
 omni_attenuation = 1.4
 
 [node name="CeilingLight" type="OmniLight3D" parent="."]
-position = Vector3(0.5, 2.7, 0.4)
-light_color = Color(1, 0.85, 0.65, 1)
-light_energy = 0.9
+position = Vector3(0.3, 2.42, 0.2)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 1.3
 shadow_enabled = true
 omni_range = 7.0
-
-[node name="WindowLight" type="SpotLight3D" parent="."]
-position = Vector3(-1.5, 2.8, 2.3)
-rotation_degrees = Vector3(-45, 0, 0)
-light_color = Color(0.55, 0.65, 1, 1)
-light_energy = 1.5
-light_volumetric_fog_energy = 3.0
-shadow_enabled = true
-spot_range = 7.0
-spot_angle = 35.0
-
-[node name="Bookshelf" type="CSGCombiner3D" parent="."]
-position = Vector3(-2.75, 0, -0.3)
-use_collision = true
-
-[node name="Frame" type="CSGBox3D" parent="Bookshelf"]
-position = Vector3(0, 1.1, 0)
-size = Vector3(0.42, 2.2, 1.6)
-material = SubResource("wood")
-
-[node name="Hollow" type="CSGBox3D" parent="Bookshelf"]
-operation = 2
-position = Vector3(0.05, 1.1, 0)
-size = Vector3(0.4, 2.0, 1.5)
-material = SubResource("wainscot")
-
-[node name="Shelf1" type="CSGBox3D" parent="Bookshelf"]
-position = Vector3(0, 0.6, 0)
-size = Vector3(0.4, 0.03, 1.5)
-material = SubResource("wood")
-
-[node name="Shelf2" type="CSGBox3D" parent="Bookshelf"]
-position = Vector3(0, 1.15, 0)
-size = Vector3(0.4, 0.03, 1.5)
-material = SubResource("wood")
-
-[node name="Shelf3" type="CSGBox3D" parent="Bookshelf"]
-position = Vector3(0, 1.7, 0)
-size = Vector3(0.4, 0.03, 1.5)
-material = SubResource("wood")
-
-[node name="Books1" type="CSGBox3D" parent="Bookshelf"]
-position = Vector3(0, 0.75, -0.3)
-size = Vector3(0.3, 0.28, 0.7)
-material = SubResource("books")
-
-[node name="Books2" type="CSGBox3D" parent="Bookshelf"]
-position = Vector3(0, 1.3, 0.2)
-size = Vector3(0.3, 0.26, 0.9)
-material = SubResource("books")
 
 [node name="Note" type="CSGBox3D" parent="."]
 position = Vector3(2.98, 1.55, -0.4)
 size = Vector3(0.01, 0.5, 0.7)
-material = SubResource("paper")
+material = ExtResource("mat_paper")
 
 [node name="NoteText" type="Label3D" parent="."]
 position = Vector3(2.97, 1.55, -0.4)
@@ -390,7 +351,7 @@ position = Vector3(-0.17, -0.17, 0.125)
 script = ExtResource("13")
 radius = 0.04
 teeth = 10
-material = SubResource("brass")
+material = ExtResource("mat_brass")
 
 [node name="GearSocket" type="Node3D" parent="ClockPanel"]
 position = Vector3(-0.08, -0.2, 0.125)
@@ -603,7 +564,7 @@ requires_flag = &"exit_open"
 shape = SubResource("exit_zone")
 
 [node name="Snuffbox" type="Node3D" parent="."]
-position = Vector3(-2.72, 1.18, -0.65)
+position = Vector3(-1.05, 0.575, 0.55)
 rotation_degrees = Vector3(0, 70, 0)
 script = ExtResource("6")
 require_inspect = false
@@ -637,3 +598,68 @@ script = ExtResource("15")
 title = "The door out"
 done_flag = &"exit_open"
 tiers = PackedStringArray("A lever on the west wall and a button on the east wall. They're far apart.", "The lever springs back when you let go. Someone has to hold it while the other presses the button.", "Playing alone? The lever latches in place in solo play: pull it all the way, then go press the button.")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="DeskLamp" parent="Lamp" instance=ExtResource("decor_bankers_lamp")]
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="Bookshelf" parent="Decor" instance=ExtResource("decor_bookshelf")]
+position = Vector3(-2.72, 0, -0.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="BookPile" parent="Decor" instance=ExtResource("decor_old_books")]
+position = Vector3(-2.35, 0, -1.85)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="DeskChair" parent="Decor" instance=ExtResource("decor_desk_chair")]
+position = Vector3(-0.85, 0, -1.15)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="Globe" parent="Decor" instance=ExtResource("decor_globe")]
+position = Vector3(2.5, 0, -1.95)
+rotation_degrees = Vector3(0, -30, 0)
+
+[node name="Portrait" parent="Decor" instance=ExtResource("decor_portrait")]
+position = Vector3(-1.0, 1.45, -2.44)
+
+[node name="Quill" parent="Decor" instance=ExtResource("decor_quill")]
+position = Vector3(0.48, 0.78, -2.0)
+rotation_degrees = Vector3(0, -20, 0)
+
+[node name="Magnifier" parent="Decor" instance=ExtResource("decor_magnifier")]
+position = Vector3(0.35, 0.78, -1.68)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="Fireplace" parent="Decor" instance=ExtResource("decor_fireplace")]
+position = Vector3(-1.3, 0, 2.08)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="FireLight" type="OmniLight3D" parent="Decor"]
+position = Vector3(-1.3, 0.3, 2.1)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 1.2
+shadow_enabled = true
+omni_range = 4.5
+omni_attenuation = 1.6
+script = ExtResource("flicker")
+
+[node name="Armchair" parent="Decor" instance=ExtResource("decor_armchair")]
+position = Vector3(-2.1, 0, 0.85)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="SideTable" parent="Decor" instance=ExtResource("decor_side_table")]
+position = Vector3(-1.1, 0, 0.55)
+
+[node name="Candles" parent="Decor" instance=ExtResource("decor_candlestick")]
+position = Vector3(-1.2, 0.56, 0.45)
+
+[node name="Rug" parent="Decor" instance=ExtResource("decor_rug")]
+position = Vector3(0.1, 0.002, -0.1)
+
+[node name="Chandelier" parent="Decor" instance=ExtResource("decor_chandelier")]
+position = Vector3(0.3, 2.15, 0.2)
+
+[node name="Dust" parent="Decor" instance=ExtResource("fx_dust")]
+position = Vector3(0, 1.4, 0)
