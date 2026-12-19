@@ -196,6 +196,20 @@ Up the ladder from the vault. Three branches meet at the duet.
 | 5 | Music box | Cylinder (2) + winding key (1) | The jewel tune |
 | 6 | Duet (together): organ leads, piano answers, quickly | Tune (5) + piano open (4) | Conservatory doors |
 
+### The Greenhouse puzzle web
+
+Through the conservatory doors. The plumber and the gardener, but anyone can be either.
+
+| # | Puzzle | Needs | Gives |
+|---|---|---|---|
+| 1 | Stepping stones (together): stand on both at once | — | Pond drains: shears, jade frog, the water lily's label |
+| 2 | Marble maze: tilt it until the marble drops in the hole | — | Sprinkler rose |
+| 3 | Briars over the trellis | Shears (1) | The morning glory's label |
+| 4 | Pipework (talking): outlets stamped only I and II; the partner watches where water comes out | — | Pipe I feeds the marigold bed |
+| 5 | Marigold sprinkler | Rose (2) + pipe I (4) | Mud washed off the marigold's label |
+| 6 | Flower clock (huddle): the rings lost their paint | Planting plan + the three labels (1, 3, 5) | Valve wheel |
+| 7 | Full pressure to the fountain | Valve wheel (6) + pipe II (4) | Iron flower opens: orchid key → orchid house |
+
 ---
 
 ## 4. Rewards & currency

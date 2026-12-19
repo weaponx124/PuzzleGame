@@ -1,9 +1,13 @@
 extends TestCase
-## The fourth room: the pond's stepping stones, briars, flower clock, pipework, iron flower.
+## The fourth room: the pond's stepping stones, the marble maze, the marigold sprinklers, the
+## briars, the flower clock (with its planting plan), the pipework's two outlets, the iron flower.
 
 const GREENHOUSE := "res://scenes/levels/greenhouse.tscn"
-## Quarter turns that join the pipes, by tile index (row by row), from the starting layout.
-const PIPE_CLICKS := {3: 2, 6: 2, 8: 3, 11: 2, 12: 1, 13: 2}
+## Quarter turns from the starting layout, by tile index (row by row): water out of pipe I (the
+## marigold bed) or out of pipe II (the fountain). Never both at once.
+const BEDS_CLICKS := {3: 2, 6: 2, 8: 1, 11: 2, 12: 1, 13: 2}
+const FOUNTAIN_CLICKS := {1: 2, 3: 3, 6: 3, 8: 1, 13: 3, 14: 1}
+const MAZE_SOLUTION := "SENWSESEN"
 
 
 func _to_greenhouse() -> void:
@@ -35,12 +39,23 @@ func _solve_clock() -> void:
 	await frames(2)
 
 
-func _turn_pipes() -> void:
+func _set_pipes(clicks: Dictionary) -> void:
 	var grid: PipeGrid = node("PipePanel/Pipes")
-	for i: int in PIPE_CLICKS:
-		for k in PIPE_CLICKS[i]:
-			grid.tiles[i].press(null)
+	for i in grid.tiles.size():
+		var t: PipeTile = grid.tiles[i]
+		if t.fixed:
+			continue
+		var want: int = posmod(grid.rotations[i] + int(clicks.get(i, 0)), 4)
+		while t.turns != want:
+			t.press(null)
 	await frames(2)
+
+
+func _solve_maze() -> void:
+	var maze: TiltMaze = node("MazeStand/MarbleMaze/Maze")
+	for d in MAZE_SOLUTION:
+		maze.tilt(d)
+		await tree.create_timer(0.75).timeout
 
 
 func test_music_vestibule_leads_to_greenhouse() -> void:
@@ -70,6 +85,10 @@ func test_pond_drains_only_for_two() -> void:
 	var b := player(1)
 	var shears: Pickup = node("PruningShears")
 	check(not shears.is_pickable(), "shears under water")
+	await _stand(a, Vector3(-1.6, 0, -0.6), node("LilyLabel").global_position)
+	await tap(a, &"interact")
+	check(not a.reading_text.contains("seven"), "the lily label can't be read under water")
+	await tap(a, &"back")
 	a.global_position = Vector3(-2.9, 0, 2.15)
 	await physics_frames(4)
 	check(GameState.get_flag(&"plate_south"), "south stone sinks under P1")
@@ -91,6 +110,12 @@ func test_pond_drains_only_for_two() -> void:
 	a.global_position = Vector3(-1.0, 0, 2.6)
 	await physics_frames(4)
 	check(GameState.get_flag(&"pond_drained"), "drained for good")
+	var lily: Readable = node("LilyLabel")
+	await _stand(a, Vector3(-1.6, 0, -0.6), lily.global_position)
+	check(a.focused == lily, "the water lily's label on the pond bed (focus %s)" % [a.focused])
+	await tap(a, &"interact")
+	check(a.reading_text.contains("seven"), "readable once the pond is drained: opens at seven")
+	await tap(a, &"back")
 	await _stand(a, Vector3(-1.6, 0, -0.25), shears.global_position)
 	check(a.focused == shears, "shears in reach from the pond's edge (focus %s)" % [a.focused])
 	await tap(a, &"interact")
@@ -119,12 +144,13 @@ func test_pond_solo_stones_latch() -> void:
 	check(GameState.get_flag(&"pond_drained"), "solo: both stones down, the pond drains")
 
 
-func test_briars_need_the_shears() -> void:
+func test_briars_hide_the_glory_label() -> void:
 	await _to_greenhouse()
 	var p := player(0)
+	var glory: Readable = node("GloryLabel")
 	var snip: ItemSocket = node("Briars/Snip")
-	await _stand(p, Vector3(1.2, 0, 2.5), snip.global_position)
-	check(p.focused == snip, "looking at the briars (focus %s)" % [p.focused])
+	await _stand(p, Vector3(1.55, 0, -2.75), snip.global_position)
+	check(p.focused == snip, "looking at the briars on the trellis (focus %s)" % [p.focused])
 	await tap(p, &"interact")
 	check(not GameState.get_flag(&"briars_cut"), "bare hands don't cut briars")
 	p.inventory.add(item("pruning_shears"))
@@ -132,24 +158,122 @@ func test_briars_need_the_shears() -> void:
 	await tap(p, &"interact")
 	check(GameState.get_flag(&"briars_cut"), "the shears cut the briars")
 	check(not p.inventory.has(&"pruning_shears"), "shears left in the briars")
-	await tree.create_timer(3.4).timeout
-	check((node("PumpGate") as FlagMover).done, "the pump house gate swings open")
+	await tree.create_timer(1.8).timeout
+	await _stand(p, Vector3(1.45, 0, -2.85), glory.global_position)
+	check(p.focused == glory, "the morning glory's label, uncovered (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check(p.reading_text.contains("five"), "morning glory opens at five")
+
+
+func test_glory_label_hidden_until_cut() -> void:
+	await _to_greenhouse()
+	var p := player(0)
+	(node("GloryLabel") as Readable).interact(p)
+	check_eq(p.state, Player.State.READ, "you can try to read it")
+	check(not p.reading_text.contains("five"), "but the briars hide the hour")
+	check(GameState.journal.filter(func(e: Dictionary) -> bool: return String(e.get("text", "")).contains("Ipomoea")).is_empty(),
+		"nothing in the journal")
+
+
+func test_pump_house_open_from_the_start() -> void:
+	await _to_greenhouse()
+	var p := player(0)
+	p.global_position = Vector3(1.5, 0, 2.5)
+	await physics_frames(2)
 	p.global_position = Vector3(3.0, 0, 2.5)
 	await physics_frames(6)
-	check(p.global_position.x > 2.6, "you can walk into the pump house")
+	check(p.global_position.x > 2.6, "you can walk straight into the pump house")
+
+
+func test_marble_maze() -> void:
+	await _to_greenhouse()
+	var maze: TiltMaze = node("MazeStand/MarbleMaze/Maze")
+	var rose: Pickup = node("MazeStand/Drawer/SprinklerRose")
+	check(not rose.is_pickable(), "rose shut in the drawer")
+	check_eq(maze.marble_cell, Vector2i(1, 1), "marble at the start")
+	check_eq(maze.slide_end(Vector2i(1, 1), Vector2i(1, 0)), Vector2i(2, 1), "rolls until a wall")
+	var p := player(0)
+	await inspect(p, node("MazeStand/MarbleMaze"))
+	check_eq(p.state, Player.State.INSPECT, "inspecting the marble maze")
+	var knob: TiltKnob = node("MazeStand/MarbleMaze/KnobS")
+	await click_part(p, knob)
+	await tree.create_timer(0.8).timeout
+	check(maze.marble_cell != Vector2i(1, 1), "clicking the near knob rolls the marble toward you (hovered %s)" % [p.hovered_part])
+	(node("MazeStand/MarbleMaze/KnobR") as TiltKnob).press(p)
+	check_eq(maze.marble_cell, Vector2i(1, 1), "the copper knob starts again")
+	# A wrong tilt doesn't spoil it; nudging a knob tilts too.
+	(node("MazeStand/MarbleMaze/KnobW") as TiltKnob).nudge(p, 1)
+	await tree.create_timer(0.4).timeout
+	check_eq(maze.marble_cell, Vector2i(1, 1), "tilting into a wall goes nowhere")
+	await _solve_maze()
+	check(maze.is_solved, "the marble drops into the hole")
+	check(GameState.get_flag(&"maze_solved"), "maze solved")
+	check(not maze.tilt("N"), "solved: the knobs do nothing")
+	await tap(p, &"back")
+	await tree.create_timer(2.0).timeout
+	check((node("MazeStand/Drawer") as FlagMover).done, "the drawer slides open")
+	await _stand(p, Vector3(-1.3, 0, 2.75), rose.global_position)
+	check(p.focused == rose, "sprinkler rose in reach (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check(p.inventory.has(&"sprinkler_rose"), "took the sprinkler rose")
+
+
+func test_sprinklers_wash_the_marigold_label() -> void:
+	await _to_greenhouse()
+	var p := player(0)
+	var label: Readable = node("MarigoldBed/MarigoldLabel")
+	label.interact(p)
+	check(not p.reading_text.contains("nine"), "the marigold label is caked in mud")
+	await tap(p, &"back")
+	var sock: ItemSocket = node("MarigoldBed/Socket")
+	p.inventory.add(item("sprinkler_rose"))
+	_hold(p, &"sprinkler_rose")
+	await _stand(p, Vector3(-0.88, 0, 2.3), sock.global_position)
+	check(p.focused == sock, "looking at the standpipe (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check(GameState.get_flag(&"rose_fitted"), "rose screwed onto the standpipe")
+	check(not GameState.get_flag(&"beds_flowing"), "no water to the bed yet")
+	await _set_pipes(FOUNTAIN_CLICKS)
+	check(GameState.get_flag(&"fountain_flowing"), "pipe II runs: a trickle at the fountain")
+	check(not GameState.get_flag(&"pipes_connected"), "but only a trickle: the valve is still off")
+	check(not GameState.get_flag(&"beds_watered"), "the wrong pipe for the beds")
+	await _set_pipes(BEDS_CLICKS)
+	check(not GameState.get_flag(&"fountain_flowing"), "the fountain's trickle stops")
+	check(GameState.get_flag(&"beds_flowing"), "pipe I runs to the marigold bed")
+	check(GameState.get_flag(&"beds_watered"), "rose and water: the sprinkler sprays")
+	await tree.create_timer(3.6).timeout
+	check((node("MarigoldBed/Mud") as FlagMover).done, "the mud washes off")
+	label.interact(p)
+	check(p.reading_text.contains("nine"), "pot marigold opens at nine")
+	await tap(p, &"back")
+	await _set_pipes({})
+	check(not GameState.get_flag(&"beds_flowing"), "turn the pipes away and the bed's water stops")
+	check(GameState.get_flag(&"beds_watered"), "but the label stays clean")
+
+
+func test_beds_without_the_rose_just_dribble() -> void:
+	await _to_greenhouse()
+	await _set_pipes(BEDS_CLICKS)
+	check(GameState.get_flag(&"beds_flowing"), "water to the bed")
+	await tree.create_timer(1.2).timeout
+	check((node("MarigoldBed/Dribble") as FlagMover).done, "a dribble from the bare standpipe")
+	check(not GameState.get_flag(&"beds_watered"), "no rose, no sprinkler")
+	await _set_pipes({})
+	await tree.create_timer(0.8).timeout
+	check(not (node("MarigoldBed/Dribble") as FlagMover).done, "the dribble stops with the water")
 
 
 func test_flower_clock_gives_the_valve_wheel() -> void:
 	await _to_greenhouse()
 	var lock: CodeLock = node("FlowerClock/Rings/Lock")
 	var rings: Array = (node("FlowerClock/Rings") as RingStack).rings
-	var hours := {"MarigoldLabel": "nine", "LilyLabel": "seven", "GloryLabel": "five"}
-	check(String((node("PottingBench/MarigoldLabel") as Readable).text).contains("nine"), "marigold opens at nine")
+	check(String((node("MarigoldBed/MarigoldLabel") as Readable).text).contains("nine"), "marigold opens at nine")
 	check(String((node("LilyLabel") as Readable).text).contains("seven"), "water lily at seven")
 	check(String((node("GloryLabel") as Readable).text).contains("five"), "morning glory at five")
-	check_eq([rings[0][lock.code[0]], rings[1][lock.code[1]], rings[2][lock.code[2]]], ["IX", "VII", "V"],
-		"outer marigold IX, middle water lily VII, inner morning glory V")
-	check(hours.size() == 3, "three labels")
+	check_eq([rings[0][lock.code[0]], rings[1][lock.code[1]], rings[2][lock.code[2]]], ["V", "IX", "VII"],
+		"by the planting plan: outer morning glory V, middle marigold IX, inner water lily VII")
+	check(not level().has_node("FlowerClock/Key"), "the clock itself doesn't say which flower is which")
+	check(String((node("PlantingPlan") as Inspectable).clue_text).contains("purple"), "the planting plan paints them")
 	var wheel: Pickup = node("ClockPedestal/ValveWheel")
 	check(not wheel.is_pickable(), "valve wheel shut in the pedestal")
 	var p := player(0)
@@ -169,24 +293,16 @@ func test_flower_clock_gives_the_valve_wheel() -> void:
 	check(p.inventory.has(&"valve_wheel"), "took the valve wheel")
 
 
-func test_pipework_needs_water_and_the_right_turns() -> void:
+func test_pipework_needs_full_pressure() -> void:
 	await _to_greenhouse()
-	GameState.set_flag(&"briars_cut")
-	await tree.create_timer(3.3).timeout
 	var grid: PipeGrid = node("PipePanel/Pipes")
 	check(not grid.connects(), "the pipes start broken")
-	check(grid.wet.is_empty(), "no water before the valve")
+	check(not grid.wet.is_empty(), "a trickle runs from the start")
+	check(not GameState.get_flag(&"beds_flowing") and not GameState.get_flag(&"fountain_flowing"),
+		"out of neither pipe at first")
 	var p := player(0)
-	p.inventory.add(item("valve_wheel"))
-	var stem: ItemSocket = node("ValveStem")
-	await _stand(p, Vector3(3.4, 0, 1.62), stem.global_position)
-	check(p.focused == stem, "looking at the valve stem (focus %s)" % [p.focused])
-	await tap(p, &"interact")
-	check(GameState.get_flag(&"valve_fitted"), "valve wheel fitted to the main")
-	check_eq(grid.wet.size(), 1, "water reaches the first section only")
 	await inspect(p, node("PipePanel"))
 	check_eq(p.state, Player.State.INSPECT, "inspecting the pipework")
-	# One tile by the cursor, the rest pressed directly (the headless view is tiny).
 	var first: PipeTile = grid.tiles[6]
 	await click_part(p, first)
 	check_eq(first.turns, 1, "clicking a tile turns it a quarter (hovered %s)" % [p.hovered_part])
@@ -194,18 +310,37 @@ func test_pipework_needs_water_and_the_right_turns() -> void:
 	check_eq(first.turns, 0, "nudging turns it back")
 	(grid.tiles[5] as PipeTile).press(p)
 	check_eq((grid.tiles[5] as PipeTile).turns, 1, "fixed tiles don't turn")
-	await _turn_pipes()
-	check(grid.connects(), "joined from main to fountain")
-	check(GameState.get_flag(&"pipes_connected"), "water runs to the fountain")
-	check(grid.wet.size() >= 8, "every section on the path is wet")
-	var before := (grid.tiles[0] as PipeTile).turns
-	(grid.tiles[0] as PipeTile).press(p)
-	check_eq((grid.tiles[0] as PipeTile).turns, before, "solved pipes lock")
+	await _set_pipes(FOUNTAIN_CLICKS)
+	check(grid.connects(), "joined from main to II")
+	check(not GameState.get_flag(&"pipes_connected"), "a trickle won't fill the fountain")
 	await tap(p, &"back")
+	await tree.create_timer(1.2).timeout
+	check((node("FeedPipe/Trickle") as FlagMover).done, "a trickle from the fountain spout")
+	p.inventory.add(item("valve_wheel"))
+	_hold(p, &"valve_wheel")
+	var stem: ItemSocket = node("ValveStem")
+	await _stand(p, Vector3(3.4, 0, 1.62), stem.global_position)
+	check(p.focused == stem, "looking at the valve stem (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check(GameState.get_flag(&"valve_fitted"), "valve wheel fitted: full pressure")
+	check(GameState.get_flag(&"pipes_connected"), "full pressure through II: the fountain fills")
+	var before := (grid.tiles[6] as PipeTile).turns
+	(grid.tiles[6] as PipeTile).press(p)
+	check_eq((grid.tiles[6] as PipeTile).turns, before, "solved pipes lock")
 	var key: Pickup = node("IronFlower/OrchidKey")
 	await tree.create_timer(4.8).timeout
 	check((node("IronFlower/Petal5") as FlagMover).done, "the iron flower opens")
 	check(key.is_pickable(), "orchid key inside the flower")
+
+
+func test_valve_first_then_route() -> void:
+	await _to_greenhouse()
+	GameState.set_flag(&"valve_fitted")
+	await frames(2)
+	await _set_pipes(BEDS_CLICKS)
+	check(not GameState.get_flag(&"pipes_connected"), "pipe I isn't the fountain")
+	await _set_pipes(FOUNTAIN_CLICKS)
+	check(GameState.get_flag(&"pipes_connected"), "routed to II with the valve on: solved")
 
 
 func test_orchid_house_and_the_last_card() -> void:
@@ -246,8 +381,6 @@ func test_three_valuables() -> void:
 	check_eq(loot, 3, "three valuables in the greenhouse")
 	var scarab: Pickup = node("GildedScarab")
 	var p := player(0)
-	GameState.set_flag(&"briars_cut")
-	await tree.create_timer(3.3).timeout
 	await _stand(p, Vector3(3.6, 0, 1.05), scarab.global_position)
 	check(p.focused == scarab, "scarab on the pump house shelf in reach (focus %s)" % [p.focused])
 
@@ -267,13 +400,19 @@ func test_greenhouse_solo_playthrough() -> void:
 	(node("PruningShears") as Pickup).press(p)
 	(node("Briars/Snip") as ItemSocket).press(p)
 	check(GameState.get_flag(&"briars_cut"), "briars cut solo")
+	await _solve_maze()
+	await tree.create_timer(1.9).timeout
+	(node("MazeStand/Drawer/SprinklerRose") as Pickup).press(p)
+	(node("MarigoldBed/Socket") as ItemSocket).press(p)
+	await _set_pipes(BEDS_CLICKS)
+	check(GameState.get_flag(&"beds_watered"), "solo: the marigold bed sprays")
 	await _solve_clock()
 	await tree.create_timer(1.3).timeout
 	(node("ClockPedestal/ValveWheel") as Pickup).press(p)
 	(node("ValveStem") as ItemSocket).press(p)
 	check(GameState.get_flag(&"valve_fitted"), "valve on")
-	await _turn_pipes()
-	check(GameState.get_flag(&"pipes_connected"), "pipes joined solo")
+	await _set_pipes(FOUNTAIN_CLICKS)
+	check(GameState.get_flag(&"pipes_connected"), "pipes joined to the fountain solo")
 	await tree.create_timer(0.2).timeout
 	(node("IronFlower/OrchidKey") as Pickup).press(p)
 	(node("OrchidDoor/Keyhole") as ItemSocket).press(p)
@@ -292,7 +431,8 @@ func test_save_and_continue_in_greenhouse() -> void:
 	await physics_frames(4)
 	var grid: PipeGrid = node("PipePanel/Pipes")
 	grid.tiles[3].press(p)
-	await tree.create_timer(0.6).timeout
+	(node("MazeStand/MarbleMaze/Maze") as TiltMaze).tilt("S")
+	await tree.create_timer(0.8).timeout
 	main().save_now()
 	var data := SaveSystem.read()
 	main().start_game(1, true, data)
@@ -303,3 +443,4 @@ func test_save_and_continue_in_greenhouse() -> void:
 	check(GameState.get_flag(&"plate_south"), "and its flag is on")
 	check(not GameState.get_flag(&"plate_north"), "the other stone is up")
 	check_eq((node("PipePanel/Pipes") as PipeGrid).tiles[3].turns, 0, "pipe turns kept")
+	check_eq((node("MazeStand/MarbleMaze/Maze") as TiltMaze).marble_cell, Vector2i(1, 2), "the marble stays put")

@@ -41,7 +41,8 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `HarpStrings` (strings: `HarpString`) | Plucked strings built in code between `bottoms[i]` and `tops[i]`; each plays `sound_prefix`+index and shivers. Solved when the last plucks match `tune`: an ear puzzle when the tune is only ever heard | `tune`, `bottoms`, `tops`, `colors`, `names`, `sound_prefix`, `solved_flag` | `solved`, flag |
 | `Gramophone` (the crank) | Once its needle socket is filled (`requires_flag`) a press plays the `record` sound, spins a `../Turntable`, then writes `transcript` into the journal and sets `heard_flag` | `record`, `duration`, `transcript`, `heard_flag` | `played`, flag |
 | `MusicBox` (the winding crank) | Click or nudge to play `tune`: rings `note_<i>`, spins a `Crank` child and flashes the matching jewel in a row built at `jewels_path`. Plays nothing until `cylinder_flag` is set. First full play writes the tune into the journal | `tune`, `cylinder_flag`, `heard_flag`, `note_gap`, `jewels_path` | `played`, flag |
-| `PipeGrid` (tiles: `PipeTile`) | A panel of pipe sections, built in code; click turns a section a quarter turn, nudge turns either way. Water enters at the source once `water_flag` is set; sight glasses light where it reaches; solved when it flows out of the sink | `layout` (rows of I/L/T/+, lower case = fixed), `rotations`, `source_cell`/`source_side`, `sink_cell`/`sink_side` (N 1, E 2, S 4, W 8), `water_flag`, `solved_flag` | `solved`, flag |
+| `PipeGrid` (tiles: `PipeTile`) | A panel of pipe sections, built in code; click turns a section a quarter turn, nudge turns either way. Water enters at the source once `water_flag` is set (empty: from the start); sight glasses light where it reaches; solved when it flows out of the sink and `solve_requires` is on. Extra `outlets` hold a live flag on while water leaves through them (and off when it stops) | `layout` (rows of I/L/T/+, lower case = fixed), `rotations`, `source_cell`/`source_side`, `sink_cell`/`sink_side` (N 1, E 2, S 4, W 8), `water_flag`, `solve_requires`, `solved_flag`, `outlets`/`outlet_sides`/`outlet_flags` | `solved`, flags |
+| `TiltMaze` (knobs: `TiltKnob`) | A marble maze built in code from text rows (`#` wall, `o` start, `x` hole). Each `TiltKnob` (click or nudge) tilts it N/E/S/W and the marble rolls until a wall stops it; a knob with `dir` "R" starts again. The marble's cell is saved | maze: `layout`, `cell`, `solved_flag`, `wall_material`, `floor_material`; knob: `dir`, `maze_path` | `solved`, flag |
 | `Swing` | Something on a hinge (origin on the hinge): click toggles, drag swings, nudge opens/closes. Works while walking | `open_degrees`, `open_flag` (set once opened) | `opened`, flag |
 | `ClockHands` | A settable clock face built in code: turn the minute hand (drag, or nudge 5 minutes) and the hour hand follows | `target` (minutes after 12), `start`, `dial_material`, `solved_flag` | `solved`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
@@ -63,7 +64,7 @@ Their textures (globe map, coat of arms, book spines, projected slides) come fro
 
 | Script | Behaviour | Key settings |
 |---|---|---|
-| `FlagMover` | Moves/rotates itself when a flag turns on: hidden panels, doors | `flag`, `move_by`, `rotate_by_degrees`, `duration`, `delay`, `sfx` |
+| `FlagMover` | Moves/rotates itself when a flag turns on: hidden panels, doors. With `follow` it moves back when the flag goes off (water that runs only while fed) | `flag`, `move_by`, `rotate_by_degrees`, `duration`, `delay`, `sfx`, `follow` |
 | `TwoPartLock` | Together puzzle: a lever must be held while a button is pressed (no room uses it now; `TestCase.lever_rig()` keeps it tested) | `hold_part`, `trigger_part`, `solved_flag` |
 | `LightEmitter` | Beam along its -Z; bounces off Mirrors (kept level), blocked by walls and people | `requires_flag` (beam off until set), `color` |
 | `LightTarget` | Lights up and sets a flag when a beam reaches its layer-3 body; optional `Glow` mesh | `lit_flag` |
@@ -75,7 +76,7 @@ Their textures (globe map, coat of arms, book spines, projected slides) come fro
 
 | Script | Behaviour | Key settings |
 |---|---|---|
-| `Readable` | A note or card. Read it full-screen; it's copied to the shared journal (J / D-pad ↓). Needs a layer-2 hitbox | `title`, `text`, `add_to_journal`, `read_flag` (set when first read) |
+| `Readable` | A note or card. Read it full-screen; it's copied to the shared journal (J / D-pad ↓). Needs a layer-2 hitbox. Until `requires_flag` is on it shows `locked_text` instead (a label under water, caked in mud, behind briars) and goes in no journal | `title`, `text`, `add_to_journal`, `read_flag` (set when first read), `requires_flag`, `locked_text` |
 | `Hint` (plain Node, put them under a `Hints` node) | Tiered hints in the pause menu while the puzzle is open: `requires_flag` set and `done_flag` not | `title`, `tiers`, `requires_flag`, `done_flag` |
 | `Ping` | Placed by players (F / D-pad ↑); the partner sees it through walls and as an edge arrow | — |
 
@@ -120,15 +121,23 @@ saved with their position. FlagMovers and locks restore themselves from flags in
 
 ## Example chain (greenhouse)
 
-Calling card ("the shears are in the pond") → both stand on the stepping stones at once
-(`plate_south` + `plate_north` → `FlagGate` → `pond_drained`; solo, they latch) → pruning shears
-from the pond bed → briars on the pump house gate (`briars_cut`). Separately: plant labels give
-each flower's opening hour (marigold IX, water lily VII, morning glory V), the almanac says which
-ring is which → flower clock (`RingStack` + `CodeLock`, `flower_clock_open`) → valve wheel → water
-main in the pump house (`valve_fitted`) → `PipeGrid` (`pipes_connected`) → the fountain fills and
-the iron flower opens → orchid key → orchid house door (`orchid_unlocked`). Valuables: jade frog
-(pond bed), gilded scarab (pump house shelf), dewdrop pendant (orchid house). Reached from the
-music room's vestibule once its card is read (`music_card_read`).
+Open from the start: the stepping stones, the marble maze, the pump house. Both stand on the
+stepping stones at once (`plate_south` + `plate_north` → `FlagGate` → `pond_drained`; solo, they
+latch) → pruning shears and the water lily's label (a `Readable` with `requires_flag`) on the pond
+bed; the shears cut the briars over the trellis (`briars_cut`) and uncover the morning glory's
+label. The marble maze (`TiltMaze`, `maze_solved`) opens a drawer on the sprinkler rose → the
+marigold bed's standpipe (`rose_fitted`). The pipework (`PipeGrid`) trickles from the start; its
+outlets are stamped only I and II, so the person at the panel needs a partner watching: pipe I
+(`beds_flowing`, live) dribbles at the standpipe, and with the rose `FlagGate` → `beds_watered`
+rinses the mud off the marigold's label. Huddle: the flower clock's rings have lost their paint;
+the planting plan over the potting bench paints which flower grows in which ring (outer morning
+glory V, middle marigold IX, inner water lily VII) → flower clock (`RingStack` + `CodeLock`,
+`flower_clock_open`) → valve wheel → water main (`valve_fitted`, full pressure, the grid's
+`solve_requires`) → route to pipe II (`pipes_connected`) → the fountain fills and the iron flower
+opens → orchid key → orchid house door (`orchid_unlocked`). Valuables: jade frog (pond bed),
+gilded scarab (pump house shelf), dewdrop pendant (orchid house). Reached from the music room's
+vestibule once its card is read (`music_card_read`). The planting plan comes from
+`tools/gen_greenhouse_textures.py`.
 
 ## Example chain (music room)
 

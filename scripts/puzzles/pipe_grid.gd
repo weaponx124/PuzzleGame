@@ -29,6 +29,13 @@ const SHAPES := {"I": N | S, "L": N | E, "T": E | S | W, "+": N | E | S | W}
 ## No water reaches the pipes until this flag is set (e.g. a valve is fitted).
 @export var water_flag: StringName
 @export var solved_flag: StringName = &"pipes_connected"
+## Water can reach the sink before this flag (full pressure, say) but only solves with it.
+@export var solve_requires: StringName
+## Other ways out: water leaving `outlets[i]` through `outlet_sides[i]` holds `outlet_flags[i]`
+## on (and off again when it stops), e.g. sprinklers that run while they're fed.
+@export var outlets: Array[Vector2i] = []
+@export var outlet_sides: PackedInt32Array = []
+@export var outlet_flags: Array[StringName] = []
 
 var cols := 0
 var rows := 0
@@ -59,6 +66,9 @@ func _ready() -> void:
 			tiles.append(t)
 	_add_stub(source_cell, source_side)
 	_add_stub(sink_cell, sink_side)
+	for i in mini(outlets.size(), outlet_sides.size()):
+		if outlets[i] != sink_cell or outlet_sides[i] != sink_side:
+			_add_stub(outlets[i], outlet_sides[i])
 	GameState.flag_changed.connect(_on_flag_changed)
 	if GameState.get_flag(solved_flag):
 		is_solved = true
@@ -137,8 +147,14 @@ func connects() -> bool:
 	return r.has(sink_cell) and sink != null and bool(sink.mask() & sink_side)
 
 
+func outlet_flowing(i: int) -> bool:
+	var c := outlets[i]
+	var t := tile_at(c)
+	return wet.has(c) and t != null and bool(t.mask() & outlet_sides[i])
+
+
 func _on_flag_changed(f: StringName, _v: Variant) -> void:
-	if f == water_flag or f == solved_flag:
+	if f == water_flag or f == solved_flag or (f == solve_requires and f != &""):
 		if f == solved_flag and GameState.get_flag(solved_flag):
 			is_solved = true
 		_flow(true)
@@ -148,7 +164,13 @@ func _flow(announce: bool) -> void:
 	wet = reached() if has_water() else {}
 	for t in tiles:
 		t.set_wet(wet.has(t.cell))
+	for i in mini(outlets.size(), outlet_flags.size()):
+		var f := outlet_flags[i]
+		if f != &"" and bool(GameState.get_flag(f)) != outlet_flowing(i):
+			GameState.set_flag(f, outlet_flowing(i))
 	if is_solved or not has_water() or not connects():
+		return
+	if solve_requires != &"" and not GameState.get_flag(solve_requires):
 		return
 	is_solved = true
 	for t in tiles:

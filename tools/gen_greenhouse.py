@@ -20,9 +20,13 @@ EXT = [
     ("Script", "res://scripts/puzzles/ring_stack.gd", "ring_stack"),
     ("Script", "res://scripts/puzzles/pipe_grid.gd", "pipe_grid"),
     ("Script", "res://scripts/puzzles/pressure_plate.gd", "plate"),
+    ("Script", "res://scripts/puzzles/tilt_maze.gd", "tilt_maze"),
+    ("Script", "res://scripts/puzzles/tilt_knob.gd", "tilt_knob"),
+    ("Texture2D", "res://assets/textures/generated/planting_plan.png", "tex_plan"),
     ("Script", "res://scripts/art/bevel_box_mesh.gd", "bevel"),
     ("Script", "res://scripts/art/panel_frame.gd", "panel_frame"),
     ("Resource", "res://items/pruning_shears.tres", "it_shears"),
+    ("Resource", "res://items/sprinkler_rose.tres", "it_rose"),
     ("Resource", "res://items/valve_wheel.tres", "it_valve"),
     ("Resource", "res://items/orchid_key.tres", "it_orchid_key"),
     ("Resource", "res://items/jade_frog.tres", "it_frog"),
@@ -308,7 +312,7 @@ mesh("Head", "EntryDoor", "door_head", (0, 2.25, -0.04))
 
 bevel("card_mesh", E("mat_paper"), (0.09, 0.002, 0.055), 0.00024)
 boxshape("card_shape", (0.2, 0.16, 0.18))
-N("EntryCan", None, ".", inst="decor_watering_can", position=(-1.75, 0, 3.75), rotation_degrees=(0, -30, 0))
+N("EntryCan", None, ".", inst="decor_watering_can", position=(-2.0, 0, 3.8), rotation_degrees=(0, -30, 0))
 cyl("crate_lid", E("mat_wood"), 0.22, 0.04, 20)
 bevel("crate", E("mat_wood"), (0.5, 0.45, 0.4), 0.01)
 boxshape("crate_shape", (0.5, 0.5, 0.4))
@@ -316,8 +320,9 @@ N("SeedCrate", "Node3D", position=(-3.75, 0, 3.6), rotation_degrees=(0, 10, 0))
 mesh("Box", "SeedCrate", "crate", (0, 0.225, 0))
 body("Body", "SeedCrate", "crate_shape", (0, 0.25, 0))
 N("CallingCard", "Node3D", position=(-3.75, 0.45, 3.6), script=E("readable"), title=q("Calling card"),
-  text=q("Charming greenhouse. Shame about the briars on the pump house: I'd have cut them for you, but I dropped "
-         "the shears in the lily pond.\n\nThe pond won't drain for one, you know. Lucky you're two.\n\n— R."))
+  text=q("Charming greenhouse. Shame about the briars all over the trellis: I'd have cut them back for you, but I "
+         "dropped the shears in the lily pond.\n\nThe pond won't drain for one, you know. Lucky you're two. And do "
+         "water the marigolds: they look filthy.\n\n— R."))
 mesh("Card", "CallingCard", "card_mesh", rot=(0, 25, 0))
 body("Hitbox", "CallingCard", "card_shape", (0, 0.07, 0), layer=2)
 
@@ -377,9 +382,10 @@ bevel("tag", S("slate_mat"), (0.11, 0.07, 0.008), 0.002)
 boxshape("tag_shape", (0.16, 0.14, 0.08))
 
 
-def plant_label(name, pos, yaw, latin, common, hour, parent=".", stake=0.3):
+def plant_label(name, pos, yaw, latin, common, hour, parent=".", stake=0.3, requires="", locked=""):
+    extra = {"requires_flag": sn(requires), "locked_text": q(locked)} if requires else {}
     N(name, "Node3D", parent, position=pos, rotation_degrees=(0, yaw, 0), script=E("readable"), title=q("Plant label"),
-      text=q(f"{latin}\n{common}\n\nOpens at {hour} o'clock."))
+      text=q(f"{latin}\n{common}\n\nOpens at {hour} o'clock."), **extra)
     path = name if parent == "." else f"{parent}/{name}"
     mesh("Stake", path, "stake", (0, 0.05 - stake / 2, 0), scale=(1, stake, 1))
     mesh("Tag", path, "tag", (0, 0.06, 0.01), rot=(-15, 0, 0))
@@ -390,7 +396,10 @@ def plant_label(name, pos, yaw, latin, common, hour, parent=".", stake=0.3):
     body("Hitbox", path, "tag_shape", (0, 0.06, 0.01), layer=2)
 
 
-plant_label("LilyLabel", (PX + 1.1, 0.55, PZ + 1.25), 50, "Nymphaea alba", "White water lily", "seven", stake=0.6)
+# The water lily's label has slipped off its stake and lies on the pond bed, under the water.
+plant_label("LilyLabel", (PX + 0.35, 0.13, PZ - 0.25), 20, "Nymphaea alba", "White water lily", "seven", stake=0.12,
+            requires="pond_drained",
+            locked="A slate plant label lies on the bottom of the pond. Through the ripples you can't make out a word.")
 
 # Planter bed along the west wall: ferns.
 bevel("bed_wall_w", E("mat_brick"), (0.08, 0.35, 7.6), 0.01)
@@ -444,6 +453,11 @@ mesh("Spout", "FeedPipe", "feed_pipe", (0.85, 0.475, 0), scale=(1, 0.15, 1))
 mesh("ElbowLow", "FeedPipe", "elbow", (1.15, 0.05, 0))
 mesh("ElbowHigh", "FeedPipe", "elbow", (1.15, 0.55, 0))
 mesh("ElbowSpout", "FeedPipe", "elbow", (0.85, 0.55, 0))
+cyl("trickle", E("mat_water"), 0.008, 0.3, 8, 0.012)
+# Hidden under the floor until outlet II runs, then it rises to hang from the spout.
+N("Trickle", "Node3D", "FeedPipe", position=(0.85, -0.47, 0), script=E("mover"), flag=sn("fountain_flowing"),
+  move_by=(0, 0.72, 0), duration=0.8, delay=0.2, sfx=sn("water_flow"), follow=True)
+mesh("Stream", "FeedPipe/Trickle", "trickle", (0, 0, 0), cast_shadow=0)
 N("Bench", None, ".", inst="decor_garden_bench", position=(-0.4, 0, 2.55), rotation_degrees=(0, 180, 0))
 
 # ---------------------------------------------------------------- south: potting bench with the almanac
@@ -476,21 +490,33 @@ for i, x in enumerate([-0.75, -0.45, 0.55, 0.8]):
         mesh("Leaves", f"PottingBench/Pot{i}", "foliage", (0, 0.1, 0))
     for k in range(3 if i < 2 else 0):
         mesh(f"Bloom{k}", f"PottingBench/Pot{i}", "marigold", (-0.03 + 0.03 * k, 0.15 + 0.01 * (k % 2), 0.02 * (k - 1)))
-plant_label("MarigoldLabel", (-0.6, 1.08, -0.08), 0, "Calendula officinalis", "Pot marigold", "nine", "PottingBench")
 for i, x in enumerate([-0.6, 0.0, 0.6]):
     N(f"ShelfPot{i}", None, "PottingBench", inst="decor_terracotta_pot", position=(x, 0.265, 0), scale=(0.4, 0.4, 0.4))
 N("Almanac", "Node3D", "PottingBench", position=(0.1, 0.915, -0.05), rotation_degrees=(0, -12, 0), script=E("readable"),
   title=q("The gardener's almanac"),
   text=q("THE GARDENER'S ALMANAC\nwith notes by Lord Whitlock\n\n\"A flower clock keeps time without a spring: each "
          "bloom opens at its own hour of the morning.\"\n\nIn the margin: \"Mine keeps the valve wheel for the water "
-         "main. Outer ring, the marigold; middle, the water lily; inner, the morning glory. Set each to the hour its "
-         "flower opens. The labels in the beds have the hours: I shan't write them twice.\""))
+         "main. Set each ring to the hour its flower opens. Which flower grows in which ring I painted on the planting "
+         "plan, and the hours are on the labels in the beds: a burglar would need both.\""))
 mesh("Cover", "PottingBench/Almanac", "almanac")
 mesh("Pages", "PottingBench/Almanac", "almanac_page", (0.005, 0.002, 0))
 label("Title", "PottingBench/Almanac", "The Gardener's\nAlmanac", (0, 0.016, 0), 0.00028, fs=56,
       color=(0.92, 0.82, 0.55, 1), rot=(-90, 0, 0))
 body("Hitbox", "PottingBench/Almanac", "almanac_shape", (0, 0.03, 0), layer=2)
 N("WateringCan", None, "PottingBench", inst="decor_watering_can", position=(0.8, 0.9, -0.1), rotation_degrees=(0, 200, 0))
+# The planting plan, pinned to the wall over the bench: the flower clock's huddle hint.
+sub("plan_mat", "StandardMaterial3D", albedo_texture=E("tex_plan"), roughness=0.9)
+sub("plan_face", "QuadMesh", material=S("plan_mat"), size=Raw("Vector2(0.64, 0.45)"))
+bevel("plan_frame", E("mat_wood_polished"), (0.72, 0.53, 0.025), 0.008)
+boxshape("plan_shape", (0.72, 0.53, 0.05))
+N("PlantingPlan", "Node3D", position=(1.15, 1.62, 3.975), rotation_degrees=(0, 180, 0), script=E("inspectable"),
+  view_offset=(0, 0, 0.85), prompt=q("Look at the planting plan"), clue_title=q("Planting plan: the clock bed"),
+  clue_text=q("A watercolour plan of a round bed in three rings, each painted with its own flower but none of them "
+              "named. Outer ring: purple trumpet flowers. Middle ring: orange daisy-like flowers. Inner ring: white "
+              "flowers sitting on green pads."))
+mesh("Frame", "PlantingPlan", "plan_frame")
+mesh("Face", "PlantingPlan", "plan_face", (0, 0, 0.0135))
+body("Shell", "PlantingPlan", "plan_shape", layer=3)
 
 # ---------------------------------------------------------------- north: the flower clock and the trellis
 CX, CZ = 0.4, -3.2
@@ -528,25 +554,18 @@ rings = "Array[PackedStringArray]([%s])" % ", ".join(
 N("FlowerClock", "Node3D", position=(CX, 1.2, CZ + 0.02), rotation_degrees=(-35, 0, 0), script=E("inspectable"),
   view_offset=(0, 0.04, 0.62), focus_offset=(0, -0.02, 0), prompt=q("Inspect the flower clock"),
   clue_title=q("The flower clock"),
-  clue_text=q("Three rings of hours, I to XII. The outer ring is painted with marigolds, the middle with water "
-              "lilies, the inner with morning glories."))
+  clue_text=q("Three rings of hours, I to XII. Each ring once had a flower painted on it, but the paint has flaked "
+              "away to bare iron. A valve-wheel shape shows through the little door beneath."))
 mesh("Face", "FlowerClock", "clock_face", (0, 0, -0.025))
 N("Rings", "Node3D", "FlowerClock", position=(0, 0.02, 0.002), script=E("ring_stack"), rings=Raw(rings),
   outer_radius=0.24, ring_width=0.055)
-N("Lock", "Node", "FlowerClock/Rings", script=E("code_lock"), code=Raw("PackedInt32Array(8, 6, 4)"),
+N("Lock", "Node", "FlowerClock/Rings", script=E("code_lock"), code=Raw("PackedInt32Array(4, 8, 6)"),
   solved_flag=sn("flower_clock_open"))
-label("Key", "FlowerClock", "OUTER  MARIGOLD  ·  MIDDLE  WATER LILY  ·  INNER  MORNING GLORY", (0, -0.265, 0.002),
-      0.00022, fs=48, color=(0.92, 0.8, 0.5, 1))
-# Little painted flowers at the ring ends, one per ring, left of the pointer.
-sub("glory_mat", "StandardMaterial3D", albedo_color=(0.45, 0.22, 0.75, 1), roughness=0.5)
-sub("glory", "SphereMesh", material=S("glory_mat"), radius=0.012, height=0.008, radial_segments=12, rings=4)
-sub("lilypaint", "SphereMesh", material=S("lily_flower_mat"), radius=0.012, height=0.008, radial_segments=12, rings=4)
-sub("marigoldpaint", "SphereMesh", material=S("marigold_mat"), radius=0.012, height=0.008, radial_segments=12, rings=4)
-for i, (m, x) in enumerate([("marigoldpaint", -0.24), ("lilypaint", 0.0), ("glory", 0.24)]):
-    mesh(f"Swatch{i}", "FlowerClock", m, (x, -0.235, 0.004), rot=(90, 0, 0))
 body("Shell", "FlowerClock", "clock_shell", (0, 0, -0.03), layer=3)
 
 # Trellis with the morning glory, against the north glass.
+sub("glory_mat", "StandardMaterial3D", albedo_color=(0.45, 0.22, 0.75, 1), roughness=0.5)
+sub("glory", "SphereMesh", material=S("glory_mat"), radius=0.012, height=0.008, radial_segments=12, rings=4)
 bevel("trellis_slat", E("mat_wood"), (0.03, 1.8, 0.02), 0.004)
 bevel("trellis_rail", E("mat_wood"), (0.9, 0.03, 0.02), 0.004)
 N("Trellis", "Node3D", position=(1.7, 0.86, -3.86))
@@ -561,14 +580,15 @@ for i in range(44):
     if i % 2 == 0:
         mesh(f"Glory{i}", "Trellis", "glory", (round(x + 0.04, 3), round(y + 0.03, 3), 0.085), rot=(90, 0, 0),
              scale=(2.2, 2.2, 2.2))
-plant_label("GloryLabel", (1.45, 1.05, -3.72), 0, "Ipomoea purpurea", "Morning glory", "five")
+plant_label("GloryLabel", (1.45, 1.05, -3.72), 0, "Ipomoea purpurea", "Morning glory", "five", requires="briars_cut",
+            locked="There's a plant label on the trellis, but the briars are too thick to read it through.")
 boxmesh("bed_n", E("mat_soil"), (3.6, 0.02, 0.34))
 bevel("bed_wall_n", E("mat_brick"), (3.6, 0.35, 0.08), 0.01)
 mesh("BedSoilN", ".", "bed_n", (-2.0, 0.3, -3.8))
 mesh("BedEdgeN", ".", "bed_wall_n", (-2.0, 0.175, -3.58))
 for i, x in enumerate([-3.6, -1.6, -0.6]):
     N(f"FernN{i}", None, ".", inst="decor_fern", position=(x, 0.3, -3.8), rotation_degrees=(0, 40 + i * 50, 0))
-N("ShrubN", None, ".", inst="decor_shrub", position=(1.35, 0, -2.6))
+N("ShrubN", None, ".", inst="decor_shrub", position=(-0.55, 0, -2.45))
 for i, x in enumerate([-3.8, -2.2, -0.9, 0.9]):
     N(f"SillPlant{i}", None, ".", inst="decor_potted_plant", position=(x, 0.86, -4.0), scale=(0.55, 0.55, 0.55),
       rotation_degrees=(0, i * 77, 0))
@@ -577,22 +597,21 @@ for i, x in enumerate([-3.8, -2.2, -0.9, 0.9]):
 bevel("gate_bar", E("mat_iron_painted"), (0.025, 2.0, 0.025), 0.004)
 bevel("gate_rail", E("mat_iron_painted"), (0.025, 0.04, 0.95), 0.004)
 boxshape("gate_shape", (0.08, 2.05, 0.95))
-N("PumpGate", "Node3D", position=(2.15, 0, 2.02), script=E("mover"), flag=sn("briars_cut"),
-  rotate_by_degrees=(0, 100, 0), duration=1.5, delay=1.6, sfx=sn("door"))
+N("PumpGate", "Node3D", position=(2.15, 0, 2.02), rotation_degrees=(0, 100, 0))
 for i in range(7):
     mesh(f"Bar{i}", "PumpGate", "gate_bar", (0, 1.0, round(0.06 + 0.14 * i, 3)))
 for i, y in enumerate([0.15, 1.05, 1.95]):
     mesh(f"Rail{i}", "PumpGate", "gate_rail", (0, y, 0.475))
 body("Body", "PumpGate", "gate_shape", (0, 1.02, 0.475))
-# Briars: tangled thorny canes over the gate. Cut them and they fall away.
+# Briars: tangled thorny canes grown over the trellis and its label. Cut them and they fall away.
 sub("briar_mat", "StandardMaterial3D", albedo_color=(0.24, 0.2, 0.1, 1), roughness=0.85)
 cyl("cane", S("briar_mat"), 0.005, 1.0, 6, 0.009)
 sub("rose_mat", "StandardMaterial3D", albedo_color=(0.6, 0.05, 0.1, 1), roughness=0.6)
 sub("rose", "SphereMesh", material=S("rose_mat"), radius=0.025, height=0.04, radial_segments=10, rings=5)
-N("Briars", "Node3D", position=(2.02, 0, 2.5), script=E("mover"), flag=sn("briars_cut"), rotate_by_degrees=(0, 0, 82),
-  move_by=(-0.1, 0, 0), duration=1.0, delay=0.5, sfx=sn("snip"))
+N("Briars", "Node3D", position=(1.55, 0, -3.6), rotation_degrees=(0, 90, 0), script=E("mover"), flag=sn("briars_cut"),
+  rotate_by_degrees=(0, 0, 82), move_by=(0, 0, 0.12), duration=1.0, delay=0.5, sfx=sn("snip"))
 rnd = random.Random(11)
-for i in range(40):
+for i in range(70):
     y, z = rnd.uniform(0.15, 1.95), rnd.uniform(-0.48, 0.48)
     mesh(f"Cane{i}", "Briars", "cane", (round(rnd.uniform(-0.05, 0.03), 3), round(y, 3), round(z, 3)),
          rot=(round(rnd.uniform(-80, 80)), 0, round(rnd.uniform(-25, 25))), scale=(1, round(rnd.uniform(0.35, 0.8), 2), 1))
@@ -604,7 +623,7 @@ for i in range(40):
 boxshape("briar_shape", (0.12, 1.9, 0.95))
 N("Snip", "Node3D", "Briars", position=(-0.06, 1.15, 0), script=E("socket"), require_inspect=False,
   accepts=sn("pruning_shears"), filled_flag=sn("briars_cut"),
-  empty_hint=q("Thorny briars, woven right through the gate. Something sharp would cut them"))
+  empty_hint=q("Thorny briars, woven right through the trellis. Something sharp would cut them"))
 N("Anchor", "Node3D", "Briars/Snip", position=(-0.04, 0, 0), rotation_degrees=(0, -90, 20))
 body("Hitbox", "Briars/Snip", "briar_shape", (0, -0.15, 0), layer=2)
 
@@ -626,8 +645,8 @@ boxshape("pipe_shell", (0.8, 0.58, 0.06))
 N("PipePanel", "Node3D", position=(4.47, 1.3, 2.55), rotation_degrees=(0, -90, 0), script=E("inspectable"),
   view_offset=(0, 0.02, 0.75), focus_offset=(0, 0, 0), prompt=q("Inspect the pipework"),
   clue_title=q("The pipework"),
-  clue_text=q("A panel of turnable pipe sections between the water main (left) and the fountain feed (right). "
-              "Little sight glasses show where the water reaches."))
+  clue_text=q("A panel of turnable pipe sections. The water main comes in on the left; two pipes leave on the "
+              "right, stamped only I and II. Little sight glasses show where the water reaches. Where do they go?"))
 mesh("Board", "PipePanel", "pipe_board", (0, 0, 0.015))
 N("Frame", "Node3D", "PipePanel", position=(0, 0, 0.03), script=E("panel_frame"), size=(0.78, 0.56), width=0.04,
   depth=0.02, material=E("mat_brass_dark"))
@@ -639,10 +658,15 @@ START = [2, 3, 1, 3, 1,
 N("Pipes", "Node3D", "PipePanel", position=(0, -0.01, 0.03), script=E("pipe_grid"),
   layout=Raw("PackedStringArray(%s)" % ", ".join('"%s"' % r for r in GRID_FIXED)),
   rotations=Raw("PackedInt32Array(%s)" % ", ".join(map(str, START))), tile_size=0.1, source_cell=Raw("Vector2i(0, 1)"),
-  source_side=8, sink_cell=Raw("Vector2i(4, 0)"), sink_side=2, water_flag=sn("valve_fitted"),
-  solved_flag=sn("pipes_connected"))
+  source_side=8, sink_cell=Raw("Vector2i(4, 2)"), sink_side=2, solve_requires=sn("valve_fitted"),
+  solved_flag=sn("pipes_connected"), outlets=Raw("Array[Vector2i]([Vector2i(4, 0), Vector2i(4, 2)])"),
+  outlet_sides=Raw("PackedInt32Array(2, 2)"),
+  outlet_flags=Raw('Array[StringName]([&"beds_flowing", &"fountain_flowing"])'))
 label("In", "PipePanel", "MAIN", (-0.33, 0.21, 0.035), 0.00026, fs=48, color=(0.92, 0.8, 0.5, 1))
-label("Out", "PipePanel", "FOUNTAIN", (0.29, 0.21, 0.035), 0.00026, fs=48, color=(0.92, 0.8, 0.5, 1))
+label("Out1", "PipePanel", "I", (0.34, 0.135, 0.035), 0.00034, fs=48, color=(0.92, 0.8, 0.5, 1))
+label("Out2", "PipePanel", "II", (0.34, -0.065, 0.035), 0.00034, fs=48, color=(0.92, 0.8, 0.5, 1))
+label("Gauge", "PipePanel", "THE VALVE ON THE MAIN GIVES FULL PRESSURE", (0, -0.235, 0.035), 0.00018, fs=48,
+      color=(0.92, 0.8, 0.5, 1))
 body("Shell", "PipePanel", "pipe_shell", (0, 0, 0.01), layer=3)
 
 cyl("tank", E("mat_copper"), 0.38, 1.5, 32)
@@ -734,13 +758,115 @@ N("OrchidPot", None, ".", inst="decor_potted_plant", position=(4.2, 0, -1.5), sc
 N("OrchidLight", "OmniLight3D", position=(3.4, 2.1, -2.6), light_color=(1, 0.9, 0.95, 1), light_energy=0.4,
   omni_range=2.2)
 
+
+# ---------------------------------------------------------------- entry: the marble maze on its stand
+# A tilting marble maze in a glass-topped box; four knobs tilt it, a fifth starts again. Roll the
+# marble into the hole and the stand's drawer slides open on the sprinkler rose.
+MAZE = ["########",
+        "#o.#...#",
+        "#......#",
+        "##.#..##",
+        "#...#..#",
+        "#...#.x#",
+        "#.##...#",
+        "########"]
+bevel("ms_top", E("mat_wood_polished"), (0.5, 0.04, 0.5), 0.008)
+bevel("ms_body", E("mat_wood_polished"), (0.44, 0.5, 0.42), 0.01)
+bevel("ms_leg", E("mat_wood_polished"), (0.05, 0.3, 0.05), 0.008)
+bevel("ms_drawer", E("mat_wood"), (0.3, 0.1, 0.36), 0.006)
+bevel("ms_rim", E("mat_brass_dark"), (0.42, 0.03, 0.42), 0.006)
+boxshape("ms_shape", (0.5, 0.86, 0.5))
+boxshape("maze_shell", (0.44, 0.06, 0.44))
+cyl("knob_cap", E("mat_brass"), 0.018, 0.022, 16)
+cyl("reset_cap", E("mat_copper"), 0.014, 0.018, 16)
+boxshape("knob_shape", (0.045, 0.04, 0.045))
+N("MazeStand", "Node3D", position=(-1.3, 0, 3.6), rotation_degrees=(0, 180, 0))
+for i, (x, z) in enumerate([(-0.19, -0.18), (0.19, -0.18), (-0.19, 0.18), (0.19, 0.18)]):
+    mesh(f"Leg{i}", "MazeStand", "ms_leg", (x, 0.15, z))
+mesh("Body", "MazeStand", "ms_body", (0, 0.55, 0))
+mesh("Top", "MazeStand", "ms_top", (0, 0.82, 0))
+body("Collider", "MazeStand", "ms_shape", (0, 0.43, 0))
+N("Drawer", "Node3D", "MazeStand", position=(0, 0.6, 0.04), script=E("mover"), flag=sn("maze_solved"),
+  move_by=(0, 0, 0.24), duration=0.8, delay=1.0, sfx=sn("slide"))
+mesh("Box", "MazeStand/Drawer", "ms_drawer")
+mesh("Pull", "MazeStand/Drawer", "knob", (0, 0, 0.19), scale=(0.5, 0.5, 0.5))
+N("SprinklerRose", "Node3D", "MazeStand/Drawer", position=(0, 0.05, 0.08), rotation_degrees=(90, 0, 0),
+  script=E("pickup"), requires_flag=sn("maze_solved"), item=E("it_rose"), pick_radius=0.06)
+N("MarbleMaze", "Node3D", "MazeStand", position=(0, 0.86, 0), script=E("inspectable"),
+  view_offset=(0, 0.46, 0.24), focus_offset=(0, 0, 0.02), prompt=q("Inspect the marble maze"),
+  clue_title=q("The marble maze"),
+  clue_text=q("A glass marble in a little walled maze. Knobs on each side tilt the board, and the marble rolls "
+              "until a wall stops it. There's a hole in the far corner, and something rattles in the drawer below."))
+mesh("Rim", "MazeStand/MarbleMaze", "ms_rim", (0, -0.015, 0))
+N("Maze", "Node3D", "MazeStand/MarbleMaze", position=(0, 0.004, 0), script=E("tilt_maze"),
+  layout=Raw("PackedStringArray(%s)" % ", ".join('"%s"' % r for r in MAZE)), cell=0.045,
+  solved_flag=sn("maze_solved"), wall_material=E("mat_wood_polished"), floor_material=E("mat_paper"))
+for nm, d, pos in [("KnobN", "N", (0, 0.0, -0.225)), ("KnobS", "S", (0, 0.0, 0.225)),
+                   ("KnobE", "E", (0.225, 0.0, 0)), ("KnobW", "W", (-0.225, 0.0, 0)),
+                   ("KnobR", "R", (0.19, 0.0, 0.225))]:
+    N(nm, "Node3D", "MazeStand/MarbleMaze", position=pos, script=E("tilt_knob"), dir=q(d), maze_path=Raw('NodePath("../Maze")'))
+    mesh("Cap", f"MazeStand/MarbleMaze/{nm}", "reset_cap" if d == "R" else "knob_cap", (0, 0.011, 0))
+    body("Hitbox", f"MazeStand/MarbleMaze/{nm}", "knob_shape", (0, 0.011, 0), layer=2)
+body("Shell", "MazeStand/MarbleMaze", "maze_shell", (0, -0.01, 0), layer=3)
+
+# ---------------------------------------------------------------- west of the fountain: the marigold bed
+# A raised bed of marigolds with a standpipe. Fit the sprinkler rose and send water out of pipe I
+# in the pump house, and the sprinkler rinses the mud off the marigold's label.
+bevel("mb_wall", E("mat_brick"), (1.1, 0.34, 0.6), 0.01)
+boxmesh("mb_soil", E("mat_soil"), (1.0, 0.02, 0.5))
+boxshape("mb_shape", (1.1, 0.34, 0.6))
+cyl("standpipe", E("mat_copper"), 0.02, 0.5, 12)
+cyl("stand_cap", E("mat_brass_dark"), 0.026, 0.02, 12)
+boxshape("standpipe_shape", (0.12, 0.14, 0.12))
+cyl("dribble", E("mat_water"), 0.006, 0.42, 8, 0.01)
+cyl("spray_jet", E("mat_water"), 0.007, 0.5, 8, 0.022)
+bevel("mud", E("mat_soil"), (0.15, 0.095, 0.012), 0.003)
+N("MarigoldBed", "Node3D", position=(-1.3, 0, 1.4))
+mesh("Wall", "MarigoldBed", "mb_wall", (0, 0.17, 0))
+mesh("Soil", "MarigoldBed", "mb_soil", (0, 0.33, 0))
+body("Body", "MarigoldBed", "mb_shape", (0, 0.17, 0))
+rnd = random.Random(7)
+for i in range(9):
+    x, z = -0.4 + 0.1 * i, rnd.uniform(-0.15, 0.15)
+    if x > 0.28:
+        continue
+    mesh(f"Leaves{i}", "MarigoldBed", "foliage", (round(x, 3), 0.39, round(z, 3)))
+    for k in range(3):
+        mesh(f"Bloom{i}_{k}", "MarigoldBed", "marigold",
+             (round(x - 0.03 + 0.03 * k, 3), 0.45 + 0.01 * (k % 2), round(z + 0.02 * (k - 1), 3)))
+mesh("Standpipe", "MarigoldBed", "standpipe", (0.42, 0.55, 0))
+mesh("Cap", "MarigoldBed", "stand_cap", (0.42, 0.8, 0))
+N("Socket", "Node3D", "MarigoldBed", position=(0.42, 0.82, 0), script=E("socket"), require_inspect=False,
+  accepts=sn("sprinkler_rose"), filled_flag=sn("rose_fitted"),
+  empty_hint=q("A standpipe with a bare threaded end. Something screws on here"))
+N("Anchor", "Node3D", "MarigoldBed/Socket", position=(0, -0.005, 0))
+body("Hitbox", "MarigoldBed/Socket", "standpipe_shape", (0, 0.0, 0), layer=2)
+# While pipe I runs: a dribble from the bare pipe end (or from the rose) down into the bed.
+N("Dribble", "Node3D", "MarigoldBed", position=(0.47, -0.4, 0), script=E("mover"), flag=sn("beds_flowing"),
+  move_by=(0, 0.98, 0), duration=0.8, delay=0.2, sfx=sn("water_flow"), follow=True)
+mesh("Stream", "MarigoldBed/Dribble", "dribble", cast_shadow=0)
+N("Sprinklers", "Node3D", "MarigoldBed", script=E("flag_gate"),
+  flags=Raw('Array[StringName]([&"beds_flowing", &"rose_fitted"])'), result_flag=sn("beds_watered"),
+  sfx=sn("water_flow"))
+N("Spray", "Node3D", "MarigoldBed", position=(0.42, -0.6, 0), script=E("mover"), flag=sn("beds_watered"),
+  move_by=(0, 1.5, 0), duration=1.2, delay=0.3, sfx=sn(""))
+for i in range(10):
+    yaw = i * 360 / 10
+    N(f"Jet{i}", "Node3D", "MarigoldBed/Spray", rotation_degrees=(0, round(yaw, 1), 0))
+    mesh("Arc", f"MarigoldBed/Spray/Jet{i}", "spray_jet", (0, 0.1, 0.2), rot=(55, 0, 0), cast_shadow=0)
+plant_label("MarigoldLabel", (-0.25, 0.42, 0.24), 0, "Calendula officinalis", "Pot marigold", "nine", "MarigoldBed",
+            requires="beds_watered",
+            locked="A plant label stuck in the marigold bed, caked in dried mud. It could do with a good watering.")
+N("Mud", "Node3D", "MarigoldBed", position=(-0.25, 0.482, 0.276), rotation_degrees=(-15, 0, 0), script=E("mover"),
+  flag=sn("beds_watered"), move_by=(0, -0.35, -0.1), duration=1.5, delay=1.8, sfx=sn(""))
+mesh("Cake", "MarigoldBed/Mud", "mud")
+
 # ---------------------------------------------------------------- dressing
 N("Decor", "Node3D")
 N("PalmE", None, "Decor", inst="decor_palm", position=(1.8, 0, 0.0), rotation_degrees=(0, 140, 0))
 N("PotE", None, "Decor", inst="decor_terracotta_pot", position=(1.8, 0, -0.55), scale=(0.6, 0.6, 0.6))
 N("ShrubSE", None, "Decor", inst="decor_shrub", position=(1.65, 0, 3.55), rotation_degrees=(0, 30, 0))
 N("ShrubW", None, "Decor", inst="decor_shrub", position=(-1.45, 0, -2.4), rotation_degrees=(0, 90, 0))
-N("PotW", None, "Decor", inst="decor_terracotta_pot", position=(-1.5, 0, 3.5), scale=(0.55, 0.55, 0.55))
 N("PlantS", None, "Decor", inst="decor_potted_plant", position=(-0.6, 0, 3.7))
 N("Dust", None, "Decor", inst="fx_dust", position=(0, 1.6, 0))
 
@@ -752,22 +878,32 @@ hints = [
       "Two flat stepping stones sink when stood on: one south of the pond, one north of it.",
       "Both of you stand on a stone at the same time.",
       "Playing alone? Each stone catches and stays down once you step on it."]),
-    ("Briars", "The pump house briars", "", "briars_cut",
-     ["The pump house gate is choked with briars. You'd need something sharp.",
+    ("Maze", "The marble maze", "", "maze_solved",
+     ["The knobs round the marble maze by the door tilt it. The marble rolls until a wall stops it.",
+      "Work backwards from the hole: what could stop the marble right on it?",
+      "From the start: toward you, right, away, left, toward you, right, toward you, right, away."]),
+    ("Sprinklers", "The marigold bed", "", "beds_watered",
+     ["The label in the marigold bed is caked in mud. The bed's standpipe needs a sprinkler rose, and water.",
+      "The sprinkler rose is in the drawer under the marble maze. Screw it onto the standpipe.",
+      "The standpipe is fed by pipe I of the pipework in the pump house. Turn the sections so water leaves by I: "
+      "whoever is at the bed will see it dribble."]),
+    ("Briars", "The briars on the trellis", "", "briars_cut",
+     ["Briars have grown over the trellis on the north side, hiding a plant label.",
       "The calling card by the door says the shears are in the lily pond.",
       "Drain the pond, take the pruning shears from its bed, and use them on the briars."]),
     ("Clock", "The flower clock", "", "flower_clock_open",
-     ["The flower clock's three rings are for three flowers: see the colours under the dial.",
-      "The gardener's almanac on the potting bench explains: each flower opens at its own hour. The plant labels give the hours.",
-      "Labels: the marigold pot on the potting bench, the water lily at the pond, the morning glory on the north trellis.",
-      "Outer ring IX, middle ring VII, inner ring V."]),
+     ["The flower clock's rings have lost their paint. Which flower belongs to which ring?",
+      "The planting plan over the potting bench paints the clock bed: purple trumpets outside, orange in the middle, "
+      "white lilies inside. The almanac says the hours are on the plant labels.",
+      "Purple trumpets: the morning glory on the trellis. Orange: the marigold bed. White: the water lily in the pond.",
+      "Outer ring V, middle ring IX, inner ring VII."]),
     ("Valve", "The water main", "flower_clock_open", "valve_fitted",
      ["The valve wheel from the flower clock fits something in the pump house.",
       "Hold the valve wheel and use it on the bare stem of the water main, left of the pipework."]),
-    ("Pipes", "The pipework", "briars_cut", "pipes_connected",
-     ["The pipework panel in the pump house carries water from the main (left) to the fountain (right).",
-      "Turn the sections so the pipes join up. Sight glasses light where the water reaches (once the valve is on).",
-      "From the main: straight into a corner, down, right, right, up, up, then right to the fountain."]),
+    ("Pipes", "The fountain", "valve_fitted", "pipes_connected",
+     ["Full pressure is on. Where does pipe II go? Watch the fountain's spout while someone turns the pipework.",
+      "Pipe II feeds the fountain. Turn the sections so the water runs from MAIN out by II.",
+      "From the main: into the corner, up, right along the top row, down the fourth column, then right out of II."]),
     ("Orchid", "The orchid house", "pipes_connected", "orchid_unlocked",
      ["Water in the fountain opened the iron flower. Look inside it.",
       "The orchid key opens the glass door of the orchid house in the north-east corner."]),

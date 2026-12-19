@@ -12,9 +12,13 @@
 [ext_resource type="Script" path="res://scripts/puzzles/ring_stack.gd" id="ring_stack"]
 [ext_resource type="Script" path="res://scripts/puzzles/pipe_grid.gd" id="pipe_grid"]
 [ext_resource type="Script" path="res://scripts/puzzles/pressure_plate.gd" id="plate"]
+[ext_resource type="Script" path="res://scripts/puzzles/tilt_maze.gd" id="tilt_maze"]
+[ext_resource type="Script" path="res://scripts/puzzles/tilt_knob.gd" id="tilt_knob"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/planting_plan.png" id="tex_plan"]
 [ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
 [ext_resource type="Script" path="res://scripts/art/panel_frame.gd" id="panel_frame"]
 [ext_resource type="Resource" path="res://items/pruning_shears.tres" id="it_shears"]
+[ext_resource type="Resource" path="res://items/sprinkler_rose.tres" id="it_rose"]
 [ext_resource type="Resource" path="res://items/valve_wheel.tres" id="it_valve"]
 [ext_resource type="Resource" path="res://items/orchid_key.tres" id="it_orchid_key"]
 [ext_resource type="Resource" path="res://items/jade_frog.tres" id="it_frog"]
@@ -393,6 +397,13 @@ height = 0.09
 radial_segments = 16
 rings = 8
 
+[sub_resource type="CylinderMesh" id="trickle"]
+material = ExtResource("mat_water")
+top_radius = 0.008
+bottom_radius = 0.012
+height = 0.3
+radial_segments = 8
+
 [sub_resource type="ArrayMesh" id="pb_top"]
 script = ExtResource("bevel")
 material = ExtResource("mat_wood")
@@ -471,6 +482,23 @@ bevel = 0.002
 [sub_resource type="BoxShape3D" id="almanac_shape"]
 size = Vector3(0.26, 0.1, 0.32)
 
+[sub_resource type="StandardMaterial3D" id="plan_mat"]
+albedo_texture = ExtResource("tex_plan")
+roughness = 0.9
+
+[sub_resource type="QuadMesh" id="plan_face"]
+material = SubResource("plan_mat")
+size = Vector2(0.64, 0.45)
+
+[sub_resource type="ArrayMesh" id="plan_frame"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.72, 0.53, 0.025)
+bevel = 0.008
+
+[sub_resource type="BoxShape3D" id="plan_shape"]
+size = Vector3(0.72, 0.53, 0.05)
+
 [sub_resource type="CylinderMesh" id="clock_column"]
 material = ExtResource("mat_iron_painted")
 top_radius = 0.1
@@ -536,20 +564,6 @@ roughness = 0.5
 
 [sub_resource type="SphereMesh" id="glory"]
 material = SubResource("glory_mat")
-radius = 0.012
-height = 0.008
-radial_segments = 12
-rings = 4
-
-[sub_resource type="SphereMesh" id="lilypaint"]
-material = SubResource("lily_flower_mat")
-radius = 0.012
-height = 0.008
-radial_segments = 12
-rings = 4
-
-[sub_resource type="SphereMesh" id="marigoldpaint"]
-material = SubResource("marigold_mat")
 radius = 0.012
 height = 0.008
 radial_segments = 12
@@ -767,6 +781,109 @@ radial_segments = 24
 [sub_resource type="CylinderShape3D" id="plinth_shape"]
 radius = 0.24
 height = 0.9
+
+[sub_resource type="ArrayMesh" id="ms_top"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.5, 0.04, 0.5)
+bevel = 0.008
+
+[sub_resource type="ArrayMesh" id="ms_body"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.44, 0.5, 0.42)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="ms_leg"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.05, 0.3, 0.05)
+bevel = 0.008
+
+[sub_resource type="ArrayMesh" id="ms_drawer"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 0.1, 0.36)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="ms_rim"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.42, 0.03, 0.42)
+bevel = 0.006
+
+[sub_resource type="BoxShape3D" id="ms_shape"]
+size = Vector3(0.5, 0.86, 0.5)
+
+[sub_resource type="BoxShape3D" id="maze_shell"]
+size = Vector3(0.44, 0.06, 0.44)
+
+[sub_resource type="CylinderMesh" id="knob_cap"]
+material = ExtResource("mat_brass")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.022
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="reset_cap"]
+material = ExtResource("mat_copper")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.018
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="knob_shape"]
+size = Vector3(0.045, 0.04, 0.045)
+
+[sub_resource type="ArrayMesh" id="mb_wall"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brick")
+size = Vector3(1.1, 0.34, 0.6)
+bevel = 0.01
+
+[sub_resource type="BoxMesh" id="mb_soil"]
+material = ExtResource("mat_soil")
+size = Vector3(1, 0.02, 0.5)
+
+[sub_resource type="BoxShape3D" id="mb_shape"]
+size = Vector3(1.1, 0.34, 0.6)
+
+[sub_resource type="CylinderMesh" id="standpipe"]
+material = ExtResource("mat_copper")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.5
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="stand_cap"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.02
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="standpipe_shape"]
+size = Vector3(0.12, 0.14, 0.12)
+
+[sub_resource type="CylinderMesh" id="dribble"]
+material = ExtResource("mat_water")
+top_radius = 0.006
+bottom_radius = 0.01
+height = 0.42
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="spray_jet"]
+material = ExtResource("mat_water")
+top_radius = 0.007
+bottom_radius = 0.022
+height = 0.5
+radial_segments = 8
+
+[sub_resource type="ArrayMesh" id="mud"]
+script = ExtResource("bevel")
+material = ExtResource("mat_soil")
+size = Vector3(0.15, 0.095, 0.012)
+bevel = 0.003
 
 [node name="Greenhouse" type="Node3D"]
 script = ExtResource("level")
@@ -1300,7 +1417,7 @@ position = Vector3(0, 2.25, -0.04)
 mesh = SubResource("door_head")
 
 [node name="EntryCan" parent="." instance=ExtResource("decor_watering_can")]
-position = Vector3(-1.75, 0, 3.75)
+position = Vector3(-2, 0, 3.8)
 rotation_degrees = Vector3(0, -30, 0)
 
 [node name="SeedCrate" type="Node3D" parent="."]
@@ -1321,9 +1438,9 @@ shape = SubResource("crate_shape")
 position = Vector3(-3.75, 0.45, 3.6)
 script = ExtResource("readable")
 title = "Calling card"
-text = "Charming greenhouse. Shame about the briars on the pump house: I'd have cut them for you, but I dropped the shears in the lily pond.
+text = "Charming greenhouse. Shame about the briars all over the trellis: I'd have cut them back for you, but I dropped the shears in the lily pond.
 
-The pond won't drain for one, you know. Lucky you're two.
+The pond won't drain for one, you know. Lucky you're two. And do water the marigolds: they look filthy.
 
 — R."
 
@@ -1500,18 +1617,20 @@ flags = Array[StringName]([&"plate_south", &"plate_north"])
 result_flag = &"pond_drained"
 
 [node name="LilyLabel" type="Node3D" parent="."]
-position = Vector3(-1.8, 0.55, 0.65)
-rotation_degrees = Vector3(0, 50, 0)
+position = Vector3(-2.55, 0.13, -0.85)
+rotation_degrees = Vector3(0, 20, 0)
 script = ExtResource("readable")
 title = "Plant label"
 text = "Nymphaea alba
 White water lily
 
 Opens at seven o'clock."
+requires_flag = &"pond_drained"
+locked_text = "A slate plant label lies on the bottom of the pond. Through the ripples you can't make out a word."
 
 [node name="Stake" type="MeshInstance3D" parent="LilyLabel"]
-position = Vector3(0, -0.25, 0)
-scale = Vector3(1, 0.6, 1)
+position = Vector3(0, -0.01, 0)
+scale = Vector3(1, 0.12, 1)
 mesh = SubResource("stake")
 
 [node name="Tag" type="MeshInstance3D" parent="LilyLabel"]
@@ -1784,6 +1903,21 @@ mesh = SubResource("elbow")
 position = Vector3(0.85, 0.55, 0)
 mesh = SubResource("elbow")
 
+[node name="Trickle" type="Node3D" parent="FeedPipe"]
+position = Vector3(0.85, -0.47, 0)
+script = ExtResource("mover")
+flag = &"fountain_flowing"
+move_by = Vector3(0, 0.72, 0)
+duration = 0.8
+delay = 0.2
+sfx = &"water_flow"
+follow = true
+
+[node name="Stream" type="MeshInstance3D" parent="FeedPipe/Trickle"]
+position = Vector3(0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("trickle")
+
 [node name="Bench" parent="." instance=ExtResource("decor_garden_bench")]
 position = Vector3(-0.4, 0, 2.55)
 rotation_degrees = Vector3(0, 180, 0)
@@ -1897,54 +2031,6 @@ mesh = SubResource("small_pot")
 position = Vector3(0, 0.06, 0)
 mesh = SubResource("pot_soil")
 
-[node name="MarigoldLabel" type="Node3D" parent="PottingBench"]
-position = Vector3(-0.6, 1.08, -0.08)
-rotation_degrees = Vector3(0, 0, 0)
-script = ExtResource("readable")
-title = "Plant label"
-text = "Calendula officinalis
-Pot marigold
-
-Opens at nine o'clock."
-
-[node name="Stake" type="MeshInstance3D" parent="PottingBench/MarigoldLabel"]
-position = Vector3(0, -0.1, 0)
-scale = Vector3(1, 0.3, 1)
-mesh = SubResource("stake")
-
-[node name="Tag" type="MeshInstance3D" parent="PottingBench/MarigoldLabel"]
-position = Vector3(0, 0.06, 0.01)
-rotation_degrees = Vector3(-15, 0, 0)
-mesh = SubResource("tag")
-
-[node name="Latin" type="Label3D" parent="PottingBench/MarigoldLabel"]
-font = ExtResource("font_hand")
-position = Vector3(0, 0.075, 0.016)
-rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
-text = "Calendula officinalis"
-font_size = 64
-modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
-
-[node name="Common" type="Label3D" parent="PottingBench/MarigoldLabel"]
-font = ExtResource("font_hand")
-position = Vector3(0, 0.045, 0.02)
-rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
-text = "Pot marigold"
-font_size = 64
-modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
-
-[node name="Hitbox" type="StaticBody3D" parent="PottingBench/MarigoldLabel"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="PottingBench/MarigoldLabel/Hitbox"]
-position = Vector3(0, 0.06, 0.01)
-shape = SubResource("tag_shape")
-
 [node name="ShelfPot0" parent="PottingBench" instance=ExtResource("decor_terracotta_pot")]
 position = Vector3(-0.6, 0.265, 0)
 scale = Vector3(0.4, 0.4, 0.4)
@@ -1967,7 +2053,7 @@ with notes by Lord Whitlock
 
 \"A flower clock keeps time without a spring: each bloom opens at its own hour of the morning.\"
 
-In the margin: \"Mine keeps the valve wheel for the water main. Outer ring, the marigold; middle, the water lily; inner, the morning glory. Set each to the hour its flower opens. The labels in the beds have the hours: I shan't write them twice.\""
+In the margin: \"Mine keeps the valve wheel for the water main. Set each ring to the hour its flower opens. Which flower grows in which ring I painted on the planting plan, and the hours are on the labels in the beds: a burglar would need both.\""
 
 [node name="Cover" type="MeshInstance3D" parent="PottingBench/Almanac"]
 mesh = SubResource("almanac")
@@ -1998,6 +2084,29 @@ shape = SubResource("almanac_shape")
 [node name="WateringCan" parent="PottingBench" instance=ExtResource("decor_watering_can")]
 position = Vector3(0.8, 0.9, -0.1)
 rotation_degrees = Vector3(0, 200, 0)
+
+[node name="PlantingPlan" type="Node3D" parent="."]
+position = Vector3(1.15, 1.62, 3.975)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.85)
+prompt = "Look at the planting plan"
+clue_title = "Planting plan: the clock bed"
+clue_text = "A watercolour plan of a round bed in three rings, each painted with its own flower but none of them named. Outer ring: purple trumpet flowers. Middle ring: orange daisy-like flowers. Inner ring: white flowers sitting on green pads."
+
+[node name="Frame" type="MeshInstance3D" parent="PlantingPlan"]
+mesh = SubResource("plan_frame")
+
+[node name="Face" type="MeshInstance3D" parent="PlantingPlan"]
+position = Vector3(0, 0, 0.0135)
+mesh = SubResource("plan_face")
+
+[node name="Shell" type="StaticBody3D" parent="PlantingPlan"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PlantingPlan/Shell"]
+shape = SubResource("plan_shape")
 
 [node name="ClockPedestal" type="Node3D" parent="."]
 position = Vector3(0.4, 0, -3.2)
@@ -2079,7 +2188,7 @@ view_offset = Vector3(0, 0.04, 0.62)
 focus_offset = Vector3(0, -0.02, 0)
 prompt = "Inspect the flower clock"
 clue_title = "The flower clock"
-clue_text = "Three rings of hours, I to XII. The outer ring is painted with marigolds, the middle with water lilies, the inner with morning glories."
+clue_text = "Three rings of hours, I to XII. Each ring once had a flower painted on it, but the paint has flaked away to bare iron. A valve-wheel shape shows through the little door beneath."
 
 [node name="Face" type="MeshInstance3D" parent="FlowerClock"]
 position = Vector3(0, 0, -0.025)
@@ -2094,32 +2203,8 @@ ring_width = 0.055
 
 [node name="Lock" type="Node" parent="FlowerClock/Rings"]
 script = ExtResource("code_lock")
-code = PackedInt32Array(8, 6, 4)
+code = PackedInt32Array(4, 8, 6)
 solved_flag = &"flower_clock_open"
-
-[node name="Key" type="Label3D" parent="FlowerClock"]
-font = ExtResource("font_serif")
-position = Vector3(0, -0.265, 0.002)
-pixel_size = 0.0002
-text = "OUTER  MARIGOLD  ·  MIDDLE  WATER LILY  ·  INNER  MORNING GLORY"
-font_size = 48
-modulate = Color(0.92, 0.8, 0.5, 1)
-outline_size = 0
-
-[node name="Swatch0" type="MeshInstance3D" parent="FlowerClock"]
-position = Vector3(-0.24, -0.235, 0.004)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("marigoldpaint")
-
-[node name="Swatch1" type="MeshInstance3D" parent="FlowerClock"]
-position = Vector3(0, -0.235, 0.004)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("lilypaint")
-
-[node name="Swatch2" type="MeshInstance3D" parent="FlowerClock"]
-position = Vector3(0.24, -0.235, 0.004)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("glory")
 
 [node name="Shell" type="StaticBody3D" parent="FlowerClock"]
 collision_layer = 3
@@ -2537,6 +2622,8 @@ text = "Ipomoea purpurea
 Morning glory
 
 Opens at five o'clock."
+requires_flag = &"briars_cut"
+locked_text = "There's a plant label on the trellis, but the briars are too thick to read it through."
 
 [node name="Stake" type="MeshInstance3D" parent="GloryLabel"]
 position = Vector3(0, -0.1, 0)
@@ -2597,7 +2684,7 @@ position = Vector3(-0.6, 0.3, -3.8)
 rotation_degrees = Vector3(0, 140, 0)
 
 [node name="ShrubN" parent="." instance=ExtResource("decor_shrub")]
-position = Vector3(1.35, 0, -2.6)
+position = Vector3(-0.55, 0, -2.45)
 
 [node name="SillPlant0" parent="." instance=ExtResource("decor_potted_plant")]
 position = Vector3(-3.8, 0.86, -4)
@@ -2621,12 +2708,7 @@ rotation_degrees = Vector3(0, 231, 0)
 
 [node name="PumpGate" type="Node3D" parent="."]
 position = Vector3(2.15, 0, 2.02)
-script = ExtResource("mover")
-flag = &"briars_cut"
-rotate_by_degrees = Vector3(0, 100, 0)
-duration = 1.5
-delay = 1.6
-sfx = &"door"
+rotation_degrees = Vector3(0, 100, 0)
 
 [node name="Bar0" type="MeshInstance3D" parent="PumpGate"]
 position = Vector3(0, 1, 0.06)
@@ -2675,11 +2757,12 @@ position = Vector3(0, 1.02, 0.475)
 shape = SubResource("gate_shape")
 
 [node name="Briars" type="Node3D" parent="."]
-position = Vector3(2.02, 0, 2.5)
+position = Vector3(1.55, 0, -3.6)
+rotation_degrees = Vector3(0, 90, 0)
 script = ExtResource("mover")
 flag = &"briars_cut"
 rotate_by_degrees = Vector3(0, 0, 82)
-move_by = Vector3(-0.1, 0, 0)
+move_by = Vector3(0, 0, 0.12)
 duration = 1
 delay = 0.5
 sfx = &"snip"
@@ -3364,13 +3447,525 @@ position = Vector3(-0.02, 1.217, -0.374)
 scale = Vector3(0.2, 0.3, 0.38)
 mesh = SubResource("foliage")
 
+[node name="Cane40" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.01, 0.615, 0.395)
+rotation_degrees = Vector3(44, 0, 16)
+scale = Vector3(1, 0.53, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf40_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.012, 0.729, 0.453)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf40_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.001, 0.694, 0.367)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose40" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 0.665, 0.395)
+mesh = SubResource("rose")
+
+[node name="Cane41" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.023, 1.451, -0.412)
+rotation_degrees = Vector3(-5, 0, -24)
+scale = Vector3(1, 0.51, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf41_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.009, 1.488, -0.493)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf41_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.016, 1.501, -0.461)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane42" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.007, 1.338, 0.067)
+rotation_degrees = Vector3(-18, 0, 25)
+scale = Vector3(1, 0.64, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf42_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.004, 1.416, 0.211)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf42_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.058, 1.372, 0.138)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane43" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.046, 0.612, -0.095)
+rotation_degrees = Vector3(-49, 0, -6)
+scale = Vector3(1, 0.39, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf43_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.04, 0.734, -0.079)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf43_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.019, 0.752, -0.074)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane44" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.015, 1.941, 0.132)
+rotation_degrees = Vector3(-68, 0, 5)
+scale = Vector3(1, 0.69, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf44_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.056, 2.07, 0.03)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf44_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.022, 1.842, 0.131)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose44" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 1.991, 0.132)
+mesh = SubResource("rose")
+
+[node name="Cane45" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.026, 1.25, -0.424)
+rotation_degrees = Vector3(-13, 0, 1)
+scale = Vector3(1, 0.62, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf45_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.031, 1.186, -0.377)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf45_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.015, 1.185, -0.359)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane46" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.03, 0.683, -0.467)
+rotation_degrees = Vector3(-73, 0, -17)
+scale = Vector3(1, 0.69, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf46_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.029, 0.802, -0.392)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf46_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.056, 0.83, -0.333)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane47" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.016, 0.282, 0.389)
+rotation_degrees = Vector3(-4, 0, 24)
+scale = Vector3(1, 0.46, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf47_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.018, 0.413, 0.456)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf47_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.023, 0.426, 0.484)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane48" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0, 1.237, -0.37)
+rotation_degrees = Vector3(-7, 0, -15)
+scale = Vector3(1, 0.37, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf48_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.018, 1.124, -0.387)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf48_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.007, 1.223, -0.441)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose48" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 1.287, -0.37)
+mesh = SubResource("rose")
+
+[node name="Cane49" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.012, 1.198, -0.077)
+rotation_degrees = Vector3(5, 0, 25)
+scale = Vector3(1, 0.78, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf49_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.001, 1.12, -0.193)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf49_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.011, 1.283, -0.04)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane50" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.005, 0.797, -0.219)
+rotation_degrees = Vector3(10, 0, 5)
+scale = Vector3(1, 0.63, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf50_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0, 0.703, -0.295)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf50_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.018, 0.921, -0.106)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane51" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.028, 0.221, -0.422)
+rotation_degrees = Vector3(-12, 0, 6)
+scale = Vector3(1, 0.4, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf51_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.017, 0.093, -0.546)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf51_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.006, 0.236, -0.382)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane52" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.033, 0.822, -0.021)
+rotation_degrees = Vector3(-25, 0, 12)
+scale = Vector3(1, 0.73, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf52_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.054, 0.708, 0.072)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf52_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.01, 0.902, -0.107)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose52" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 0.872, -0.021)
+mesh = SubResource("rose")
+
+[node name="Cane53" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.015, 0.914, -0.232)
+rotation_degrees = Vector3(-21, 0, 8)
+scale = Vector3(1, 0.8, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf53_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.034, 0.928, -0.158)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf53_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.014, 0.892, -0.271)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane54" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.044, 0.325, 0.36)
+rotation_degrees = Vector3(-67, 0, 3)
+scale = Vector3(1, 0.57, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf54_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.005, 0.264, 0.443)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf54_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.054, 0.239, 0.409)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane55" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.008, 0.297, -0.188)
+rotation_degrees = Vector3(31, 0, -11)
+scale = Vector3(1, 0.41, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf55_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.031, 0.365, -0.228)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf55_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.051, 0.36, -0.168)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane56" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.023, 1.803, 0.422)
+rotation_degrees = Vector3(-10, 0, 15)
+scale = Vector3(1, 0.49, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf56_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.035, 1.773, 0.553)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf56_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.012, 1.728, 0.381)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose56" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 1.853, 0.422)
+mesh = SubResource("rose")
+
+[node name="Cane57" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.018, 0.808, -0.131)
+rotation_degrees = Vector3(-18, 0, -15)
+scale = Vector3(1, 0.6, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf57_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.004, 0.82, -0.03)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf57_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.015, 0.711, -0.054)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane58" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.048, 1.736, -0.21)
+rotation_degrees = Vector3(3, 0, 2)
+scale = Vector3(1, 0.61, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf58_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.017, 1.781, -0.119)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf58_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.055, 1.75, -0.123)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane59" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.009, 0.301, -0.402)
+rotation_degrees = Vector3(64, 0, -21)
+scale = Vector3(1, 0.64, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf59_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.048, 0.375, -0.357)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf59_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.04, 0.217, -0.322)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane60" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.018, 1.089, 0.254)
+rotation_degrees = Vector3(-26, 0, 23)
+scale = Vector3(1, 0.65, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf60_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.021, 1.1, 0.32)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf60_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.003, 1.213, 0.227)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose60" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 1.139, 0.254)
+mesh = SubResource("rose")
+
+[node name="Cane61" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.018, 1.637, 0.16)
+rotation_degrees = Vector3(49, 0, 17)
+scale = Vector3(1, 0.75, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf61_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.017, 1.679, 0.167)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf61_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.003, 1.728, 0.137)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane62" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.009, 0.907, -0.34)
+rotation_degrees = Vector3(79, 0, -6)
+scale = Vector3(1, 0.43, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf62_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.044, 0.884, -0.402)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf62_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.018, 0.775, -0.397)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane63" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.012, 0.357, 0.142)
+rotation_degrees = Vector3(-51, 0, -22)
+scale = Vector3(1, 0.56, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf63_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.013, 0.479, 0.003)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf63_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.051, 0.262, 0.057)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane64" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.002, 0.574, 0.209)
+rotation_degrees = Vector3(-44, 0, -16)
+scale = Vector3(1, 0.48, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf64_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.046, 0.651, 0.152)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf64_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.016, 0.669, 0.202)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose64" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 0.624, 0.209)
+mesh = SubResource("rose")
+
+[node name="Cane65" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.023, 0.619, 0.372)
+rotation_degrees = Vector3(-25, 0, 2)
+scale = Vector3(1, 0.78, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf65_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.021, 0.535, 0.237)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf65_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.016, 0.709, 0.337)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane66" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.028, 1.1, 0.015)
+rotation_degrees = Vector3(78, 0, 8)
+scale = Vector3(1, 0.46, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf66_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.059, 1.091, -0.023)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf66_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.004, 1.164, 0.047)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane67" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.024, 0.433, -0.329)
+rotation_degrees = Vector3(-38, 0, 18)
+scale = Vector3(1, 0.58, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf67_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.009, 0.581, -0.399)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf67_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.017, 0.328, -0.248)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Cane68" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.018, 0.152, 0.309)
+rotation_degrees = Vector3(52, 0, -21)
+scale = Vector3(1, 0.47, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf68_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.003, 0.032, 0.303)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf68_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.023, 0.289, 0.335)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Rose68" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.06, 0.202, 0.309)
+mesh = SubResource("rose")
+
+[node name="Cane69" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.013, 1.693, -0.189)
+rotation_degrees = Vector3(-13, 0, 21)
+scale = Vector3(1, 0.39, 1)
+mesh = SubResource("cane")
+
+[node name="Leaf69_0" type="MeshInstance3D" parent="Briars"]
+position = Vector3(0.006, 1.606, -0.176)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
+[node name="Leaf69_1" type="MeshInstance3D" parent="Briars"]
+position = Vector3(-0.018, 1.59, -0.089)
+scale = Vector3(0.2, 0.3, 0.38)
+mesh = SubResource("foliage")
+
 [node name="Snip" type="Node3D" parent="Briars"]
 position = Vector3(-0.06, 1.15, 0)
 script = ExtResource("socket")
 require_inspect = false
 accepts = &"pruning_shears"
 filled_flag = &"briars_cut"
-empty_hint = "Thorny briars, woven right through the gate. Something sharp would cut them"
+empty_hint = "Thorny briars, woven right through the trellis. Something sharp would cut them"
 
 [node name="Anchor" type="Node3D" parent="Briars/Snip"]
 position = Vector3(-0.04, 0, 0)
@@ -3428,7 +4023,7 @@ view_offset = Vector3(0, 0.02, 0.75)
 focus_offset = Vector3(0, 0, 0)
 prompt = "Inspect the pipework"
 clue_title = "The pipework"
-clue_text = "A panel of turnable pipe sections between the water main (left) and the fountain feed (right). Little sight glasses show where the water reaches."
+clue_text = "A panel of turnable pipe sections. The water main comes in on the left; two pipes leave on the right, stamped only I and II. Little sight glasses show where the water reaches. Where do they go?"
 
 [node name="Board" type="MeshInstance3D" parent="PipePanel"]
 position = Vector3(0, 0, 0.015)
@@ -3450,10 +4045,13 @@ rotations = PackedInt32Array(2, 3, 1, 3, 1, 1, 0, 2, 1, 0, 1, 2, 1, 1, 2)
 tile_size = 0.1
 source_cell = Vector2i(0, 1)
 source_side = 8
-sink_cell = Vector2i(4, 0)
+sink_cell = Vector2i(4, 2)
 sink_side = 2
-water_flag = &"valve_fitted"
+solve_requires = &"valve_fitted"
 solved_flag = &"pipes_connected"
+outlets = Array[Vector2i]([Vector2i(4, 0), Vector2i(4, 2)])
+outlet_sides = PackedInt32Array(2, 2)
+outlet_flags = Array[StringName]([&"beds_flowing", &"fountain_flowing"])
 
 [node name="In" type="Label3D" parent="PipePanel"]
 font = ExtResource("font_serif")
@@ -3464,11 +4062,29 @@ font_size = 48
 modulate = Color(0.92, 0.8, 0.5, 1)
 outline_size = 0
 
-[node name="Out" type="Label3D" parent="PipePanel"]
+[node name="Out1" type="Label3D" parent="PipePanel"]
 font = ExtResource("font_serif")
-position = Vector3(0.29, 0.21, 0.035)
+position = Vector3(0.34, 0.135, 0.035)
 pixel_size = 0.0003
-text = "FOUNTAIN"
+text = "I"
+font_size = 48
+modulate = Color(0.92, 0.8, 0.5, 1)
+outline_size = 0
+
+[node name="Out2" type="Label3D" parent="PipePanel"]
+font = ExtResource("font_serif")
+position = Vector3(0.34, -0.065, 0.035)
+pixel_size = 0.0003
+text = "II"
+font_size = 48
+modulate = Color(0.92, 0.8, 0.5, 1)
+outline_size = 0
+
+[node name="Gauge" type="Label3D" parent="PipePanel"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.235, 0.035)
+pixel_size = 0.0002
+text = "THE VALVE ON THE MAIN GIVES FULL PRESSURE"
 font_size = 48
 modulate = Color(0.92, 0.8, 0.5, 1)
 outline_size = 0
@@ -3744,6 +4360,523 @@ light_color = Color(1, 0.9, 0.95, 1)
 light_energy = 0.4
 omni_range = 2.2
 
+[node name="MazeStand" type="Node3D" parent="."]
+position = Vector3(-1.3, 0, 3.6)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Leg0" type="MeshInstance3D" parent="MazeStand"]
+position = Vector3(-0.19, 0.15, -0.18)
+mesh = SubResource("ms_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="MazeStand"]
+position = Vector3(0.19, 0.15, -0.18)
+mesh = SubResource("ms_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="MazeStand"]
+position = Vector3(-0.19, 0.15, 0.18)
+mesh = SubResource("ms_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="MazeStand"]
+position = Vector3(0.19, 0.15, 0.18)
+mesh = SubResource("ms_leg")
+
+[node name="Body" type="MeshInstance3D" parent="MazeStand"]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("ms_body")
+
+[node name="Top" type="MeshInstance3D" parent="MazeStand"]
+position = Vector3(0, 0.82, 0)
+mesh = SubResource("ms_top")
+
+[node name="Collider" type="StaticBody3D" parent="MazeStand"]
+
+[node name="Shape" type="CollisionShape3D" parent="MazeStand/Collider"]
+position = Vector3(0, 0.43, 0)
+shape = SubResource("ms_shape")
+
+[node name="Drawer" type="Node3D" parent="MazeStand"]
+position = Vector3(0, 0.6, 0.04)
+script = ExtResource("mover")
+flag = &"maze_solved"
+move_by = Vector3(0, 0, 0.24)
+duration = 0.8
+delay = 1
+sfx = &"slide"
+
+[node name="Box" type="MeshInstance3D" parent="MazeStand/Drawer"]
+mesh = SubResource("ms_drawer")
+
+[node name="Pull" type="MeshInstance3D" parent="MazeStand/Drawer"]
+position = Vector3(0, 0, 0.19)
+scale = Vector3(0.5, 0.5, 0.5)
+mesh = SubResource("knob")
+
+[node name="SprinklerRose" type="Node3D" parent="MazeStand/Drawer"]
+position = Vector3(0, 0.05, 0.08)
+rotation_degrees = Vector3(90, 0, 0)
+script = ExtResource("pickup")
+requires_flag = &"maze_solved"
+item = ExtResource("it_rose")
+pick_radius = 0.06
+
+[node name="MarbleMaze" type="Node3D" parent="MazeStand"]
+position = Vector3(0, 0.86, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0.46, 0.24)
+focus_offset = Vector3(0, 0, 0.02)
+prompt = "Inspect the marble maze"
+clue_title = "The marble maze"
+clue_text = "A glass marble in a little walled maze. Knobs on each side tilt the board, and the marble rolls until a wall stops it. There's a hole in the far corner, and something rattles in the drawer below."
+
+[node name="Rim" type="MeshInstance3D" parent="MazeStand/MarbleMaze"]
+position = Vector3(0, -0.015, 0)
+mesh = SubResource("ms_rim")
+
+[node name="Maze" type="Node3D" parent="MazeStand/MarbleMaze"]
+position = Vector3(0, 0.004, 0)
+script = ExtResource("tilt_maze")
+layout = PackedStringArray("########", "#o.#...#", "#......#", "##.#..##", "#...#..#", "#...#.x#", "#.##...#", "########")
+cell = 0.045
+solved_flag = &"maze_solved"
+wall_material = ExtResource("mat_wood_polished")
+floor_material = ExtResource("mat_paper")
+
+[node name="KnobN" type="Node3D" parent="MazeStand/MarbleMaze"]
+position = Vector3(0, 0, -0.225)
+script = ExtResource("tilt_knob")
+dir = "N"
+maze_path = NodePath("../Maze")
+
+[node name="Cap" type="MeshInstance3D" parent="MazeStand/MarbleMaze/KnobN"]
+position = Vector3(0, 0.011, 0)
+mesh = SubResource("knob_cap")
+
+[node name="Hitbox" type="StaticBody3D" parent="MazeStand/MarbleMaze/KnobN"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MazeStand/MarbleMaze/KnobN/Hitbox"]
+position = Vector3(0, 0.011, 0)
+shape = SubResource("knob_shape")
+
+[node name="KnobS" type="Node3D" parent="MazeStand/MarbleMaze"]
+position = Vector3(0, 0, 0.225)
+script = ExtResource("tilt_knob")
+dir = "S"
+maze_path = NodePath("../Maze")
+
+[node name="Cap" type="MeshInstance3D" parent="MazeStand/MarbleMaze/KnobS"]
+position = Vector3(0, 0.011, 0)
+mesh = SubResource("knob_cap")
+
+[node name="Hitbox" type="StaticBody3D" parent="MazeStand/MarbleMaze/KnobS"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MazeStand/MarbleMaze/KnobS/Hitbox"]
+position = Vector3(0, 0.011, 0)
+shape = SubResource("knob_shape")
+
+[node name="KnobE" type="Node3D" parent="MazeStand/MarbleMaze"]
+position = Vector3(0.225, 0, 0)
+script = ExtResource("tilt_knob")
+dir = "E"
+maze_path = NodePath("../Maze")
+
+[node name="Cap" type="MeshInstance3D" parent="MazeStand/MarbleMaze/KnobE"]
+position = Vector3(0, 0.011, 0)
+mesh = SubResource("knob_cap")
+
+[node name="Hitbox" type="StaticBody3D" parent="MazeStand/MarbleMaze/KnobE"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MazeStand/MarbleMaze/KnobE/Hitbox"]
+position = Vector3(0, 0.011, 0)
+shape = SubResource("knob_shape")
+
+[node name="KnobW" type="Node3D" parent="MazeStand/MarbleMaze"]
+position = Vector3(-0.225, 0, 0)
+script = ExtResource("tilt_knob")
+dir = "W"
+maze_path = NodePath("../Maze")
+
+[node name="Cap" type="MeshInstance3D" parent="MazeStand/MarbleMaze/KnobW"]
+position = Vector3(0, 0.011, 0)
+mesh = SubResource("knob_cap")
+
+[node name="Hitbox" type="StaticBody3D" parent="MazeStand/MarbleMaze/KnobW"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MazeStand/MarbleMaze/KnobW/Hitbox"]
+position = Vector3(0, 0.011, 0)
+shape = SubResource("knob_shape")
+
+[node name="KnobR" type="Node3D" parent="MazeStand/MarbleMaze"]
+position = Vector3(0.19, 0, 0.225)
+script = ExtResource("tilt_knob")
+dir = "R"
+maze_path = NodePath("../Maze")
+
+[node name="Cap" type="MeshInstance3D" parent="MazeStand/MarbleMaze/KnobR"]
+position = Vector3(0, 0.011, 0)
+mesh = SubResource("reset_cap")
+
+[node name="Hitbox" type="StaticBody3D" parent="MazeStand/MarbleMaze/KnobR"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MazeStand/MarbleMaze/KnobR/Hitbox"]
+position = Vector3(0, 0.011, 0)
+shape = SubResource("knob_shape")
+
+[node name="Shell" type="StaticBody3D" parent="MazeStand/MarbleMaze"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MazeStand/MarbleMaze/Shell"]
+position = Vector3(0, -0.01, 0)
+shape = SubResource("maze_shell")
+
+[node name="MarigoldBed" type="Node3D" parent="."]
+position = Vector3(-1.3, 0, 1.4)
+
+[node name="Wall" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("mb_wall")
+
+[node name="Soil" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0, 0.33, 0)
+mesh = SubResource("mb_soil")
+
+[node name="Body" type="StaticBody3D" parent="MarigoldBed"]
+
+[node name="Shape" type="CollisionShape3D" parent="MarigoldBed/Body"]
+position = Vector3(0, 0.17, 0)
+shape = SubResource("mb_shape")
+
+[node name="Leaves0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.4, 0.39, -0.053)
+mesh = SubResource("foliage")
+
+[node name="Bloom0_0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.43, 0.45, -0.073)
+mesh = SubResource("marigold")
+
+[node name="Bloom0_1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.4, 0.46, -0.053)
+mesh = SubResource("marigold")
+
+[node name="Bloom0_2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.37, 0.45, -0.033)
+mesh = SubResource("marigold")
+
+[node name="Leaves1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.3, 0.39, -0.105)
+mesh = SubResource("foliage")
+
+[node name="Bloom1_0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.33, 0.45, -0.125)
+mesh = SubResource("marigold")
+
+[node name="Bloom1_1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.3, 0.46, -0.105)
+mesh = SubResource("marigold")
+
+[node name="Bloom1_2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.27, 0.45, -0.085)
+mesh = SubResource("marigold")
+
+[node name="Leaves2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.2, 0.39, 0.045)
+mesh = SubResource("foliage")
+
+[node name="Bloom2_0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.23, 0.45, 0.025)
+mesh = SubResource("marigold")
+
+[node name="Bloom2_1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.2, 0.46, 0.045)
+mesh = SubResource("marigold")
+
+[node name="Bloom2_2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.17, 0.45, 0.065)
+mesh = SubResource("marigold")
+
+[node name="Leaves3" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.1, 0.39, -0.128)
+mesh = SubResource("foliage")
+
+[node name="Bloom3_0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.13, 0.45, -0.148)
+mesh = SubResource("marigold")
+
+[node name="Bloom3_1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.1, 0.46, -0.128)
+mesh = SubResource("marigold")
+
+[node name="Bloom3_2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.07, 0.45, -0.108)
+mesh = SubResource("marigold")
+
+[node name="Leaves4" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0, 0.39, 0.011)
+mesh = SubResource("foliage")
+
+[node name="Bloom4_0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(-0.03, 0.45, -0.009)
+mesh = SubResource("marigold")
+
+[node name="Bloom4_1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0, 0.46, 0.011)
+mesh = SubResource("marigold")
+
+[node name="Bloom4_2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.03, 0.45, 0.031)
+mesh = SubResource("marigold")
+
+[node name="Leaves5" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.1, 0.39, -0.04)
+mesh = SubResource("foliage")
+
+[node name="Bloom5_0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.07, 0.45, -0.06)
+mesh = SubResource("marigold")
+
+[node name="Bloom5_1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.1, 0.46, -0.04)
+mesh = SubResource("marigold")
+
+[node name="Bloom5_2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.13, 0.45, -0.02)
+mesh = SubResource("marigold")
+
+[node name="Leaves6" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.2, 0.39, -0.133)
+mesh = SubResource("foliage")
+
+[node name="Bloom6_0" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.17, 0.45, -0.153)
+mesh = SubResource("marigold")
+
+[node name="Bloom6_1" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.2, 0.46, -0.133)
+mesh = SubResource("marigold")
+
+[node name="Bloom6_2" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.23, 0.45, -0.113)
+mesh = SubResource("marigold")
+
+[node name="Standpipe" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.42, 0.55, 0)
+mesh = SubResource("standpipe")
+
+[node name="Cap" type="MeshInstance3D" parent="MarigoldBed"]
+position = Vector3(0.42, 0.8, 0)
+mesh = SubResource("stand_cap")
+
+[node name="Socket" type="Node3D" parent="MarigoldBed"]
+position = Vector3(0.42, 0.82, 0)
+script = ExtResource("socket")
+require_inspect = false
+accepts = &"sprinkler_rose"
+filled_flag = &"rose_fitted"
+empty_hint = "A standpipe with a bare threaded end. Something screws on here"
+
+[node name="Anchor" type="Node3D" parent="MarigoldBed/Socket"]
+position = Vector3(0, -0.005, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="MarigoldBed/Socket"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MarigoldBed/Socket/Hitbox"]
+position = Vector3(0, 0, 0)
+shape = SubResource("standpipe_shape")
+
+[node name="Dribble" type="Node3D" parent="MarigoldBed"]
+position = Vector3(0.47, -0.4, 0)
+script = ExtResource("mover")
+flag = &"beds_flowing"
+move_by = Vector3(0, 0.98, 0)
+duration = 0.8
+delay = 0.2
+sfx = &"water_flow"
+follow = true
+
+[node name="Stream" type="MeshInstance3D" parent="MarigoldBed/Dribble"]
+cast_shadow = 0
+mesh = SubResource("dribble")
+
+[node name="Sprinklers" type="Node3D" parent="MarigoldBed"]
+script = ExtResource("flag_gate")
+flags = Array[StringName]([&"beds_flowing", &"rose_fitted"])
+result_flag = &"beds_watered"
+sfx = &"water_flow"
+
+[node name="Spray" type="Node3D" parent="MarigoldBed"]
+position = Vector3(0.42, -0.6, 0)
+script = ExtResource("mover")
+flag = &"beds_watered"
+move_by = Vector3(0, 1.5, 0)
+duration = 1.2
+delay = 0.3
+sfx = &""
+
+[node name="Jet0" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet0"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet1" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 36, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet1"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet2" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 72, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet2"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet3" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 108, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet3"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet4" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 144, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet4"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet5" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet5"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet6" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 216, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet6"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet7" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 252, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet7"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet8" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 288, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet8"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="Jet9" type="Node3D" parent="MarigoldBed/Spray"]
+rotation_degrees = Vector3(0, 324, 0)
+
+[node name="Arc" type="MeshInstance3D" parent="MarigoldBed/Spray/Jet9"]
+position = Vector3(0, 0.1, 0.2)
+rotation_degrees = Vector3(55, 0, 0)
+cast_shadow = 0
+mesh = SubResource("spray_jet")
+
+[node name="MarigoldLabel" type="Node3D" parent="MarigoldBed"]
+position = Vector3(-0.25, 0.42, 0.24)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("readable")
+title = "Plant label"
+text = "Calendula officinalis
+Pot marigold
+
+Opens at nine o'clock."
+requires_flag = &"beds_watered"
+locked_text = "A plant label stuck in the marigold bed, caked in dried mud. It could do with a good watering."
+
+[node name="Stake" type="MeshInstance3D" parent="MarigoldBed/MarigoldLabel"]
+position = Vector3(0, -0.1, 0)
+scale = Vector3(1, 0.3, 1)
+mesh = SubResource("stake")
+
+[node name="Tag" type="MeshInstance3D" parent="MarigoldBed/MarigoldLabel"]
+position = Vector3(0, 0.06, 0.01)
+rotation_degrees = Vector3(-15, 0, 0)
+mesh = SubResource("tag")
+
+[node name="Latin" type="Label3D" parent="MarigoldBed/MarigoldLabel"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.075, 0.016)
+rotation_degrees = Vector3(-15, 0, 0)
+pixel_size = 0.0002
+text = "Calendula officinalis"
+font_size = 64
+modulate = Color(0.92, 0.92, 0.88, 1)
+outline_size = 0
+
+[node name="Common" type="Label3D" parent="MarigoldBed/MarigoldLabel"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.045, 0.02)
+rotation_degrees = Vector3(-15, 0, 0)
+pixel_size = 0.0002
+text = "Pot marigold"
+font_size = 64
+modulate = Color(0.92, 0.92, 0.88, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="MarigoldBed/MarigoldLabel"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MarigoldBed/MarigoldLabel/Hitbox"]
+position = Vector3(0, 0.06, 0.01)
+shape = SubResource("tag_shape")
+
+[node name="Mud" type="Node3D" parent="MarigoldBed"]
+position = Vector3(-0.25, 0.482, 0.276)
+rotation_degrees = Vector3(-15, 0, 0)
+script = ExtResource("mover")
+flag = &"beds_watered"
+move_by = Vector3(0, -0.35, -0.1)
+duration = 1.5
+delay = 1.8
+sfx = &""
+
+[node name="Cake" type="MeshInstance3D" parent="MarigoldBed/Mud"]
+mesh = SubResource("mud")
+
 [node name="Decor" type="Node3D" parent="."]
 
 [node name="PalmE" parent="Decor" instance=ExtResource("decor_palm")]
@@ -3762,10 +4895,6 @@ rotation_degrees = Vector3(0, 30, 0)
 position = Vector3(-1.45, 0, -2.4)
 rotation_degrees = Vector3(0, 90, 0)
 
-[node name="PotW" parent="Decor" instance=ExtResource("decor_terracotta_pot")]
-position = Vector3(-1.5, 0, 3.5)
-scale = Vector3(0.55, 0.55, 0.55)
-
 [node name="PlantS" parent="Decor" instance=ExtResource("decor_potted_plant")]
 position = Vector3(-0.6, 0, 3.7)
 
@@ -3780,17 +4909,29 @@ title = "The lily pond"
 done_flag = &"pond_drained"
 tiers = PackedStringArray("The brass plaque on the pond says it drains only for company.", "Two flat stepping stones sink when stood on: one south of the pond, one north of it.", "Both of you stand on a stone at the same time.", "Playing alone? Each stone catches and stays down once you step on it.")
 
+[node name="Maze" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The marble maze"
+done_flag = &"maze_solved"
+tiers = PackedStringArray("The knobs round the marble maze by the door tilt it. The marble rolls until a wall stops it.", "Work backwards from the hole: what could stop the marble right on it?", "From the start: toward you, right, away, left, toward you, right, toward you, right, away.")
+
+[node name="Sprinklers" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The marigold bed"
+done_flag = &"beds_watered"
+tiers = PackedStringArray("The label in the marigold bed is caked in mud. The bed's standpipe needs a sprinkler rose, and water.", "The sprinkler rose is in the drawer under the marble maze. Screw it onto the standpipe.", "The standpipe is fed by pipe I of the pipework in the pump house. Turn the sections so water leaves by I: whoever is at the bed will see it dribble.")
+
 [node name="Briars" type="Node" parent="Hints"]
 script = ExtResource("hint")
-title = "The pump house briars"
+title = "The briars on the trellis"
 done_flag = &"briars_cut"
-tiers = PackedStringArray("The pump house gate is choked with briars. You'd need something sharp.", "The calling card by the door says the shears are in the lily pond.", "Drain the pond, take the pruning shears from its bed, and use them on the briars.")
+tiers = PackedStringArray("Briars have grown over the trellis on the north side, hiding a plant label.", "The calling card by the door says the shears are in the lily pond.", "Drain the pond, take the pruning shears from its bed, and use them on the briars.")
 
 [node name="Clock" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The flower clock"
 done_flag = &"flower_clock_open"
-tiers = PackedStringArray("The flower clock's three rings are for three flowers: see the colours under the dial.", "The gardener's almanac on the potting bench explains: each flower opens at its own hour. The plant labels give the hours.", "Labels: the marigold pot on the potting bench, the water lily at the pond, the morning glory on the north trellis.", "Outer ring IX, middle ring VII, inner ring V.")
+tiers = PackedStringArray("The flower clock's rings have lost their paint. Which flower belongs to which ring?", "The planting plan over the potting bench paints the clock bed: purple trumpets outside, orange in the middle, white lilies inside. The almanac says the hours are on the plant labels.", "Purple trumpets: the morning glory on the trellis. Orange: the marigold bed. White: the water lily in the pond.", "Outer ring V, middle ring IX, inner ring VII.")
 
 [node name="Valve" type="Node" parent="Hints"]
 script = ExtResource("hint")
@@ -3801,10 +4942,10 @@ tiers = PackedStringArray("The valve wheel from the flower clock fits something 
 
 [node name="Pipes" type="Node" parent="Hints"]
 script = ExtResource("hint")
-title = "The pipework"
-requires_flag = &"briars_cut"
+title = "The fountain"
+requires_flag = &"valve_fitted"
 done_flag = &"pipes_connected"
-tiers = PackedStringArray("The pipework panel in the pump house carries water from the main (left) to the fountain (right).", "Turn the sections so the pipes join up. Sight glasses light where the water reaches (once the valve is on).", "From the main: straight into a corner, down, right, right, up, up, then right to the fountain.")
+tiers = PackedStringArray("Full pressure is on. Where does pipe II go? Watch the fountain's spout while someone turns the pipework.", "Pipe II feeds the fountain. Turn the sections so the water runs from MAIN out by II.", "From the main: into the corner, up, right along the top row, down the fourth column, then right out of II.")
 
 [node name="Orchid" type="Node" parent="Hints"]
 script = ExtResource("hint")

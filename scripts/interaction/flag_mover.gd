@@ -9,6 +9,9 @@ extends Node3D
 @export var duration := 1.0
 @export var delay := 0.2
 @export var sfx: StringName = &"reveal"
+## Follow the flag both ways: move back to rest when it goes false again (water that runs
+## only while something feeds it). Off by default: most reveals stay revealed.
+@export var follow := false
 
 var done := false
 var _rest_pos := Vector3.ZERO
@@ -26,6 +29,15 @@ func _ready() -> void:
 func _on_flag_changed(f: StringName, value: Variant) -> void:
 	if f == flag and value and not done:
 		_finish(true)
+	elif f == flag and not value and done and follow:
+		_return()
+
+
+func _return() -> void:
+	done = false
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(self, "position", _rest_pos, duration * 0.6)
+	t.tween_property(self, "rotation_degrees", _rest_rot, duration * 0.6)
 
 
 func _finish(animate: bool) -> void:

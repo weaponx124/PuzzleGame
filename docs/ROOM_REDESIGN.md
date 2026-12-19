@@ -10,7 +10,12 @@ The Music Room is rebuilt: the huddle moved from the portrait to a bird print (t
 only silhouettes), the harp gives the piano's fallboard key rather than opening the organ drawer,
 and the duet keeps both players at their instruments with a time limit between notes instead of a
 player roll (solo: no limit). The bellows lever is gone.
-Next: the Greenhouse.
+The Greenhouse is rebuilt, simpler than the plan: the pipework has two outlets, stamped I and II
+(the marigold bed's sprinkler and the fountain), not four; the maze's drawer gives the sprinkler
+rose rather than a seed packet; the briars cover the morning glory's label on the trellis instead
+of a mister vent; the huddle is the flower clock (its rings lost their paint, and the planting plan
+over the potting bench shows which flower is which ring). The marble moves cell by cell rather than
+with physics. All four rooms are now puzzle webs.
 
 The four rooms so far are mostly single chains with one "hold this while I press that" moment.
 This plan rebuilds them around how a pair actually plays an escape room together.

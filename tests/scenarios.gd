@@ -78,18 +78,27 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 		"greenhouse":  # from the door: pond and fountain; P2 looks at the pump house and orchid house
 			player(0).global_position = Vector3(-2.2, 0, 3.4)
 			player(0).face_point(Vector3(-0.5, 1.0, -2.5))
-			player(1).global_position = Vector3(-1.0, 0, 1.4)
+			player(1).global_position = Vector3(-1.3, 0, 0.6)
 			player(1).face_point(Vector3(3.4, 1.2, -1.0))
 			await physics_frames(2)
 			await frames(4)
-		"greenhouse_north":  # the flower clock and trellis; P2 at the pump house gate
+		"greenhouse_north":  # the flower clock and the briars on the trellis; P2 at the planting plan
 			player(0).global_position = Vector3(0.4, 0, -1.6)
 			player(0).face_point(Vector3(1.0, 1.0, -3.6))
-			player(1).global_position = Vector3(0.6, 0, 2.3)
-			player(1).face_point(Vector3(2.2, 1.0, 2.5))
+			player(1).global_position = Vector3(1.15, 0, 2.75)
+			player(1).face_point(Vector3(1.15, 1.5, 3.97))
 			await physics_frames(2)
 			await frames(4)
-		"greenhouse_drained":  # pond drained, flower clock open; the pump house open
+		"greenhouse_maze":  # P1 at the marble maze; P2 at the marigold bed, its sprinkler spraying
+			(L.get_node("MarigoldBed/Socket") as ItemSocket).place(load("res://items/sprinkler_rose.tres"))
+			GameState.set_flag(&"beds_flowing")
+			(L.get_node("MazeStand/MarbleMaze/Maze") as TiltMaze).tilt("S")
+			await inspect(player(0), L.get_node("MazeStand/MarbleMaze"))
+			player(1).global_position = Vector3(-0.2, 0, 1.95)
+			player(1).face_point(Vector3(-1.0, 0.6, 1.4))
+			await tree.create_timer(4.5).timeout
+			await frames(2)
+		"greenhouse_drained":  # pond drained, briars cut, flower clock open
 			for f in [&"pond_drained", &"briars_cut", &"flower_clock_open"]:
 				GameState.set_flag(f)
 			player(0).global_position = Vector3(-1.4, 0, -0.2)
@@ -108,7 +117,7 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 		"greenhouse_bloom":  # water in the fountain: the iron flower opens; orchid house unlocked
 			GameState.set_flag(&"pipes_connected")
 			GameState.set_flag(&"orchid_unlocked")
-			player(0).global_position = Vector3(-0.9, 0, 1.4)
+			player(0).global_position = Vector3(-0.6, 0, 1.95)
 			player(0).face_point(Vector3(0.2, 1.3, 0.3))
 			player(1).global_position = Vector3(2.6, 0, 0.2)
 			player(1).face_point(Vector3(3.45, 0.9, -2.6))

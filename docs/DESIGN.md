@@ -127,7 +127,9 @@ The room as built (a puzzle web; see ROOM_REDESIGN.md):
 - [x] Third room (music room), a puzzle web: portrait → cabinet → winding key; programme + bird
       print → bench → cylinder; gramophone record → harp → piano fallboard; music box tune → organ
       and piano duet → conservatory
-- [x] Fourth room (greenhouse): stepping stones (together) → pond → shears → briars; plant labels →
-      flower clock → valve wheel → pipework → the iron flower → orchid house
+- [x] Fourth room (greenhouse), a puzzle web: stepping stones (together) → pond → shears →
+      briars, plant labels; marble maze → sprinkler rose; pipework routed by call-outs → marigold
+      bed sprinkler; planting plan → flower clock → valve wheel → full pressure to the fountain →
+      the iron flower → orchid house
 - [ ] Slice room layout and art pass (Poly Haven / Sketchfab / generated props)
 - [ ] Steam export preset

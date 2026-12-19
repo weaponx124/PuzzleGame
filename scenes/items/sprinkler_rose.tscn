@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.85, 0.65, 0.32, 1)
+metallic = 1
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.35, 0.25, 0.12, 1)
+metallic = 1
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="neck"]
+material = SubResource("brass")
+top_radius = 0.008
+bottom_radius = 0.01
+height = 0.035
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="cone"]
+material = SubResource("brass")
+top_radius = 0.03
+bottom_radius = 0.01
+height = 0.03
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="face"]
+material = SubResource("dark")
+top_radius = 0.031
+bottom_radius = 0.031
+height = 0.003
+radial_segments = 24
+
+[sub_resource type="SphereMesh" id="hole"]
+material = SubResource("brass")
+radius = 0.0025
+height = 0.005
+radial_segments = 6
+rings = 3
+
+[sub_resource type="TorusMesh" id="thread"]
+material = SubResource("dark")
+inner_radius = 0.008
+outer_radius = 0.0095
+rings = 16
+ring_segments = 4
+
+[node name="SprinklerRose" type="Node3D"]
+
+[node name="Neck" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0175, 0)
+mesh = SubResource("neck")
+
+[node name="Thread0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.01, 0)
+mesh = SubResource("thread")
+
+[node name="Thread1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.018, 0)
+mesh = SubResource("thread")
+
+[node name="Cone" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("cone")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.066, 0)
+mesh = SubResource("face")
+
+[node name="Hole0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.068, 0)
+mesh = SubResource("hole")
+
+[node name="Hole1" type="MeshInstance3D" parent="."]
+position = Vector3(0.012, 0.068, 0)
+mesh = SubResource("hole")
+
+[node name="Hole2" type="MeshInstance3D" parent="."]
+position = Vector3(0.006, 0.068, 0.0104)
+mesh = SubResource("hole")
+
+[node name="Hole3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.006, 0.068, 0.0104)
+mesh = SubResource("hole")
+
+[node name="Hole4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.012, 0.068, 0)
+mesh = SubResource("hole")
+
+[node name="Hole5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.006, 0.068, -0.0104)
+mesh = SubResource("hole")
+
+[node name="Hole6" type="MeshInstance3D" parent="."]
+position = Vector3(0.006, 0.068, -0.0104)
+mesh = SubResource("hole")
+
+[node name="Hole7" type="MeshInstance3D" parent="."]
+position = Vector3(0.023, 0.068, 0)
+mesh = SubResource("hole")
+
+[node name="Hole8" type="MeshInstance3D" parent="."]
+position = Vector3(0.0186, 0.068, 0.0135)
+mesh = SubResource("hole")
+
+[node name="Hole9" type="MeshInstance3D" parent="."]
+position = Vector3(0.0071, 0.068, 0.0219)
+mesh = SubResource("hole")
+
+[node name="Hole10" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0071, 0.068, 0.0219)
+mesh = SubResource("hole")
+
+[node name="Hole11" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0186, 0.068, 0.0135)
+mesh = SubResource("hole")
+
+[node name="Hole12" type="MeshInstance3D" parent="."]
+position = Vector3(-0.023, 0.068, 0)
+mesh = SubResource("hole")
+
+[node name="Hole13" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0186, 0.068, -0.0135)
+mesh = SubResource("hole")
+
+[node name="Hole14" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0071, 0.068, -0.0219)
+mesh = SubResource("hole")
+
+[node name="Hole15" type="MeshInstance3D" parent="."]
+position = Vector3(0.0071, 0.068, -0.0219)
+mesh = SubResource("hole")
+
+[node name="Hole16" type="MeshInstance3D" parent="."]
+position = Vector3(0.0186, 0.068, -0.0135)
+mesh = SubResource("hole")
