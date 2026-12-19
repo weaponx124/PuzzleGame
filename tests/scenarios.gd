@@ -34,6 +34,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(3.0, 0.9, 0.1))
 			await physics_frames(2)
 			await frames(4)
+		"new_study_door":  # P1 by the fire looking at the door; P2 close up on the door clock
+			player(0).global_position = Vector3(0.4, 0, 0.0)
+			player(0).face_point(Vector3(-0.2, 1.1, 2.4))
+			player(1).global_position = Vector3(1.2, 0, 1.55)
+			player(1).face_point(Vector3(1.2, 1.35, 2.39))
+			await physics_frames(2)
+			await frames(4)
 		"new_study_phone":  # P1 answering R.'s call; P2 at the lockbox lid
 			var phone: Telephone = L.get_node("PhoneStand/Telephone")
 			await inspect(player(0), L.get_node("PhoneStand"))

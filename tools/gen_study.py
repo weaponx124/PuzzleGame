@@ -219,6 +219,18 @@ scene = set_block(scene, '[sub_resource type="Environment" id="env"]', "volumetr
 scene = set_block(scene, '[node name="CeilingLight" type="OmniLight3D" parent="."]', "light_color", "Color(1, 0.93, 0.82, 1)")
 scene = set_block(scene, '[node name="CeilingLight" type="OmniLight3D" parent="."]', "light_energy", "2.2")
 scene = set_block(scene, '[node name="CeilingLight" type="OmniLight3D" parent="."]', "omni_range", "9.0")
+scene = set_block(scene, '[node name="CeilingLight" type="OmniLight3D" parent="."]', "light_specular", "0.3")
+scene = set_block(scene, '[node name="FireLight" type="OmniLight3D" parent="Decor"]', "light_energy", "1.3")
+scene = set_block(scene, '[node name="FireLight" type="OmniLight3D" parent="Decor"]', "light_specular", "0.3")
+scene = set_block(scene, '[node name="FireLight" type="OmniLight3D" parent="Decor"]', "omni_range", "3.8")
+scene = set_block(scene, '[node name="Light" type="OmniLight3D" parent="Lamp"]', "light_specular", "0.4")
+scene = scene.replace('path="res://materials/wall_study.tres" id="mat_wall_study"',
+                      'path="res://materials/wallpaper_study.tres" id="mat_wall_study"')
+PLQ = '[node name="Plaque" type="Label3D" parent="ExitDoor/DoorClock"]'
+scene = set_block(scene, PLQ, "position", "Vector3(0, -0.205, 0.0185)")
+scene = set_block(scene, PLQ, "pixel_size", "0.00062")
+scene = set_block(scene, PLQ, "text", q("AT THE HOUR\nOF INVENTION\nI OPEN"))
+scene = set_block(scene, PLQ, "modulate", "Color(0.16, 0.1, 0.05, 1)")
 head, _, body = scene.partition('\n[node name="Study"')
 body = '[node name="Study"' + body
 
@@ -286,8 +298,8 @@ for nm, y in (("ShelfLow", SHELF_LO), ("ShelfHigh", SHELF_HI)):
     hitbox(path, "curio_shelf_shape", layer=1, name="Body")
 
 # ---------------------------------------------------------------- the telephone
-black = sub("phone_black", "StandardMaterial3D", albedo_color=(0.06, 0.06, 0.07, 1), roughness=0.4,
-            metallic_specular=0.8)
+black = sub("phone_black", "StandardMaterial3D", albedo_color=(0.07, 0.065, 0.07, 1), roughness=0.6,
+            metallic_specular=0.3)
 ivory = sub("phone_ivory", "StandardMaterial3D", albedo_color=(0.96, 0.93, 0.84, 1), roughness=0.3)
 N("PhoneStand", "Node3D", position=(0.55, DESK, -1.82), rotation_degrees=(0, -18, 0),
   script=E("3"), view_offset=(0, 0.4, 0.3), focus_offset=(0, 0.1, 0.0), prompt=q("Inspect telephone"))
@@ -316,17 +328,37 @@ mesh("Base", T, box("phone_base", S(black), (0.2, 0.05, 0.26)), pos=(0, 0.025, -
 mesh("Riser", T, cyl("phone_riser", S(black), 0.03, 0.03, 24, 0.045), pos=(0, 0.065, -0.1))
 mesh("Stem", T, cyl("phone_stem", S(black), 0.013, 0.22, 12), pos=(0, 0.19, -0.1))
 mesh("Mouth", T, cyl("phone_mouth", S(black), 0.03, 0.05, 20, 0.014), pos=(0, 0.3, -0.08), rot=(70, 0, 0))
+# The mouthpiece's grille, and a brass band where it meets the stem.
+mesh("MouthGrille", T, cyl("phone_grille", E("mat_brass_dark"), 0.024, 0.004, 20), pos=(0, 0.3086, -0.0565), rot=(70, 0, 0))
+mesh("Collar", T, cyl("phone_collar", E("mat_brass"), 0.017, 0.012, 16), pos=(0, 0.282, -0.1))
 mesh("Hook", T, box("phone_hook", S(black), (0.05, 0.008, 0.012)), pos=(0.035, 0.27, -0.1))
 # The earpiece on its hook.
 H = N("Handset", "Node3D", T, position=(0.07, 0.2, -0.1), script=E("handset"))
-mesh("Ear", H, cyl("phone_ear", S(black), 0.022, 0.035, 20, 0.014), pos=(0, 0.06, 0))
+# The earpiece: a bell on a handle, hanging on the hook, its brass-rimmed cup turned out.
+mesh("Ear", H, cyl("phone_ear", S(black), 0.026, 0.04, 20, 0.013), pos=(0, 0.062, 0))
+mesh("EarRim", H, cyl("phone_ear_rim", E("mat_brass"), 0.028, 0.006, 20), pos=(0, 0.083, 0))
 mesh("Grip", H, cyl("phone_grip", S(black), 0.012, 0.09, 12), pos=(0, 0.0, 0))
+mesh("GripBand", H, cyl("phone_grip_band", E("mat_brass"), 0.0135, 0.01, 12), pos=(0, -0.04, 0))
 hitbox(H, boxshape("handset_shape", (0.07, 0.16, 0.07)), pos=(0, 0.02, 0))
+# Its cord, a cloth-covered loop from the bottom of the handle down to the back of the base.
+cord = cyl("phone_cord", S(sub("phone_cord_mat", "StandardMaterial3D", albedo_color=(0.18, 0.12, 0.08, 1),
+                                 roughness=0.9)), 0.0045, 1.0, 8)
+CORD = [(0.07, 0.152, -0.1), (0.095, 0.12, -0.085), (0.115, 0.085, -0.095), (0.118, 0.055, -0.12),
+        (0.1, 0.04, -0.14), (0.07, 0.035, -0.145)]
+import math  # noqa: E402
+for i in range(len(CORD) - 1):
+    a, b = CORD[i], CORD[i + 1]
+    dv = [b[k] - a[k] for k in range(3)]
+    ln = math.sqrt(sum(c * c for c in dv))
+    tx = math.degrees(math.acos(dv[1] / ln))
+    ty = math.degrees(math.atan2(dv[0], dv[2]))
+    mid = tuple(round((a[k] + b[k]) / 2, 4) for k in range(3))
+    mesh(f"Cord{i}", T, cord, pos=mid, rot=(round(tx, 2), round(ty, 2), 0), scale=(1, round(ln + 0.004, 4), 1))
 # The rotary dial on the base, tilted to face the caller.
 P = N("Plate", "Node3D", T, position=(0, 0.053, 0.03), rotation_degrees=(-90, 0, 0))
 mesh("Disc", P, cyl("dial_disc", S(black), 0.068, 0.006, 40), rot=(90, 0, 0))
 mesh("Centre", P, cyl("dial_centre", S(ivory), 0.026, 0.008, 32), rot=(90, 0, 0), position=(0, 0, 0.001))
-label("Exchange", P, "WHITLOCK\nEXCHANGE", (0, 0, 0.0055), px=0.00012, fs=40, color=(0.15, 0.1, 0.08, 1))
+label("Exchange", P, "WHITLOCK\nEXCHANGE", (0, 0, 0.0055), px=0.000145, fs=40, color=(0.1, 0.06, 0.04, 1))
 hole = cyl("dial_hole", S(ivory), 0.011, 0.004, 16)
 hole_shape = sphereshape("dial_hole_shape", 0.0115)
 import math  # noqa: E402
@@ -340,6 +372,9 @@ for k in range(10):
     hitbox(hpath, "dial_hole_shape")
 mesh("FingerStop", P, box("finger_stop", E("mat_brass"), (0.006, 0.02, 0.006)),
      pos=(round(math.cos(math.radians(-50)) * 0.062, 4), round(math.sin(math.radians(-50)) * 0.062, 4), 0.006))
+# The engraved brass plate under the door clock (its words are the Plaque label).
+mesh("PlaquePlate", "ExitDoor/DoorClock", box("door_plaque_plate", S(sub("plaque_brass", "StandardMaterial3D",
+     albedo_color=(0.82, 0.64, 0.3, 1), metallic=0.6, roughness=0.35)), (0.27, 0.12, 0.006)), pos=(0, -0.205, 0.014))
 N("Shell", "StaticBody3D", "PhoneStand", collision_layer=3, collision_mask=0)
 N("Shape", "CollisionShape3D", "PhoneStand/Shell", position=(0, 0.03, -0.02), shape=S(boxshape("phone_shell", (0.2, 0.06, 0.26))))
 
