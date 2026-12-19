@@ -70,9 +70,9 @@ func test_no_standing_up_under_a_low_ceiling() -> void:
 func test_crouch_prompt_by_low_things() -> void:
 	await _enter()
 	var p := player(0)
-	await walk_to(p, node("Vent/Screw1"), 0.9)
+	await walk_to(p, node("MouseHole"), 0.9)
 	await frames(2)
-	check(p.focused != null, "something on the vent is in focus")
+	check(p.focused != null, "the mouse hole is in focus")
 	var huds := p.view.find_children("*", "PlayerHud", true, false)
 	check(not huds.is_empty(), "found the HUD")
 	if huds.is_empty():

@@ -123,6 +123,9 @@ The room as built (a puzzle web; see ROOM_REDESIGN.md):
 - [x] Cartoon look (ink outlines, brighter grade, solve banner + confetti) and mini-game parts
       (telephone, screws, spot the difference, torn note) in the rebuilt Study; the other rooms
       follow after playtesting it
+- [x] Study twists in the spirit of Escape Academy's variety: trace tangled switchboard cords for the
+      lockbox code, steer a clockwork mouse through the walls with levers read off a blueprint
+      across the room, dial the housekeeper by name with the letters on the dial
 - [x] Toolkit 2: ping, shared journal and readables, tiered hints, item combining, loot/take,
       settings, keypad, ring lock, sliding tiles, mirrors and light beams, room exits, save and continue
 - [x] Second room (gadget room), a puzzle web: rings + tiles → spyglass → telescope plaque +

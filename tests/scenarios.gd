@@ -65,6 +65,33 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await inspect(player(0), L.get_node("Pinboard"))
 			await walk_to(player(1), L.get_node("Vent"), 1.0, 0.0)
 			await tree.create_timer(1.6).timeout
+		"new_study_mouse":  # P1 at the mouse hole (mouse nested, lever A down); P2 reading the blueprint
+			(L.get_node("MouseHole/Nest") as ItemSocket).place(item("clockwork_mouse"))
+			(L.get_node("MouseHole/LeverA") as Lever)._set_amount(1.0)
+			await inspect(player(0), L.get_node("MouseHole"))
+			await inspect(player(1), L.get_node("MousePlan"))
+			await tree.create_timer(0.6).timeout
+		"new_study_mouse_out":  # the mouse pops out of the vent; P2 sees it from across the room
+			(L.get_node("MouseHole/Nest") as ItemSocket).place(item("clockwork_mouse"))
+			for j in ["A", "C"]:
+				(L.get_node("MouseHole/Lever" + j) as Lever)._set_amount(1.0)
+			var wind: MouseRun = L.get_node("MouseHole/Wind")
+			wind.speed = 40.0
+			player(0).global_position = Vector3(2.0, 0, 0.95)
+			player(0).face_point(Vector3(2.95, 0.2, 0.95))
+			player(1).global_position = Vector3(-0.6, 0, 1.4)
+			player(1).face_point(Vector3(1.6, 0.3, -1.6))
+			await physics_frames(2)
+			wind.run()
+			var t := 0.0
+			while wind.running and t < 6.0:
+				await tree.create_timer(0.05).timeout
+				t += 0.05
+			# Hold the mouse where it popped out, for the picture.
+			var runner: Node3D = L.get_node("MouseRunner")
+			runner.global_transform = (L.get_node("MouseWays/Vent") as Node3D).global_transform
+			runner.visible = true
+			await frames(3)
 		"new_study_solved":  # the celebration as the door opens
 			GameState.set_flag(&"exit_open", true)
 			player(0).global_position = Vector3(1.0, 0, 0.6)

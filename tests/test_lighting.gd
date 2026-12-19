@@ -32,14 +32,14 @@ func test_open_puzzles_sit_in_pools_of_light() -> void:
 	await frames(3)
 	var pl: PuzzleLights = level().puzzle_lights
 	var lockbox: OmniLight3D = pl.lights.get(node("Lockbox"))
-	var vent: OmniLight3D = pl.lights.get(node("Vent"))
+	var vent: OmniLight3D = pl.lights.get(node("MouseHole"))
 	check(lockbox != null and vent != null, "a light over each puzzle")
 	if lockbox == null or vent == null:
 		return
 	check(is_equal_approx(lockbox.light_energy, PuzzleLights.ENERGY), "the open lockbox is lit")
-	check_eq(vent.light_energy, 0.0, "the vent isn't open yet: dark")
+	check_eq(vent.light_energy, 0.0, "the mouse hole waits for the lockbox: dark")
 	check(lockbox.global_position.y > (node("Lockbox") as Node3D).global_position.y, "the light hangs above it")
 	GameState.set_flag(&"lockbox_open")
 	await tree.create_timer(PuzzleLights.FADE_SEC + 0.4).timeout
 	check(lockbox.light_energy < 0.01, "solved: its light fades away")
-	check(vent.light_energy > PuzzleLights.ENERGY - 0.01, "and the vent, now open, lights up")
+	check(vent.light_energy > PuzzleLights.ENERGY - 0.01, "and the mouse hole, now in play, lights up")

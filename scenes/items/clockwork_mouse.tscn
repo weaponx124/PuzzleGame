@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+
+[sub_resource type="StandardMaterial3D" id="tin"]
+albedo_color = Color(0.66, 0.66, 0.7, 1)
+metallic = 0.55
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="pink"]
+albedo_color = Color(0.93, 0.6, 0.62, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.05, 0.04, 0.04, 1)
+roughness = 0.2
+
+[sub_resource type="SphereMesh" id="body"]
+material = SubResource("tin")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="nose"]
+material = SubResource("tin")
+top_radius = 0.0
+bottom_radius = 0.016
+height = 0.034
+radial_segments = 14
+
+[sub_resource type="SphereMesh" id="nose_tip"]
+material = SubResource("pink")
+radius = 0.004
+height = 0.008
+
+[sub_resource type="CylinderMesh" id="ear"]
+material = SubResource("tin")
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.003
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="ear_inner"]
+material = SubResource("pink")
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.0035
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="eye"]
+material = SubResource("black")
+radius = 0.0035
+height = 0.007
+
+[sub_resource type="CylinderMesh" id="tail"]
+material = SubResource("pink")
+top_radius = 0.0015
+bottom_radius = 0.0028
+height = 0.075
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="key_shaft"]
+material = ExtResource("mat_brass")
+top_radius = 0.0025
+bottom_radius = 0.0025
+height = 0.022
+radial_segments = 8
+
+[sub_resource type="TorusMesh" id="key_bow"]
+material = ExtResource("mat_brass")
+inner_radius = 0.006
+outer_radius = 0.011
+rings = 16
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="wheel"]
+material = ExtResource("mat_brass")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.004
+radial_segments = 12
+
+[node name="ClockworkMouse" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.022, 0)
+scale = Vector3(1, 0.72, 1.55)
+mesh = SubResource("body")
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0.054)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("nose")
+
+[node name="NoseTip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0.071)
+mesh = SubResource("nose_tip")
+
+[node name="EarL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.015, 0.042, 0.024)
+rotation_degrees = Vector3(70, 0, 25)
+mesh = SubResource("ear")
+
+[node name="EarLInner" type="MeshInstance3D" parent="EarL"]
+position = Vector3(0, 0.0004, 0)
+mesh = SubResource("ear_inner")
+
+[node name="EarR" type="MeshInstance3D" parent="."]
+position = Vector3(0.015, 0.042, 0.024)
+rotation_degrees = Vector3(70, 0, -25)
+mesh = SubResource("ear")
+
+[node name="EarRInner" type="MeshInstance3D" parent="EarR"]
+position = Vector3(0, 0.0004, 0)
+mesh = SubResource("ear_inner")
+
+[node name="EyeL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.011, 0.03, 0.045)
+mesh = SubResource("eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="."]
+position = Vector3(0.011, 0.03, 0.045)
+mesh = SubResource("eye")
+
+[node name="Tail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, -0.075)
+rotation_degrees = Vector3(-65, 0, 0)
+mesh = SubResource("tail")
+
+[node name="KeyShaft" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.05, -0.012)
+mesh = SubResource("key_shaft")
+
+[node name="KeyBow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.068, -0.012)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("key_bow")
+
+[node name="WheelL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.026, 0.007, 0.02)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("wheel")
+
+[node name="WheelR" type="MeshInstance3D" parent="."]
+position = Vector3(0.026, 0.007, -0.02)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("wheel")

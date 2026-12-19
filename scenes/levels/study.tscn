@@ -65,14 +65,15 @@
 [ext_resource type="Script" path="res://scripts/puzzles/telephone.gd" id="telephone"]
 [ext_resource type="Script" path="res://scripts/puzzles/telephone_handset.gd" id="handset"]
 [ext_resource type="Script" path="res://scripts/puzzles/dial_hole.gd" id="dial_hole"]
-[ext_resource type="Script" path="res://scripts/puzzles/screw_panel.gd" id="screw_panel"]
-[ext_resource type="Script" path="res://scripts/puzzles/screw.gd" id="screw"]
+[ext_resource type="Script" path="res://scripts/puzzles/mouse_run.gd" id="mouse_run"]
+[ext_resource type="PackedScene" path="res://scenes/props/lever.tscn" id="prop_lever"]
+[ext_resource type="PackedScene" path="res://scenes/items/clockwork_mouse.tscn" id="model_mouse"]
 [ext_resource type="Script" path="res://scripts/puzzles/spot_difference.gd" id="spot_diff"]
 [ext_resource type="Script" path="res://scripts/puzzles/spot.gd" id="spot"]
 [ext_resource type="Script" path="res://scripts/puzzles/spot_miss.gd" id="spot_miss"]
 [ext_resource type="Script" path="res://scripts/puzzles/note_board.gd" id="note_board"]
 [ext_resource type="Script" path="res://scripts/puzzles/note_turner.gd" id="note_turner"]
-[ext_resource type="Resource" path="res://items/screwdriver.tres" id="it_screwdriver"]
+[ext_resource type="Resource" path="res://items/clockwork_mouse.tres" id="it_mouse"]
 [ext_resource type="Resource" path="res://items/note_piece_0.tres" id="it_note0"]
 [ext_resource type="Resource" path="res://items/note_piece_1.tres" id="it_note1"]
 [ext_resource type="Resource" path="res://items/note_piece_2.tres" id="it_note2"]
@@ -80,6 +81,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/generated/workshop_original.png" id="tex_original"]
 [ext_resource type="Texture2D" path="res://assets/textures/generated/workshop_copy.png" id="tex_copy"]
 [ext_resource type="Texture2D" path="res://assets/textures/generated/count_plate.png" id="tex_count"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/switchboard.png" id="tex_switchboard"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/mouseways.png" id="tex_mouseways"]
 [ext_resource type="PackedScene" path="res://scenes/decor/owl_figurine.tscn" id="decor_owl"]
 [ext_resource type="PackedScene" path="res://scenes/decor/hourglass.tscn" id="decor_hourglass"]
 [ext_resource type="PackedScene" path="res://scenes/decor/teacup.tscn" id="decor_teacup"]
@@ -527,23 +530,44 @@ size = Vector3(0.34, 0.018, 0.03)
 [sub_resource type="BoxShape3D" id="vent_shell"]
 size = Vector3(0.42, 0.32, 0.03)
 
-[sub_resource type="CylinderMesh" id="screw_head"]
+[sub_resource type="CylinderMesh" id="vent_bolt"]
 material = ExtResource("mat_brass")
 top_radius = 0.011
 bottom_radius = 0.011
 height = 0.006
 radial_segments = 16
 
-[sub_resource type="StandardMaterial3D" id="screw_slot_mat"]
-albedo_color = Color(0.1, 0.08, 0.05, 1)
-shading_mode = 0
+[sub_resource type="BoxShape3D" id="mousehole_shell"]
+size = Vector3(0.78, 0.7, 0.02)
 
-[sub_resource type="BoxMesh" id="screw_slot"]
-material = SubResource("screw_slot_mat")
-size = Vector3(0.016, 0.003, 0.002)
+[sub_resource type="StandardMaterial3D" id="nest_straw"]
+albedo_color = Color(0.6, 0.44, 0.2, 1)
+roughness = 1
 
-[sub_resource type="SphereShape3D" id="screw_shape"]
-radius = 0.028
+[sub_resource type="CylinderMesh" id="nest_straw_mesh"]
+material = SubResource("nest_straw")
+top_radius = 0.07
+bottom_radius = 0.08
+height = 0.01
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="nest_shape"]
+size = Vector3(0.18, 0.09, 0.16)
+
+[sub_resource type="BoxMesh" id="lever_plate"]
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.1, 0.07, 0.004)
+
+[sub_resource type="StandardMaterial3D" id="mouseways_mat"]
+albedo_texture = ExtResource("tex_mouseways")
+roughness = 0.7
+
+[sub_resource type="QuadMesh" id="mouseways_quad"]
+material = SubResource("mouseways_mat")
+size = Vector2(0.6, 0.45)
+
+[sub_resource type="BoxShape3D" id="mouseplan_shell"]
+size = Vector3(0.64, 0.49, 0.03)
 
 [sub_resource type="StandardMaterial3D" id="mat_original"]
 albedo_texture = ExtResource("tex_original")
@@ -603,6 +627,21 @@ radius = 0.006
 height = 0.012
 radial_segments = 8
 rings = 4
+
+[sub_resource type="BoxMesh" id="switchboard_back"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.96, 0.66, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="switchboard_mat"]
+albedo_texture = ExtResource("tex_switchboard")
+roughness = 0.6
+
+[sub_resource type="QuadMesh" id="switchboard_quad"]
+material = SubResource("switchboard_mat")
+size = Vector2(0.9, 0.6)
+
+[sub_resource type="BoxShape3D" id="switchboard_shell"]
+size = Vector3(0.96, 0.66, 0.04)
 
 [node name="Study" type="Node3D"]
 script = ExtResource("1")
@@ -785,7 +824,7 @@ shape = SubResource("pedestal_shape")
 position = Vector3(0, 0.78, -1.75)
 view_offset = Vector3(0, 0.43, 0.43)
 focus_offset = Vector3(0, 0.14, 0.08)
-code = PackedInt32Array(4, 7, 3)
+code = PackedInt32Array(6, 2, 9)
 
 [node name="Lamp" type="Node3D" parent="."]
 position = Vector3(-0.6, 0.78, -2.05)
@@ -1080,7 +1119,7 @@ collision_mask = 0
 shape = SubResource("rival_card_shape")
 
 [node name="Reward" parent="Lockbox"]
-item = ExtResource("it_screwdriver")
+item = ExtResource("it_mouse")
 position = Vector3(-0.08, 0.232, 0.02)
 rotation_degrees = Vector3(-90, 0, 70)
 
@@ -1210,10 +1249,10 @@ script = ExtResource("telephone")
 ring_on_start = true
 incoming = "rival"
 numbers = {
-"4271": "housekeeper"
+"7355": "housekeeper"
 }
 calls = {
-"rival": PackedStringArray("R.: Good evening, Lord Whitlock's little helpers.", "R.: I'm afraid the plans have already left the building. With me.", "R.: But do have a look around. The old man hid such charming puzzles.", "R.: Count his curios, mind his screws... and don't trust every painting you see.", "R.: Ta-ta!"),
+"rival": PackedStringArray("R.: Good evening, Lord Whitlock's little helpers.", "R.: I'm afraid the plans have already left the building. With me.", "R.: But do have a look around. The old man hid such charming puzzles.", "R.: Count his curios, mind his mice... and don't trust every painting you see.", "R.: Ta-ta!"),
 "housekeeper": PackedStringArray("Mrs. Pell: Whitlock residence, Mrs. Pell speaking.", "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.", "Mrs. Pell: He has the cuckoo clock call it out for visitors. Hold the line, dear...", "...", "~cuckoo*5", "...", "Mrs. Pell: There. Did you count them all? Good night, dear."),
 "wrong": PackedStringArray("Operator: I'm sorry, caller, that number is not in service.", "Operator: Please check the number and dial again.")
 }
@@ -1371,12 +1410,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole2"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "2"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole2"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "ABC"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole2"]
 collision_layer = 2
@@ -1396,12 +1444,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole3"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "3"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole3"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "DEF"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole3"]
 collision_layer = 2
@@ -1421,12 +1478,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole4"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "4"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole4"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "GHI"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole4"]
 collision_layer = 2
@@ -1446,12 +1512,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole5"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "5"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole5"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "JKL"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole5"]
 collision_layer = 2
@@ -1471,12 +1546,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole6"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "6"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole6"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "MNO"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole6"]
 collision_layer = 2
@@ -1496,12 +1580,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole7"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "7"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole7"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "PRS"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole7"]
 collision_layer = 2
@@ -1521,12 +1614,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole8"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "8"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole8"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "TUV"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole8"]
 collision_layer = 2
@@ -1546,12 +1648,21 @@ mesh = SubResource("dial_hole")
 
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole9"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0003
+position = Vector3(0, 0.0028, 0.0025)
+pixel_size = 0.0002
 text = "9"
-font_size = 48
+font_size = 54
 outline_size = 0
 modulate = Color(0.1, 0.07, 0.05, 1)
+
+[node name="Letters" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole9"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0058, 0.0025)
+pixel_size = 0.0001
+text = "WXY"
+font_size = 58
+outline_size = 0
+modulate = Color(0.3, 0.12, 0.06, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="PhoneStand/Telephone/Plate/Hole9"]
 collision_layer = 2
@@ -1610,8 +1721,6 @@ material = ExtResource("mat_void")
 [node name="Vent" type="Node3D" parent="."]
 position = Vector3(2.95, 0.3, 0.95)
 rotation_degrees = Vector3(0, -90, 0)
-script = ExtResource("screw_panel")
-solved_flag = &"vent_open"
 
 [node name="Grille" type="Node3D" parent="Vent"]
 position = Vector3(0, -0.15, 0)
@@ -1668,85 +1777,25 @@ collision_mask = 0
 position = Vector3(0, 0.15, 0.01)
 shape = SubResource("vent_shell")
 
-[node name="Screw1" type="Node3D" parent="Vent"]
-position = Vector3(-0.18, 0.13, 0.016)
-rotation_degrees = Vector3(0, 0, 0)
-script = ExtResource("screw")
-
-[node name="Head" type="MeshInstance3D" parent="Vent/Screw1"]
+[node name="Bolt1" type="MeshInstance3D" parent="Vent/Grille"]
+position = Vector3(-0.18, 0.28, 0.016)
 rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("screw_head")
+mesh = SubResource("vent_bolt")
 
-[node name="Slot" type="MeshInstance3D" parent="Vent/Screw1"]
-position = Vector3(0, 0, 0.0035)
-mesh = SubResource("screw_slot")
-
-[node name="Hitbox" type="StaticBody3D" parent="Vent/Screw1"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Vent/Screw1/Hitbox"]
-shape = SubResource("screw_shape")
-
-[node name="Screw2" type="Node3D" parent="Vent"]
-position = Vector3(0.18, 0.13, 0.016)
-rotation_degrees = Vector3(0, 0, 25)
-script = ExtResource("screw")
-
-[node name="Head" type="MeshInstance3D" parent="Vent/Screw2"]
+[node name="Bolt2" type="MeshInstance3D" parent="Vent/Grille"]
+position = Vector3(0.18, 0.28, 0.016)
 rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("screw_head")
+mesh = SubResource("vent_bolt")
 
-[node name="Slot" type="MeshInstance3D" parent="Vent/Screw2"]
-position = Vector3(0, 0, 0.0035)
-mesh = SubResource("screw_slot")
-
-[node name="Hitbox" type="StaticBody3D" parent="Vent/Screw2"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Vent/Screw2/Hitbox"]
-shape = SubResource("screw_shape")
-
-[node name="Screw3" type="Node3D" parent="Vent"]
-position = Vector3(-0.18, -0.13, 0.016)
-rotation_degrees = Vector3(0, 0, 50)
-script = ExtResource("screw")
-
-[node name="Head" type="MeshInstance3D" parent="Vent/Screw3"]
+[node name="Bolt3" type="MeshInstance3D" parent="Vent/Grille"]
+position = Vector3(-0.18, 0.02, 0.016)
 rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("screw_head")
+mesh = SubResource("vent_bolt")
 
-[node name="Slot" type="MeshInstance3D" parent="Vent/Screw3"]
-position = Vector3(0, 0, 0.0035)
-mesh = SubResource("screw_slot")
-
-[node name="Hitbox" type="StaticBody3D" parent="Vent/Screw3"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Vent/Screw3/Hitbox"]
-shape = SubResource("screw_shape")
-
-[node name="Screw4" type="Node3D" parent="Vent"]
-position = Vector3(0.18, -0.13, 0.016)
-rotation_degrees = Vector3(0, 0, 75)
-script = ExtResource("screw")
-
-[node name="Head" type="MeshInstance3D" parent="Vent/Screw4"]
+[node name="Bolt4" type="MeshInstance3D" parent="Vent/Grille"]
+position = Vector3(0.18, 0.02, 0.016)
 rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("screw_head")
-
-[node name="Slot" type="MeshInstance3D" parent="Vent/Screw4"]
-position = Vector3(0, 0, 0.0035)
-mesh = SubResource("screw_slot")
-
-[node name="Hitbox" type="StaticBody3D" parent="Vent/Screw4"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Vent/Screw4/Hitbox"]
-shape = SubResource("screw_shape")
+mesh = SubResource("vent_bolt")
 
 [node name="Cameo" type="Node3D" parent="Vent"]
 position = Vector3(-0.07, -0.13, -0.12)
@@ -1764,6 +1813,267 @@ script = ExtResource("6")
 requires_flag = &"vent_open"
 item = ExtResource("it_note0")
 pick_radius = 0.07
+
+[node name="MouseHoleCut" type="CSGCylinder3D" parent="Room"]
+operation = 2
+position = Vector3(-1.6, 0, -2.48)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.085
+height = 0.14
+sides = 20
+material = ExtResource("mat_void")
+
+[node name="MouseHole" type="Node3D" parent="."]
+position = Vector3(-1.6, 0, -2.455)
+script = ExtResource("3")
+view_offset = Vector3(0, 0.42, 0.72)
+focus_offset = Vector3(0, 0.3, 0)
+prompt = "Inspect mouse hole"
+clue_title = "The mouse hole"
+clue_text = "A mouse hole in the north wall, with a little nest in front of it and three levers, A, B and C, on the panelling above."
+
+[node name="Shell" type="StaticBody3D" parent="MouseHole"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MouseHole/Shell"]
+position = Vector3(0, 0.35, 0.005)
+shape = SubResource("mousehole_shell")
+
+[node name="NestStraw" type="MeshInstance3D" parent="MouseHole"]
+position = Vector3(0, 0.005, 0.085)
+mesh = SubResource("nest_straw_mesh")
+
+[node name="Nest" type="Node3D" parent="MouseHole"]
+position = Vector3(0, 0.01, 0.085)
+script = ExtResource("4")
+accepts = &"clockwork_mouse"
+filled_flag = &"mouse_set"
+empty_hint = "A little nest by the mouse hole"
+prompt = "Set the mouse down"
+
+[node name="Anchor" type="Node3D" parent="MouseHole/Nest"]
+
+[node name="Hitbox" type="StaticBody3D" parent="MouseHole/Nest"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MouseHole/Nest/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("nest_shape")
+
+[node name="Wind" type="Node3D" parent="MouseHole"]
+position = Vector3(0, 0.01, 0.085)
+script = ExtResource("mouse_run")
+requires_flag = &"mouse_set"
+ways_path = NodePath("../../MouseWays")
+runner_path = NodePath("../../MouseRunner")
+socket_path = NodePath("../Nest")
+start = "Hole"
+goal = "Vent"
+solved_flag = &"vent_open"
+graph = {
+"Hole": ["A"],
+"A": ["Trap", "B"],
+"B": ["C", "Fire"],
+"C": ["Pinboard", "Vent"]
+}
+levers = {
+"A": NodePath("../LeverA"),
+"B": NodePath("../LeverB"),
+"C": NodePath("../LeverC")
+}
+ends = {
+"Trap": "~mouse_trap SNAP! The mouse ran into a mousetrap in the wall. It limps home, dented.",
+"Fire": "~mouse_poof Poof! The mouse popped out in the fireplace. Singed whiskers! It dashes home.",
+"Pinboard": "The mouse peeps out on the ledge under the pinboard, sniffs, and trots home.",
+"Vent": "Clang! The mouse bursts out through the vent grille on the east wall. It's open!"
+}
+
+[node name="Hitbox" type="StaticBody3D" parent="MouseHole/Wind"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MouseHole/Wind/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("nest_shape")
+
+[node name="LeverA" parent="MouseHole" instance=ExtResource("prop_lever")]
+position = Vector3(-0.24, 0.44, 0)
+
+[node name="PlateA" type="MeshInstance3D" parent="MouseHole"]
+position = Vector3(-0.24, 0.635, 0.002)
+mesh = SubResource("lever_plate")
+
+[node name="LetterA" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(-0.24, 0.635, 0.0045)
+pixel_size = 0.0006
+text = "A"
+font_size = 80
+outline_size = 0
+modulate = Color(0.98, 0.88, 0.6, 1)
+
+[node name="UpA" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(-0.155, 0.51, 0.003)
+pixel_size = 0.0004
+text = "UP"
+font_size = 48
+outline_size = 0
+modulate = Color(0.95, 0.86, 0.6, 1)
+
+[node name="DownA" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(-0.15, 0.36, 0.003)
+pixel_size = 0.0004
+text = "DOWN"
+font_size = 48
+outline_size = 0
+modulate = Color(0.95, 0.86, 0.6, 1)
+
+[node name="LeverB" parent="MouseHole" instance=ExtResource("prop_lever")]
+position = Vector3(0, 0.44, 0)
+
+[node name="PlateB" type="MeshInstance3D" parent="MouseHole"]
+position = Vector3(0, 0.635, 0.002)
+mesh = SubResource("lever_plate")
+
+[node name="LetterB" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.635, 0.0045)
+pixel_size = 0.0006
+text = "B"
+font_size = 80
+outline_size = 0
+modulate = Color(0.98, 0.88, 0.6, 1)
+
+[node name="UpB" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(0.085, 0.51, 0.003)
+pixel_size = 0.0004
+text = "UP"
+font_size = 48
+outline_size = 0
+modulate = Color(0.95, 0.86, 0.6, 1)
+
+[node name="DownB" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(0.09, 0.36, 0.003)
+pixel_size = 0.0004
+text = "DOWN"
+font_size = 48
+outline_size = 0
+modulate = Color(0.95, 0.86, 0.6, 1)
+
+[node name="LeverC" parent="MouseHole" instance=ExtResource("prop_lever")]
+position = Vector3(0.24, 0.44, 0)
+
+[node name="PlateC" type="MeshInstance3D" parent="MouseHole"]
+position = Vector3(0.24, 0.635, 0.002)
+mesh = SubResource("lever_plate")
+
+[node name="LetterC" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(0.24, 0.635, 0.0045)
+pixel_size = 0.0006
+text = "C"
+font_size = 80
+outline_size = 0
+modulate = Color(0.98, 0.88, 0.6, 1)
+
+[node name="UpC" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(0.325, 0.51, 0.003)
+pixel_size = 0.0004
+text = "UP"
+font_size = 48
+outline_size = 0
+modulate = Color(0.95, 0.86, 0.6, 1)
+
+[node name="DownC" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_serif")
+position = Vector3(0.33, 0.36, 0.003)
+pixel_size = 0.0004
+text = "DOWN"
+font_size = 48
+outline_size = 0
+modulate = Color(0.95, 0.86, 0.6, 1)
+
+[node name="Sign" type="Label3D" parent="MouseHole"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.2, 0.003)
+pixel_size = 0.0005
+text = "Mind the mouse!  — W."
+font_size = 60
+outline_size = 0
+modulate = Color(0.98, 0.9, 0.7, 1)
+
+[node name="MouseWays" type="Node3D" parent="."]
+
+[node name="Hole" type="Node3D" parent="MouseWays"]
+position = Vector3(-1.6, 0.01, -2.52)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="A" type="Node3D" parent="MouseWays"]
+position = Vector3(0, 0.04, -2.56)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Trap" type="Node3D" parent="MouseWays"]
+position = Vector3(1.2, 0.04, -2.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="B" type="Node3D" parent="MouseWays"]
+position = Vector3(0, -0.06, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Fire" type="Node3D" parent="MouseWays"]
+position = Vector3(-1.15, 0.1, 2.12)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="C" type="Node3D" parent="MouseWays"]
+position = Vector3(2, -0.06, 0.3)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Pinboard" type="Node3D" parent="MouseWays"]
+position = Vector3(2.92, 1.005, -0.55)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Vent" type="Node3D" parent="MouseWays"]
+position = Vector3(2.9, 0.16, 0.95)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="MouseRunner" parent="." instance=ExtResource("model_mouse")]
+position = Vector3(-1.6, 0.012, -2.4)
+
+[node name="MousePlan" type="Node3D" parent="."]
+position = Vector3(2.965, 1.5, 1.85)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("3")
+view_offset = Vector3(0, 0, 0.5)
+prompt = "Inspect blueprint"
+clue_title = "The mouse-ways"
+clue_text = "Whitlock's blueprint of the tunnels in the study walls: from the mouse's nest by the north wall, through junctions A, B and C, to a mousetrap, the fireplace, the pinboard and the vent. Each junction says which way its lever, UP or DOWN, sends the mouse."
+
+[node name="Sheet" type="MeshInstance3D" parent="MousePlan"]
+position = Vector3(0, 0, 0.006)
+mesh = SubResource("mouseways_quad")
+
+[node name="Frame" type="Node3D" parent="MousePlan"]
+position = Vector3(0, 0, 0.012)
+script = ExtResource("panel_frame")
+size = Vector2(0.64, 0.49)
+width = 0.025
+depth = 0.02
+material = ExtResource("mat_wood_polished")
+
+[node name="Shell" type="StaticBody3D" parent="MousePlan"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MousePlan/Shell"]
+position = Vector3(0, 0, 0.012)
+shape = SubResource("mouseplan_shell")
 
 [node name="Original" type="Node3D" parent="."]
 position = Vector3(-1.3, 1.95, 2.465)
@@ -1969,7 +2279,7 @@ position = Vector3(0, -0.015, 0.022)
 script = ExtResource("note_board")
 solved_flag = &"note_whole"
 journal_title = "Whitlock's torn note"
-journal_text = "My housekeeper keeps the town house. Ring 4 2 7 1 and ask her for the hour of my great idea. The cuckoo always tells it. Set my door to that hour. — W."
+journal_text = "My housekeeper keeps the town house. Dial her by name: P-E-L-L, and ask her for the hour of my great idea. The cuckoo tells it. Set my door to that hour. — W."
 
 [node name="Slot0" type="Node3D" parent="Pinboard/Note"]
 position = Vector3(-0.0705, 0.0705, 0)
@@ -2143,6 +2453,38 @@ shape = SubResource("note_slot_shape")
 position = Vector3(0, 0, 0.01)
 mesh = SubResource("pin_mesh")
 
+[node name="Switchboard" type="Node3D" parent="."]
+position = Vector3(0, 1.62, -2.485)
+script = ExtResource("3")
+view_offset = Vector3(0, 0, 0.72)
+prompt = "Inspect switchboard"
+clue_title = "Whitlock's Exchange"
+clue_text = "A switchboard above the desk. Six picture plates along the top, six numbered jacks along the bottom, and a tangle of patch cords between them."
+
+[node name="Backing" type="MeshInstance3D" parent="Switchboard"]
+position = Vector3(0, 0, 0.01)
+mesh = SubResource("switchboard_back")
+
+[node name="Face" type="MeshInstance3D" parent="Switchboard"]
+position = Vector3(0, 0, 0.0205)
+mesh = SubResource("switchboard_quad")
+
+[node name="Frame" type="Node3D" parent="Switchboard"]
+position = Vector3(0, 0, 0.022)
+script = ExtResource("panel_frame")
+size = Vector2(0.96, 0.66)
+width = 0.03
+depth = 0.02
+material = ExtResource("mat_wood_polished")
+
+[node name="Shell" type="StaticBody3D" parent="Switchboard"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Switchboard/Shell"]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("switchboard_shell")
+
 [node name="Hints" type="Node" parent="."]
 
 [node name="Telephone" type="Node" parent="Hints"]
@@ -2154,18 +2496,18 @@ spot = NodePath("../../PhoneStand")
 
 [node name="Lockbox" type="Node" parent="Hints"]
 script = ExtResource("15")
-title = "The counting lockbox"
+title = "The lockbox"
 done_flag = &"lockbox_open"
-tiers = PackedStringArray("The lockbox lid has three pictures: an owl, an hourglass and a teacup.", "Whitlock collected little curios. They're all over the room: shelves, the mantelpiece, the desk, the side table, even the floor. Split up and count.", "Count every owl, every hourglass and every teacup, and set the dials in the lid's order.", "4 owls, 7 hourglasses, 3 teacups: 4 7 3.")
+tiers = PackedStringArray("The lockbox lid has three pictures, an owl, an hourglass and a teacup, each saying “Put me through”.", "“Put me through” is what you say to a telephone operator. Look for an exchange in the room: the switchboard on the wall above the desk.", "Each picture on the switchboard has a cord. Follow the owl's, the hourglass's and the teacup's cords down to their numbered jacks, and set the dials in the lid's order. (Counting the curios won't help!)", "Owl to 6, hourglass to 2, teacup to 9: 6 2 9.")
 spot = NodePath("../../Lockbox")
 
 [node name="Vent" type="Node" parent="Hints"]
 script = ExtResource("15")
-title = "The vent"
+title = "The clockwork mouse"
 requires_flag = &"lockbox_open"
 done_flag = &"vent_open"
-tiers = PackedStringArray("The lockbox held a screwdriver. Something in here is screwed shut.", "There's a grille low on the east wall, held by four screws.", "Hold the screwdriver and use it on each of the four screws.")
-spot = NodePath("../../Vent")
+tiers = PackedStringArray("The lockbox held a clockwork mouse. There's a mouse hole low in the north wall, by the desk.", "Set the mouse in its nest by the hole. The levers A, B and C above it steer it through the walls: Whitlock's blueprint of the mouse-ways hangs on the east wall. One player reads, one sets levers!", "The vent grille on the east wall is stuck shut. Steer the mouse into the vent: follow the tunnels on the blueprint from the nest and note which way each junction has to go.", "Lever A down, lever B up, lever C down, then click the mouse to wind it.")
+spot = NodePath("../../MouseHole")
 
 [node name="Forgery" type="Node" parent="Hints"]
 script = ExtResource("15")
@@ -2185,7 +2527,7 @@ spot = NodePath("../../GlobeBox")
 script = ExtResource("15")
 title = "The torn note"
 done_flag = &"note_whole"
-tiers = PackedStringArray("Whitlock tore a note in four and hid the corners. The pinboard on the east wall shows where they go.", "The corners are in the lockbox, the vent, behind the forged painting and inside the globe.", "Hold a corner and use it on its outline. Then click a pinned corner to turn it until the writing lines up.")
+tiers = PackedStringArray("Whitlock tore a note in four and hid the corners. The pinboard on the east wall shows where they go.", "The corners are in the lockbox, behind the vent grille, behind the forged painting and inside the globe.", "Hold a corner and use it on its outline. Then click a pinned corner to turn it until the writing lines up.")
 spot = NodePath("../../Pinboard")
 
 [node name="Call" type="Node" parent="Hints"]
@@ -2193,7 +2535,7 @@ script = ExtResource("15")
 title = "The town house"
 requires_flag = &"note_whole"
 done_flag = &"housekeeper_heard"
-tiers = PackedStringArray("The note gives a telephone number.", "Dial 4 2 7 1 on the telephone's rotary dial and listen to the housekeeper.", "Count the cuckoo's calls: that's the hour of Whitlock's great idea.")
+tiers = PackedStringArray("The torn note tells you who to ring.", "The note says to dial the housekeeper by name: P-E-L-L. Look closely at the telephone's dial: each number has letters under it.", "P is on 7, E on 3, L on 5: dial 7 3 5 5 and listen to the housekeeper.", "Count the cuckoo's calls: that's the hour of Whitlock's great idea.")
 spot = NodePath("../../PhoneStand")
 
 [node name="ExitDoor" type="Node" parent="Hints"]

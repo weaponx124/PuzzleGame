@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/clockwork_mouse.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"clockwork_mouse"
+display_name = "Clockwork mouse"
+description = "A tin wind-up mouse with a brass key in its back. Its nose is worn shiny, as if it has run a long way through tight places."
+model = ExtResource("2")

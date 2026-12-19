@@ -5,9 +5,10 @@
 It starts from the dressed shell of scenes/levels/test_room.tscn (walls, desk, fireplace, globe,
 exit door), takes out that room's puzzles and adds:
 
-  * the candlestick telephone (R. rings as the room starts; dial 4271 later for the housekeeper)
-  * the counting lockbox (owls / hourglasses / teacups hidden round the room -> 4 7 3)
-  * the vent with four screws (needs the screwdriver from the lockbox)
+  * the candlestick telephone (R. rings as the room starts; dial P-E-L-L (7355) later for the housekeeper)
+  * the lockbox (owl / hourglass / teacup -> follow their cords on the switchboard -> 6 2 9)
+  * the clockwork mouse (from the lockbox): set three junction levers by its nest, by Whitlock's
+    blueprint of the mouse-ways across the room, so that it runs through the walls to the vent
   * spot the difference: the forger's copy on the west wall vs the original over the fireplace
   * the globe (kept), the torn-note pinboard (place four corners, turn them the right way up)
   * the finale: set the door's clock to the hour the cuckoo calls (five o'clock)
@@ -213,7 +214,7 @@ scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("
 scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("2")]', "focus_offset",
                   "Vector3(0, 0.14, 0.08)")
 scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("2")]', "code",
-                  "PackedInt32Array(4, 7, 3)")
+                  "PackedInt32Array(6, 2, 9)")
 # Brighter, cleaner light than the old moody Study: a cheerful cartoon room.
 scene = set_block(scene, '[sub_resource type="Environment" id="env"]', "ambient_light_color", "Color(0.78, 0.74, 0.68, 1)")
 scene = set_block(scene, '[sub_resource type="Environment" id="env"]', "ambient_light_energy", "0.95")
@@ -242,19 +243,22 @@ body = '[node name="Study"' + body
 ext("Script", "res://scripts/puzzles/telephone.gd", "telephone")
 ext("Script", "res://scripts/puzzles/telephone_handset.gd", "handset")
 ext("Script", "res://scripts/puzzles/dial_hole.gd", "dial_hole")
-ext("Script", "res://scripts/puzzles/screw_panel.gd", "screw_panel")
-ext("Script", "res://scripts/puzzles/screw.gd", "screw")
+ext("Script", "res://scripts/puzzles/mouse_run.gd", "mouse_run")
+ext("PackedScene", "res://scenes/props/lever.tscn", "prop_lever")
+ext("PackedScene", "res://scenes/items/clockwork_mouse.tscn", "model_mouse")
 ext("Script", "res://scripts/puzzles/spot_difference.gd", "spot_diff")
 ext("Script", "res://scripts/puzzles/spot.gd", "spot")
 ext("Script", "res://scripts/puzzles/spot_miss.gd", "spot_miss")
 ext("Script", "res://scripts/puzzles/note_board.gd", "note_board")
 ext("Script", "res://scripts/puzzles/note_turner.gd", "note_turner")
-ext("Resource", "res://items/screwdriver.tres", "it_screwdriver")
+ext("Resource", "res://items/clockwork_mouse.tres", "it_mouse")
 for i in range(4):
     ext("Resource", f"res://items/note_piece_{i}.tres", f"it_note{i}")
 ext("Texture2D", "res://assets/textures/generated/workshop_original.png", "tex_original")
 ext("Texture2D", "res://assets/textures/generated/workshop_copy.png", "tex_copy")
 ext("Texture2D", "res://assets/textures/generated/count_plate.png", "tex_count")
+ext("Texture2D", "res://assets/textures/generated/switchboard.png", "tex_switchboard")
+ext("Texture2D", "res://assets/textures/generated/mouseways.png", "tex_mouseways")
 ext("PackedScene", "res://scenes/decor/owl_figurine.tscn", "decor_owl")
 ext("PackedScene", "res://scenes/decor/hourglass.tscn", "decor_hourglass")
 ext("PackedScene", "res://scenes/decor/teacup.tscn", "decor_teacup")
@@ -262,7 +266,7 @@ ext("Material", "res://materials/leather.tres", "mat_leather")
 ext("Material", "res://materials/velvet.tres", "mat_velvet")
 
 # ---------------------------------------------------------------- lockbox: count the curios
-N("Reward", None, "Lockbox", item=E("it_screwdriver"), position=(-0.08, 0.232, 0.02),
+N("Reward", None, "Lockbox", item=E("it_mouse"), position=(-0.08, 0.232, 0.02),
   rotation_degrees=(-90, 0, 70))
 N("NotePiece3", "Node3D", "Lockbox", position=(0.1, 0.228, -0.02), rotation_degrees=(-90, 0, -10),
   script=E("6"), requires_flag=sn("lockbox_open"), item=E("it_note3"), pick_radius=0.06)
@@ -311,7 +315,7 @@ CALLS = {
     "rival": ["R.: Good evening, Lord Whitlock's little helpers.",
               "R.: I'm afraid the plans have already left the building. With me.",
               "R.: But do have a look around. The old man hid such charming puzzles.",
-              "R.: Count his curios, mind his screws... and don't trust every painting you see.",
+              "R.: Count his curios, mind his mice... and don't trust every painting you see.",
               "R.: Ta-ta!"],
     "housekeeper": ["Mrs. Pell: Whitlock residence, Mrs. Pell speaking.",
                     "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.",
@@ -325,7 +329,7 @@ CALLS = {
 }
 calls_txt = "{\n" + ",\n".join(f'"{k}": {psa(v)}' for k, v in CALLS.items()) + "\n}"
 N("Telephone", "Node3D", "PhoneStand", script=E("telephone"), ring_on_start=True, incoming=q("rival"),
-  numbers=Raw('{\n"4271": "housekeeper"\n}'), calls=Raw(calls_txt), wrong_number=q("wrong"),
+  numbers=Raw('{\n"7355": "housekeeper"\n}'), calls=Raw(calls_txt), wrong_number=q("wrong"),
   voices=Raw('{\n"R.": 0.8,\n"Mrs. Pell": 1.35,\n"Operator": 1.1\n}'))
 T = "PhoneStand/Telephone"
 mesh("Base", T, box("phone_base", S(black), (0.2, 0.05, 0.26)), pos=(0, 0.025, -0.02))
@@ -363,6 +367,7 @@ P = N("Plate", "Node3D", T, position=(0, 0.053, 0.03), rotation_degrees=(-90, 0,
 mesh("Disc", P, cyl("dial_disc", S(black), 0.068, 0.006, 40), rot=(90, 0, 0))
 mesh("Centre", P, cyl("dial_centre", S(ivory), 0.026, 0.008, 32), rot=(90, 0, 0), position=(0, 0, 0.001))
 label("Exchange", P, "WHITLOCK\nEXCHANGE", (0, 0, 0.0055), px=0.0002, fs=36, color=(0.1, 0.06, 0.04, 1))
+DIAL_LETTERS = {2: "ABC", 3: "DEF", 4: "GHI", 5: "JKL", 6: "MNO", 7: "PRS", 8: "TUV", 9: "WXY"}
 hole = cyl("dial_hole", S(ivory), 0.011, 0.004, 16)
 hole_shape = sphereshape("dial_hole_shape", 0.0115)
 import math  # noqa: E402
@@ -372,7 +377,12 @@ for k in range(10):
     hp = (round(math.cos(a) * 0.047, 4), round(math.sin(a) * 0.047, 4), 0.004)
     hpath = N(f"Hole{digit}", "Node3D", P, position=hp, script=E("dial_hole"), digit=digit)
     mesh("Ring", hpath, "dial_hole", rot=(90, 0, 0))
-    label("Num", hpath, str(digit), (0, 0, 0.0025), px=0.00026, fs=48, color=(0.1, 0.07, 0.05, 1))
+    # Exchange letters under the digit, as on the old dials: the note says to dial a name.
+    letters = DIAL_LETTERS.get(digit, "")
+    label("Num", hpath, str(digit), (0, 0.0028 if letters else 0, 0.0025), px=0.0002 if letters else 0.0003, fs=54 if letters else 48,
+          color=(0.1, 0.07, 0.05, 1))
+    if letters:
+        label("Letters", hpath, letters, (0, -0.0058, 0.0025), px=0.0001, fs=58, color=(0.3, 0.12, 0.06, 1))
     hitbox(hpath, "dial_hole_shape")
 mesh("FingerStop", P, box("finger_stop", E("mat_brass"), (0.006, 0.02, 0.006)),
      pos=(round(math.cos(math.radians(-50)) * 0.062, 4), round(math.sin(math.radians(-50)) * 0.062, 4), 0.006))
@@ -385,8 +395,7 @@ N("Shape", "CollisionShape3D", "PhoneStand/Shell", position=(0, 0.03, -0.02), sh
 # ---------------------------------------------------------------- the vent (east wall, low)
 N("VentHole", "CSGBox3D", "Room", operation=2, position=(3.0, 0.3, 0.95), size=(0.34, 0.3, 0.42),
   material=E("mat_void"))
-V = N("Vent", "Node3D", position=(2.95, 0.3, 0.95), rotation_degrees=(0, -90, 0), script=E("screw_panel"),
-      solved_flag=sn("vent_open"))
+V = N("Vent", "Node3D", position=(2.95, 0.3, 0.95), rotation_degrees=(0, -90, 0))
 G = N("Grille", "Node3D", V, position=(0, -0.15, 0.0), script=E("5"), flag=sn("vent_open"),
       rotate_by_degrees=(88, 0, 0), duration=0.6, sfx=sn("vent_drop"))
 mesh("Frame", G, box("vent_frame", E("mat_brass_dark"), (0.42, 0.32, 0.012)), pos=(0, 0.15, 0.006))
@@ -394,19 +403,74 @@ slat = box("vent_slat", E("mat_iron"), (0.34, 0.018, 0.03))
 for i in range(7):
     mesh(f"Slat{i}", G, "vent_slat", pos=(0, 0.04 + i * 0.037, 0.008), rot=(35, 0, 0))
 hitbox(G, boxshape("vent_shell", (0.42, 0.32, 0.03)), pos=(0, 0.15, 0.01), layer=3, name="Shell")
-screw_head = cyl("screw_head", E("mat_brass"), 0.011, 0.006, 16)
-screw_slot = box("screw_slot", S(unlit("screw_slot_mat", (0.1, 0.08, 0.05, 1))), (0.016, 0.003, 0.002))
-screw_shape = sphereshape("screw_shape", 0.028)
+# Painted-over bolts: the grille only opens when something bumps it from inside.
+bolt = cyl("vent_bolt", E("mat_brass"), 0.011, 0.006, 16)
 for i, (sx, sy) in enumerate([(-0.18, 0.13), (0.18, 0.13), (-0.18, -0.13), (0.18, -0.13)]):
-    sp = N(f"Screw{i + 1}", "Node3D", V, position=(sx, sy, 0.016), rotation_degrees=(0, 0, 25 * i),
-           script=E("screw"))
-    mesh("Head", sp, "screw_head", rot=(90, 0, 0))
-    mesh("Slot", sp, "screw_slot", pos=(0, 0, 0.0035))
-    hitbox(sp, "screw_shape")
+    mesh(f"Bolt{i + 1}", G, "vent_bolt", pos=(sx, sy + 0.15, 0.016), rot=(90, 0, 0))
 N("Cameo", "Node3D", V, position=(-0.07, -0.13, -0.12), rotation_degrees=(-80, 30, 0), scale=(1.4, 1.4, 1.4),
   script=E("6"), requires_flag=sn("vent_open"), item=E("it_cameo"), pick_radius=0.06)
 N("NotePiece0", "Node3D", V, position=(0.08, -0.14, -0.1), rotation_degrees=(-90, 0, 25), script=E("6"),
   requires_flag=sn("vent_open"), item=E("it_note0"), pick_radius=0.07)
+
+# ---------------------------------------------------------------- the clockwork mouse
+# A mouse hole in the north wainscot, three junction levers above it, and tunnels in the walls
+# (markers under MouseWays). Put the mouse in its nest, set the levers by the blueprint on the
+# east wall, wind it: it runs to the trap, the fireplace, the pinboard ledge or (A down, B up,
+# C down) the vent, whose grille it bumps open.
+N("MouseHoleCut", "CSGCylinder3D", "Room", operation=2, position=(-1.6, 0.0, -2.48), rotation_degrees=(90, 0, 0),
+  radius=0.085, height=0.14, sides=20, material=E("mat_void"))
+MH = N("MouseHole", "Node3D", position=(-1.6, 0.0, -2.455), script=E("3"), view_offset=(0, 0.42, 0.72),
+       focus_offset=(0, 0.3, 0), prompt=q("Inspect mouse hole"), clue_title=q("The mouse hole"),
+       clue_text=q("A mouse hole in the north wall, with a little nest in front of it and three levers, "
+                   "A, B and C, on the panelling above."))
+hitbox(MH, boxshape("mousehole_shell", (0.78, 0.7, 0.02)), pos=(0, 0.35, 0.005), layer=3, name="Shell")
+straw = sub("nest_straw", "StandardMaterial3D", albedo_color=(0.6, 0.44, 0.2, 1), roughness=1.0)
+mesh("NestStraw", MH, cyl("nest_straw_mesh", S(straw), 0.07, 0.01, 16, r2=0.08), pos=(0, 0.005, 0.085))
+nest_shape = boxshape("nest_shape", (0.18, 0.09, 0.16))
+NS = N("Nest", "Node3D", MH, position=(0, 0.01, 0.085), script=E("4"), accepts=sn("clockwork_mouse"),
+       filled_flag=sn("mouse_set"), empty_hint=q("A little nest by the mouse hole"), prompt=q("Set the mouse down"))
+N("Anchor", "Node3D", NS)
+hitbox(NS, "nest_shape", pos=(0, 0.04, 0))
+W = N("Wind", "Node3D", MH, position=(0, 0.01, 0.085), script=E("mouse_run"), requires_flag=sn("mouse_set"),
+      ways_path=Raw('NodePath("../../MouseWays")'), runner_path=Raw('NodePath("../../MouseRunner")'),
+      socket_path=Raw('NodePath("../Nest")'), start=q("Hole"), goal=q("Vent"), solved_flag=sn("vent_open"),
+      graph=Raw('{\n"Hole": ["A"],\n"A": ["Trap", "B"],\n"B": ["C", "Fire"],\n"C": ["Pinboard", "Vent"]\n}'),
+      levers=Raw('{\n"A": NodePath("../LeverA"),\n"B": NodePath("../LeverB"),\n"C": NodePath("../LeverC")\n}'),
+      ends=Raw("{\n" + ",\n".join(f'"{k}": {q(v)}' for k, v in {
+          "Trap": "~mouse_trap SNAP! The mouse ran into a mousetrap in the wall. It limps home, dented.",
+          "Fire": "~mouse_poof Poof! The mouse popped out in the fireplace. Singed whiskers! It dashes home.",
+          "Pinboard": "The mouse peeps out on the ledge under the pinboard, sniffs, and trots home.",
+          "Vent": "Clang! The mouse bursts out through the vent grille on the east wall. It's open!",
+      }.items()) + "\n}"))
+hitbox(W, "nest_shape", pos=(0, 0.04, 0))
+plate = box("lever_plate", E("mat_brass_dark"), (0.1, 0.07, 0.004))
+for k, (j, lx) in enumerate((("A", -0.24), ("B", 0.0), ("C", 0.24))):
+    N(f"Lever{j}", None, MH, inst="prop_lever", position=(lx, 0.44, 0.0))
+    mesh(f"Plate{j}", MH, "lever_plate", pos=(lx, 0.635, 0.002))
+    label(f"Letter{j}", MH, j, (lx, 0.635, 0.0045), px=0.0006, fs=80, color=(0.98, 0.88, 0.6, 1))
+    label(f"Up{j}", MH, "UP", (lx + 0.085, 0.51, 0.003), px=0.0004, fs=48, color=(0.95, 0.86, 0.6, 1))
+    label(f"Down{j}", MH, "DOWN", (lx + 0.09, 0.36, 0.003), px=0.0004, fs=48, color=(0.95, 0.86, 0.6, 1))
+label("Sign", MH, "Mind the mouse!  — W.", (0, 0.2, 0.003), px=0.0005, font="font_hand", fs=60,
+      color=(0.98, 0.9, 0.7, 1))
+N("MouseWays", "Node3D")
+for nm, pos, yaw in (("Hole", (-1.6, 0.01, -2.52), 0), ("A", (0.0, 0.04, -2.56), 0),
+                     ("Trap", (1.2, 0.04, -2.6), 0), ("B", (0.0, -0.06, 0.0), 0),
+                     ("Fire", (-1.15, 0.1, 2.12), 180), ("C", (2.0, -0.06, 0.3), 0),
+                     ("Pinboard", (2.92, 1.005, -0.55), -90), ("Vent", (2.9, 0.16, 0.95), -90)):
+    N(nm, "Node3D", "MouseWays", position=pos, rotation_degrees=(0, yaw, 0))
+N("MouseRunner", None, inst="model_mouse", position=(-1.6, 0.012, -2.4))
+# Whitlock's blueprint of the mouse-ways, on the east wall across the room from the hole.
+MP = N("MousePlan", "Node3D", position=(2.965, 1.5, 1.85), rotation_degrees=(0, -90, 0), script=E("3"),
+       view_offset=(0, 0, 0.5), prompt=q("Inspect blueprint"), clue_title=q("The mouse-ways"),
+       clue_text=q("Whitlock's blueprint of the tunnels in the study walls: from the mouse's nest by the "
+                   "north wall, through junctions A, B and C, to a mousetrap, the fireplace, the pinboard "
+                   "and the vent. Each junction says which way its lever, UP or DOWN, sends the mouse."))
+sub("mouseways_quad", "QuadMesh", material=S(textured("mouseways_mat", "tex_mouseways", rough=0.7)),
+    size=(0.6, 0.45))
+mesh("Sheet", MP, "mouseways_quad", pos=(0, 0, 0.006))
+N("Frame", "Node3D", MP, position=(0, 0, 0.012), script=E("panel_frame"), size=(0.64, 0.49), width=0.025,
+  depth=0.02, material=E("mat_wood_polished"))
+hitbox(MP, boxshape("mouseplan_shell", (0.64, 0.49, 0.03)), pos=(0, 0, 0.012), layer=3, name="Shell")
 
 # ---------------------------------------------------------------- spot the difference
 PW, PH = 0.64, 0.48
@@ -471,8 +535,8 @@ label("Title", B, "Torn up? Put me back together.  — W.", (0, 0.3, 0.0085), px
 hitbox(B, boxshape("pinboard_shell", (0.6, 0.5, 0.03)), pos=(0, 0, 0.012), layer=3, name="Shell")
 NB = N("Note", "Node3D", B, position=(0, -0.015, 0.022), script=E("note_board"), solved_flag=sn("note_whole"),
        journal_title=q("Whitlock's torn note"),
-       journal_text=q("My housekeeper keeps the town house. Ring 4 2 7 1 and ask her for the hour of my "
-                      "great idea. The cuckoo always tells it. Set my door to that hour. — W."))
+       journal_text=q("My housekeeper keeps the town house. Dial her by name: P-E-L-L, and ask her for the "
+                      "hour of my great idea. The cuckoo tells it. Set my door to that hour. — W."))
 outline = unlit("slot_outline_mat", (0.45, 0.3, 0.18, 1))
 mesh_outline = box("slot_outline", S(outline), (0.145, 0.145, 0.001))
 slot_shape = boxshape("note_slot_shape", (0.14, 0.14, 0.01))
@@ -492,21 +556,41 @@ for i, (sx, sy, turns) in enumerate([(-0.0705, 0.0705, 1), (0.0705, 0.0705, 2), 
     hitbox(tu, "note_slot_shape", pos=(0, 0, 0.008))
     mesh("Pin", tu, "pin_mesh", pos=(0, 0, 0.01))
 
+# ---------------------------------------------------------------- the exchange (lockbox code)
+# Whitlock's switchboard on the wall above the desk: six picture plates, six numbered jacks and six
+# identical patch cords tangled between them (tools/gen_study_minigames.py). Follow the owl's,
+# hourglass's and teacup's cords to their jacks: 6-2-9 opens the lockbox.
+SB = N("Switchboard", "Node3D", position=(0, 1.62, -2.485), script=E("3"), view_offset=(0, 0, 0.72),
+       prompt=q("Inspect switchboard"), clue_title=q("Whitlock's Exchange"),
+       clue_text=q("A switchboard above the desk. Six picture plates along the top, six numbered jacks "
+                   "along the bottom, and a tangle of patch cords between them."))
+mesh("Backing", SB, box("switchboard_back", E("mat_wood_polished"), (0.96, 0.66, 0.02)), pos=(0, 0, 0.01))
+sub("switchboard_quad", "QuadMesh", material=S(textured("switchboard_mat", "tex_switchboard", rough=0.6)),
+    size=(0.9, 0.6))
+mesh("Face", SB, "switchboard_quad", pos=(0, 0, 0.0205))
+N("Frame", "Node3D", SB, position=(0, 0, 0.022), script=E("panel_frame"), size=(0.96, 0.66), width=0.03,
+  depth=0.02, material=E("mat_wood_polished"))
+hitbox(SB, boxshape("switchboard_shell", (0.96, 0.66, 0.04)), pos=(0, 0, 0.02), layer=3, name="Shell")
+
 # ---------------------------------------------------------------- hints (one per puzzle)
 HINTS = [
     ("Telephone", "The ringing telephone", "", "rival_heard", "PhoneStand", [
         "Something on the desk is ringing.",
         "Answer the candlestick telephone on the desk: walk up to it and pick it up."]),
-    ("Lockbox", "The counting lockbox", "", "lockbox_open", "Lockbox", [
-        "The lockbox lid has three pictures: an owl, an hourglass and a teacup.",
-        "Whitlock collected little curios. They're all over the room: shelves, the mantelpiece, the desk, "
-        "the side table, even the floor. Split up and count.",
-        "Count every owl, every hourglass and every teacup, and set the dials in the lid's order.",
-        "4 owls, 7 hourglasses, 3 teacups: 4 7 3."]),
-    ("Vent", "The vent", "lockbox_open", "vent_open", "Vent", [
-        "The lockbox held a screwdriver. Something in here is screwed shut.",
-        "There's a grille low on the east wall, held by four screws.",
-        "Hold the screwdriver and use it on each of the four screws."]),
+    ("Lockbox", "The lockbox", "", "lockbox_open", "Lockbox", [
+        "The lockbox lid has three pictures, an owl, an hourglass and a teacup, each saying “Put me through”.",
+        "“Put me through” is what you say to a telephone operator. Look for an exchange in the room: "
+        "the switchboard on the wall above the desk.",
+        "Each picture on the switchboard has a cord. Follow the owl's, the hourglass's and the teacup's cords "
+        "down to their numbered jacks, and set the dials in the lid's order. (Counting the curios won't help!)",
+        "Owl to 6, hourglass to 2, teacup to 9: 6 2 9."]),
+    ("Vent", "The clockwork mouse", "lockbox_open", "vent_open", "MouseHole", [
+        "The lockbox held a clockwork mouse. There's a mouse hole low in the north wall, by the desk.",
+        "Set the mouse in its nest by the hole. The levers A, B and C above it steer it through the walls: "
+        "Whitlock's blueprint of the mouse-ways hangs on the east wall. One player reads, one sets levers!",
+        "The vent grille on the east wall is stuck shut. Steer the mouse into the vent: follow the tunnels "
+        "on the blueprint from the nest and note which way each junction has to go.",
+        "Lever A down, lever B up, lever C down, then click the mouse to wind it."]),
     ("Forgery", "The two paintings", "", "forgery_spotted", "Forgery", [
         "There are two copies of “Whitlock in his Workshop”: one over the fireplace, one on the west wall.",
         "R. says the one on the west wall is a copy. Find what the forger got wrong.",
@@ -521,12 +605,14 @@ HINTS = [
         "the knob."]),
     ("Note", "The torn note", "", "note_whole", "Pinboard", [
         "Whitlock tore a note in four and hid the corners. The pinboard on the east wall shows where they go.",
-        "The corners are in the lockbox, the vent, behind the forged painting and inside the globe.",
+        "The corners are in the lockbox, behind the vent grille, behind the forged painting and inside the globe.",
         "Hold a corner and use it on its outline. Then click a pinned corner to turn it until the writing "
         "lines up."]),
     ("Call", "The town house", "note_whole", "housekeeper_heard", "PhoneStand", [
-        "The note gives a telephone number.",
-        "Dial 4 2 7 1 on the telephone's rotary dial and listen to the housekeeper.",
+        "The torn note tells you who to ring.",
+        "The note says to dial the housekeeper by name: P-E-L-L. Look closely at the telephone's dial: "
+        "each number has letters under it.",
+        "P is on 7, E on 3, L on 5: dial 7 3 5 5 and listen to the housekeeper.",
         "Count the cuckoo's calls: that's the hour of Whitlock's great idea."]),
     ("ExitDoor", "The door out", "", "exit_open", "ExitDoor/DoorClock", [
         "The exit door has a clock on it: “At the hour of invention I open.”",

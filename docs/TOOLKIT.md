@@ -49,6 +49,7 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `ScrewPanel` (parts: `Screw`) | A panel held by screws. Hold the `tool` item (screwdriver) and click or nudge a screw, even while walking: it spins out and drops. All out: `solved_flag` (pair it with a `FlagMover` that drops the grille) | panel: `solved_flag`; screw: `tool`, `spin_axis`, `out_by` | flag |
 | `SpotDifference` (parts: `Spot`, `SpotMiss`) | Spot the difference on a picture against another one elsewhere in the room. `Spot` children (round hotspots built in code, `radius`) ring red when clicked; a `SpotMiss` hitbox behind them answers clicks on the plain canvas. Both show the same prompt, so hovering gives nothing away. All found: `solved_flag`, and the picture stops reacting | `solved_flag`, `ring_material`; spot: `radius` | `found`, `solved`, flag |
 | `NoteBoard` (per slot: `ItemSocket` + `NoteTurner`) | A torn note to piece together. Each slot has a socket for one piece and a turner beside it; a pinned piece goes up turned `start_turns` quarter turns, and clicking (nudging) it turns it. Every piece in and upright: `solved_flag`, and `journal_text` goes in the journal | board: `solved_flag`, `journal_title`, `journal_text`; turner: `socket_path`, `start_turns`, `requires_flag` (the socket's `filled_flag`) | `solved`, flag |
+| `MouseRun` (with an `ItemSocket` nest and `Lever`s) | A clockwork mouse runs through tunnels in the walls. Once the nest socket is filled (`requires_flag`), click or nudge to wind it: it follows `graph` from `start`, each junction going to its first place with its lever up or its second with the lever down, and you hear it scurry from marker to marker (`ways_path` children named for the places). It pops out at the end (`runner_path`), the players are told `ends[end]` ("~sound text" plays a sound first), and it goes home. Reaching `goal` sets `solved_flag`. Pair it with a map of the tunnels somewhere else, so one player reads and one sets levers | `graph`, `levers` (junction → Lever path), `ends`, `start`, `goal`, `ways_path`, `runner_path`, `socket_path`, `speed`, `solved_flag` | `ran`, flag |
 | `SequenceGame` (buttons: `SequenceButton`) | Simon says. The first press starts the show: a lamp elsewhere (`lamp_path`, children `Lens0..N`) flashes the first `rounds[0]` notes of `sequence`, and the buttons must repeat them; each round adds notes. A wrong press buzzes and replays the round. In co-op the buttons stay dark, so one player watches the lamp and calls out; solo (or `show_on_buttons`) the button caps flash too. Each button has a `Cap` mesh with its own emissive material | `sequence`, `rounds`, `lamp_path`, `sound_prefix`, `flash_time`, `gap`, `solved_flag`; button: `index`, `colour_name` | flag |
 | `PairsGame` (cards: `PairsCard`) | A memory game. Each card has a `Flip` child (back on +Z, face turned 180°) and a `pair` name; turn two over, a match stays up, a miss flips back after `show_time`. All matched: `solved_flag`. Matched cards are saved | `solved_flag`, `show_time`; card: `pair` | flag |
 | `WhackGame` (targets: `WhackTarget`; starter: `WhackStart`) | Whack-a-mole, on foot. `WhackStart` (hold its `tool`) starts a round: targets pop up one by one (their `Visual` child grows in) and anyone swats them; `need` hits within `time_limit` sets `solved_flag`, else "grows back" and the starter works again. Solo, targets stay up longer (`solo_pop_time`). A counter floats above. The starter takes the tool on a win | `need`, `time_limit`, `pop_time`, `solo_pop_time`, `interval`, `solved_flag`; start: `game_path`, `tool`, `start_text` | `solved`, `lost`, flag |
@@ -107,7 +108,7 @@ item needs no icon art.
 
 `Sfx.play_at(&"name", node)` plays `audio/sfx/name.ogg` or `.wav` at that node; missing files are
 silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_0`..`organ_5`, one
-per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Study: `book`, `clock_chime`, `lamp_on`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
+per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Study: `book`, `clock_chime`, `lamp_on`, `mouse_wind`, `mouse_skitter`, `mouse_squeak`, `mouse_trap`, `mouse_poof`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
 ## Solo variants
@@ -179,15 +180,20 @@ eye (`eye_lit`) and the signet ring goes in the seal beside it (`seal_set`) → 
 ## Example chain (the Study)
 
 `scenes/levels/study.tscn`, made by `tools/gen_study.py` (textures: `tools/gen_study_minigames.py`).
-Open from the start: the ringing telephone (R. taunts you), the counting lockbox, the two
-paintings, the globe. Count the curios round the room (4 owls, 7 hourglasses, 3 teacups) →
-lockbox 4-7-3 (`lockbox_open`) → screwdriver + a note corner → four screws on the vent
-(`ScrewPanel`, `vent_open`) → cameo + a corner. Circle the forger's four mistakes on the west-wall
-copy against the original over the fireplace (`SpotDifference`, `forgery_spotted`) → it swings
-open on the snuffbox + a corner. Letter ("the city of canals") → `GlobeBox` to Venice
-(`globe_open`) → astrolabe + a corner. Four corners on the pinboard, turned upright (`NoteBoard`,
-`note_whole`) → "ring 4 2 7 1" → dial it: the housekeeper holds the phone to the cuckoo, which
-calls five times (`housekeeper_heard`) → door clock to 5:00 (`exit_open`).
+Open from the start: the ringing telephone (R. taunts you), the lockbox, the switchboard, the
+two paintings, the globe. The lockbox lid shows an owl, an hourglass and a teacup, "Put me
+through": on the switchboard above the desk, follow their tangled patch cords to the numbered
+jacks → lockbox 6-2-9 (`lockbox_open`; the curios round the room are red herrings) → clockwork
+mouse + a note corner. Nest the mouse by the hole in the north wall, set junction levers A, B, C
+by Whitlock's blueprint of the mouse-ways on the east wall (one reads, one pulls), wind it
+(`MouseRun`): A down, B up, C down sends it to the vent, whose grille it bumps open
+(`vent_open`; wrong turns meet a mousetrap, the fireplace or the pinboard ledge) → cameo + a
+corner. Circle the forger's four mistakes on the west-wall copy against the original over the
+fireplace (`SpotDifference`, `forgery_spotted`) → it swings open on the snuffbox + a corner.
+Letter ("the city of canals") → `GlobeBox` to Venice (`globe_open`) → astrolabe + a corner. Four
+corners on the pinboard, turned upright (`NoteBoard`, `note_whole`) → "dial her by name:
+P-E-L-L" → the letters under the dial's numbers give 7 3 5 5: the housekeeper holds the phone to
+the cuckoo, which calls five times (`housekeeper_heard`) → door clock to 5:00 (`exit_open`).
 
 ## Example chain (the toolkit sandbox)
 

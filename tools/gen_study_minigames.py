@@ -5,6 +5,8 @@ workshop_original.png  - "Whitlock in his Workshop": the painting by the desk
 workshop_copy.png      - the forger's copy, with the DIFFS below changed
 note_piece_<0..3>.png  - the torn note, in four corners (TL, TR, BL, BR), transparent where torn
 count_plate.png        - the owl / hourglass / teacup icons for the lockbox lid
+mouseways.png          - "The Mouse-ways": a plan of the tunnels in the walls, its junctions and levers
+switchboard.png        - Whitlock's Exchange: patch cords tangled from picture plates to numbered jacks
 
 DIFFS (u, v in 0..1 from the picture's top left, and a radius in u) is imported by
 tools/gen_study.py to put the Spot parts on the copy, so keep the two in step by re-running both.
@@ -38,11 +40,11 @@ DIFFS = {
 # The note, read across the four pieces once they're the right way up.
 NOTE_LINES = [
     "My housekeeper keeps",
-    "the town house. Ring",
-    "4 2 7 1 and ask her",
-    "for the hour of my",
-    "great idea. The",
-    "cuckoo always tells it.",
+    "the town house. Dial",
+    "her by name: P-E-L-L,",
+    "and ask her for the",
+    "hour of my great idea.",
+    "The cuckoo tells it.",
     "Set my door to that",
     "hour.          — W.",
 ]
@@ -226,20 +228,313 @@ def icon(d, kind, cx, cy, s, fill):
             d.arc([x - s * 0.06, cy - s * 0.62, x + s * 0.06, cy - s * 0.34], 90, 270, fill=fill, width=max(2, int(s * 0.04)))
 
 
+    elif kind == "cog":
+        teeth = 8
+        pts = []
+        for k in range(teeth * 2):
+            a = math.pi * k / teeth
+            r = s * (0.48 if k % 2 == 0 else 0.36)
+            for da in (-0.17, 0.17):
+                pts.append((cx + math.cos(a + da) * r, cy + math.sin(a + da) * r))
+        d.polygon(pts, fill=fill)
+        d.ellipse([cx - s * 0.13, cy - s * 0.13, cx + s * 0.13, cy + s * 0.13], fill=(30, 22, 16))
+    elif kind == "bulb":
+        d.ellipse([cx - s * 0.3, cy - s * 0.52, cx + s * 0.3, cy + s * 0.1], fill=fill)
+        d.polygon([(cx - s * 0.2, cy), (cx + s * 0.2, cy), (cx + s * 0.13, cy + s * 0.24),
+                   (cx - s * 0.13, cy + s * 0.24)], fill=fill)
+        for k in range(3):
+            y = cy + s * (0.27 + k * 0.08)
+            d.rectangle([cx - s * 0.13, y, cx + s * 0.13, y + s * 0.05], fill=fill)
+        d.line([cx - s * 0.08, cy - s * 0.1, cx, cy - s * 0.24, cx + s * 0.08, cy - s * 0.1], fill=(30, 22, 16),
+               width=max(2, int(s * 0.04)))
+    elif kind == "kettle":
+        d.chord([cx - s * 0.4, cy - s * 0.3, cx + s * 0.4, cy + s * 0.62], 180, 360, fill=fill)
+        d.rectangle([cx - s * 0.4, cy + s * 0.15, cx + s * 0.4, cy + s * 0.4], fill=fill)
+        d.polygon([(cx + s * 0.32, cy + s * 0.2), (cx + s * 0.62, cy - s * 0.12), (cx + s * 0.66, cy - s * 0.06),
+                   (cx + s * 0.4, cy + s * 0.34)], fill=fill)
+        d.arc([cx - s * 0.28, cy - s * 0.62, cx + s * 0.28, cy - s * 0.02], 180, 360, fill=fill,
+              width=max(3, int(s * 0.07)))
+        d.ellipse([cx - s * 0.07, cy - s * 0.22, cx + s * 0.07, cy - s * 0.1], fill=fill)
+
+
+# The lockbox lid asks for these three, in this order; the switchboard connects each to a digit.
 COUNT_ICONS = ["owl", "hourglass", "teacup"]
+# Switchboard: picture plates along the top (left to right), numbered jacks along the bottom, and
+# which jack each picture's cord runs to. Owl 6, hourglass 2, teacup 9: the lockbox code 6-2-9
+# (on purpose not the number of owls, hourglasses and teacups round the room).
+SB_TOP = ["cog", "owl", "kettle", "teacup", "bulb", "hourglass"]
+SB_BOTTOM = [5, 9, 1, 6, 2, 8]
+SB_LINKS = {"cog": 1, "owl": 6, "kettle": 8, "teacup": 9, "bulb": 5, "hourglass": 2}
+SB_W, SB_H = 1600, 1066
 
 
 def count_plate():
     img = Image.new("RGB", (768, 366), (34, 26, 22))
     d = ImageDraw.Draw(img)
     d.rectangle([8, 8, 759, 357], outline=(222, 178, 74), width=8)
-    font = ImageFont.truetype(SERIF, 34)
+    font = ImageFont.truetype(SERIF, 30)
     for i, k in enumerate(COUNT_ICONS):
         cx = 128 + i * 256
         icon(d, k, cx, 160, 200, (232, 196, 100))
-        d.text((cx, 310), "How many?", font=font, fill=(200, 160, 80), anchor="mm")
+        d.text((cx, 310), "Put me through", font=font, fill=(200, 160, 80), anchor="mm")
         if i:
             d.line([i * 256, 40, i * 256, 326], fill=(150, 116, 60), width=4)
+    return img
+
+
+def _bezier(p0, p1, p2, p3, n=90):
+    pts = []
+    for k in range(n + 1):
+        t = k / n
+        u = 1 - t
+        pts.append((u ** 3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t ** 3 * p3[0],
+                    u ** 3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t ** 3 * p3[1]))
+    return pts
+
+
+SB_SEED = 267
+
+
+def sb_layout():
+    face = [60, 150, SB_W - 60, SB_H - 50]
+    n = len(SB_TOP)
+    gap = (face[2] - face[0]) / n
+    top_y, bot_y = 360, SB_H - 190
+    tops = [(face[0] + gap * (i + 0.5), top_y) for i in range(n)]
+    bots = [(face[0] + gap * (i + 0.5), bot_y) for i in range(n)]
+    return face, tops, bots
+
+
+def _catmull(pts, first, last, per=24):
+    """A Catmull-Rom spline through pts; `first`/`last` are phantom points that set the end tangents."""
+    q = [first] + list(pts) + [last]
+    out = []
+    for k in range(1, len(q) - 2):
+        p0, p1, p2, p3 = q[k - 1], q[k], q[k + 1], q[k + 2]
+        for n in range(per):
+            t = n / per
+            out.append(tuple(0.5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t
+                                    + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t ** 3) for c in (0, 1)))
+    out.append(pts[-1])
+    return out
+
+
+def _resample(pts, step=8.0):
+    out = [pts[0]]
+    carry = 0.0
+    for a, b in zip(pts, pts[1:]):
+        seg = math.dist(a, b)
+        pos = step - carry
+        while pos <= seg:
+            t = pos / seg
+            out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+            pos += step
+        carry = (carry + seg) % step
+    out.append(pts[-1])
+    return out
+
+
+def sb_cords(seed, face, tops, bots):
+    """One point list per picture plate: a smooth cord down from its plug, wandering across the
+    board through a random waypoint, and up into its jack."""
+    rng = random.Random(seed)
+    top_y, bot_y = tops[0][1], bots[0][1]
+    span = bot_y - top_y
+    cords = []
+    for i, kind in enumerate(SB_TOP):
+        a, b = tops[i], bots[SB_BOTTOM.index(SB_LINKS[kind])]
+        way = [(a[0], a[1] + 30)]
+        way.append((rng.uniform(face[0] + 120, face[2] - 120), top_y + span * 0.5 + rng.uniform(-90, 90)))
+        way.append((b[0], b[1] - 30))
+        # Phantoms straight above the plug and below the jack: the cord leaves and arrives vertically.
+        cords.append(_resample(_catmull(way, (a[0], a[1] - 260), (b[0], b[1] + 260))))
+    return cords
+
+
+def _segs_cross(p1, p2, p3, p4):
+    def ccw(a, b, c):
+        return (c[1] - a[1]) * (b[0] - a[0]) > (b[1] - a[1]) * (c[0] - a[0])
+    return ccw(p1, p3, p4) != ccw(p2, p3, p4) and ccw(p1, p2, p3) != ccw(p1, p2, p4)
+
+
+def sb_cords_ok(cords):
+    """Returns the number of crossings, or -1 if the tangle is unfair: two cords closer than a cord's
+    width for a stretch, a cord crossing itself, or a hairpin turn."""
+    for c in cords:
+        for k in range(5, len(c) - 5):
+            # Turn radius through three points 40 px apart along the cord: under 30 px is a kink.
+            p, q, r = c[k - 5], c[k], c[k + 5]
+            area2 = abs((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+            if area2 > 1e-6 and math.dist(p, q) * math.dist(q, r) * math.dist(p, r) / (2 * area2) < 30:
+                return -1
+        for k in range(1, len(c)):
+            for m in range(k + 3, len(c)):
+                if _segs_cross(c[k - 1], c[k], c[m - 1], c[m]):
+                    return -1
+    crossings = 0
+    for i in range(len(cords)):
+        for j in range(i + 1, len(cords)):
+            a, b = cords[i], cords[j]
+            close = 0  # samples of a within 45 px of b while running the same way as it
+            for k in range(1, len(a), 2):
+                m = min(range(1, len(b)), key=lambda m: math.dist(a[k], b[m]))
+                if math.dist(a[k], b[m]) < 45:
+                    da = (a[k][0] - a[k - 1][0], a[k][1] - a[k - 1][1])
+                    db = (b[m][0] - b[m - 1][0], b[m][1] - b[m - 1][1])
+                    cosv = abs(da[0] * db[0] + da[1] * db[1]) / (math.hypot(*da) * math.hypot(*db) + 1e-9)
+                    if cosv > 0.8:
+                        close += 1
+            if close > 7:  # a shallow crossing is fine; running alongside for ~100 px is not
+                return -1
+            for k in range(1, len(a)):
+                for m in range(1, len(b)):
+                    if _segs_cross(a[k - 1], a[k], b[m - 1], b[m]):
+                        crossings += 1
+    return crossings
+
+
+def switchboard():
+    """A wall-mounted switchboard: six picture plates on top, six numbered jacks below, and six
+    identical cloth patch cords tangled between them. Follow each cord by eye."""
+    rng = random.Random(7)
+    img = aged(Image.new("RGB", (SB_W, SB_H), (92, 54, 34)), seed=11, strength=0.25) if False else \
+        Image.new("RGB", (SB_W, SB_H), (92, 54, 34))
+    d = ImageDraw.Draw(img)
+    # Panel: polished mahogany with a black enamel face.
+    d.rectangle([0, 0, SB_W, SB_H], fill=(86, 46, 28))
+    for y in range(0, SB_H, 6):
+        d.line([0, y, SB_W, y + rng.randint(-3, 3)], fill=(96 + rng.randint(-8, 8), 54, 32), width=3)
+    face, tops, bots = sb_layout()
+    d.rounded_rectangle(face, radius=26, fill=(30, 26, 24), outline=(214, 170, 82), width=10)
+    head = ImageFont.truetype(SERIF, 62)
+    d.text((SB_W / 2, 80), "WHITLOCK EXCHANGE", font=head, fill=(236, 200, 112), anchor="mm")
+    num = ImageFont.truetype(SERIF, 78)
+    n = len(SB_TOP)
+    # Picture plates and jacks.
+    for (x, y), kind in zip(tops, SB_TOP):
+        d.rounded_rectangle([x - 92, 180, x + 92, 300], radius=14, fill=(236, 214, 160), outline=(150, 110, 52), width=5)
+        icon(d, kind, x, 240, 104, (70, 44, 26))
+    for (x, y), digit in zip(bots, SB_BOTTOM):
+        d.rounded_rectangle([x - 70, y + 50, x + 70, y + 160], radius=14, fill=(236, 214, 160), outline=(150, 110, 52),
+                            width=5)
+        d.text((x, y + 106), str(digit), font=num, fill=(70, 44, 26), anchor="mm")
+    for x, y in tops + bots:
+        d.ellipse([x - 30, y - 30, x + 30, y + 30], fill=(214, 170, 82), outline=(120, 86, 36), width=4)
+        d.ellipse([x - 15, y - 15, x + 15, y + 15], fill=(16, 12, 10))
+    # Cords: all the same faded cloth, so only tracing tells them apart. SB_SEED was picked (by
+    # sb_cords_ok) for lots of crossings but no stretch where two cords run along each other and no
+    # cord doubling back: tricky to follow, never ambiguous.
+    cords = sb_cords(SB_SEED, face, tops, bots)
+    order = list(range(n))
+    random.Random(SB_SEED).shuffle(order)
+    for i in order:
+        pts = cords[i]
+        d.line(pts, fill=(20, 14, 10), width=30, joint="curve")
+        d.line(pts, fill=(150, 112, 74), width=20, joint="curve")
+        d.line([(x - 3, y - 4) for x, y in pts], fill=(196, 160, 112), width=6, joint="curve")
+        for end in (pts[0], pts[-1]):  # the brass plug
+            d.ellipse([end[0] - 20, end[1] - 20, end[0] + 20, end[1] + 20], fill=(196, 152, 66),
+                      outline=(90, 62, 24), width=4)
+    return img
+
+
+# The mouse-ways, in room coordinates (x east, z south; metres). Kept in step with the MouseWays
+# markers and MouseRun graph in tools/gen_study.py.
+MW_POINTS = {
+    "Nest": (-1.6, -2.5), "A": (0.0, -2.5), "Trap": (1.2, -2.5), "B": (0.0, 0.0), "Fire": (-1.3, 2.25),
+    "C": (2.0, 0.3), "Pinboard": (3.0, -0.55), "Vent": (3.0, 0.95),
+}
+# Junction -> (lever up, lever down). Solution: A down, B up, C down.
+MW_GRAPH = {"A": ("Trap", "B"), "B": ("C", "Fire"), "C": ("Pinboard", "Vent")}
+
+
+def mouseways():
+    """Whitlock's blueprint of the tunnels in the study walls: where the mouse goes from its nest,
+    and which way each junction's lever sends it. Blue paper, white ink."""
+    w, h = 1200, 900
+    img = Image.new("RGB", (w, h), (34, 78, 140))
+    d = ImageDraw.Draw(img)
+    for x in range(0, w, 40):
+        d.line([x, 0, x, h], fill=(44, 90, 152), width=1)
+    for y in range(0, h, 40):
+        d.line([0, y, w, y], fill=(44, 90, 152), width=1)
+    ink = (236, 242, 250)
+    faint = (150, 184, 222)
+    title = ImageFont.truetype(SERIF, 52)
+    small = ImageFont.truetype(SERIF, 30)
+    hand = ImageFont.truetype(HAND, 40)
+    d.text((w / 2, 52), "THE MOUSE-WAYS OF THE STUDY", font=title, fill=ink, anchor="mm")
+    ox, oy, sc = 210, 140, 130  # room x=-3..3 -> 210..990, z=-2.5..2.5 -> 140..790
+    def P(name_or_xz):
+        x, z = MW_POINTS[name_or_xz] if isinstance(name_or_xz, str) else name_or_xz
+        return (ox + (x + 3.0) * sc, oy + (z + 2.5) * sc)
+    # The room's walls (double lines) and its furniture, faintly, to find your way.
+    x0, y0 = P((-3.0, -2.5))
+    x1, y1 = P((3.0, 2.5))
+    for k in (0, 14):
+        d.rectangle([x0 - k, y0 - k, x1 + k, y1 + k], outline=ink, width=3)
+    d.text(((x0 + x1) / 2, y0 - 34), "north wall", font=small, fill=faint, anchor="mm")
+    d.rectangle([*P((-0.83, -2.32)), *P((0.83, -1.48))], outline=faint, width=3)
+    d.text(P((0.45, -1.9)), "desk", font=small, fill=faint, anchor="mm")
+    d.rectangle([*P((-2.0, 2.1)), *P((-0.6, 2.5))], outline=faint, width=3)
+    fx_, fy_ = P((-1.3, 1.95))
+    d.text((fx_ - 16, fy_), "fireplace", font=small, fill=faint, anchor="rm")
+    gx, gy = P((2.4, -1.5))
+    d.ellipse([gx - 45, gy - 45, gx + 45, gy + 45], outline=faint, width=3)
+    d.text((gx - 58, gy), "globe", font=small, fill=faint, anchor="rm")
+    # The tunnels: thick dashed ink, along walls and under the floor.
+    def tunnel(a, b, via=None):
+        pts = [P(a)] + ([P(v) for v in via] if via else []) + [P(b)]
+        for p0, p1 in zip(pts, pts[1:]):
+            length = math.dist(p0, p1)
+            n = max(1, int(length / 26))
+            for k in range(0, n, 2):
+                t0, t1 = k / n, min(1.0, (k + 1.2) / n)
+                d.line([p0[0] + (p1[0] - p0[0]) * t0, p0[1] + (p1[1] - p0[1]) * t0,
+                        p0[0] + (p1[0] - p0[0]) * t1, p0[1] + (p1[1] - p0[1]) * t1], fill=ink, width=9)
+    tunnel("Nest", "A")
+    tunnel("A", "Trap")
+    tunnel("A", "B")
+    tunnel("B", "Fire", via=[(-1.3, 0.0)])
+    tunnel("B", "C", via=[(2.0, 0.0)])
+    tunnel("C", "Pinboard", via=[(2.0, -0.55)])
+    tunnel("C", "Vent", via=[(2.0, 0.95)])
+    # Ends, with little pictures and names.
+    def end(name, label, pos):
+        x, y = P(name)
+        d.ellipse([x - 16, y - 16, x + 16, y + 16], fill=ink)
+        d.text(pos, label, font=hand, fill=ink, anchor="mm")
+    nx, ny = P("Nest")
+    d.ellipse([nx - 24, ny - 24, nx + 24, ny + 24], outline=ink, width=6)
+    d.text((nx - 20, ny + 52), "the nest", font=hand, fill=ink, anchor="mm")
+    end("Trap", "mousetrap!", (P("Trap")[0] + 45, P("Trap")[1] + 46))
+    end("Fire", "the grate (hot!)", (P("Fire")[0] + 140, P("Fire")[1] - 30))
+    end("Pinboard", "pinboard", (P("Pinboard")[0] - 80, P("Pinboard")[1] - 34))
+    end("Vent", "vent", (P("Vent")[0] - 60, P("Vent")[1] + 40))
+    # Junctions: a lettered ring, and UP / DOWN on the branch each lever position takes.
+    lab = ImageFont.truetype(SERIF, 34)
+    for j, (up, down) in MW_GRAPH.items():
+        x, y = P(j)
+        d.ellipse([x - 28, y - 28, x + 28, y + 28], fill=(34, 78, 140), outline=ink, width=6)
+        d.text((x, y), j, font=lab, fill=ink, anchor="mm")
+        for target, word in ((up, "UP"), (down, "DOWN")):
+            # The first bend of that branch from the junction.
+            nxt = {"Trap": "Trap", "B": "B", "C": (2.0, 0.0), "Fire": (-1.3, 0.0), "Pinboard": (2.0, -0.55),
+                   "Vent": (2.0, 0.95)}[target]
+            tx, ty = P(nxt)
+            ux, uy = tx - x, ty - y
+            ln = math.hypot(ux, uy)
+            lx, ly = x + ux / ln * 70, y + uy / ln * 70
+            # Sit the word beside the line, not on it.
+            if abs(uy) > abs(ux):  # an up/down branch: the word to its side, clear of the line
+                side = -uy / ln
+                d.text((x + side * 22, ly), word, font=small, fill=(255, 220, 120),
+                       anchor="lm" if side > 0 else "rm")
+            else:
+                px_, py_ = -uy / ln * 30, ux / ln * 30
+                d.text((lx + px_, ly + py_), word, font=small, fill=(255, 220, 120), anchor="mm")
+    d.text((w - 40, h - 26), "Set the levers by the nest, then wind her up.  — W.", font=hand, fill=ink,
+           anchor="rs")
     return img
 
 
@@ -250,6 +545,8 @@ def main():
     for i, p in enumerate(note_pieces()):
         p.save(os.path.join(OUT, f"note_piece_{i}.png"))
     count_plate().save(os.path.join(OUT, "count_plate.png"))
+    switchboard().save(os.path.join(OUT, "switchboard.png"))
+    mouseways().save(os.path.join(OUT, "mouseways.png"))
     print("ok")
 
 

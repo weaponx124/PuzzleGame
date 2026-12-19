@@ -1,6 +1,6 @@
 extends TestCase
-## The Study (scenes/levels/study.tscn): the ringing telephone, the counting lockbox, the screwed-
-## shut vent, spot the difference, the globe, the torn-note pinboard, the call to the town house
+## The Study (scenes/levels/study.tscn): the ringing telephone, the switchboard lockbox, the
+## clockwork mouse and the vent, spot the difference, the globe, the torn-note pinboard, the call to the town house
 ## and the door clock. Also the cartoon look's solve celebration.
 
 const STUDY := "res://scenes/levels/study.tscn"
@@ -82,16 +82,12 @@ func test_phone_rings_in_spells() -> void:
 	await _wait_flag(&"rival_heard")
 
 
-func test_counting_lockbox_matches_the_curios() -> void:
+func test_switchboard_code_opens_the_lockbox() -> void:
 	await _enter()
-	var counts := {}
-	for c in node("Curios").get_children():
-		var f: String = c.scene_file_path.get_file().get_basename()
-		if f != "":
-			counts[f] = int(counts.get(f, 0)) + 1
 	var box: CombinationLockbox = node("Lockbox")
-	check_eq(box.code, PackedInt32Array([counts.get("owl_figurine", 0), counts.get("hourglass", 0), counts.get("teacup", 0)]),
-		"the code is the owl, hourglass and teacup counts")
+	# Owl -> 6, hourglass -> 2, teacup -> 9 on the switchboard (tools/gen_study_minigames.py SB_LINKS).
+	check_eq(box.code, PackedInt32Array([6, 2, 9]), "the code is where the owl, hourglass and teacup cords go")
+	check(level().get_node_or_null("Switchboard") is Inspectable, "the switchboard can be looked at up close")
 	var p := player(0)
 	await inspect(p, box)
 	for i in 3:
@@ -99,36 +95,100 @@ func test_counting_lockbox_matches_the_curios() -> void:
 		for k in box.code[i]:
 			await tap(p, &"nudge_right")
 	await frames(3)
-	check(GameState.get_flag(&"lockbox_open"), "the counts open the lockbox (dials %s)" % [box.dials.map(func(d: Dial) -> int: return d.value)])
+	check(GameState.get_flag(&"lockbox_open"), "6 2 9 opens the lockbox (dials %s)" % [box.dials.map(func(d: Dial) -> int: return d.value)])
 	await tree.create_timer(1.2).timeout
 	var reward: Pickup = node("Lockbox/Reward")
-	check_eq(reward.item.id, &"screwdriver", "it holds a screwdriver")
+	check_eq(reward.item.id, &"clockwork_mouse", "it holds a clockwork mouse")
 	check(reward.is_pickable(), "which can be taken")
 	check((node("Lockbox/NotePiece3") as Pickup).is_pickable(), "and a corner of the note")
 
 
-func test_vent_needs_the_screwdriver() -> void:
+func _set_levers(a: bool, b: bool, c: bool) -> void:
+	for pair in [["A", a], ["B", b], ["C", c]]:
+		var lv: Lever = node("MouseHole/Lever" + String(pair[0]))
+		lv._set_amount(1.0 if pair[1] else 0.0)
+
+
+func _nest_mouse(p: Player) -> void:
+	p.inventory.add(item("clockwork_mouse"))
+	_hold(p, &"clockwork_mouse")
+	await inspect(p, node("MouseHole"))
+	await click_part(p, node("MouseHole/Nest"))
+	await frames(2)
+
+
+func test_mouse_routes_follow_the_levers() -> void:
+	await _enter()
+	var wind: MouseRun = node("MouseHole/Wind")
+	var ends := {}
+	for a in [false, true]:
+		for b in [false, true]:
+			for c in [false, true]:
+				_set_levers(a, b, c)
+				var r := wind.route()
+				ends[r[r.size() - 1]] = true
+				for place in r:
+					check(level().get_node_or_null("MouseWays/" + place) != null, "%s is a marker in the walls" % place)
+	check_eq(ends.keys().size(), 4, "the levers can send the mouse to four places: %s" % [ends.keys()])
+	_set_levers(false, false, false)
+	check_eq(wind.route()[-1], "Trap", "all levers up: straight into the mousetrap")
+	_set_levers(true, true, false)
+	check_eq(wind.route()[-1], "Fire", "A down, B down: the fireplace")
+	_set_levers(true, false, false)
+	check_eq(wind.route()[-1], "Pinboard", "A down, B up, C up: the pinboard ledge")
+	_set_levers(true, false, true)
+	check_eq(wind.route()[-1], "Vent", "A down, B up, C down: the vent")
+
+
+func test_mouse_runs_to_the_vent() -> void:
 	await _enter()
 	var p := player(0)
-	var vent: ScrewPanel = node("Vent")
-	var s1: Screw = node("Vent/Screw1")
-	await walk_to(p, s1, 0.7)
-	await tap(p, &"interact")
-	check(not s1.removed, "fingers can't turn a screw")
-	p.inventory.add(item("screwdriver"))
-	_hold(p, &"screwdriver")
-	for i in 4:
-		var s: Screw = node("Vent/Screw%d" % (i + 1))
-		await walk_to(p, s, 0.7)
-		await tap(p, &"interact")
-		check(s.removed, "screw %d comes out" % (i + 1))
-	await _wait_flag(&"vent_open", 3.0)
-	check(GameState.get_flag(&"vent_open"), "four screws out: the grille drops")
+	var wind: MouseRun = node("MouseHole/Wind")
+	wind.speed = 30.0
+	check(not wind.is_pickable(), "nothing to wind until the mouse is in its nest")
+	await _nest_mouse(p)
+	check(GameState.get_flag(&"mouse_set"), "the mouse sits in its nest")
+	check(not _has(p, &"clockwork_mouse"), "out of the pockets")
+	check(wind.is_pickable(), "now it can be wound")
+	# A wrong route first: the mousetrap.
+	var got := []
+	wind.ran.connect(func(e: String) -> void: got.append(e))
+	await click_part(p, wind)
+	check(wind.running, "clicking winds it and lets it go")
+	var t := 0.0
+	while wind.running and t < 6.0:
+		await tree.create_timer(0.1).timeout
+		t += 0.1
+	check_eq(got, ["Trap"], "levers all up: the mousetrap")
+	check(p.message.contains("SNAP"), "everyone hears about it: " + p.message)
+	check(not GameState.get_flag(&"vent_open"), "the vent stays shut")
+	check((node("MouseHole/Nest/Anchor") as Node3D).visible, "the mouse is back in its nest")
+	# Set the levers by the blueprint, with real clicks: A down, C down.
+	await click_part(p, node("MouseHole/LeverA/Handle/Knob"))
+	await tree.create_timer(0.4).timeout
+	await aim_cursor_at(p, node("MouseHole/LeverC/Handle/Knob"))
+	await tap(p, &"nudge_right")
+	await tree.create_timer(0.4).timeout
+	check((node("MouseHole/LeverA") as Lever).is_on and (node("MouseHole/LeverC") as Lever).is_on,
+		"levers A and C are down")
+	check_eq(wind.route()[-1], "Vent", "the route now ends at the vent")
+	wind.nudge(p, 1)
+	var runner: Node3D = node("MouseRunner")
+	t = 0.0
+	while not runner.visible and t < 6.0:
+		await tree.create_timer(0.05).timeout
+		t += 0.05
+	check(runner.visible, "the mouse pops out")
+	var vent_at: Vector3 = (node("MouseWays/Vent") as Node3D).global_position
+	check(runner.global_position.distance_to(vent_at) < 0.1,
+		"at the vent (%s vs %s)" % [runner.global_position, vent_at])
+	await _wait_flag(&"vent_open", 6.0)
+	check(GameState.get_flag(&"vent_open"), "the mouse bumps the vent grille open")
 	await tree.create_timer(1.0).timeout
+	check((node("Vent/Grille") as Node3D).rotation_degrees.x > 45.0, "the grille has swung down")
 	check((node("Vent/Cameo") as Pickup).is_pickable(), "the cameo is inside")
 	await _take(p, node("Vent/NotePiece0"))
 	check(_has(p, &"note_piece_0"), "and a corner of the note")
-	check(vent.get_node("Grille").rotation_degrees.x > 45.0, "the grille has swung down")
 
 
 func test_spot_the_difference() -> void:
@@ -182,7 +242,7 @@ func test_torn_note_pinboard() -> void:
 		check_eq(turner.turns, 0, "slot %d turned upright" % i)
 	await _wait_flag(&"note_whole", 2.0)
 	check(GameState.get_flag(&"note_whole"), "the note is whole")
-	check(GameState.journal.any(func(e: Dictionary) -> bool: return "4 2 7 1" in String(e.text)), "the number goes in the journal")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "P-E-L-L" in String(e.text)), "the name goes in the journal")
 	check(not board.turners[0].can_use(), "solved pieces stay put")
 
 
@@ -221,7 +281,7 @@ func test_dial_the_town_house_and_count_the_cuckoo() -> void:
 	var phone: Telephone = node("PhoneStand/Telephone")
 	phone.ringing = false
 	await inspect(p, node("PhoneStand"))
-	for d in [4, 2, 7, 1]:
+	for d in [7, 3, 5, 5]:  # P-E-L-L
 		await click_part(p, node("PhoneStand/Telephone/Plate/Hole%d" % d))
 		await tree.create_timer(0.7).timeout  # let the dial spin back
 	check(phone.busy, "dialling four digits rings through")
@@ -263,9 +323,9 @@ func test_solving_celebrates() -> void:
 	cel.celebrated.connect(func(t: String) -> void: got.append(t))
 	GameState.set_flag(&"vent_open", true)
 	await frames(3)
-	check_eq(got, ["The vent"], "a solved puzzle is celebrated")
-	check(player(0).view.hud.banner_label.text.contains("The vent"), "with a banner for each player")
-	check(player(1).view.hud.banner_label.text.contains("The vent"), "both of them")
+	check_eq(got, ["The clockwork mouse"], "a solved puzzle is celebrated")
+	check(player(0).view.hud.banner_label.text.contains("The clockwork mouse"), "with a banner for each player")
+	check(player(1).view.hud.banner_label.text.contains("The clockwork mouse"), "both of them")
 
 
 func test_every_hint_has_a_spot() -> void:
@@ -297,21 +357,29 @@ func test_solo_whole_room() -> void:
 	await click_part(p, phone.get_node("Handset"))
 	await _wait_flag(&"rival_heard")
 	await tap(p, &"back")
-	# Lockbox: screwdriver and a corner.
+	# Lockbox: the clockwork mouse and a corner.
 	await solve_lockbox()
 	await tree.create_timer(1.2).timeout
 	await inspect(p, node("Lockbox"))
 	await click_part(p, node("Lockbox/Reward"))
 	await click_part(p, node("Lockbox/NotePiece3"))
 	await tap(p, &"back")
-	check(_has(p, &"screwdriver") and _has(p, &"note_piece_3"), "took the screwdriver and a corner")
-	# Vent.
-	_hold(p, &"screwdriver")
-	for i in 4:
-		var s: Screw = node("Vent/Screw%d" % (i + 1))
-		await walk_to(p, s, 0.7)
-		await tap(p, &"interact")
-	await _wait_flag(&"vent_open", 3.0)
+	check(_has(p, &"clockwork_mouse") and _has(p, &"note_piece_3"), "took the mouse and a corner")
+	# The mouse: nest it, set the levers, wind it. One player reads the blueprint and works the levers.
+	(node("MouseHole/Wind") as MouseRun).speed = 30.0
+	await inspect(p, node("MousePlan"))
+	await tap(p, &"back")
+	_hold(p, &"clockwork_mouse")
+	await inspect(p, node("MouseHole"))
+	await click_part(p, node("MouseHole/Nest"))
+	await click_part(p, node("MouseHole/LeverA/Handle/Knob"))
+	await tree.create_timer(0.4).timeout
+	await click_part(p, node("MouseHole/LeverC/Handle/Knob"))
+	await tree.create_timer(0.4).timeout
+	await click_part(p, node("MouseHole/Wind"))
+	await _wait_flag(&"vent_open", 6.0)
+	await tap(p, &"back")
+	check(GameState.get_flag(&"vent_open"), "solo: the mouse opens the vent")
 	await tree.create_timer(1.0).timeout
 	await _take(p, node("Vent/NotePiece0"))
 	# Painting.
@@ -351,7 +419,7 @@ func test_solo_whole_room() -> void:
 	check(GameState.get_flag(&"note_whole"), "note whole")
 	# Call and door.
 	await inspect(p, node("PhoneStand"))
-	for d in [4, 2, 7, 1]:
+	for d in [7, 3, 5, 5]:  # P-E-L-L
 		await click_part(p, node("PhoneStand/Telephone/Plate/Hole%d" % d))
 		await tree.create_timer(0.7).timeout  # let the dial spin back
 	await _wait_flag(&"housekeeper_heard", 8.0)

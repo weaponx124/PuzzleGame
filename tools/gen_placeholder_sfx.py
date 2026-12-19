@@ -182,6 +182,15 @@ def main():
     save("solved", mix(seq(*[chime([f, f * 2], 0.16, 0.12, 0.35) for f in arp]),
                        [0.0] * int(0.48 * RATE) + chime([1046.5, 1318.5, 1567.98], 1.4, 0.5, 0.3)))
 
+    # The clockwork mouse: winding her key, tiny feet in the walls, a squeak, a mousetrap, a puff of soot.
+    save("mouse_wind", seq(*[click(2600 + 200 * (k % 2), 0.002, 900, 0.45) for k in range(8)], gap=0.07))
+    save("mouse_skitter", seq(*[click(6000 - 500 * k, 0.0012, 2500, 0.18) for k in range(3)], gap=0.025))
+    save("mouse_squeak", render(0.22, lambda t: 0.28 * env(t, 0.01, 0.08)
+                                * tone(2400 + 900 * math.sin(t * 40) * (1 - t * 3), t)))
+    save("mouse_trap", seq(click(4500, 0.003, 1500, 0.9), thunk(300, 0.04, 0.2, 0.7), gap=0.0))
+    soot = lowpass([noise() for _ in range(int(0.9 * RATE))], 0.1)
+    save("mouse_poof", [0.6 * soot[i] * env(i / RATE, 0.01, 0.25) for i in range(len(soot))])
+
 
 def babble():
     """Voice syllables for the telephone: a soft, rounded murmur (a few harmonics through two

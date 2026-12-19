@@ -158,12 +158,12 @@ Rebuilt with mini-games after playtesting (scenes/levels/study.tscn):
 | # | Puzzle | Needs | Gives |
 |---|---|---|---|
 | 1 | Telephone rings: answer it | — | R.'s taunt (and the idea of the phone) |
-| 2 | Counting lockbox: owl / hourglass / teacup | Counting the curios round the room | Screwdriver + note corner |
-| 3 | Vent: four screws | Screwdriver | Cameo + note corner |
+| 2 | Lockbox: owl / hourglass / teacup, "Put me through" | Tracing their tangled cords on the switchboard | Clockwork mouse + note corner |
+| 3 | Clockwork mouse: set levers A/B/C by the blueprint, wind it into the vent | Mouse; the blueprint across the room | Cameo + note corner |
 | 4 | Spot the difference (huddle): the forgery vs the original | Both paintings | Snuffbox + note corner |
 | 5 | Globe: spin to the city, press the pole | The letter ("the city of canals") | Astrolabe + note corner |
-| 6 | Torn note on the pinboard: pin and turn four corners | 2–5 | The town-house number, 4271 |
-| 7 | Dial 4271: the housekeeper and the cuckoo | 6 | Five o'clock |
+| 6 | Torn note on the pinboard: pin and turn four corners | 2–5 | "Dial her by name: P-E-L-L" |
+| 7 | Dial P-E-L-L (7355) by the dial's letters: the housekeeper and the cuckoo | 6 | Five o'clock |
 | 8 | Exit door clock | 7 | Door opens |
 
 The previous chain, kept in the toolkit sandbox (test_room.tscn):
