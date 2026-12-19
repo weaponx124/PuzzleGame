@@ -124,8 +124,9 @@ The room as built (a puzzle web; see ROOM_REDESIGN.md):
 - [x] Second room (gadget room), a puzzle web: rings + tiles → spyglass → telescope plaque +
       star chart → safe → signet ring; workbench parts → arc lamp → mirrors → vault eye; eye + seal
       open the vault
-- [x] Third room (music room): portrait → cabinet → winding key; programme → bench → cylinder;
-      music box tune → organ duet with the bellows → conservatory
+- [x] Third room (music room), a puzzle web: portrait → cabinet → winding key; programme + bird
+      print → bench → cylinder; gramophone record → harp → piano fallboard; music box tune → organ
+      and piano duet → conservatory
 - [x] Fourth room (greenhouse): stepping stones (together) → pond → shears → briars; plant labels →
       flower clock → valve wheel → pipework → the iron flower → orchid house
 - [ ] Slice room layout and art pass (Poly Haven / Sketchfab / generated props)

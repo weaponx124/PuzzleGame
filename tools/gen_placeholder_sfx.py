@@ -130,6 +130,35 @@ def main():
     save("clock_chime", seq(*[chime([523, 1046, 1569], 1.0, 0.5, 0.3) for _ in range(3)], gap=0.35))
     save("lamp_on", mix(slide(0.5, 0.25), render(0.9, lambda t: 0.18 * env(t, 0.15, 0.5) * (tone(220, t) + 0.4 * tone(330, t)))))
 
+    # Music room: harp strings, the piano's jewel keys, and the inventor's gramophone record.
+    harp = [261.63, 329.63, 392.0, 440.0, 523.25]
+    for i, f in enumerate(harp):
+        save("harp_%d" % i, render(1.8, lambda t, f=f: 0.32 * env(t, 0.002, 0.55)
+                                    * (tone(f, t) + 0.5 * tone(f * 2, t) * math.exp(-t * 3) + 0.25 * tone(f * 3, t) * math.exp(-t * 6))))
+    for i, f in enumerate(NOTES):
+        g = f / 2.0
+        save("piano_%d" % i, render(1.5, lambda t, g=g: 0.3 * env(t, 0.003, 0.45)
+                                     * (tone(g, t) + 0.45 * tone(g * 2.002, t) + 0.2 * tone(g * 3.01, t) * math.exp(-t * 4))))
+    crackle = [0.04 * noise() + (0.25 * noise() if random.random() < 0.0015 else 0.0) for _ in range(int(9.0 * RATE))]
+    crackle = lowpass(crackle, 0.35)
+    phrase = [2, 4, 0, 3]  # keep in step with the harp's tune in tools/gen_music_room.py
+
+    def record(t):
+        v = crackle[min(len(crackle) - 1, int(t * RATE))]
+        if 1.2 < t < 4.4:  # muffled speech: a wavering, syllabic murmur
+            s_ = t - 1.2
+            syll = max(0.0, math.sin(s_ * 2 * math.pi * 3.1)) ** 2 * (0.6 + 0.4 * math.sin(s_ * 1.7))
+            f0 = 140 + 25 * math.sin(s_ * 2.3) + 15 * math.sin(s_ * 7.1)
+            v += 0.16 * syll * (tone(f0, t) + 0.6 * tone(f0 * 2, t) + 0.3 * tone(f0 * 3, t))
+        for k, n in enumerate(phrase):  # then he hums the harp's phrase
+            t0 = 5.0 + k * 0.8
+            if t0 <= t < t0 + 0.75:
+                u = t - t0
+                f = harp[n] / 2.0 * (1 + 0.006 * math.sin(u * 30))
+                v += 0.22 * min(1.0, u / 0.06) * min(1.0, (0.75 - u) / 0.12) * (tone(f, t) + 0.35 * tone(f * 2, t))
+        return v
+    save("gramophone", render(9.0, record))
+
 
 if __name__ == "__main__":
     main()

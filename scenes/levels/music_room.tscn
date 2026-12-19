@@ -12,6 +12,13 @@
 [ext_resource type="Script" path="res://scripts/puzzles/code_lock.gd" id="code_lock"]
 [ext_resource type="Script" path="res://scripts/puzzles/music_box.gd" id="music_box"]
 [ext_resource type="Script" path="res://scripts/puzzles/note_keys.gd" id="note_keys"]
+[ext_resource type="Script" path="res://scripts/puzzles/harp_strings.gd" id="harp_strings"]
+[ext_resource type="Script" path="res://scripts/puzzles/gramophone.gd" id="gramophone"]
+[ext_resource type="Script" path="res://scripts/puzzles/duet.gd" id="duet"]
+[ext_resource type="Resource" path="res://items/gramophone_needle.tres" id="it_needle"]
+[ext_resource type="Resource" path="res://items/fallboard_key.tres" id="it_fallkey"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/bird_silhouettes.png" id="tex_birds"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/bird_print.png" id="tex_print"]
 [ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
 [ext_resource type="Script" path="res://scripts/art/panel_frame.gd" id="panel_frame"]
 [ext_resource type="PackedScene" path="res://scenes/props/dial.tscn" id="dial"]
@@ -336,30 +343,6 @@ radial_segments = 20
 material = ExtResource("mat_void")
 size = Vector3(0.0356, 0.04, 0.01)
 
-[sub_resource type="ArrayMesh" id="bellows_board"]
-script = ExtResource("bevel")
-material = ExtResource("mat_wood_polished")
-size = Vector3(0.4, 0.5, 0.04)
-bevel = 0.005
-
-[sub_resource type="ArrayMesh" id="bellows_box"]
-script = ExtResource("bevel")
-material = ExtResource("mat_leather")
-size = Vector3(0.6, 0.45, 0.45)
-bevel = 0.03
-
-[sub_resource type="ArrayMesh" id="bellows_lid"]
-script = ExtResource("bevel")
-material = ExtResource("mat_wood")
-size = Vector3(0.64, 0.05, 0.49)
-bevel = 0.01
-
-[sub_resource type="BoxShape3D" id="bellows_shape"]
-size = Vector3(0.4, 0.5, 0.06)
-
-[sub_resource type="BoxShape3D" id="bellows_box_shape"]
-size = Vector3(0.64, 0.5, 0.5)
-
 [sub_resource type="ArrayMesh" id="cdoor_frame"]
 script = ExtResource("bevel")
 material = ExtResource("mat_wood_polished")
@@ -530,6 +513,56 @@ bevel = 0.004
 [sub_resource type="BoxShape3D" id="portrait_shape"]
 size = Vector3(0.08, 0.95, 0.8)
 
+[sub_resource type="BoxShape3D" id="harp_shell"]
+size = Vector3(0.5, 1.45, 0.85)
+
+[sub_resource type="ArrayMesh" id="hcase"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.14, 0.06, 0.1)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="hcase_lid"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.14, 0.012, 0.1)
+bevel = 0.003
+
+[sub_resource type="BoxMesh" id="hcase_lining"]
+material = ExtResource("mat_velvet")
+size = Vector3(0.12, 0.004, 0.08)
+
+[sub_resource type="ArrayMesh" id="pk_bed"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.52, 0.03, 0.2)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="pk_cheek"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.03, 0.07, 0.2)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="fallboard"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.56, 0.018, 0.22)
+bevel = 0.005
+
+[sub_resource type="BoxShape3D" id="pk_shell"]
+size = Vector3(0.58, 0.1, 0.22)
+
+[sub_resource type="BoxShape3D" id="fall_keyhole"]
+size = Vector3(0.08, 0.05, 0.05)
+
+[sub_resource type="CylinderMesh" id="fall_escutcheon"]
+material = ExtResource("mat_brass")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.004
+radial_segments = 16
+
 [sub_resource type="ArrayMesh" id="bench_long"]
 script = ExtResource("bevel")
 material = ExtResource("mat_wood_polished")
@@ -569,6 +602,39 @@ size = Vector3(0.92, 0.25, 0.38)
 
 [sub_resource type="BoxShape3D" id="bench_panel_shape"]
 size = Vector3(0.44, 0.26, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="bird_mat_0"]
+transparency = 1
+albedo_texture = ExtResource("tex_birds")
+uv1_scale = Vector3(0.3333, 1, 1)
+uv1_offset = Vector3(0, 0, 0)
+roughness = 0.8
+
+[sub_resource type="QuadMesh" id="bird_quad_0"]
+material = SubResource("bird_mat_0")
+size = Vector2(0.09, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="bird_mat_1"]
+transparency = 1
+albedo_texture = ExtResource("tex_birds")
+uv1_scale = Vector3(0.3333, 1, 1)
+uv1_offset = Vector3(0.3333, 0, 0)
+roughness = 0.8
+
+[sub_resource type="QuadMesh" id="bird_quad_1"]
+material = SubResource("bird_mat_1")
+size = Vector2(0.09, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="bird_mat_2"]
+transparency = 1
+albedo_texture = ExtResource("tex_birds")
+uv1_scale = Vector3(0.3333, 1, 1)
+uv1_offset = Vector3(0.6667, 0, 0)
+roughness = 0.8
+
+[sub_resource type="QuadMesh" id="bird_quad_2"]
+material = SubResource("bird_mat_2")
+size = Vector2(0.09, 0.05)
 
 [sub_resource type="ArrayMesh" id="cab_body"]
 script = ExtResource("bevel")
@@ -619,6 +685,46 @@ size = Vector3(0.7, 0.16, 0.04)
 
 [sub_resource type="BoxShape3D" id="keyhole_shape"]
 size = Vector3(0.06, 0.06, 0.05)
+
+[sub_resource type="CylinderMesh" id="record"]
+material = ExtResource("mat_void")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.004
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="record_label"]
+material = ExtResource("mat_velvet")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.005
+radial_segments = 24
+
+[sub_resource type="BoxShape3D" id="needle_shape"]
+size = Vector3(0.09, 0.08, 0.09)
+
+[sub_resource type="BoxShape3D" id="crank_shape"]
+size = Vector3(0.08, 0.09, 0.08)
+
+[sub_resource type="BoxShape3D" id="gram_shell"]
+size = Vector3(0.4, 0.6, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="print_mat"]
+albedo_texture = ExtResource("tex_print")
+roughness = 0.85
+
+[sub_resource type="QuadMesh" id="print_face"]
+material = SubResource("print_mat")
+size = Vector2(0.8, 0.48)
+
+[sub_resource type="ArrayMesh" id="print_frame"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.9, 0.58, 0.03)
+bevel = 0.01
+
+[sub_resource type="BoxShape3D" id="print_shape"]
+size = Vector3(0.9, 0.58, 0.05)
 
 [node name="MusicRoom" type="Node3D"]
 script = ExtResource("level")
@@ -851,7 +957,7 @@ script = ExtResource("readable")
 title = "Calling card"
 text = "Up the ladder at last? I was starting to worry.
 
-The old man's organ wants two pairs of hands: one to pump, one to play. Mine were full of his silver.
+The old man's organ won't play alone: it wants a partner at the piano, and quick about it. My hands were full of his silver.
 
 — R."
 
@@ -1039,7 +1145,7 @@ view_offset = Vector3(0, 0.42, 0.42)
 focus_offset = Vector3(0, 0, 0.08)
 prompt = "Sit at the organ"
 clue_title = "The organ"
-clue_text = "Six keys, each enamelled the colour of a gem: ruby, amber, emerald, sapphire, amethyst, pearl. A brass plate reads: \"Air first, then music.\""
+clue_text = "Six keys, each enamelled the colour of a gem: ruby, amber, emerald, sapphire, amethyst, pearl. A brass plate reads: \"A duet. The organ leads; the piano answers.\""
 
 [node name="Bed" type="MeshInstance3D" parent="OrganKeys"]
 position = Vector3(0, -0.025, 0.08)
@@ -1060,8 +1166,8 @@ mesh = SubResource("stop_rail")
 [node name="Plate" type="Label3D" parent="OrganKeys"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0.08, -0.018)
-pixel_size = 0.0003
-text = "AIR FIRST, THEN MUSIC"
+pixel_size = 0.0002
+text = "THE ORGAN LEADS, THE PIANO ANSWERS"
 font_size = 48
 modulate = Color(0.98, 0.9, 0.7, 1)
 outline_size = 0
@@ -1069,9 +1175,6 @@ outline_size = 0
 [node name="Keys" type="Node3D" parent="OrganKeys"]
 position = Vector3(0, 0, 0)
 script = ExtResource("note_keys")
-tune = PackedInt32Array(4, 2, 3, 1, 2, 0)
-solved_flag = &"organ_solved"
-requires_flag = &"bellows_on"
 
 [node name="Shell" type="StaticBody3D" parent="OrganKeys"]
 collision_layer = 3
@@ -1116,65 +1219,6 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="OrganDrawer/Moving/Hitbox"]
 position = Vector3(0, 0, 0.01)
 shape = SubResource("drawer_shape_s")
-
-[node name="BellowsBox" type="Node3D" parent="."]
-position = Vector3(1.4, 0, -3.15)
-
-[node name="Box" type="MeshInstance3D" parent="BellowsBox"]
-position = Vector3(0, 0.225, 0)
-mesh = SubResource("bellows_box")
-
-[node name="Lid" type="MeshInstance3D" parent="BellowsBox"]
-position = Vector3(0, 0.47, 0)
-mesh = SubResource("bellows_lid")
-
-[node name="Body" type="StaticBody3D" parent="BellowsBox"]
-
-[node name="Shape" type="CollisionShape3D" parent="BellowsBox/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("bellows_box_shape")
-
-[node name="Bellows" type="Node3D" parent="."]
-position = Vector3(1.4, 1.15, -3.48)
-script = ExtResource("inspectable")
-view_offset = Vector3(0, 0.06, 0.6)
-focus_offset = Vector3(0, 0.02, 0)
-prompt = "Inspect bellows pump"
-
-[node name="Board" type="MeshInstance3D" parent="Bellows"]
-position = Vector3(0, 0, 0.02)
-mesh = SubResource("bellows_board")
-
-[node name="Frame" type="Node3D" parent="Bellows"]
-position = Vector3(0, 0, 0.05)
-script = ExtResource("panel_frame")
-size = Vector2(0.4, 0.5)
-width = 0.03
-depth = 0.018
-material = ExtResource("mat_wood")
-
-[node name="Sign" type="Label3D" parent="Bellows"]
-font = ExtResource("font_serif")
-position = Vector3(0, 0.19, 0.042)
-pixel_size = 0.0005
-text = "BELLOWS"
-font_size = 64
-modulate = Color(0.9, 0.75, 0.5, 1)
-outline_size = 0
-
-[node name="Lever" parent="Bellows" instance=ExtResource("lever")]
-position = Vector3(0, -0.02, 0.04)
-spring_return = true
-on_flag = &"bellows_on"
-throw_degrees = 70
-
-[node name="Shell" type="StaticBody3D" parent="Bellows"]
-collision_layer = 3
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Bellows/Shell"]
-position = Vector3(0, 0, 0.02)
-shape = SubResource("bellows_shape")
 
 [node name="ConservatoryDoorL" type="Node3D" parent="."]
 position = Vector3(2.41, 0, -3.52)
@@ -1475,7 +1519,7 @@ I.   The Lark at Morning — three verses
 II.  The Owl's Lullaby — one verse
 III. The Nightingale — four verses
 
-In the margin, in a cramped hand: \"Every bird keeps its number. The piano bench keeps the birds — in its own order.\""
+In the margin, in a cramped hand: \"Every bird keeps its number. The piano bench knows them only by their shapes.\""
 
 [node name="Sheet" type="MeshInstance3D" parent="MusicStand/Desk/Programme"]
 mesh = SubResource("programme")
@@ -1537,13 +1581,154 @@ requires_flag = &"portrait_moved"
 item = ExtResource("it_cabkey")
 pick_radius = 0.05
 
-[node name="Harp" parent="." instance=ExtResource("decor_harp")]
+[node name="Harp" type="Node3D" parent="."]
 position = Vector3(-3.45, 0, -2.8)
 rotation_degrees = Vector3(0, 40, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0.95, 0.95, 0.15)
+focus_offset = Vector3(0, 0.85, 0.05)
+prompt = "Inspect harp"
+clue_title = "The harp"
+clue_text = "A concert harp. Five of its strings are coloured: red, silver, gold, blue and green, longest to shortest. A little brass case is fixed at its foot, shut tight."
+
+[node name="Model" parent="Harp" instance=ExtResource("decor_harp")]
+
+[node name="Strings" type="Node3D" parent="Harp"]
+script = ExtResource("harp_strings")
+tune = PackedInt32Array(2, 4, 0, 3)
+solved_flag = &"harp_solved"
+bottoms = PackedVector3Array(0.012, 0.16, -0.16, 0.012, 0.28, -0.07, 0.012, 0.44, 0.02, 0.012, 0.62, 0.11, 0.012, 0.8, 0.2)
+tops = PackedVector3Array(0.012, 1.08, -0.16, 0.012, 0.98, -0.07, 0.012, 0.9, 0.02, 0.012, 0.88, 0.11, 0.012, 0.96, 0.2)
+colors = PackedColorArray(0.8, 0.15, 0.12, 1, 0.86, 0.86, 0.9, 1, 0.95, 0.75, 0.3, 1, 0.2, 0.35, 0.9, 1, 0.2, 0.7, 0.35, 1)
+names = PackedStringArray("red string", "silver string", "gold string", "blue string", "green string")
+
+[node name="Shell" type="StaticBody3D" parent="Harp"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Harp/Shell"]
+position = Vector3(0, 0.72, 0.08)
+shape = SubResource("harp_shell")
+
+[node name="HarpCase" type="Node3D" parent="."]
+position = Vector3(-3.12, 0, -2.5)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="Box" type="MeshInstance3D" parent="HarpCase"]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("hcase")
+
+[node name="Lining" type="MeshInstance3D" parent="HarpCase"]
+position = Vector3(0, 0.059, 0)
+mesh = SubResource("hcase_lining")
+
+[node name="LidHinge" type="Node3D" parent="HarpCase"]
+position = Vector3(0, 0.06, -0.05)
+script = ExtResource("mover")
+flag = &"harp_solved"
+rotate_by_degrees = Vector3(-110, 0, 0)
+duration = 0.7
+delay = 0.2
+sfx = &"latch"
+
+[node name="Lid" type="MeshInstance3D" parent="HarpCase/LidHinge"]
+position = Vector3(0, 0.006, 0.05)
+mesh = SubResource("hcase_lid")
+
+[node name="FallboardKey" type="Node3D" parent="HarpCase"]
+position = Vector3(0, 0.065, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+script = ExtResource("pickup")
+requires_flag = &"harp_solved"
+item = ExtResource("it_fallkey")
+pick_radius = 0.06
 
 [node name="Piano" parent="." instance=ExtResource("decor_piano")]
 position = Vector3(3.62, 0, -0.6)
 rotation_degrees = Vector3(0, -90, 0)
+
+[node name="PianoKeys" type="Node3D" parent="."]
+position = Vector3(3.5, 0.755, -0.6)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0.42, 0.42)
+focus_offset = Vector3(0, 0, 0.08)
+prompt = "Sit at the piano"
+clue_title = "The piano"
+clue_text = "Six jewel-coloured keys are set into the middle of the keyboard, the same gems as the organ's."
+
+[node name="Bed" type="MeshInstance3D" parent="PianoKeys"]
+position = Vector3(0, -0.015, 0.09)
+mesh = SubResource("pk_bed")
+
+[node name="CheekL" type="MeshInstance3D" parent="PianoKeys"]
+position = Vector3(-0.27, 0.02, 0.09)
+mesh = SubResource("pk_cheek")
+
+[node name="CheekR" type="MeshInstance3D" parent="PianoKeys"]
+position = Vector3(0.27, 0.02, 0.09)
+mesh = SubResource("pk_cheek")
+
+[node name="Keys" type="Node3D" parent="PianoKeys"]
+position = Vector3(0, 0, 0)
+script = ExtResource("note_keys")
+sound_prefix = "piano_"
+requires_flag = &"fallboard_open"
+silent_hint = "The fallboard is locked over the keys"
+
+[node name="Fallboard" type="Node3D" parent="PianoKeys"]
+position = Vector3(0, 0.06, -0.02)
+script = ExtResource("mover")
+flag = &"fallboard_open"
+rotate_by_degrees = Vector3(-95, 0, 0)
+duration = 0.8
+delay = 0.3
+sfx = &"slide"
+
+[node name="Lid" type="MeshInstance3D" parent="PianoKeys/Fallboard"]
+position = Vector3(0, 0, 0.11)
+mesh = SubResource("fallboard")
+
+[node name="Escutcheon" type="MeshInstance3D" parent="PianoKeys/Fallboard"]
+position = Vector3(0, -0.005, 0.222)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("fall_escutcheon")
+
+[node name="Keyhole" type="Node3D" parent="PianoKeys/Fallboard"]
+position = Vector3(0, -0.005, 0.23)
+script = ExtResource("socket")
+require_inspect = false
+accepts = &"fallboard_key"
+filled_flag = &"fallboard_open"
+empty_hint = "The fallboard is locked. A small keyhole"
+
+[node name="Anchor" type="Node3D" parent="PianoKeys/Fallboard/Keyhole"]
+position = Vector3(0, 0, 0.01)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="PianoKeys/Fallboard/Keyhole"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PianoKeys/Fallboard/Keyhole/Hitbox"]
+shape = SubResource("fall_keyhole")
+
+[node name="Shell" type="StaticBody3D" parent="PianoKeys"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PianoKeys/Shell"]
+position = Vector3(0, 0.02, 0.09)
+shape = SubResource("pk_shell")
+
+[node name="Duet" type="Node3D" parent="."]
+position = Vector3(1.4, 1.2, -2)
+script = ExtResource("duet")
+leader = NodePath("../OrganKeys/Keys")
+follower = NodePath("../PianoKeys/Keys")
+tune = PackedInt32Array(4, 2, 3, 1, 2, 0)
+solved_flag = &"organ_solved"
 
 [node name="SilverBaton" type="Node3D" parent="."]
 position = Vector3(3.75, 1.168, -0.25)
@@ -1613,7 +1798,7 @@ view_offset = Vector3(0, 0.12, 0.5)
 focus_offset = Vector3(0, 0, 0)
 prompt = "Inspect bench lock"
 clue_title = "The piano bench"
-clue_text = "The bench is locked by three number dials, each under a carved bird: OWL, NIGHTINGALE, LARK."
+clue_text = "The bench is locked by three number dials, each under a bird carved in silhouette. No names."
 
 [node name="Panel" type="MeshInstance3D" parent="Bench/BenchLock"]
 position = Vector3(0, 0, 0.01)
@@ -1622,42 +1807,27 @@ mesh = SubResource("bench_panel")
 [node name="Dial1" parent="Bench/BenchLock" instance=ExtResource("dial")]
 position = Vector3(-0.13, -0.025, 0.022)
 
-[node name="Bird1" type="Label3D" parent="Bench/BenchLock"]
-font = ExtResource("font_serif")
-position = Vector3(-0.13, 0.075, 0.021)
-pixel_size = 0.0003
-text = "OWL"
-font_size = 56
-modulate = Color(0.98, 0.9, 0.7, 1)
-outline_size = 0
+[node name="Bird1" type="MeshInstance3D" parent="Bench/BenchLock"]
+position = Vector3(-0.13, 0.072, 0.0215)
+mesh = SubResource("bird_quad_0")
 
 [node name="Dial2" parent="Bench/BenchLock" instance=ExtResource("dial")]
 position = Vector3(0, -0.025, 0.022)
 
-[node name="Bird2" type="Label3D" parent="Bench/BenchLock"]
-font = ExtResource("font_serif")
-position = Vector3(0, 0.075, 0.021)
-pixel_size = 0.0003
-text = "NIGHTINGALE"
-font_size = 56
-modulate = Color(0.98, 0.9, 0.7, 1)
-outline_size = 0
+[node name="Bird2" type="MeshInstance3D" parent="Bench/BenchLock"]
+position = Vector3(0, 0.072, 0.0215)
+mesh = SubResource("bird_quad_1")
 
 [node name="Dial3" parent="Bench/BenchLock" instance=ExtResource("dial")]
 position = Vector3(0.13, -0.025, 0.022)
 
-[node name="Bird3" type="Label3D" parent="Bench/BenchLock"]
-font = ExtResource("font_serif")
-position = Vector3(0.13, 0.075, 0.021)
-pixel_size = 0.0003
-text = "LARK"
-font_size = 56
-modulate = Color(0.98, 0.9, 0.7, 1)
-outline_size = 0
+[node name="Bird3" type="MeshInstance3D" parent="Bench/BenchLock"]
+position = Vector3(0.13, 0.072, 0.0215)
+mesh = SubResource("bird_quad_2")
 
 [node name="Lock" type="Node" parent="Bench/BenchLock"]
 script = ExtResource("code_lock")
-code = PackedInt32Array(1, 4, 3)
+code = PackedInt32Array(3, 1, 4)
 solved_flag = &"bench_open"
 
 [node name="Shell" type="StaticBody3D" parent="Bench/BenchLock"]
@@ -1755,9 +1925,98 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="Cabinet/Drawer/Moving/Keyhole/Hitbox"]
 shape = SubResource("keyhole_shape")
 
-[node name="Gramophone" parent="." instance=ExtResource("decor_gramophone")]
+[node name="Gramophone" type="Node3D" parent="."]
 position = Vector3(3.72, 0.99, 1.55)
 rotation_degrees = Vector3(0, -120, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0.42, 0.55)
+focus_offset = Vector3(-0.05, 0.18, 0)
+prompt = "Inspect gramophone"
+clue_title = "The gramophone"
+clue_text = "A record waits on the turntable, labelled in Whitlock's hand: \"For whoever gets this far.\" The tone arm has no needle."
+
+[node name="Model" parent="Gramophone" instance=ExtResource("decor_gramophone")]
+
+[node name="Turntable" type="Node3D" parent="Gramophone"]
+position = Vector3(0, 0.184, 0)
+
+[node name="Record" type="MeshInstance3D" parent="Gramophone/Turntable"]
+mesh = SubResource("record")
+
+[node name="Label" type="MeshInstance3D" parent="Gramophone/Turntable"]
+position = Vector3(0, 0.001, 0)
+mesh = SubResource("record_label")
+
+[node name="NeedleSocket" type="Node3D" parent="Gramophone"]
+position = Vector3(-0.09, 0.2, 0.08)
+script = ExtResource("socket")
+accepts = &"gramophone_needle"
+filled_flag = &"needle_fitted"
+empty_hint = "The tone arm has no needle"
+
+[node name="Anchor" type="Node3D" parent="Gramophone/NeedleSocket"]
+position = Vector3(0, 0.02, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="Gramophone/NeedleSocket"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Gramophone/NeedleSocket/Hitbox"]
+shape = SubResource("needle_shape")
+
+[node name="Crank" type="Node3D" parent="Gramophone"]
+position = Vector3(-0.21, 0.07, -0.02)
+script = ExtResource("gramophone")
+requires_flag = &"needle_fitted"
+heard_flag = &"record_heard"
+journal_title = "Whitlock's record"
+transcript = "A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my needles, so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she opens only for her own song. Listen.\" Then he hums four notes, and the record runs out."
+
+[node name="Hitbox" type="StaticBody3D" parent="Gramophone/Crank"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Gramophone/Crank/Hitbox"]
+shape = SubResource("crank_shape")
+
+[node name="Shell" type="StaticBody3D" parent="Gramophone"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Gramophone/Shell"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("gram_shell")
+
+[node name="Needles" type="Node3D" parent="."]
+position = Vector3(-1.15, 1.31, 2.95)
+rotation_degrees = Vector3(0, 25, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+script = ExtResource("pickup")
+item = ExtResource("it_needle")
+pick_radius = 0.06
+
+[node name="BirdPrint" type="Node3D" parent="."]
+position = Vector3(0.95, 1.65, 3.48)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.8)
+prompt = "Look at the print"
+clue_title = "Birds of the garden at dusk"
+clue_text = "A natural-history print of three birds, each named beneath: the owl, the nightingale, the lark."
+
+[node name="Frame" type="MeshInstance3D" parent="BirdPrint"]
+mesh = SubResource("print_frame")
+
+[node name="Face" type="MeshInstance3D" parent="BirdPrint"]
+position = Vector3(0, 0, 0.0155)
+mesh = SubResource("print_face")
+
+[node name="Shell" type="StaticBody3D" parent="BirdPrint"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BirdPrint/Shell"]
+shape = SubResource("print_shape")
 
 [node name="Decor" type="Node3D" parent="."]
 
@@ -1802,7 +2061,19 @@ tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key
 script = ExtResource("hint")
 title = "The piano bench"
 done_flag = &"bench_open"
-tiers = PackedStringArray("The piano bench is locked by three dials under three birds.", "There's a concert programme on the music stand by the west wall. Read it (it's in the journal too).", "Each bird's song has a number of verses. Set each dial to its bird's number.", "OWL 1, NIGHTINGALE 4, LARK 3.")
+tiers = PackedStringArray("The piano bench is locked by three dials under three carved birds.", "The concert programme on the music stand gives each bird a number of verses.", "The bench shows only shapes. The bird print on the south wall names each shape.", "Lark 3, Owl 1, Nightingale 4: the dials read 3, 1, 4.")
+
+[node name="Gramophone" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The gramophone"
+done_flag = &"record_heard"
+tiers = PackedStringArray("The gramophone on the cabinet has a record but no needle.", "There's a little tin of needles on the mantelpiece.", "Fit the needles to the tone arm (look at the gramophone, holding the tin), then turn the crank and listen.")
+
+[node name="Harp" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The harp"
+done_flag = &"fallboard_open"
+tiers = PackedStringArray("The harp has five coloured strings. The gramophone record tells you what to play.", "Listen to the four notes Whitlock hums, then pluck them on the coloured strings (longest is lowest).", "The notes are: gold, green, red, blue. The key in the case at the harp's foot opens the piano's fallboard.")
 
 [node name="MusicBox" type="Node" parent="Hints"]
 script = ExtResource("hint")
@@ -1812,10 +2083,10 @@ tiers = PackedStringArray("The music box on the west table is missing two things
 
 [node name="Organ" type="Node" parent="Hints"]
 script = ExtResource("hint")
-title = "The organ"
+title = "The duet"
 requires_flag = &"tune_heard"
 done_flag = &"organ_solved"
-tiers = PackedStringArray("The organ's keys are the colours of the music box jewels.", "The organ only sounds while someone pumps the bellows lever on its right. One pumps, the other plays.", "Play the music box tune on the organ: amethyst, emerald, sapphire, amber, emerald, ruby.", "Playing alone? Pull the bellows lever all the way: it latches.")
+tiers = PackedStringArray("The organ's keys are the colours of the music box jewels, and so are the piano's.", "\"The organ leads; the piano answers\": the tune alternates, organ first, then piano, then organ.", "Amethyst (organ), emerald (piano), sapphire (organ), amber (piano), emerald (organ), ruby (piano).", "Together, each note follows quickly on the last. Playing alone? Take your time: walk between them.")
 
 [node name="Spawns" type="Node3D" parent="."]
 

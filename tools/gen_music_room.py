@@ -18,6 +18,13 @@ EXT = [
     ("Script", "res://scripts/puzzles/code_lock.gd", "code_lock"),
     ("Script", "res://scripts/puzzles/music_box.gd", "music_box"),
     ("Script", "res://scripts/puzzles/note_keys.gd", "note_keys"),
+    ("Script", "res://scripts/puzzles/harp_strings.gd", "harp_strings"),
+    ("Script", "res://scripts/puzzles/gramophone.gd", "gramophone"),
+    ("Script", "res://scripts/puzzles/duet.gd", "duet"),
+    ("Resource", "res://items/gramophone_needle.tres", "it_needle"),
+    ("Resource", "res://items/fallboard_key.tres", "it_fallkey"),
+    ("Texture2D", "res://assets/textures/generated/bird_silhouettes.png", "tex_birds"),
+    ("Texture2D", "res://assets/textures/generated/bird_print.png", "tex_print"),
     ("Script", "res://scripts/art/bevel_box_mesh.gd", "bevel"),
     ("Script", "res://scripts/art/panel_frame.gd", "panel_frame"),
     ("PackedScene", "res://scenes/props/dial.tscn", "dial"),
@@ -252,8 +259,8 @@ mesh("Ring", "Trapdoor", "ring", (0, 0.045, 0.18))
 bevel("card_mesh", E("mat_paper"), (0.09, 0.002, 0.055), 0.00024)
 boxshape("card_shape", (0.2, 0.16, 0.18))
 N("CallingCard", "Node3D", position=(3.5, 0.73, 3.05), script=E("readable"), title=q("Calling card"),
-  text=q("Up the ladder at last? I was starting to worry.\n\nThe old man's organ wants two pairs of hands: one to "
-         "pump, one to play. Mine were full of his silver.\n\n— R."))
+  text=q("Up the ladder at last? I was starting to worry.\n\nThe old man's organ won't play alone: it wants a "
+         "partner at the piano, and quick about it. My hands were full of his silver.\n\n— R."))
 mesh("Card", "CallingCard", "card_mesh", rot=(0, 20, 0))
 body("Hitbox", "CallingCard", "card_shape", (0, 0.07, 0), layer=2)
 
@@ -302,15 +309,13 @@ TUNE = [4, 2, 3, 1, 2, 0]
 N("OrganKeys", "Node3D", position=(ORG_X, 0.92, -2.86), script=E("inspectable"), view_offset=(0, 0.42, 0.42),
   focus_offset=(0, 0.0, 0.08), prompt=q("Sit at the organ"), clue_title=q("The organ"),
   clue_text=q("Six keys, each enamelled the colour of a gem: ruby, amber, emerald, sapphire, amethyst, pearl. "
-              "A brass plate reads: \"Air first, then music.\""))
+              "A brass plate reads: \"A duet. The organ leads; the piano answers.\""))
 mesh("Bed", "OrganKeys", "key_bed", (0, -0.025, 0.08))
 mesh("CheekL", "OrganKeys", "key_cheek", (-0.3, 0.02, 0.08))
 mesh("CheekR", "OrganKeys", "key_cheek", (0.3, 0.02, 0.08))
 mesh("StopRail", "OrganKeys", "stop_rail", (0, 0.07, -0.04))
-label("Plate", "OrganKeys", "AIR FIRST, THEN MUSIC", (0, 0.08, -0.018), 0.00028, fs=48)
-N("Keys", "Node3D", "OrganKeys", position=(0, 0, 0.0), script=E("note_keys"),
-  tune=Raw("PackedInt32Array(%s)" % ", ".join(map(str, TUNE))), solved_flag=sn("organ_solved"),
-  requires_flag=sn("bellows_on"))
+label("Plate", "OrganKeys", "THE ORGAN LEADS, THE PIANO ANSWERS", (0, 0.08, -0.018), 0.00024, fs=48)
+N("Keys", "Node3D", "OrganKeys", position=(0, 0, 0.0), script=E("note_keys"))
 body("Shell", "OrganKeys", "keys_shell", (0, 0.02, 0.08), layer=3)
 
 # Music drawer in the organ console (valuable: emerald brooch).
@@ -324,27 +329,7 @@ N("EmeraldBrooch", "Node3D", "OrganDrawer/Moving", position=(0.06, -0.025, -0.12
   script=E("pickup"), item=E("it_brooch"), pick_radius=0.04)
 body("Hitbox", "OrganDrawer/Moving", "drawer_shape_s", (0, 0, 0.01), layer=2)
 
-# Bellows pump, far enough from the keys that one player can't do both.
-bevel("bellows_board", E("mat_wood_polished"), (0.4, 0.5, 0.04), 0.005)
-bevel("bellows_box", E("mat_leather"), (0.6, 0.45, 0.45), 0.03)
-bevel("bellows_lid", E("mat_wood"), (0.64, 0.05, 0.49), 0.01)
-boxshape("bellows_shape", (0.4, 0.5, 0.06))
-boxshape("bellows_box_shape", (0.64, 0.5, 0.5))
-N("BellowsBox", "Node3D", position=(1.4, 0, -3.15))
-mesh("Box", "BellowsBox", "bellows_box", (0, 0.225, 0))
-mesh("Lid", "BellowsBox", "bellows_lid", (0, 0.47, 0))
-body("Body", "BellowsBox", "bellows_box_shape", (0, 0.25, 0))
-N("Bellows", "Node3D", position=(1.4, 1.15, -3.48), script=E("inspectable"), view_offset=(0, 0.06, 0.6),
-  focus_offset=(0, 0.02, 0), prompt=q("Inspect bellows pump"))
-mesh("Board", "Bellows", "bellows_board", (0, 0, 0.02))
-N("Frame", "Node3D", "Bellows", position=(0, 0, 0.05), script=E("panel_frame"), size=(0.4, 0.5), width=0.03,
-  depth=0.018, material=E("mat_wood"))
-label("Sign", "Bellows", "BELLOWS", (0, 0.19, 0.042), 0.0005, fs=64, color=(0.9, 0.75, 0.5, 1))
-N("Lever", None, "Bellows", inst="lever", position=(0, -0.02, 0.04), spring_return=True, on_flag=sn("bellows_on"),
-  throw_degrees=70.0)
-body("Shell", "Bellows", "bellows_shape", (0, 0, 0.02), layer=3)
-
-# Conservatory doors: open when the organ plays the tune.
+# Conservatory doors: open when the organ and the piano play the tune together.
 bevel("cdoor_frame", E("mat_wood_polished"), (0.48, 2.28, 0.05), 0.01)
 boxshape("cdoor_shape", (0.48, 2.28, 0.06))
 for side, sx, rot in [("L", -1, 100), ("R", 1, -100)]:
@@ -455,8 +440,8 @@ N("Programme", "Node3D", "MusicStand/Desk", position=(0, 0.01, 0.012), script=E(
   title=q("Concert programme"),
   text=q("A SOIRÉE OF BIRDSONG\nNew music by Lord Whitlock\n\nI.   The Lark at Morning — three verses\n"
          "II.  The Owl's Lullaby — one verse\nIII. The Nightingale — four verses\n\n"
-         "In the margin, in a cramped hand: \"Every bird keeps its number. The piano bench keeps the birds — in "
-         "its own order.\""))
+         "In the margin, in a cramped hand: \"Every bird keeps its number. The piano bench knows them only by "
+         "their shapes.\""))
 mesh("Sheet", "MusicStand/Desk/Programme", "programme")
 label("Heading", "MusicStand/Desk/Programme", "A Soirée of\nBirdsong", (0, 0.08, 0.002), 0.00035, fs=56,
       color=(0.15, 0.1, 0.07, 1))
@@ -476,10 +461,71 @@ body("Hitbox", "PortraitSlide/Moving", "portrait_shape", (0.02, 0.05, 0), layer=
 N("CabinetKey", "Node3D", position=(-4.0, 1.42, 1.9), rotation_degrees=(0, 90, 0), scale=(1.6, 1.6, 1.6), script=E("pickup"),
   requires_flag=sn("portrait_moved"), item=E("it_cabkey"), pick_radius=0.05)
 
-N("Harp", None, ".", inst="decor_harp", position=(-3.45, 0, -2.8), rotation_degrees=(0, 40, 0))
+# The harp: five coloured strings among the plain ones. It answers only to the phrase Whitlock hums
+# on his gramophone record; then the little case at its foot springs open on the fallboard key.
+HARP_TUNE = [2, 4, 0, 3]  # keep in step with the "gramophone" sound in tools/gen_placeholder_sfx.py
+HARP_COLOURS = [(0.8, 0.15, 0.12, 1), (0.86, 0.86, 0.9, 1), (0.95, 0.75, 0.3, 1), (0.2, 0.35, 0.9, 1),
+                (0.2, 0.7, 0.35, 1)]
+HARP_NAMES = ["red string", "silver string", "gold string", "blue string", "green string"]
+boxshape("harp_shell", (0.5, 1.45, 0.85))
+N("Harp", "Node3D", position=(-3.45, 0, -2.8), rotation_degrees=(0, 40, 0), script=E("inspectable"),
+  view_offset=(0.95, 0.95, 0.15), focus_offset=(0, 0.85, 0.05), prompt=q("Inspect harp"), clue_title=q("The harp"),
+  clue_text=q("A concert harp. Five of its strings are coloured: red, silver, gold, blue and green, longest to "
+              "shortest. A little brass case is fixed at its foot, shut tight."))
+N("Model", None, "Harp", inst="decor_harp")
+# Each string runs from the soundboard (low for the long strings) up to the curve of the neck.
+HARP_Z = [-0.16, -0.07, 0.02, 0.11, 0.2]
+HARP_BOTTOM = [0.16, 0.28, 0.44, 0.62, 0.8]
+HARP_TOP = [1.08, 0.98, 0.9, 0.88, 0.96]
+bottoms = [(0.012, HARP_BOTTOM[i], HARP_Z[i]) for i in range(5)]
+tops = [(0.012, HARP_TOP[i], HARP_Z[i]) for i in range(5)]
+N("Strings", "Node3D", "Harp", script=E("harp_strings"), tune=Raw("PackedInt32Array(%s)" % ", ".join(map(str, HARP_TUNE))),
+  solved_flag=sn("harp_solved"), bottoms=Raw("PackedVector3Array(%s)" % ", ".join(fmt(c)[8:-1] for c in bottoms)),
+  tops=Raw("PackedVector3Array(%s)" % ", ".join(fmt(c)[8:-1] for c in tops)),
+  colors=Raw("PackedColorArray(%s)" % ", ".join(fmt(c)[6:-1] for c in HARP_COLOURS)),
+  names=Raw("PackedStringArray(%s)" % ", ".join('"%s"' % n for n in HARP_NAMES)))
+body("Shell", "Harp", "harp_shell", (0, 0.72, 0.08), layer=3)
+bevel("hcase", E("mat_brass_dark"), (0.14, 0.06, 0.1), 0.004)
+bevel("hcase_lid", E("mat_brass"), (0.14, 0.012, 0.1), 0.003)
+boxmesh("hcase_lining", E("mat_velvet"), (0.12, 0.004, 0.08))
+N("HarpCase", "Node3D", position=(-3.12, 0, -2.5), rotation_degrees=(0, 40, 0))
+mesh("Box", "HarpCase", "hcase", (0, 0.03, 0))
+mesh("Lining", "HarpCase", "hcase_lining", (0, 0.059, 0))
+N("LidHinge", "Node3D", "HarpCase", position=(0, 0.06, -0.05), script=E("mover"), flag=sn("harp_solved"),
+  rotate_by_degrees=(-110, 0, 0), duration=0.7, delay=0.2, sfx=sn("latch"))
+mesh("Lid", "HarpCase/LidHinge", "hcase_lid", (0, 0.006, 0.05))
+N("FallboardKey", "Node3D", "HarpCase", position=(0, 0.065, 0), rotation_degrees=(-90, 0, 0), scale=(1.4, 1.4, 1.4),
+  script=E("pickup"), requires_flag=sn("harp_solved"), item=E("it_fallkey"), pick_radius=0.06)
 
 # ---------------------------------------------------------------- east: piano, bird-lock bench, cabinet
 N("Piano", None, ".", inst="decor_piano", position=(3.62, 0, -0.6), rotation_degrees=(0, -90, 0))
+# Whitlock fitted his piano with six jewel keys to answer the organ. A locked fallboard covers them.
+bevel("pk_bed", E("mat_wood_polished"), (0.52, 0.03, 0.2), 0.006)
+bevel("pk_cheek", E("mat_wood_polished"), (0.03, 0.07, 0.2), 0.006)
+bevel("fallboard", E("mat_wood_polished"), (0.56, 0.018, 0.22), 0.005)
+boxshape("pk_shell", (0.58, 0.1, 0.22))
+boxshape("fall_keyhole", (0.08, 0.05, 0.05))
+cyl("fall_escutcheon", E("mat_brass"), 0.012, 0.004, 16)
+N("PianoKeys", "Node3D", position=(3.5, 0.755, -0.6), rotation_degrees=(0, -90, 0), script=E("inspectable"),
+  view_offset=(0, 0.42, 0.42), focus_offset=(0, 0.0, 0.08), prompt=q("Sit at the piano"), clue_title=q("The piano"),
+  clue_text=q("Six jewel-coloured keys are set into the middle of the keyboard, the same gems as the organ's."))
+mesh("Bed", "PianoKeys", "pk_bed", (0, -0.015, 0.09))
+mesh("CheekL", "PianoKeys", "pk_cheek", (-0.27, 0.02, 0.09))
+mesh("CheekR", "PianoKeys", "pk_cheek", (0.27, 0.02, 0.09))
+N("Keys", "Node3D", "PianoKeys", position=(0, 0, 0.0), script=E("note_keys"), sound_prefix=q("piano_"),
+  requires_flag=sn("fallboard_open"), silent_hint=q("The fallboard is locked over the keys"))
+N("Fallboard", "Node3D", "PianoKeys", position=(0, 0.06, -0.02), script=E("mover"), flag=sn("fallboard_open"),
+  rotate_by_degrees=(-95, 0, 0), duration=0.8, delay=0.3, sfx=sn("slide"))
+mesh("Lid", "PianoKeys/Fallboard", "fallboard", (0, 0, 0.11))
+mesh("Escutcheon", "PianoKeys/Fallboard", "fall_escutcheon", (0, -0.005, 0.222), rot=(90, 0, 0))
+N("Keyhole", "Node3D", "PianoKeys/Fallboard", position=(0, -0.005, 0.23), script=E("socket"), require_inspect=False,
+  accepts=sn("fallboard_key"), filled_flag=sn("fallboard_open"), empty_hint=q("The fallboard is locked. A small keyhole"))
+N("Anchor", "Node3D", "PianoKeys/Fallboard/Keyhole", position=(0, 0, 0.01), rotation_degrees=(90, 0, 0))
+body("Hitbox", "PianoKeys/Fallboard/Keyhole", "fall_keyhole", layer=2)
+body("Shell", "PianoKeys", "pk_shell", (0, 0.02, 0.09), layer=3)
+N("Duet", "Node3D", position=(1.4, 1.2, -2.0), script=E("duet"), leader=Raw('NodePath("../OrganKeys/Keys")'),
+  follower=Raw('NodePath("../PianoKeys/Keys")'), tune=Raw("PackedInt32Array(%s)" % ", ".join(map(str, TUNE))),
+  solved_flag=sn("organ_solved"))
 N("SilverBaton", "Node3D", position=(3.75, 1.168, -0.25), rotation_degrees=(0, 80, 0), script=E("pickup"),
   item=E("it_baton"), pick_radius=0.06)
 
@@ -506,13 +552,18 @@ N("MusicCylinder", "Node3D", "Bench", position=(0.1, 0.237, 0), rotation_degrees
   requires_flag=sn("bench_open"), item=E("it_cylinder"), pick_radius=0.07)
 N("BenchLock", "Node3D", "Bench", position=(0, 0.21, 0.19), script=E("inspectable"), view_offset=(0, 0.12, 0.5),
   focus_offset=(0, 0, 0), prompt=q("Inspect bench lock"), clue_title=q("The piano bench"),
-  clue_text=q("The bench is locked by three number dials, each under a carved bird: OWL, NIGHTINGALE, LARK."))
+  clue_text=q("The bench is locked by three number dials, each under a bird carved in silhouette. No names."))
 mesh("Panel", "Bench/BenchLock", "bench_panel", (0, 0, 0.01))
-for i, bird in enumerate(["OWL", "NIGHTINGALE", "LARK"]):
+# Silhouettes left to right: lark, owl, nightingale (tools/gen_music_textures.py BENCH); the programme
+# gives their verses, the bird print on the south wall gives their shapes.
+for i in range(3):
     x = (i - 1) * 0.13
+    sub(f"bird_mat_{i}", "StandardMaterial3D", transparency=1, albedo_texture=E("tex_birds"),
+        uv1_scale=(1.0 / 3.0, 1, 1), uv1_offset=(round(i / 3.0, 5), 0, 0), roughness=0.8)
+    sub(f"bird_quad_{i}", "QuadMesh", material=S(f"bird_mat_{i}"), size=Raw("Vector2(0.09, 0.05)"))
     N(f"Dial{i + 1}", None, "Bench/BenchLock", inst="dial", position=(x, -0.025, 0.022))
-    label(f"Bird{i + 1}", "Bench/BenchLock", bird, (x, 0.075, 0.021), 0.00032, fs=56)
-N("Lock", "Node", "Bench/BenchLock", script=E("code_lock"), code=Raw("PackedInt32Array(1, 4, 3)"),
+    mesh(f"Bird{i + 1}", "Bench/BenchLock", f"bird_quad_{i}", (x, 0.072, 0.0215))
+N("Lock", "Node", "Bench/BenchLock", script=E("code_lock"), code=Raw("PackedInt32Array(3, 1, 4)"),
   solved_flag=sn("bench_open"))
 body("Shell", "Bench/BenchLock", "bench_panel_shape", (0, 0, 0.01), layer=3)
 
@@ -548,9 +599,45 @@ N("Keyhole", "Node3D", "Cabinet/Drawer/Moving", position=(0, 0.035, 0.03), scrip
   empty_hint=q("The drawer is locked. A small keyhole"))
 N("Anchor", "Node3D", "Cabinet/Drawer/Moving/Keyhole", position=(0, 0, 0.02), rotation_degrees=(0, 90, 0))
 body("Hitbox", "Cabinet/Drawer/Moving/Keyhole", "keyhole_shape", layer=2)
-N("Gramophone", None, ".", inst="decor_gramophone", position=(3.72, 0.99, 1.55), rotation_degrees=(0, -120, 0))
+# The gramophone has a record on it but no needle; the tin of needles is on the mantelpiece.
+cyl("record", E("mat_void"), 0.12, 0.004, 32)
+cyl("record_label", E("mat_velvet"), 0.04, 0.005, 24)
+boxshape("needle_shape", (0.09, 0.08, 0.09))
+boxshape("crank_shape", (0.08, 0.09, 0.08))
+boxshape("gram_shell", (0.4, 0.6, 0.4))
+N("Gramophone", "Node3D", position=(3.72, 0.99, 1.55), rotation_degrees=(0, -120, 0), script=E("inspectable"),
+  view_offset=(0.0, 0.42, 0.55), focus_offset=(-0.05, 0.18, 0), prompt=q("Inspect gramophone"),
+  clue_title=q("The gramophone"), clue_text=q("A record waits on the turntable, labelled in Whitlock's hand: "
+                                              "\"For whoever gets this far.\" The tone arm has no needle."))
+N("Model", None, "Gramophone", inst="decor_gramophone")
+N("Turntable", "Node3D", "Gramophone", position=(0, 0.184, 0))
+mesh("Record", "Gramophone/Turntable", "record")
+mesh("Label", "Gramophone/Turntable", "record_label", (0, 0.001, 0))
+N("NeedleSocket", "Node3D", "Gramophone", position=(-0.09, 0.2, 0.08), script=E("socket"), accepts=sn("gramophone_needle"),
+  filled_flag=sn("needle_fitted"), empty_hint=q("The tone arm has no needle"))
+N("Anchor", "Node3D", "Gramophone/NeedleSocket", position=(0, 0.02, 0))
+body("Hitbox", "Gramophone/NeedleSocket", "needle_shape", layer=2)
+N("Crank", "Node3D", "Gramophone", position=(-0.21, 0.07, -0.02), script=E("gramophone"), requires_flag=sn("needle_fitted"),
+  heard_flag=sn("record_heard"), journal_title=q("Whitlock's record"),
+  transcript=q("A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my needles, "
+               "so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she opens only for "
+               "her own song. Listen.\" Then he hums four notes, and the record runs out."))
+body("Hitbox", "Gramophone/Crank", "crank_shape", layer=2)
+body("Shell", "Gramophone", "gram_shell", (0, 0.3, 0), layer=3)
+N("Needles", "Node3D", position=(-1.15, 1.31, 2.95), rotation_degrees=(0, 25, 0), scale=(1.5, 1.5, 1.5),
+  script=E("pickup"), item=E("it_needle"), pick_radius=0.06)
 
 # ---------------------------------------------------------------- south: fireplace and chairs
+sub("print_mat", "StandardMaterial3D", albedo_texture=E("tex_print"), roughness=0.85)
+sub("print_face", "QuadMesh", material=S("print_mat"), size=Raw("Vector2(0.8, 0.48)"))
+bevel("print_frame", E("mat_wood_polished"), (0.9, 0.58, 0.03), 0.01)
+boxshape("print_shape", (0.9, 0.58, 0.05))
+N("BirdPrint", "Node3D", position=(0.95, 1.65, 3.48), rotation_degrees=(0, 180, 0), script=E("inspectable"),
+  view_offset=(0, 0, 0.8), prompt=q("Look at the print"), clue_title=q("Birds of the garden at dusk"),
+  clue_text=q("A natural-history print of three birds, each named beneath: the owl, the nightingale, the lark."))
+mesh("Frame", "BirdPrint", "print_frame")
+mesh("Face", "BirdPrint", "print_face", (0, 0, 0.0155))
+body("Shell", "BirdPrint", "print_shape", layer=3)
 N("Decor", "Node3D")
 N("Fireplace", None, "Decor", inst="decor_fireplace", position=(-1.6, 0, 3.1), rotation_degrees=(0, 180, 0))
 N("Armchair", None, "Decor", inst="decor_armchair", position=(-2.7, 0, 2.2), rotation_degrees=(0, 140, 0))
@@ -569,19 +656,27 @@ hints = [
       "Paintings in this house rarely hang still. Try the portrait on the west wall.",
       "Slide the portrait along its rail: the key is in the niche behind it. Use it on the cabinet drawer."]),
     ("Bench", "The piano bench", "", "bench_open",
-     ["The piano bench is locked by three dials under three birds.",
-      "There's a concert programme on the music stand by the west wall. Read it (it's in the journal too).",
-      "Each bird's song has a number of verses. Set each dial to its bird's number.",
-      "OWL 1, NIGHTINGALE 4, LARK 3."]),
+     ["The piano bench is locked by three dials under three carved birds.",
+      "The concert programme on the music stand gives each bird a number of verses.",
+      "The bench shows only shapes. The bird print on the south wall names each shape.",
+      "Lark 3, Owl 1, Nightingale 4: the dials read 3, 1, 4."]),
+    ("Gramophone", "The gramophone", "", "record_heard",
+     ["The gramophone on the cabinet has a record but no needle.",
+      "There's a little tin of needles on the mantelpiece.",
+      "Fit the needles to the tone arm (look at the gramophone, holding the tin), then turn the crank and listen."]),
+    ("Harp", "The harp", "", "fallboard_open",
+     ["The harp has five coloured strings. The gramophone record tells you what to play.",
+      "Listen to the four notes Whitlock hums, then pluck them on the coloured strings (longest is lowest).",
+      "The notes are: gold, green, red, blue. The key in the case at the harp's foot opens the piano's fallboard."]),
     ("MusicBox", "The music box", "", "tune_heard",
      ["The music box on the west table is missing two things.",
       "The pinned cylinder is in the piano bench; the winding key is in the cabinet drawer.",
       "Fit both (look at the box closely, holding each item), then turn the key."]),
-    ("Organ", "The organ", "tune_heard", "organ_solved",
-     ["The organ's keys are the colours of the music box jewels.",
-      "The organ only sounds while someone pumps the bellows lever on its right. One pumps, the other plays.",
-      "Play the music box tune on the organ: amethyst, emerald, sapphire, amber, emerald, ruby.",
-      "Playing alone? Pull the bellows lever all the way: it latches."]),
+    ("Organ", "The duet", "tune_heard", "organ_solved",
+     ["The organ's keys are the colours of the music box jewels, and so are the piano's.",
+      "\"The organ leads; the piano answers\": the tune alternates, organ first, then piano, then organ.",
+      "Amethyst (organ), emerald (piano), sapphire (organ), amber (piano), emerald (organ), ruby (piano).",
+      "Together, each note follows quickly on the last. Playing alone? Take your time: walk between them."]),
 ]
 for nm, title, req, done, tiers in hints:
     p = {"script": E("hint"), "title": q(title)}

@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Generate the Music Room's puzzle textures in assets/textures/generated/ (re-run to tweak them).
+
+bird_silhouettes.png - three bird silhouettes side by side (lark, owl, nightingale), carved over
+                       the piano bench's dials. The bench knows its birds only by their shapes.
+bird_print.png       - the framed natural-history print on the south wall (the bench's huddle
+                       hint): the same three birds, painted and named, in a different order.
+
+The birds are drawn by the same code on both, so the shapes match exactly.
+"""
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_textures import aged  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+OUT = os.path.join(ROOT, "assets", "textures", "generated")
+SERIF = os.path.join(ROOT, "assets", "fonts", "LibreBaskerville-Regular.ttf")
+
+# Left to right over the bench dials. Keep in step with the bench code in tools/gen_music_room.py
+# (the programme's verses: Lark 3, Owl 1, Nightingale 4).
+BENCH = ["lark", "owl", "nightingale"]
+PRINT = ["owl", "nightingale", "lark"]
+
+
+def bird(d, kind, cx, cy, s, body, dark=None, eye=None):
+    """A bird facing right, centred on (cx, cy), about 2s wide."""
+    dark = dark or body
+
+    def P(pts):
+        return [(cx + x * s, cy + y * s) for x, y in pts]
+
+    if kind == "owl":
+        d.ellipse(P([(-0.55, -0.35), (0.55, 0.95)]), fill=body)            # body
+        d.ellipse(P([(-0.5, -0.95), (0.5, -0.05)]), fill=body)             # head
+        d.polygon(P([(-0.48, -0.7), (-0.42, -1.2), (-0.2, -0.85)]), fill=body)  # ear tufts
+        d.polygon(P([(0.48, -0.7), (0.42, -1.2), (0.2, -0.85)]), fill=body)
+        d.polygon(P([(-0.2, 0.9), (0.2, 0.9), (0.0, 1.15)]), fill=dark)   # tail
+        if eye:
+            for ex in (-0.2, 0.2):
+                d.ellipse(P([(ex - 0.15, -0.65), (ex + 0.15, -0.35)]), fill=(240, 200, 90))
+                d.ellipse(P([(ex - 0.06, -0.56), (ex + 0.06, -0.44)]), fill=eye)
+            d.polygon(P([(-0.06, -0.38), (0.06, -0.38), (0.0, -0.22)]), fill=(70, 50, 30))
+    elif kind == "lark":
+        d.ellipse(P([(-0.7, -0.25), (0.45, 0.3)]), fill=body)              # slim body
+        d.ellipse(P([(0.25, -0.45), (0.65, -0.05)]), fill=body)            # head
+        d.polygon(P([(0.3, -0.38), (0.36, -0.75), (0.5, -0.4)]), fill=dark)   # crest
+        d.polygon(P([(0.62, -0.3), (0.92, -0.22), (0.62, -0.17)]), fill=dark)  # beak
+        d.polygon(P([(-0.6, -0.05), (-1.25, 0.0), (-1.2, 0.2), (-0.6, 0.18)]), fill=dark)  # long tail
+        d.line(P([(0.0, 0.25), (0.05, 0.6)]), fill=dark, width=max(1, int(s * 0.05)))
+        d.line(P([(-0.15, 0.25), (-0.15, 0.6)]), fill=dark, width=max(1, int(s * 0.05)))
+        if eye:
+            d.ellipse(P([(0.47, -0.32), (0.55, -0.24)]), fill=eye)
+    else:  # nightingale: plump, round head, tail cocked up
+        d.ellipse(P([(-0.55, -0.3), (0.45, 0.45)]), fill=body)             # plump body
+        d.ellipse(P([(0.2, -0.6), (0.7, -0.1)]), fill=body)                # round head
+        d.polygon(P([(0.68, -0.38), (0.95, -0.34), (0.68, -0.28)]), fill=dark)  # fine beak
+        d.polygon(P([(-0.4, 0.0), (-1.0, -0.65), (-1.15, -0.5), (-0.5, 0.2)]), fill=dark)  # cocked tail
+        d.line(P([(0.05, 0.4), (0.1, 0.75)]), fill=dark, width=max(1, int(s * 0.05)))
+        d.line(P([(-0.1, 0.4), (-0.1, 0.75)]), fill=dark, width=max(1, int(s * 0.05)))
+        if eye:
+            d.ellipse(P([(0.47, -0.42), (0.57, -0.32)]), fill=eye)
+
+
+def silhouettes(cell=256):
+    img = Image.new("RGBA", (cell * 3, cell), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for i, kind in enumerate(BENCH):
+        bird(d, kind, cell * i + cell / 2, cell * 0.5, cell * 0.33, (226, 186, 110, 255))
+    img.save(os.path.join(OUT, "bird_silhouettes.png"))
+
+
+COLOURS = {
+    "owl": ((150, 110, 70), (95, 68, 40)),
+    "lark": ((170, 140, 100), (110, 85, 55)),
+    "nightingale": ((150, 105, 75), (175, 90, 50)),
+}
+
+
+def plate(w=1280, h=768):
+    img = aged(w, (228, 214, 180), 23).crop((0, 0, w, h))
+    d = ImageDraw.Draw(img)
+    ink = (60, 42, 26)
+    d.rectangle([24, 24, w - 25, h - 25], outline=ink, width=3)
+    title = ImageFont.truetype(SERIF, 54)
+    name = ImageFont.truetype(SERIF, 40)
+    small = ImageFont.truetype(SERIF, 26)
+
+    def centred(xy, text, font):
+        l, t, r, b = d.textbbox((0, 0), text, font=font)
+        d.text((xy[0] - (r - l) / 2 - l, xy[1] - (b - t) / 2 - t), text, font=font, fill=ink)
+
+    centred((w / 2, 85), "BIRDS OF THE GARDEN AT DUSK", title)
+    for i, kind in enumerate(PRINT):
+        cx = w * (i + 0.5) / 3
+        # A twig for each to perch on.
+        ty = 500 if kind == "owl" else 466
+        d.line([cx - 150, ty + 8, cx + 150, ty - 4], fill=(90, 62, 36), width=9)
+        d.line([cx + 60, ty - 2, cx + 120, ty - 40], fill=(90, 62, 36), width=5)
+        body, dark = COLOURS[kind]
+        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        bird(ImageDraw.Draw(layer), kind, cx, 380, 120, body + (255,), dark + (255,), (25, 18, 10))
+        img.paste(layer, (0, 0), layer)
+        centred((cx, 600), kind.upper(), name)
+    centred((w / 2, h - 70), "Plate VII.  After a study by Lord Whitlock.", small)
+    img = img.filter(ImageFilter.SMOOTH)
+    img.save(os.path.join(OUT, "bird_print.png"))
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    silhouettes()
+    plate()
+    print("ok")

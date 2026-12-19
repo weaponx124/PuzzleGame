@@ -40,7 +40,7 @@ metal plate 02, old stone wall, brick wall 001, checkered pavement tiles, brown 
 grass. Fetched with `tools/fetch_polyhaven.py`.
 
 The textures in `assets/textures/generated/` are drawn by our own scripts (`tools/gen_textures.py`,
-`tools/gen_study_textures.py`, `tools/gen_gadget_textures.py`; planet signs set in DejaVu Sans, free licence). The globe's coastlines come from the land mask in the
+`tools/gen_study_textures.py`, `tools/gen_gadget_textures.py`, `tools/gen_music_textures.py`; planet signs set in DejaVu Sans, free licence). The globe's coastlines come from the land mask in the
 [global-land-mask](https://github.com/toddkarin/global-land-mask) package, derived from the public-domain
 GLOBE dataset (NOAA).
 

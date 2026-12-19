@@ -4,8 +4,10 @@ extends Node3D
 ## `sound_prefix` + i. Playing `tune` (key indices) in a row sets `solved_flag`.
 ## With `requires_flag` set the keys stay dumb until that flag is on: an organ with a bellows
 ## lever (Lever.on_flag) makes a two-person duet, and Lever.latch_in_solo keeps it soloable.
+## With no `tune`, the row just plays; a Duet listens to `note_played` across two rows.
 
 signal solved
+signal note_played(index: int, player: Node)
 
 ## Name and colour of each key, shared with MusicBox so a tune can be read off its jewels.
 const GEMS := [
@@ -50,7 +52,8 @@ func key_pressed(i: int, player: Node) -> void:
 		played.clear()
 		return
 	Sfx.play_at(StringName(sound_prefix + str(i)), keys[i], 0.0, 0.0)
-	if is_solved:
+	note_played.emit(i, player)
+	if is_solved or tune.is_empty():
 		return
 	played.append(i)
 	while played.size() > tune.size():

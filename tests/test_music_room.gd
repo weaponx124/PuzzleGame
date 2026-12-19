@@ -1,8 +1,11 @@
 extends TestCase
-## The third room: portrait and cabinet, bird-dial bench, music box, organ duet.
+## The third room, a puzzle web: portrait → cabinet → winding key; bird silhouettes + programme +
+## bird print → bench → cylinder; needles → gramophone → hummed phrase → harp → fallboard key;
+## music box tune → organ and piano duet → conservatory.
 
 const MUSIC := "res://scenes/levels/music_room.tscn"
 const TUNE := [4, 2, 3, 1, 2, 0]
+const HARP := [2, 4, 0, 3]
 
 
 func _to_music() -> void:
@@ -70,7 +73,7 @@ func test_bird_dials_open_the_bench() -> void:
 	await _to_music()
 	var p := player(0)
 	var lock: CodeLock = node("Bench/BenchLock/Lock")
-	check_eq(lock.code, PackedInt32Array([1, 4, 3]), "owl 1, nightingale 4, lark 3")
+	check_eq(lock.code, PackedInt32Array([3, 1, 4]), "lark 3, owl 1, nightingale 4, by silhouette")
 	check(not (node("Bench/MusicCylinder") as Pickup).is_pickable(), "cylinder shut in the bench")
 	await inspect(p, node("Bench/BenchLock"))
 	check_eq(p.state, Player.State.INSPECT, "inspecting the bench lock")
@@ -95,8 +98,12 @@ func test_bird_dials_open_the_bench() -> void:
 func test_programme_gives_the_bird_numbers() -> void:
 	await _to_music()
 	var prog: Readable = node("MusicStand/Desk/Programme")
-	for want in ["Lark", "three", "Owl", "one", "Nightingale", "four"]:
+	for want in ["Lark", "three", "Owl", "one", "Nightingale", "four", "shapes"]:
 		check(want in prog.text, "programme mentions %s" % want)
+	var p := player(0)
+	await inspect(p, node("BirdPrint"))
+	check(p.inspecting == node("BirdPrint"), "the bird print can be studied")
+	check(GameState.has_journal("clue:" + String(level().get_path_to(node("BirdPrint")))) or GameState.journal.any(func(e: Dictionary) -> bool: return "nightingale" in String(e.text)), "print noted")
 
 
 func test_music_box_needs_cylinder_and_key() -> void:
@@ -128,43 +135,129 @@ func test_music_box_needs_cylinder_and_key() -> void:
 	check_eq(GameState.take, 220, "pearls added to the take")
 
 
-func _play_tune(p: Player) -> void:
-	var keys: NoteKeys = node("OrganKeys/Keys")
-	for n in TUNE:
-		await click_part(p, keys.keys[n])
-
-
-func test_organ_needs_bellows_held() -> void:
+func test_needles_and_gramophone_play_the_record() -> void:
 	await _to_music()
+	var p := player(0)
+	var crank: Gramophone = node("Gramophone/Crank")
+	check(not crank.can_use(), "no needle, no music")
+	player(1).global_position = Vector3(1.5, 0, 0.5)
+	p.global_position = Vector3(-1.2, 0, 2.15)
+	p.velocity = Vector3.ZERO
+	p.face_point(node("Needles").global_position)
+	await physics_frames(2)
+	await frames(2)
+	p.face_point(node("Needles").global_position)
+	await physics_frames(2)
+	await frames(2)
+	check(p.focused == node("Needles"), "needle tin spotted on the mantel (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check(p.inventory.has(&"gramophone_needle"), "took the needles")
+	await inspect(p, node("Gramophone"))
+	await click_part(p, node("Gramophone/NeedleSocket"))
+	check(GameState.get_flag(&"needle_fitted"), "needle on the tone arm")
+	await click_part(p, crank)
+	check(crank.playing, "the record plays")
+	await tree.create_timer(crank.duration + 0.5).timeout
+	check(GameState.get_flag(&"record_heard"), "record heard")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "hums four notes" in String(e.text)), "transcript in the journal")
+
+
+func test_harp_answers_to_the_hummed_phrase() -> void:
+	await _to_music()
+	var p := player(0)
+	var harp: HarpStrings = node("Harp/Strings")
+	check_eq(harp.strings.size(), 5, "five coloured strings")
+	check(not (node("HarpCase/FallboardKey") as Pickup).is_pickable(), "key shut in the case")
+	await inspect(p, node("Harp"))
+	for i in [0, 1, 2]:  # a wrong start
+		await click_part(p, harp.strings[i])
+	for i in HARP:
+		await click_part(p, harp.strings[i])
+	await tree.create_timer(1.2).timeout
+	check(GameState.get_flag(&"harp_solved"), "the phrase opens the harp's case")
+	await tap(p, &"back")
+	await tree.create_timer(0.8).timeout
+	(node("HarpCase/FallboardKey") as Pickup).press(p)
+	check(p.inventory.has(&"fallboard_key"), "fallboard key")
+	(node("PianoKeys/Fallboard/Keyhole") as ItemSocket).press(p)
+	check(GameState.get_flag(&"fallboard_open"), "fallboard unlocked")
+
+
+func test_piano_keys_locked_until_fallboard() -> void:
+	await _to_music()
+	var keys: NoteKeys = node("PianoKeys/Keys")
+	check(not keys.has_air(), "fallboard locked over the keys")
+	GameState.set_flag(&"fallboard_open")
+	check(keys.has_air(), "keys free once it's open")
+
+
+func _duet(organ_player: Player, piano_player: Player, gap := 0.2) -> void:
+	var organ: NoteKeys = node("OrganKeys/Keys")
+	var piano: NoteKeys = node("PianoKeys/Keys")
+	for k in TUNE.size():
+		var row := organ if k % 2 == 0 else piano
+		var who := organ_player if k % 2 == 0 else piano_player
+		row.keys[TUNE[k]].press(who)
+		await tree.create_timer(gap).timeout
+
+
+func test_duet_needs_both_instruments() -> void:
+	await _to_music()
+	GameState.set_flag(&"fallboard_open")
 	var a := player(0)
 	var b := player(1)
+	var organ: NoteKeys = node("OrganKeys/Keys")
+	for n in TUNE:
+		organ.key_pressed(n, a)
+	check(not GameState.get_flag(&"organ_solved"), "the organ alone can't play the duet")
+	# Played by clicking, one player at each instrument.
 	await inspect(a, node("OrganKeys"))
-	await _play_tune(a)
-	check(not GameState.get_flag(&"organ_solved"), "no air: the organ stays silent")
-	await inspect(b, node("Bellows"))
-	var lever: Lever = node("Bellows/Lever")
-	await drag_part(b, lever, Vector2(0, 260), 10, false)
-	check(GameState.get_flag(&"bellows_on"), "partner pumps the bellows")
-	await _play_tune(a)
-	check(GameState.get_flag(&"organ_solved"), "tune played with air in the pipes")
-	b.input.v_down[&"interact"] = false
-	await tree.create_timer(0.5).timeout
-	check(not lever.latched, "two players: the lever springs back")
-	await tree.create_timer(2.5).timeout
-	var door: FlagMover = node("ConservatoryDoorL")
-	check(door.done, "conservatory doors open")
+	await inspect(b, node("PianoKeys"))
+	check(b.inspecting == node("PianoKeys"), "at the piano (focus %s, inspecting %s)" % [b.focused, b.inspecting])
+	var piano: NoteKeys = node("PianoKeys/Keys")
+	for k in TUNE.size():
+		if k % 2 == 0:
+			await click_part(a, organ.keys[TUNE[k]])
+			check(a.hovered_part == organ.keys[TUNE[k]], "organ key %d under the cursor (got %s)" % [k, a.hovered_part])
+		else:
+			await click_part(b, piano.keys[TUNE[k]])
+			check(b.hovered_part == piano.keys[TUNE[k]], "piano key %d under the cursor (got %s)" % [k, b.hovered_part])
+		check_eq((node("Duet") as Duet).step, k + 1, "duet step")
+	await tree.create_timer(1.2).timeout
+	check(GameState.get_flag(&"organ_solved"), "organ leads, piano answers: the duet opens the doors")
+	await tree.create_timer(2.6).timeout
+	check((node("ConservatoryDoorL") as FlagMover).done, "conservatory doors open")
+
+
+func test_duet_too_slow_in_coop() -> void:
+	await _to_music()
+	GameState.set_flag(&"fallboard_open")
+	var duet: Duet = node("Duet")
+	duet.window = 0.3
+	await _duet(player(0), player(1), 0.5)
+	await tree.create_timer(1.2).timeout
+	check(not GameState.get_flag(&"organ_solved"), "too slow between notes: the tune falls apart")
+	duet.window = 3.5
+	await _duet(player(0), player(1), 0.1)
+	await tree.create_timer(1.2).timeout
+	check(GameState.get_flag(&"organ_solved"), "in time it works")
 
 
 func test_wrong_notes_dont_open() -> void:
 	await _to_music()
-	GameState.set_flag(&"bellows_on")
-	var keys: NoteKeys = node("OrganKeys/Keys")
-	for n in [0, 1, 2, 3, 4, 5]:
-		keys.key_pressed(n, null)
-	check(not GameState.get_flag(&"organ_solved"), "a scale isn't the tune")
-	for n in [5, 4, 2, 3, 1, 2, 0]:  # a wrong start, then the tune
-		keys.key_pressed(n, null)
-	check(GameState.get_flag(&"organ_solved"), "the last six notes count")
+	GameState.set_flag(&"fallboard_open")
+	var organ: NoteKeys = node("OrganKeys/Keys")
+	var piano: NoteKeys = node("PianoKeys/Keys")
+	organ.key_pressed(4, null)
+	organ.key_pressed(2, null)  # wrong instrument
+	check_eq((node("Duet") as Duet).step, 0, "the piano must answer")
+	organ.key_pressed(4, null)
+	piano.key_pressed(2, null)
+	piano.key_pressed(3, null)  # wrong turn again
+	check_eq((node("Duet") as Duet).step, 0, "start again")
+	await _duet(null, null, 0.05)
+	await tree.create_timer(1.2).timeout
+	check(GameState.get_flag(&"organ_solved"), "then the whole duet counts")
 
 
 func test_three_valuables() -> void:
@@ -206,16 +299,24 @@ func test_music_room_solo_playthrough() -> void:
 	box.press(p)
 	await tree.create_timer(box.note_gap * TUNE.size() + 0.8).timeout
 	check(GameState.get_flag(&"tune_heard"), "tune heard solo")
-	# Solo: the bellows lever latches, so one person can pump and then play.
-	await inspect(p, node("Bellows"))
-	var lever: Lever = node("Bellows/Lever")
-	await drag_part(p, lever, Vector2(0, 260))
-	await tree.create_timer(0.4).timeout
-	check(lever.latched, "bellows lever latches solo")
-	check(GameState.get_flag(&"bellows_on"), "air stays on")
-	await tap(p, &"back")
-	await inspect(p, node("OrganKeys"))
-	await _play_tune(p)
+	# The gramophone and the harp: the fallboard key.
+	(node("Needles") as Pickup).press(p)
+	(node("Gramophone/NeedleSocket") as ItemSocket).press(p)
+	var crank: Gramophone = node("Gramophone/Crank")
+	crank.press(p)
+	await tree.create_timer(crank.duration + 0.5).timeout
+	check(GameState.get_flag(&"record_heard"), "record heard solo")
+	var harp: HarpStrings = node("Harp/Strings")
+	for i in HARP:
+		harp.strings[i].press(p)
+	await tree.create_timer(1.6).timeout
+	(node("HarpCase/FallboardKey") as Pickup).press(p)
+	(node("PianoKeys/Fallboard/Keyhole") as ItemSocket).press(p)
+	check(GameState.get_flag(&"fallboard_open"), "fallboard open solo")
+	# Solo: no clock on the duet, so one player walks between organ and piano.
+	(node("Duet") as Duet).window = 0.01
+	await _duet(p, p, 0.1)
+	await tree.create_timer(1.2).timeout
 	check(GameState.get_flag(&"organ_solved"), "solo player opens the conservatory")
 
 

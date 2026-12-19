@@ -36,7 +36,10 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `RingStack` + `CodeLock` | Concentric letter/symbol rings, built in code; the lock is solved when every dial under it shows `code` | `rings` (one symbol list per ring); lock: `code`, `solved_flag` | flag |
 | `Keypad` | 12-key pad with a display; ✓ checks the entry | `code` (string), `solved_flag` | `solved`, flag |
 | `SlidingTiles` | N×N sliding-tile puzzle, seeded legal shuffle | `size`, `labels`, `tile_size`, `shuffle_seed`, `solved_flag` | `solved`, flag |
-| `NoteKeys` | A row of six gem-coloured keys (Ruby, Amber, Emerald, Sapphire, Amethyst, Pearl), built in code; each press plays `sound_prefix`+index. Solved when the last notes played match `tune` | `tune` (key indices), `solved_flag`, `requires_flag` (keys are mute until set) | flag |
+| `NoteKeys` | A row of six gem-coloured keys (Ruby, Amber, Emerald, Sapphire, Amethyst, Pearl), built in code; each press plays `sound_prefix`+index. Solved when the last notes played match `tune`; with no `tune` it just plays (for a `Duet`) | `tune` (key indices), `solved_flag`, `requires_flag` (keys are mute until set), `silent_hint` | `note_played`, flag |
+| `Duet` (a Node3D, not a part) | Listens to two `NoteKeys` rows and wants `tune` played across them in turns, `leader` first. In co-op each note must come within `window` seconds of the last, so one player sits at each; solo has no clock. A wrong note or turn starts again | `leader`, `follower` (paths to NoteKeys), `tune`, `window`, `solved_flag` | `solved`, `progressed`, flag |
+| `HarpStrings` (strings: `HarpString`) | Plucked strings built in code between `bottoms[i]` and `tops[i]`; each plays `sound_prefix`+index and shivers. Solved when the last plucks match `tune`: an ear puzzle when the tune is only ever heard | `tune`, `bottoms`, `tops`, `colors`, `names`, `sound_prefix`, `solved_flag` | `solved`, flag |
+| `Gramophone` (the crank) | Once its needle socket is filled (`requires_flag`) a press plays the `record` sound, spins a `../Turntable`, then writes `transcript` into the journal and sets `heard_flag` | `record`, `duration`, `transcript`, `heard_flag` | `played`, flag |
 | `MusicBox` (the winding crank) | Click or nudge to play `tune`: rings `note_<i>`, spins a `Crank` child and flashes the matching jewel in a row built at `jewels_path`. Plays nothing until `cylinder_flag` is set. First full play writes the tune into the journal | `tune`, `cylinder_flag`, `heard_flag`, `note_gap`, `jewels_path` | `played`, flag |
 | `PipeGrid` (tiles: `PipeTile`) | A panel of pipe sections, built in code; click turns a section a quarter turn, nudge turns either way. Water enters at the source once `water_flag` is set; sight glasses light where it reaches; solved when it flows out of the sink | `layout` (rows of I/L/T/+, lower case = fixed), `rotations`, `source_cell`/`source_side`, `sink_cell`/`sink_side` (N 1, E 2, S 4, W 8), `water_flag`, `solved_flag` | `solved`, flag |
 | `Swing` | Something on a hinge (origin on the hinge): click toggles, drag swings, nudge opens/closes. Works while walking | `open_degrees`, `open_flag` (set once opened) | `opened`, flag |
@@ -96,7 +99,7 @@ item needs no icon art.
 
 `Sfx.play_at(&"name", node)` plays `audio/sfx/name.ogg` or `.wav` at that node; missing files are
 silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_0`..`organ_5`, one
-per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Study: `book`, `clock_chime`, `lamp_on`. Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
+per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Study: `book`, `clock_chime`, `lamp_on`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
 ## Solo variants
@@ -129,14 +132,17 @@ music room's vestibule once its card is read (`music_card_read`).
 
 ## Example chain (music room)
 
-Portrait on the west wall slides aside (`portrait_moved`) → cabinet key → cabinet keyhole
-(`cabinet_unlocked`) → drawer → winding key. Concert programme (Owl 1, Nightingale 4, Lark 3) →
-bird dials on the piano bench (`bench_open`) → music cylinder. Cylinder + winding key in the
-music box → play it (`tune_heard`): the journal lists the jewels in order → organ keys, played
-while the partner holds the bellows lever (`bellows_on`; it latches solo) → conservatory doors
-(`organ_solved`). Valuables: pearls (music box drawer), emerald brooch (organ drawer), silver baton
-(on the piano). Reached by the ladder in the gadget vault once the vault card is read
-(`final_card_read`).
+Open from the start: portrait, bench, gramophone, music box. Portrait on the west wall slides
+aside (`portrait_moved`) → cabinet key → cabinet keyhole (`cabinet_unlocked`) → drawer → winding
+key. Programme (Lark 3, Owl 1, Nightingale 4) + the bench's unnamed bird silhouettes + the bird
+print on the south wall that names each shape → bench dials 3-1-4 (`bench_open`) → music
+cylinder. Needle tin on the mantelpiece → gramophone (`needle_fitted`) → Whitlock's record
+(`record_heard`) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case
+at the harp's foot → fallboard key → piano fallboard (`fallboard_open`). Cylinder + winding key in
+the music box → its tune (`tune_heard`) → `Duet`: organ leads, piano answers, quickly in co-op
+(`organ_solved`) → conservatory doors. Valuables: pearls (music box drawer), emerald brooch (organ
+drawer), silver baton (on the piano). Reached by the ladder in the gadget vault once the vault
+card is read (`final_card_read`). The bird textures come from `tools/gen_music_textures.py`.
 
 ## Example chain (gadget room)
 

@@ -6,7 +6,11 @@ The Gadget Room is rebuilt too, with three changes from the plan below: the keyp
 digits and the plaque's planet signs are translated by a star chart on the east wall (count the
 orbits out from the Sun) instead of a cipher on the telescope collar; the mirror relay keeps its
 three mirrors; the sliding tiles keep their numbers.
-Next: the Music Room, the Greenhouse.
+The Music Room is rebuilt: the huddle moved from the portrait to a bird print (the bench shows
+only silhouettes), the harp gives the piano's fallboard key rather than opening the organ drawer,
+and the duet keeps both players at their instruments with a time limit between notes instead of a
+player roll (solo: no limit). The bellows lever is gone.
+Next: the Greenhouse.
 
 The four rooms so far are mostly single chains with one "hold this while I press that" moment.
 This plan rebuilds them around how a pair actually plays an escape room together.

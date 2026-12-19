@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="tin"]
+albedo_color = Color(0.75, 0.2, 0.15, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.9, 0.75, 0.35, 1)
+metallic = 1
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.8, 0.82, 0.85, 1)
+metallic = 1
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="base"]
+material = SubResource("tin")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="lid"]
+material = SubResource("tin")
+top_radius = 0.023
+bottom_radius = 0.023
+height = 0.004
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="band"]
+material = SubResource("gold")
+inner_radius = 0.021
+outer_radius = 0.023
+rings = 24
+ring_segments = 4
+
+[sub_resource type="CylinderMesh" id="needle"]
+material = SubResource("steel")
+top_radius = 0.0012
+bottom_radius = 0.0003
+height = 0.022
+radial_segments = 6
+
+[node name="GramophoneNeedle" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0)
+mesh = SubResource("base")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.01, 0)
+mesh = SubResource("band")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.025, -0.02)
+rotation_degrees = Vector3(-70, 0, 0)
+mesh = SubResource("lid")
+
+[node name="Needle0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.006, 0.014, 0.004)
+rotation_degrees = Vector3(0, 0, 80)
+mesh = SubResource("needle")
+
+[node name="Needle1" type="MeshInstance3D" parent="."]
+position = Vector3(0.002, 0.014, -0.004)
+rotation_degrees = Vector3(0, 40, 95)
+mesh = SubResource("needle")
+
+[node name="Needle2" type="MeshInstance3D" parent="."]
+position = Vector3(0.008, 0.014, 0.006)
+rotation_degrees = Vector3(0, 80, 70)
+mesh = SubResource("needle")

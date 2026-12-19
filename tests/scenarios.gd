@@ -24,6 +24,31 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(-3.6, 1.0, 0.3))
 			await physics_frames(2)
 			await frames(4)
+		"music_harp":  # P1 at the harp, P2 at the gramophone with its needle fitted
+			L.get_node("Gramophone/NeedleSocket").place(item("gramophone_needle"))
+			await inspect(player(0), L.get_node("Harp"))
+			await aim_cursor_at(player(0), L.get_node("Harp/Strings/String2"))
+			await inspect(player(1), L.get_node("Gramophone"))
+			await aim_cursor_at(player(1), L.get_node("Gramophone/Crank"))
+		"music_piano":  # P1 at the open piano keys, P2 at the bird print
+			GameState.set_flag(&"fallboard_open")
+			await tree.create_timer(1.5).timeout
+			await inspect(player(0), L.get_node("PianoKeys"))
+			await inspect(player(1), L.get_node("BirdPrint"))
+		"music_hunt":  # P1 at the bench silhouettes, P2 spotting the needle tin; harp case open
+			GameState.set_flag(&"harp_solved")
+			await inspect(player(0), L.get_node("Bench/BenchLock"))
+			player(1).global_position = Vector3(-1.3, 0, 2.0)
+			player(1).face_point(Vector3(-1.15, 1.31, 2.95))
+			await tree.create_timer(1.0).timeout
+			await frames(2)
+		"music_locked":  # the piano fallboard shut, the harp case shut
+			player(0).global_position = Vector3(2.6, 0, -0.6)
+			player(0).face_point(Vector3(3.45, 0.78, -0.6))
+			player(1).global_position = Vector3(-2.4, 0, -1.9)
+			player(1).face_point(Vector3(-3.2, 0.3, -2.5))
+			await physics_frames(2)
+			await frames(4)
 		"music_east":
 			player(0).global_position = Vector3(1.2, 0, -0.4)
 			player(0).face_point(Vector3(3.6, 0.8, 0.0))
@@ -31,7 +56,7 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(2.9, 1.0, -3.6))
 			await physics_frames(2)
 			await frames(4)
-		"music_box":  # P1 at the music box mid-tune, P2 holding the bellows at the organ
+		"music_box":  # P1 at the music box mid-tune, P2 at the organ
 			L.get_node("MusicBox/CylinderBed").place(item("music_cylinder"))
 			L.get_node("MusicBox/Winder/Crank/KeyHole").place(item("winding_key"))
 			await inspect(player(0), L.get_node("MusicBox"))

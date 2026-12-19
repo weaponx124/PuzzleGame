@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/gramophone_needle.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"gramophone_needle"
+display_name = "Gramophone needles"
+description = "A little red tin of steel gramophone needles. Somewhere in this room a record is waiting."
+model = ExtResource("2")

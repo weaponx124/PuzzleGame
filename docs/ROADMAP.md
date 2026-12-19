@@ -183,6 +183,19 @@ branches braid together at the vault door.
 | 6 | Mirror relay (together): fit the lamp, steer the beam into the vault eye; bodies block it | Arc lamp (3) | Eye lit |
 | 7 | Vault seal | Signet ring (5) + eye lit (6) | Vault opens |
 
+### The Music Room puzzle web
+
+Up the ladder from the vault. Three branches meet at the duet.
+
+| # | Puzzle | Needs | Gives |
+|---|---|---|---|
+| 1 | Sliding portrait | — | Cabinet key → cabinet drawer → winding key |
+| 2 | Piano bench (huddle): three dials under bird silhouettes | The programme's verses + the bird print naming each shape | Music cylinder |
+| 3 | Gramophone: fit the needles, play the record | Needle tin from the mantelpiece | Whitlock hums the harp's phrase |
+| 4 | Harp (by ear): pluck the phrase on the coloured strings | The record (3) | Fallboard key → piano keys |
+| 5 | Music box | Cylinder (2) + winding key (1) | The jewel tune |
+| 6 | Duet (together): organ leads, piano answers, quickly | Tune (5) + piano open (4) | Conservatory doors |
+
 ---
 
 ## 4. Rewards & currency
