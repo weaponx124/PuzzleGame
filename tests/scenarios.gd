@@ -11,12 +11,55 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 	elif scenario.begins_with("music"):
 		main().change_level("res://scenes/levels/music_room.tscn")
 		await frames(3)
+	elif scenario.begins_with("new_study"):
+		main().change_level("res://scenes/levels/study.tscn")
+		await frames(3)
 	elif scenario.begins_with("greenhouse"):
 		main().change_level("res://scenes/levels/greenhouse.tscn")
 		await frames(3)
 	var lockbox: Node3D = level().get_node_or_null("Lockbox")
 	var L := level()
 	match scenario:
+		"new_study":  # from the door: desk and telephone ahead; P2 looks at the west wall
+			player(0).global_position = Vector3(1.0, 0, 1.9)
+			player(0).face_point(Vector3(0.2, 1.0, -2.4))
+			player(1).global_position = Vector3(0.8, 0, 0.2)
+			player(1).face_point(Vector3(-3.0, 1.3, -0.2))
+			await physics_frames(2)
+			await frames(4)
+		"new_study_east":  # P1 at the curio shelves and globe; P2 at the pinboard and vent
+			player(0).global_position = Vector3(0.6, 0, -0.4)
+			player(0).face_point(Vector3(2.0, 1.2, -2.5))
+			player(1).global_position = Vector3(1.0, 0, 0.2)
+			player(1).face_point(Vector3(3.0, 0.9, 0.1))
+			await physics_frames(2)
+			await frames(4)
+		"new_study_phone":  # P1 answering R.'s call; P2 at the lockbox lid
+			var phone: Telephone = L.get_node("PhoneStand/Telephone")
+			await inspect(player(0), L.get_node("PhoneStand"))
+			await click_part(player(0), phone.get_node("Handset"))
+			await inspect(player(1), lockbox)
+			await tree.create_timer(1.2).timeout
+		"new_study_paintings":  # P1 circling differences on the copy; P2 looking at the original
+			var pic: SpotDifference = L.get_node("Forgery/Door/Picture")
+			await inspect(player(0), L.get_node("Forgery"))
+			await click_part(player(0), pic.spots[0])
+			await click_part(player(0), pic.spots[2])
+			await inspect(player(1), L.get_node("Original"))
+			await tree.create_timer(0.6).timeout
+		"new_study_note":  # P1 at the pinboard with three corners pinned; P2 at the open vent
+			for i in 3:
+				L.get_node("Pinboard/Note/Slot%d/Socket" % i).place(item("note_piece_%d" % i))
+			(L.get_node("Pinboard/Note/Slot0/Turner") as NoteTurner).press(player(0))
+			GameState.set_flag(&"vent_open", true)
+			await inspect(player(0), L.get_node("Pinboard"))
+			await walk_to(player(1), L.get_node("Vent"), 1.0, 0.0)
+			await tree.create_timer(1.6).timeout
+		"new_study_solved":  # the celebration as the door opens
+			GameState.set_flag(&"exit_open", true)
+			player(0).global_position = Vector3(1.0, 0, 0.6)
+			player(0).face_point(Vector3(1.2, 1.2, 2.5))
+			await tree.create_timer(0.5).timeout
 		"music":  # from the trapdoor: organ ahead, and the west wall
 			player(0).global_position = Vector3(2.2, 0, 2.6)
 			player(0).face_point(Vector3(-0.6, 1.4, -3.2))

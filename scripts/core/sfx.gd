@@ -29,6 +29,22 @@ func play_at(sound: StringName, at: Node3D, volume_db := 0.0, pitch_jitter := 0.
 	p.play()
 
 
+## A sound everyone hears the same, not placed in the room (fanfares, voices on the telephone).
+## Returns the player so callers can wait for `finished`; null if the sound doesn't exist.
+func play_ui(sound: StringName, volume_db := 0.0, pitch := 1.0) -> AudioStreamPlayer:
+	var stream := _stream(sound)
+	if stream == null or not is_inside_tree():
+		return null
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = volume_db
+	p.pitch_scale = pitch
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+	return p
+
+
 func _stream(sound: StringName) -> AudioStream:
 	if _cache.has(sound):
 		return _cache[sound]

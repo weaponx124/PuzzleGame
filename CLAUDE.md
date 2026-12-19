@@ -29,3 +29,7 @@
 - tests/test_walkability.gd flood-fills every room with the player's capsule: props must never wall
   off a corner or a puzzle. Add a new room to its ROOMS list. Aim is forgiving (player.gd
   FOCUS_SLACK_DEGREES / PICK_SLACK_PX): don't make hitboxes pixel-perfect to compensate.
+- A heist starts in scenes/levels/study.tscn (tools/gen_study.py); tests and captures start in the
+  toolkit sandbox test_room.tscn (main.gd SANDBOX_LEVEL) and `change_level` to a room. Every Hint
+  needs a `spot` (the solve confetti). Meshes get ink outlines via material_overlay
+  (Level.outline); don't give props their own overlay.

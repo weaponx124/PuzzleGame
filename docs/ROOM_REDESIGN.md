@@ -62,6 +62,15 @@ Legend below: **[keep]** existing puzzle kept, **[rework]** existing puzzle chan
 
 ## 1. The Study (teaches the game)
 
+**Rebuilt again after playtesting (mini-games):** the puzzles felt like dry locks, so the Study is
+now a set of little games in the Escape Academy spirit: a telephone that rings with the rival on
+the line, a room-wide hunt to count owls, hourglasses and teacups for the lockbox, unscrewing a
+vent, spot the difference between a painting and its forgery (one player calls out the original
+while the other circles), the globe, piecing a torn note together on a pinboard, ringing the
+number on it and counting the cuckoo, and setting the door clock to that hour. Brighter light,
+ink outlines and a cheer when anything is solved. See docs/TOOLKIT.md "Example chain (the Study)".
+The plan below is the previous version (still in `test_room.tscn`, now the toolkit sandbox).
+
 Gentle, three short branches that braid together, so new players learn searching, items, trading
 and a huddle.
 

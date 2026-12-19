@@ -1,6 +1,21 @@
 extends TestCase
-## The rebuilt Study: the letter and the globe puzzle box, the bookcase and the Whitlock arms, the
-## portrait, the magic lantern and the clock on the exit door.
+## The Study (scenes/levels/study.tscn): the ringing telephone, the counting lockbox, the screwed-
+## shut vent, spot the difference, the globe, the torn-note pinboard, the call to the town house
+## and the door clock. Also the cartoon look's solve celebration.
+
+const STUDY := "res://scenes/levels/study.tscn"
+
+
+func _enter(count := 2) -> void:
+	if count == 1:
+		InputRouter.reset()
+		main().start_game(1, true)
+		await frames(3)
+	main().change_level(STUDY)
+	await frames(4)
+	await physics_frames(2)
+	var phone: Telephone = node("PhoneStand/Telephone")
+	phone.time_scale = 40.0
 
 
 func _hold(p: Player, id: StringName) -> void:
@@ -9,293 +24,299 @@ func _hold(p: Player, id: StringName) -> void:
 			p.inventory.held = i
 
 
-func _start_solo() -> void:
-	InputRouter.reset()
-	main().start_game(1, true)
+func _wait_flag(f: StringName, seconds := 6.0) -> void:
+	var t := 0.0
+	while not GameState.get_flag(f) and t < seconds:
+		await tree.create_timer(0.1).timeout
+		t += 0.1
+
+
+func _has(p: Player, id: StringName) -> bool:
+	for it in p.inventory.items:
+		if (it as ItemDef).id == id:
+			return true
+	return false
+
+
+func _take(p: Player, pickup: Pickup) -> void:
+	await walk_to(p, pickup, 0.6)
+	p.take(pickup)
+	await frames(2)
+
+
+func test_starts_in_the_new_study() -> void:
+	await _enter()
+	check_eq(level().scene_file_path, STUDY, "the Study loads")
+	check_eq(main().FIRST_LEVEL, STUDY, "a new heist starts in the Study")
+
+
+func test_phone_rings_and_r_talks() -> void:
+	await _enter()
+	var p := player(0)
+	var phone: Telephone = node("PhoneStand/Telephone")
+	check(phone.ringing, "the telephone rings as the room starts")
+	await inspect(p, node("PhoneStand"))
+	await click_part(p, phone.get_node("Handset"))
+	check(not phone.ringing, "lifting the earpiece answers")
+	check(phone.busy, "R. is talking")
 	await frames(3)
-	await physics_frames(2)
+	check(p.view.hud.subtitle_label.text.begins_with("R.:"), "R.'s words are subtitled (%s)" % p.view.hud.subtitle_label.text)
+	check(player(1).view.hud.subtitle_label.text != "", "the partner hears it too")
+	await _wait_flag(&"rival_heard")
+	check(GameState.get_flag(&"rival_heard"), "the call ends")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return e.id == "call_rival"), "the call is in the journal")
 
 
-func _turn_globe_to(p: Player, globe: GlobeBox, target: int) -> void:
+func test_counting_lockbox_matches_the_curios() -> void:
+	await _enter()
+	var counts := {}
+	for c in node("Curios").get_children():
+		var f: String = c.scene_file_path.get_file().get_basename()
+		if f != "":
+			counts[f] = int(counts.get(f, 0)) + 1
+	var box: CombinationLockbox = node("Lockbox")
+	check_eq(box.code, PackedInt32Array([counts.get("owl_figurine", 0), counts.get("hourglass", 0), counts.get("teacup", 0)]),
+		"the code is the owl, hourglass and teacup counts")
+	var p := player(0)
+	await inspect(p, box)
+	for i in 3:
+		await aim_cursor_at(p, box.dials[i])
+		for k in box.code[i]:
+			await tap(p, &"nudge_right")
+	await frames(3)
+	check(GameState.get_flag(&"lockbox_open"), "the counts open the lockbox (dials %s)" % [box.dials.map(func(d: Dial) -> int: return d.value)])
+	await tree.create_timer(1.2).timeout
+	var reward: Pickup = node("Lockbox/Reward")
+	check_eq(reward.item.id, &"screwdriver", "it holds a screwdriver")
+	check(reward.is_pickable(), "which can be taken")
+	check((node("Lockbox/NotePiece3") as Pickup).is_pickable(), "and a corner of the note")
+
+
+func test_vent_needs_the_screwdriver() -> void:
+	await _enter()
+	var p := player(0)
+	var vent: ScrewPanel = node("Vent")
+	var s1: Screw = node("Vent/Screw1")
+	await walk_to(p, s1, 0.7)
+	await tap(p, &"interact")
+	check(not s1.removed, "fingers can't turn a screw")
+	p.inventory.add(item("screwdriver"))
+	_hold(p, &"screwdriver")
+	for i in 4:
+		var s: Screw = node("Vent/Screw%d" % (i + 1))
+		await walk_to(p, s, 0.7)
+		await tap(p, &"interact")
+		check(s.removed, "screw %d comes out" % (i + 1))
+	await _wait_flag(&"vent_open", 3.0)
+	check(GameState.get_flag(&"vent_open"), "four screws out: the grille drops")
+	await tree.create_timer(1.0).timeout
+	check((node("Vent/Cameo") as Pickup).is_pickable(), "the cameo is inside")
+	await _take(p, node("Vent/NotePiece0"))
+	check(_has(p, &"note_piece_0"), "and a corner of the note")
+	check(vent.get_node("Grille").rotation_degrees.x > 45.0, "the grille has swung down")
+
+
+func test_spot_the_difference() -> void:
+	await _enter()
+	var p := player(1)
+	var pic: SpotDifference = node("Forgery/Door/Picture")
+	check_eq(pic.spots.size(), 4, "four differences")
+	await inspect(p, node("Forgery"))
+	await aim_cursor_at(p, pic.get_node("Miss"))
+	# Aim at a plain bit of canvas, well away from any spot.
+	p.cursor = p.view.camera.unproject_position(pic.to_global(Vector3(-0.05, -0.18, 0.02)))
+	await frames(2)
+	await tap(p, &"interact")
+	check_eq(pic.found_count(), 0, "a click on the plain canvas is a miss")
+	for s in pic.spots:
+		await click_part(p, s)
+	check(GameState.get_flag(&"forgery_spotted"), "all four found")
+	await tree.create_timer(2.6).timeout
+	check((node("Forgery/Snuffbox") as Pickup).is_pickable(), "the copy swings open on a snuffbox")
+	check((node("Forgery/NotePiece1") as Pickup).is_pickable(), "and a corner of the note")
+
+
+func test_hovering_gives_nothing_away() -> void:
+	await _enter()
+	var p := player(0)
+	var pic: SpotDifference = node("Forgery/Door/Picture")
+	check_eq(pic.spots[0].get_hint(p), (pic.get_node("Miss") as SpotMiss).get_hint(p), "spots and plain canvas read the same")
+
+
+func test_torn_note_pinboard() -> void:
+	await _enter()
+	var p := player(0)
+	var board: NoteBoard = node("Pinboard/Note")
+	for i in 4:
+		p.inventory.add(item("note_piece_%d" % i))
+	await inspect(p, node("Pinboard"))
+	for i in 4:
+		var turner: NoteTurner = node("Pinboard/Note/Slot%d/Turner" % i)
+		check(not turner.is_pickable(), "slot %d can't be turned while empty" % i)
+		_hold(p, StringName("note_piece_%d" % i))
+		await click_part(p, node("Pinboard/Note/Slot%d/Socket" % i))
+		check(turner.is_pickable(), "slot %d: a pinned corner can be turned" % i)
+		check(turner.turns != 0, "slot %d: it goes up the wrong way round" % i)
+	check(not GameState.get_flag(&"note_whole"), "not solved while pieces are turned")
+	for i in 4:
+		var turner: NoteTurner = node("Pinboard/Note/Slot%d/Turner" % i)
+		var guard := 0
+		while turner.turns != 0 and guard < 4:
+			await click_part(p, turner)
+			guard += 1
+		check_eq(turner.turns, 0, "slot %d turned upright" % i)
+	await _wait_flag(&"note_whole", 2.0)
+	check(GameState.get_flag(&"note_whole"), "the note is whole")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "4 2 7 1" in String(e.text)), "the number goes in the journal")
+	check(not board.turners[0].can_use(), "solved pieces stay put")
+
+
+func test_dial_the_town_house_and_count_the_cuckoo() -> void:
+	await _enter()
+	var p := player(0)
+	var phone: Telephone = node("PhoneStand/Telephone")
+	phone.ringing = false
+	await inspect(p, node("PhoneStand"))
+	for d in [4, 2, 7, 1]:
+		await click_part(p, node("PhoneStand/Telephone/Plate/Hole%d" % d))
+		await tree.create_timer(0.7).timeout  # let the dial spin back
+	check(phone.busy, "dialling four digits rings through")
+	await _wait_flag(&"housekeeper_heard", 8.0)
+	check(GameState.get_flag(&"housekeeper_heard"), "Mrs. Pell answers")
+	var entry: Array = GameState.journal.filter(func(e: Dictionary) -> bool: return e.id == "call_housekeeper")
+	check(entry.size() == 1 and "cuckoo ×5" in String(entry[0].text), "the cuckoo calls five times")
+
+
+func test_wrong_number_gets_the_operator() -> void:
+	await _enter()
+	var phone: Telephone = node("PhoneStand/Telephone")
+	phone.ringing = false
+	for d in [1, 2, 3, 4]:
+		phone.dial(d)
+	await _wait_flag(&"wrong_heard", 6.0)
+	check(GameState.get_flag(&"wrong_heard"), "the operator answers a wrong number")
+	check(not GameState.get_flag(&"housekeeper_heard"), "not the housekeeper")
+
+
+func test_door_clock_opens_at_five() -> void:
+	await _enter()
+	var p := player(0)
+	var hands: ClockHands = node("ExitDoor/DoorClock/Hands")
+	check_eq(hands.target, 300, "five o'clock")
+	await inspect(p, node("ExitDoor/DoorClock"))
+	await aim_cursor_at(p, hands)
+	var guard := 0
+	while hands.minutes != 300 and guard < 160:
+		await tap(p, &"nudge_right")
+		guard += 1
+	check(GameState.get_flag(&"exit_open"), "the door opens at five")
+
+
+func test_solving_celebrates() -> void:
+	await _enter()
+	var cel: Celebration = level().get_node("Celebration")
+	var got := []
+	cel.celebrated.connect(func(t: String) -> void: got.append(t))
+	GameState.set_flag(&"vent_open", true)
+	await frames(3)
+	check_eq(got, ["The vent"], "a solved puzzle is celebrated")
+	check(player(0).view.hud.banner_label.text.contains("The vent"), "with a banner for each player")
+	check(player(1).view.hud.banner_label.text.contains("The vent"), "both of them")
+
+
+func test_every_hint_has_a_spot() -> void:
+	await _enter()
+	var n := 0
+	for h in level().get_node("Hints").get_children():
+		var hint := h as Hint
+		check(hint.spot != NodePath() and hint.get_node_or_null(hint.spot) != null, "%s has a spot" % hint.name)
+		n += 1
+	check(n >= 8, "a hint for every puzzle")
+
+
+func test_three_loot_pickups() -> void:
+	await _enter()
+	var loot := 0
+	for pk in level().find_children("*", "Pickup", true, false):
+		if (pk as Pickup).item and (pk as Pickup).item.loot_value > 0:
+			loot += 1
+	check_eq(loot, 3, "three valuables in the Study")
+
+
+func test_solo_whole_room() -> void:
+	await _enter(1)
+	check(GameState.solo, "solo")
+	var p := player(0)
+	var phone: Telephone = node("PhoneStand/Telephone")
+	# R.'s call.
+	await inspect(p, node("PhoneStand"))
+	await click_part(p, phone.get_node("Handset"))
+	await _wait_flag(&"rival_heard")
+	await tap(p, &"back")
+	# Lockbox: screwdriver and a corner.
+	await solve_lockbox()
+	await tree.create_timer(1.2).timeout
+	await inspect(p, node("Lockbox"))
+	await click_part(p, node("Lockbox/Reward"))
+	await click_part(p, node("Lockbox/NotePiece3"))
+	await tap(p, &"back")
+	check(_has(p, &"screwdriver") and _has(p, &"note_piece_3"), "took the screwdriver and a corner")
+	# Vent.
+	_hold(p, &"screwdriver")
+	for i in 4:
+		var s: Screw = node("Vent/Screw%d" % (i + 1))
+		await walk_to(p, s, 0.7)
+		await tap(p, &"interact")
+	await _wait_flag(&"vent_open", 3.0)
+	await tree.create_timer(1.0).timeout
+	await _take(p, node("Vent/NotePiece0"))
+	# Painting.
+	var pic: SpotDifference = node("Forgery/Door/Picture")
+	await inspect(p, node("Forgery"))
+	for s in pic.spots:
+		await click_part(p, s)
+	await tap(p, &"back")
+	await tree.create_timer(2.6).timeout
+	await _take(p, node("Forgery/NotePiece1"))
+	# Globe.
+	var globe: GlobeBox = node("GlobeBox")
+	await inspect(p, globe)
 	await aim_cursor_at(p, globe.spin)
 	for i in globe.steps:
-		if globe.value == target:
+		if globe.value == globe.target_step:
 			break
 		await tap(p, &"nudge_right")
 	await tree.create_timer(0.3).timeout
-
-
-func _light_lantern(p: Player) -> MagicLantern:
-	var lantern: MagicLantern = node("MagicLantern")
-	p.inventory.add(item("oil_lamp"))
-	p.inventory.add(item("lantern_slide"))
-	await inspect(p, lantern)
-	_hold(p, &"oil_lamp")
-	await click_part(p, lantern.lamp_socket)
-	_hold(p, &"lantern_slide")
-	await click_part(p, lantern.slide_socket)
-	return lantern
-
-
-func test_web_opens_several_puzzles_at_once() -> void:
-	var titles: Array = main().active_hints().map(func(h: Hint) -> String: return h.title)
-	for t in ["The lockbox", "The globe", "The magic lantern", "The door out"]:
-		check(titles.has(t), "%s is open from the start: %s" % [t, titles])
-	check(not titles.has("The bookcase"), "the bookcase waits for the riddle card")
-
-
-func test_letter_names_the_city() -> void:
-	var p := player(0)
-	var letter: Readable = node("Letter")
-	p.global_position = Vector3(-0.36, 0, -1.05)
-	await physics_frames(2)
-	p.face_point(letter.global_position)
-	await frames(2)
-	check_eq(p.focused, letter, "letter on the desk focused")
-	await tap(p, &"interact")
-	check_eq(p.state, Player.State.READ, "reading the letter")
-	check(letter.text.contains("city of canals"), "the letter names the city")
-
-
-func test_globe_opens_only_at_venice() -> void:
-	var p := player(0)
-	var globe: GlobeBox = node("GlobeBox")
-	var card: Pickup = node("GlobeBox/RiddleCard")
-	await inspect(p, globe)
-	check_eq(p.state, Player.State.INSPECT, "close-up of the globe")
 	await click_part(p, globe.knob)
-	check(not globe.is_open, "the catch holds with the wrong city in front")
-	check(p.message.contains("won't give"), "told the catch holds")
-	await aim_cursor_at(p, card)
-	check(p.hovered_part != card, "card not reachable inside the closed globe")
-	await _turn_globe_to(p, globe, globe.target_step)
-	check_eq(globe.value, globe.target_step, "spun round to Venice by nudging")
-	await click_part(p, globe.knob)
-	check(globe.is_open, "the pole knob lifts the lid")
-	check(GameState.get_flag(&"globe_open"), "flag set")
-	await tree.create_timer(1.8).timeout
-	await click_part(p, card)
-	check(p.inventory.has(&"riddle_card"), "riddle card taken from inside")
-	await click_part(p, node("GlobeBox/Astrolabe"))
-	check_eq(GameState.take, 220, "the astrolabe is loot")
-
-
-func test_globe_spins_by_dragging() -> void:
-	var p := player(0)
-	var globe: GlobeBox = node("GlobeBox")
-	await inspect(p, globe)
-	var before := globe.value
-	await drag_part(p, globe.spin, Vector2(-160, 0))
-	await tree.create_timer(0.3).timeout
-	check(globe.value != before, "dragging spins the globe (%d -> %d)" % [before, globe.value])
-	check(absf(wrapf(globe.spin.rotation.y + globe.value * TAU / globe.steps, -PI, PI)) < 0.01, "snaps to a step")
-
-
-func test_bookcase_wrong_order_resets_right_order_opens() -> void:
-	var p := player(0)
-	var case: Bookcase = node("Bookcase")
-	var lamp: Pickup = node("Bookcase/Lamp")
-	await inspect(p, case)
-	check_eq(p.state, Player.State.INSPECT, "close-up of the bookcase")
-	for i in [3, 1, 5, 4]:  # the right books, wrong order
-		await click_part(p, case.levers[i].get_node("Spine"))
-	check(not case.is_solved, "wrong order does not open")
-	await tree.create_timer(1.1).timeout
-	check(case.levers.all(func(l: Bookcase.BookLever) -> bool: return not l.out), "all books thump back")
-	await click_part(p, case.levers[0].get_node("Spine"))
-	await click_part(p, case.levers[0].get_node("Spine"))
-	check(not case.levers[0].out and case.pulled.is_empty(), "a pulled book can be pushed back")
-	for i in case.code:
-		await click_part(p, case.levers[i].get_node("Spine"))
-	check(case.is_solved, "red key, blue moon, green star, black anchor opens it")
-	check(GameState.get_flag(&"shelf_open"), "flag set")
+	await _wait_flag(&"globe_open", 3.0)
 	await tap(p, &"back")
-	await tree.create_timer(1.8).timeout
-	await walk_to(p, case, 0.9, -0.85)
-	p.face_point(lamp.global_position)
-	await frames(2)
-	check_eq(p.focused, lamp, "lamp in the open cupboard")
-	await tap(p, &"interact")
-	check(p.inventory.has(&"oil_lamp"), "lamp taken")
-
-
-func test_closed_cupboard_hides_the_lamp() -> void:
-	var p := player(0)
-	var lamp: Pickup = node("Bookcase/Lamp")
-	await walk_to(p, node("Bookcase"), 0.9, -0.85)
-	p.face_point(lamp.global_position)
-	await frames(2)
-	check(p.focused != lamp, "doors shut: the lamp can't be taken")
-
-
-func test_books_work_with_nudge() -> void:
-	var p := player(0)
-	var case: Bookcase = node("Bookcase")
-	await inspect(p, case)
-	await aim_cursor_at(p, case.levers[2].get_node("Spine"))
-	await tap(p, &"nudge_right")
-	check(case.levers[2].out, "nudge pulls a book")
-	await tap(p, &"nudge_left")
-	check(not case.levers[2].out, "nudge the other way pushes it back")
-
-
-func test_arms_painting_can_be_studied() -> void:
-	var p := player(0)
-	await inspect(p, node("Arms"))
-	check_eq(p.state, Player.State.INSPECT, "close-up of the arms above the fireplace")
-
-
-func test_portrait_swings_to_show_the_cameo() -> void:
-	var p := player(0)
-	var portrait: Swing = node("Portrait")
-	var cameo: Pickup = node("Cameo")
-	await walk_to(p, node("NicheBack"), 0.9, 0.0)
-	p.face_point(cameo.global_position)
-	await frames(2)
-	check(p.focused != cameo, "the cameo is hidden behind the portrait")
-	p.face_point(portrait.global_position + Vector3(0.3, 0.4, 0))
-	await frames(2)
-	check_eq(p.focused, portrait, "portrait focused")
-	await tap(p, &"interact")
-	await tree.create_timer(0.8).timeout
-	check(portrait.is_open and GameState.get_flag(&"portrait_open"), "it swings open")
-	p.face_point(cameo.global_position)
-	await frames(2)
-	check_eq(p.focused, cameo, "cameo in the niche")
-	await tap(p, &"interact")
-	check_eq(GameState.take, 160, "cameo is loot")
-
-
-func test_drawer_holds_the_slide() -> void:
-	var slide: Pickup = node("DeskDrawer/Moving/Slide")
-	check_eq(slide.item.id, &"lantern_slide", "the desk drawer holds the lantern slide")
-
-
-func test_lantern_lights_and_focuses() -> void:
-	var p := player(0)
-	var pic: MeshInstance3D = node("Projection")
-	check(not pic.visible, "nothing on the wall yet")
-	var lantern := await _light_lantern(p)
-	check(GameState.get_flag(&"lamp_placed") and GameState.get_flag(&"slide_placed"), "lamp and slide fitted")
-	check(lantern.lit and GameState.get_flag(&"projector_lit"), "the lantern lights")
-	check(pic.visible, "a picture on the east wall")
-	check(lantern.blur_level() > 2, "badly out of focus to begin with")
-	await aim_cursor_at(p, lantern.focus)
-	for i in 12:
-		if lantern.blur_level() == 0:
-			break
-		await tap(p, &"nudge_right")
-	check_eq(lantern.blur_level(), 0, "focus wheel brings it sharp")
-	check(GameState.get_flag(&"projector_focused"), "focused flag")
-
-
-func test_lantern_wheel_view_cannot_see_the_wall() -> void:
-	var p := player(0)
-	var lantern: MagicLantern = node("MagicLantern")
-	await inspect(p, lantern)
-	var cam: Camera3D = p.view.camera
-	check(not cam.is_position_in_frustum(node("Projection").global_position), "the operator can't see the picture")
-
-
-func test_door_clock_opens_the_exit() -> void:
-	var p := player(0)
-	var hands: ClockHands = node("ExitDoor/DoorClock/Hands")
-	await inspect(p, node("ExitDoor/DoorClock"))
-	check_eq(p.state, Player.State.INSPECT, "close-up of the door's clock")
-	await aim_cursor_at(p, hands)
-	check_eq(p.hovered_part, hands, "hands under the cursor")
-	for i in 14:
-		await tap(p, &"nudge_left")
-	check_eq(hands.time_text(), "10:50", "set to ten to eleven")
-	check(GameState.get_flag(&"exit_open"), "the door unlocks")
-	await tree.create_timer(2.6).timeout
-	check((node("ExitDoor") as FlagMover).done, "and swings open")
-
-
-func test_door_clock_drag_turns_the_hands() -> void:
-	var p := player(0)
-	var hands: ClockHands = node("ExitDoor/DoorClock/Hands")
-	await inspect(p, node("ExitDoor/DoorClock"))
-	await drag_part(p, hands, Vector2(140, 0))
-	check(hands.minutes > 0, "dragging turns the hands forward (%s)" % hands.time_text())
-	check(not GameState.get_flag(&"exit_open"), "wrong time keeps it shut")
-
-
-func test_two_players_share_the_finale() -> void:
-	# One fits the lamp and works the wheel; the other watches the wall and works the door.
-	var a := player(0)
-	var b := player(1)
-	var lantern := await _light_lantern(a)
-	await aim_cursor_at(a, lantern.focus)
-	while lantern.blur_level() > 0:
-		await tap(a, &"nudge_right")
-	b.global_position = Vector3(0.6, 0, 0.3)
-	b.face_point(node("Projection").global_position)
-	await physics_frames(2)
-	check(b.view.camera.is_position_in_frustum(node("Projection").global_position), "the partner sees the picture")
-	var hands: ClockHands = node("ExitDoor/DoorClock/Hands")
-	await inspect(b, node("ExitDoor/DoorClock"))
-	await aim_cursor_at(b, hands)
-	for i in 14:
-		await tap(b, &"nudge_left")
-	check(GameState.get_flag(&"exit_open"), "door opens")
-
-
-func test_progress_survives_save_and_load() -> void:
-	var globe: GlobeBox = node("GlobeBox")
-	globe.step(globe.target_step - globe.value)
-	globe.try_open(null)
-	var case: Bookcase = node("Bookcase")
-	case.toggle(3)
-	case.toggle(5)
-	var lantern: MagicLantern = node("MagicLantern")
-	lantern.focus.value = 5
-	(node("ExitDoor/DoorClock/Hands") as ClockHands).set_minutes(300)
-	(node("Portrait") as Swing).toggle(null)
-	await frames(2)
-	main().save_now()
-	var data: Dictionary = SaveSystem.read()
-	main().start_game(2, true, data)
-	await frames(3)
-	await physics_frames(2)
-	globe = node("GlobeBox")
-	case = node("Bookcase")
-	check(globe.is_open, "globe still open")
-	check_eq(case.pulled, [3, 5] as Array[int], "pulled books still out")
-	check(case.levers[3].out and case.levers[5].out and not case.levers[1].out, "books where they were left")
-	check_eq((node("MagicLantern") as MagicLantern).focus.value, 5, "focus wheel kept")
-	check_eq((node("ExitDoor/DoorClock/Hands") as ClockHands).minutes, 300, "door clock kept")
-	check((node("Portrait") as Swing).is_open, "portrait still swung open")
-
-
-func test_solo_player_finishes_the_finale() -> void:
-	await _start_solo()
-	var p := player(0)
-	var lantern := await _light_lantern(p)
-	await aim_cursor_at(p, lantern.focus)
-	while lantern.blur_level() > 0:
-		await tap(p, &"nudge_right")
+	await tree.create_timer(1.5).timeout
+	await _take(p, node("GlobeBox/NotePiece2"))
+	for i in 4:
+		check(_has(p, StringName("note_piece_%d" % i)), "has corner %d" % i)
+	# Pinboard.
+	await inspect(p, node("Pinboard"))
+	for i in 4:
+		_hold(p, StringName("note_piece_%d" % i))
+		await click_part(p, node("Pinboard/Note/Slot%d/Socket" % i))
+		var turner: NoteTurner = node("Pinboard/Note/Slot%d/Turner" % i)
+		while turner.turns != 0:
+			await click_part(p, turner)
+	await _wait_flag(&"note_whole", 2.0)
 	await tap(p, &"back")
-	check_eq(p.state, Player.State.WALK, "steps back from the wheel")
-	check((node("Projection") as MeshInstance3D).visible, "the picture stays on the wall")
+	check(GameState.get_flag(&"note_whole"), "note whole")
+	# Call and door.
+	await inspect(p, node("PhoneStand"))
+	for d in [4, 2, 7, 1]:
+		await click_part(p, node("PhoneStand/Telephone/Plate/Hole%d" % d))
+		await tree.create_timer(0.7).timeout  # let the dial spin back
+	await _wait_flag(&"housekeeper_heard", 8.0)
+	await tap(p, &"back")
 	var hands: ClockHands = node("ExitDoor/DoorClock/Hands")
 	await inspect(p, node("ExitDoor/DoorClock"))
 	await aim_cursor_at(p, hands)
-	for i in 14:
-		await tap(p, &"nudge_left")
-	check(GameState.get_flag(&"exit_open"), "solo player opens the door")
-
-
-
-func test_rival_card_waits_behind_the_door() -> void:
-	GameState.set_flag(&"exit_open")
-	await tree.create_timer(2.8).timeout
-	var p := player(0)
-	var card: Readable = node("ExitDoor/RivalCard")
-	p.global_position = card.global_position + card.global_basis.z * 0.7 - Vector3(0, card.global_position.y, 0)
-	await physics_frames(2)
-	p.face_point(card.global_position)
-	await frames(2)
-	check_eq(p.focused, card, "the open door shows the rival's card")
-	await tap(p, &"interact")
-	check(GameState.get_flag(&"study_card_read"), "read it")
+	var guard := 0
+	while hands.minutes != 300 and guard < 160:
+		await tap(p, &"nudge_right")
+		guard += 1
+	check(GameState.get_flag(&"exit_open"), "solo player gets out of the Study")

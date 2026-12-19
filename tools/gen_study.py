@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""Writes scenes/levels/study.tscn, the Study with mini-game puzzles:
+    python3 tools/gen_study.py
+
+It starts from the dressed shell of scenes/levels/test_room.tscn (walls, desk, fireplace, globe,
+exit door), takes out that room's puzzles and adds:
+
+  * the candlestick telephone (R. rings as the room starts; dial 4271 later for the housekeeper)
+  * the counting lockbox (owls / hourglasses / teacups hidden round the room -> 4 7 3)
+  * the vent with four screws (needs the screwdriver from the lockbox)
+  * spot the difference: the forger's copy on the west wall vs the original over the fireplace
+  * the globe (kept), the torn-note pinboard (place four corners, turn them the right way up)
+  * the finale: set the door's clock to the hour the cuckoo calls (five o'clock)
+
+One-off generator: once the room ships, node names must not change (saves key on them).
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_study_minigames import DIFFS  # noqa: E402
+from tscn_edit import blocks  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+SRC = os.path.join(ROOT, "scenes", "levels", "test_room.tscn")
+OUT = os.path.join(ROOT, "scenes", "levels", "study.tscn")
+
+# ---------------------------------------------------------------- helpers (as gen_greenhouse.py)
+EXT, SUBS, NODES = [], [], []
+_sub_ids = set()
+
+
+def ext(typ, path, eid):
+    EXT.append(f'[ext_resource type="{typ}" path="{path}" id="{eid}"]\n')
+
+
+def fmt(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, float):
+        s = "%.4f" % v
+        return s.rstrip("0").rstrip(".") if "." in s else s
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, tuple):
+        if len(v) == 3:
+            return "Vector3(%s)" % ", ".join(fmt(float(c)) for c in v)
+        if len(v) == 2:
+            return "Vector2(%s)" % ", ".join(fmt(float(c)) for c in v)
+        if len(v) == 4:
+            return "Color(%s)" % ", ".join(fmt(float(c)) for c in v)
+    return str(v)
+
+
+class Raw(str):
+    pass
+
+
+def E(i):
+    return Raw(f'ExtResource("{i}")')
+
+
+def S(i):
+    return Raw(f'SubResource("{i}")')
+
+
+def sn(s):
+    return Raw(f'&"{s}"')
+
+
+def q(s):
+    return Raw('"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"')
+
+
+def psa(items):
+    return Raw("PackedStringArray(" + ", ".join(q(s) for s in items) + ")")
+
+
+def sub(sid, typ, **props):
+    if sid in _sub_ids:
+        return sid
+    _sub_ids.add(sid)
+    s = f'[sub_resource type="{typ}" id="{sid}"]\n'
+    for k, v in props.items():
+        s += f"{k} = {fmt(v)}\n"
+    SUBS.append(s)
+    return sid
+
+
+def N(name, typ=None, parent=".", inst=None, **props):
+    s = f'[node name="{name}"'
+    if typ:
+        s += f' type="{typ}"'
+    if parent is not None:
+        s += f' parent="{parent}"'
+    if inst:
+        s += f' instance=ExtResource("{inst}")'
+    s += "]\n"
+    for k, v in props.items():
+        s += f"{k.replace('__', '/')} = {fmt(v)}\n"
+    NODES.append(s)
+    return name if parent == "." else f"{parent}/{name}"
+
+
+def mesh(name, parent, m, pos=None, rot=None, **kw):
+    p = {}
+    if pos:
+        p["position"] = pos
+    if rot:
+        p["rotation_degrees"] = rot
+    p.update(kw)
+    p["mesh"] = S(m)
+    return N(name, "MeshInstance3D", parent, **p)
+
+
+def hitbox(parent, shape, pos=None, layer=2, name="Hitbox", rot=None):
+    path = N(name, "StaticBody3D", parent, collision_layer=layer, collision_mask=0)
+    p = {}
+    if pos:
+        p["position"] = pos
+    if rot:
+        p["rotation_degrees"] = rot
+    N("Shape", "CollisionShape3D", path, **p, shape=S(shape))
+    return path
+
+
+def box(sid, mat, size):
+    return sub(sid, "BoxMesh", material=mat, size=size)
+
+
+def cyl(sid, mat, r, h, seg=24, r2=None):
+    return sub(sid, "CylinderMesh", material=mat, top_radius=r, bottom_radius=r if r2 is None else r2,
+               height=h, radial_segments=seg)
+
+
+def boxshape(sid, size):
+    return sub(sid, "BoxShape3D", size=size)
+
+
+def sphereshape(sid, r):
+    return sub(sid, "SphereShape3D", radius=r)
+
+
+def label(name, parent, text, pos, px=0.0005, font="font_serif", fs=40, color=(0.98, 0.9, 0.7, 1), rot=None,
+          **kw):
+    p = {"font": E(font), "position": pos}
+    if rot:
+        p["rotation_degrees"] = rot
+    p.update(pixel_size=px, text=q(text), font_size=fs, outline_size=0, modulate=color)
+    p.update(kw)
+    return N(name, "Label3D", parent, **p)
+
+
+def unlit(sid, color):
+    return sub(sid, "StandardMaterial3D", albedo_color=color, shading_mode=0)
+
+
+def textured(sid, tex, alpha=False, rough=0.8):
+    props = dict(albedo_texture=E(tex), roughness=rough)
+    if alpha:
+        props.update(transparency=2, alpha_scissor_threshold=0.5, cull_mode=2)
+    return sub(sid, "StandardMaterial3D", **props)
+
+
+# ---------------------------------------------------------------- start from the old Study shell
+src = open(SRC).read()
+REMOVE_TOP = {"ClockPanel", "DeskDrawer", "Keyhole", "Bookcase", "Arms", "MagicLantern", "Projection", "Note",
+              "NoteFrame", "NoteText", "Hints", "Portrait", "NicheBack", "Cameo", "Snuffbox"}
+REMOVE_PATHS = {"Room/PortraitNiche", "GlobeBox/RiddleCard", "Decor/Magnifier", "Decor/Quill"}
+kept = []
+for b in blocks(src):
+    m = re.match(r'\[node name="([^"]+)"(?:[^\]]*?parent="([^"]*)")?', b)
+    if m and m.group(2) is not None:
+        name, parent = m.group(1), m.group(2)
+        path = name if parent == "." else f"{parent}/{name}"
+        top = path.split("/")[0]
+        if top in REMOVE_TOP or path in REMOVE_PATHS or any(path.startswith(r + "/") for r in REMOVE_PATHS):
+            continue
+    kept.append(b)
+scene = "".join(kept)
+scene = scene.replace('[node name="TestRoom" type="Node3D"]', '[node name="Study" type="Node3D"]', 1)
+
+
+def set_block(text, header_prefix, prop, value):
+    """Set prop = value in the node block whose header starts with header_prefix."""
+    i = text.index(header_prefix)
+    j = text.find("\n[", i)
+    j = len(text) if j < 0 else j
+    blk = text[i:j]
+    if re.search(rf"(?m)^{re.escape(prop)} = ", blk):
+        if value is None:
+            blk = re.sub(rf"(?m)^{re.escape(prop)} = (\"(?:[^\"\\\\]|\\\\.)*\"|.*)\n?", "", blk, flags=re.S)
+        else:
+            blk = re.sub(rf"(?ms)^{re.escape(prop)} = (\"(?:[^\"\\\\]|\\\\.)*\"|[^\n]*)", lambda _: f"{prop} = {value}", blk)
+    elif value is not None:
+        blk = blk.rstrip("\n") + f"\n{prop} = {value}\n"
+    return text[:i] + blk + text[j:]
+
+
+LETTER = ("Sir,\nYou ask where my great idea was born. Not in this study, I assure you. It came to me in a "
+          "gondola, in the city of canals.\nI keep that city under my hand to this day, though they tell me "
+          "the world turns perfectly well without me.\nYour servant,\nWhitlock")
+scene = set_block(scene, '[node name="Letter" type="Node3D" parent="."]', "text", q(LETTER))
+scene = set_block(scene, '[node name="Text" type="Label3D" parent="Letter"]', "text", q(LETTER))
+scene = set_block(scene, '[node name="Hands" type="Node3D" parent="ExitDoor/DoorClock"]', "target", "300")
+scene = set_block(scene, '[node name="RivalCard" type="Node3D" parent="ExitDoor"]', "text", q(
+    "Five o'clock! The old fool's great idea came to him at teatime, and he taught a cuckoo to "
+    "crow about it. I had the plans out of his desk before the kettle boiled.\nThey're not here now. "
+    "Try the gadget room, if you can work the gadgets.\n— R."))
+scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("2")]', "view_offset",
+                  "Vector3(0, 0.5, 0.36)")  # look down on the lid's pictures as well as the dials
+scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("2")]', "code",
+                  "PackedInt32Array(4, 7, 3)")
+# Brighter, cleaner light than the old moody Study: a cheerful cartoon room.
+scene = set_block(scene, '[sub_resource type="Environment" id="env"]', "ambient_light_color", "Color(0.78, 0.74, 0.68, 1)")
+scene = set_block(scene, '[sub_resource type="Environment" id="env"]', "ambient_light_energy", "0.95")
+scene = set_block(scene, '[sub_resource type="Environment" id="env"]', "volumetric_fog_density", "0.006")
+scene = set_block(scene, '[node name="CeilingLight" type="OmniLight3D" parent="."]', "light_color", "Color(1, 0.93, 0.82, 1)")
+scene = set_block(scene, '[node name="CeilingLight" type="OmniLight3D" parent="."]', "light_energy", "2.2")
+scene = set_block(scene, '[node name="CeilingLight" type="OmniLight3D" parent="."]', "omni_range", "9.0")
+head, _, body = scene.partition('\n[node name="Study"')
+body = '[node name="Study"' + body
+
+# ---------------------------------------------------------------- new resources
+ext("Script", "res://scripts/puzzles/telephone.gd", "telephone")
+ext("Script", "res://scripts/puzzles/telephone_handset.gd", "handset")
+ext("Script", "res://scripts/puzzles/dial_hole.gd", "dial_hole")
+ext("Script", "res://scripts/puzzles/screw_panel.gd", "screw_panel")
+ext("Script", "res://scripts/puzzles/screw.gd", "screw")
+ext("Script", "res://scripts/puzzles/spot_difference.gd", "spot_diff")
+ext("Script", "res://scripts/puzzles/spot.gd", "spot")
+ext("Script", "res://scripts/puzzles/spot_miss.gd", "spot_miss")
+ext("Script", "res://scripts/puzzles/note_board.gd", "note_board")
+ext("Script", "res://scripts/puzzles/note_turner.gd", "note_turner")
+ext("Resource", "res://items/screwdriver.tres", "it_screwdriver")
+for i in range(4):
+    ext("Resource", f"res://items/note_piece_{i}.tres", f"it_note{i}")
+ext("Texture2D", "res://assets/textures/generated/workshop_original.png", "tex_original")
+ext("Texture2D", "res://assets/textures/generated/workshop_copy.png", "tex_copy")
+ext("Texture2D", "res://assets/textures/generated/count_plate.png", "tex_count")
+ext("PackedScene", "res://scenes/decor/owl_figurine.tscn", "decor_owl")
+ext("PackedScene", "res://scenes/decor/hourglass.tscn", "decor_hourglass")
+ext("PackedScene", "res://scenes/decor/teacup.tscn", "decor_teacup")
+ext("Material", "res://materials/leather.tres", "mat_leather")
+ext("Material", "res://materials/velvet.tres", "mat_velvet")
+
+# ---------------------------------------------------------------- lockbox: count the curios
+N("Reward", None, "Lockbox", item=E("it_screwdriver"), position=(-0.08, 0.232, 0.02),
+  rotation_degrees=(-90, 0, 70))
+N("NotePiece3", "Node3D", "Lockbox", position=(0.1, 0.228, -0.02), rotation_degrees=(-90, 0, -10),
+  script=E("6"), requires_flag=sn("lockbox_open"), item=E("it_note3"), pick_radius=0.06)
+sub("count_quad", "QuadMesh", material=S(textured("count_mat", "tex_count", rough=0.5)), size=(0.42, 0.2))
+mesh("CountPlate", "Lockbox/LidPivot", "count_quad", pos=(0, 0.0355, 0.15), rot=(-90, 0, 0))
+
+# The curios to count: 4 owls, 7 hourglasses, 3 teacups. (y = the surface they stand on)
+DESK, MANTEL, SIDE, SHELF_LO, SHELF_HI = 0.78, 1.3, 0.56, 1.215, 1.615
+CURIOS = [
+    ("decor_owl", "Owl1", (1.3, SHELF_LO, -2.37), 20),
+    ("decor_owl", "Owl2", (0.72, DESK, -2.17), -25),
+    ("decor_owl", "Owl3", (-0.7, MANTEL, 2.15), 170),
+    ("decor_owl", "Owl4", (-2.6, 0.0, -1.5), 60),
+    ("decor_hourglass", "Hourglass1", (1.6, SHELF_HI, -2.37), 0),
+    ("decor_hourglass", "Hourglass2", (1.85, SHELF_HI, -2.37), 30),
+    ("decor_hourglass", "Hourglass3", (2.1, SHELF_HI, -2.37), 60),
+    ("decor_hourglass", "Hourglass4", (-0.95, SIDE, 0.72), 0),
+    ("decor_hourglass", "Hourglass5", (-1.85, MANTEL, 2.15), 0),
+    ("decor_hourglass", "Hourglass6", (-1.65, MANTEL, 2.12), 20),
+    ("decor_hourglass", "Hourglass7", (2.8, 0.0, 1.9), 0),
+    ("decor_teacup", "Teacup1", (-1.35, SIDE, 0.75), 40),
+    ("decor_teacup", "Teacup2", (2.0, SHELF_LO, -2.37), -30),
+    ("decor_teacup", "Teacup3", (-0.42, DESK, -2.12), 200),
+]
+N("Curios", "Node3D")
+for inst, nm, pos, yaw in CURIOS:
+    N(nm, None, "Curios", inst=inst, position=pos, rotation_degrees=(0, yaw, 0))
+# Two wall shelves on the north wall (where the old clock hung) for some of them.
+bshelf = box("curio_shelf", E("mat_wood_polished"), (1.15, 0.03, 0.2))
+bbracket = box("curio_bracket", E("mat_brass_dark"), (0.02, 0.1, 0.16))
+sh_shape = boxshape("curio_shelf_shape", (1.15, 0.03, 0.2))
+for nm, y in (("ShelfLow", SHELF_LO), ("ShelfHigh", SHELF_HI)):
+    path = N(nm, "Node3D", "Curios", position=(1.7, y - 0.015, -2.4))
+    mesh("Board", path, "curio_shelf")
+    mesh("BracketL", path, "curio_bracket", pos=(-0.45, -0.065, 0))
+    mesh("BracketR", path, "curio_bracket", pos=(0.45, -0.065, 0))
+    hitbox(path, "curio_shelf_shape", layer=1, name="Body")
+
+# ---------------------------------------------------------------- the telephone
+black = sub("phone_black", "StandardMaterial3D", albedo_color=(0.06, 0.06, 0.07, 1), roughness=0.4,
+            metallic_specular=0.8)
+ivory = sub("phone_ivory", "StandardMaterial3D", albedo_color=(0.96, 0.93, 0.84, 1), roughness=0.3)
+N("PhoneStand", "Node3D", position=(0.55, DESK, -1.82), rotation_degrees=(0, -18, 0),
+  script=E("3"), view_offset=(0, 0.4, 0.3), focus_offset=(0, 0.1, 0.0), prompt=q("Inspect telephone"))
+CALLS = {
+    "rival": ["R.: Good evening, Lord Whitlock's little helpers.",
+              "R.: I'm afraid the plans have already left the building. With me.",
+              "R.: But do have a look around. The old man hid such charming puzzles.",
+              "R.: Count his curios, mind his screws... and don't trust every painting you see.",
+              "R.: Ta-ta!"],
+    "housekeeper": ["Mrs. Pell: Whitlock residence, Mrs. Pell speaking.",
+                    "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.",
+                    "Mrs. Pell: He has the cuckoo clock call it out for visitors. Hold the line, dear...",
+                    "...",
+                    "~cuckoo*5",
+                    "...",
+                    "Mrs. Pell: There. Did you count them all? Good night, dear."],
+    "wrong": ["Operator: I'm sorry, caller, that number is not in service.",
+              "Operator: Please check the number and dial again."],
+}
+calls_txt = "{\n" + ",\n".join(f'"{k}": {psa(v)}' for k, v in CALLS.items()) + "\n}"
+N("Telephone", "Node3D", "PhoneStand", script=E("telephone"), ring_on_start=True, incoming=q("rival"),
+  numbers=Raw('{\n"4271": "housekeeper"\n}'), calls=Raw(calls_txt), wrong_number=q("wrong"),
+  voices=Raw('{\n"R.": 0.8,\n"Mrs. Pell": 1.35,\n"Operator": 1.1\n}'))
+T = "PhoneStand/Telephone"
+mesh("Base", T, box("phone_base", S(black), (0.2, 0.05, 0.26)), pos=(0, 0.025, -0.02))
+mesh("Riser", T, cyl("phone_riser", S(black), 0.03, 0.03, 24, 0.045), pos=(0, 0.065, -0.1))
+mesh("Stem", T, cyl("phone_stem", S(black), 0.013, 0.22, 12), pos=(0, 0.19, -0.1))
+mesh("Mouth", T, cyl("phone_mouth", S(black), 0.03, 0.05, 20, 0.014), pos=(0, 0.3, -0.08), rot=(70, 0, 0))
+mesh("Hook", T, box("phone_hook", S(black), (0.05, 0.008, 0.012)), pos=(0.035, 0.27, -0.1))
+# The earpiece on its hook.
+H = N("Handset", "Node3D", T, position=(0.07, 0.2, -0.1), script=E("handset"))
+mesh("Ear", H, cyl("phone_ear", S(black), 0.022, 0.035, 20, 0.014), pos=(0, 0.06, 0))
+mesh("Grip", H, cyl("phone_grip", S(black), 0.012, 0.09, 12), pos=(0, 0.0, 0))
+hitbox(H, boxshape("handset_shape", (0.07, 0.16, 0.07)), pos=(0, 0.02, 0))
+# The rotary dial on the base, tilted to face the caller.
+P = N("Plate", "Node3D", T, position=(0, 0.053, 0.03), rotation_degrees=(-90, 0, 0))
+mesh("Disc", P, cyl("dial_disc", S(black), 0.068, 0.006, 40), rot=(90, 0, 0))
+mesh("Centre", P, cyl("dial_centre", S(ivory), 0.026, 0.008, 32), rot=(90, 0, 0), position=(0, 0, 0.001))
+label("Exchange", P, "WHITLOCK\nEXCHANGE", (0, 0, 0.0055), px=0.00012, fs=40, color=(0.15, 0.1, 0.08, 1))
+hole = cyl("dial_hole", S(ivory), 0.011, 0.004, 16)
+hole_shape = sphereshape("dial_hole_shape", 0.0115)
+import math  # noqa: E402
+for k in range(10):
+    digit = (k + 1) % 10
+    a = math.radians(55 + k * 27)
+    hp = (round(math.cos(a) * 0.047, 4), round(math.sin(a) * 0.047, 4), 0.004)
+    hpath = N(f"Hole{digit}", "Node3D", P, position=hp, script=E("dial_hole"), digit=digit)
+    mesh("Ring", hpath, "dial_hole", rot=(90, 0, 0))
+    label("Num", hpath, str(digit), (0, 0, 0.0025), px=0.00022, fs=48, color=(0.1, 0.07, 0.05, 1))
+    hitbox(hpath, "dial_hole_shape")
+mesh("FingerStop", P, box("finger_stop", E("mat_brass"), (0.006, 0.02, 0.006)),
+     pos=(round(math.cos(math.radians(-50)) * 0.062, 4), round(math.sin(math.radians(-50)) * 0.062, 4), 0.006))
+N("Shell", "StaticBody3D", "PhoneStand", collision_layer=3, collision_mask=0)
+N("Shape", "CollisionShape3D", "PhoneStand/Shell", position=(0, 0.03, -0.02), shape=S(boxshape("phone_shell", (0.2, 0.06, 0.26))))
+
+# ---------------------------------------------------------------- the vent (east wall, low)
+N("VentHole", "CSGBox3D", "Room", operation=2, position=(3.0, 0.3, 0.95), size=(0.34, 0.3, 0.42),
+  material=E("mat_void"))
+V = N("Vent", "Node3D", position=(2.95, 0.3, 0.95), rotation_degrees=(0, -90, 0), script=E("screw_panel"),
+      solved_flag=sn("vent_open"))
+G = N("Grille", "Node3D", V, position=(0, -0.15, 0.0), script=E("5"), flag=sn("vent_open"),
+      rotate_by_degrees=(88, 0, 0), duration=0.6, sfx=sn("vent_drop"))
+mesh("Frame", G, box("vent_frame", E("mat_brass_dark"), (0.42, 0.32, 0.012)), pos=(0, 0.15, 0.006))
+slat = box("vent_slat", E("mat_iron"), (0.34, 0.018, 0.03))
+for i in range(7):
+    mesh(f"Slat{i}", G, "vent_slat", pos=(0, 0.04 + i * 0.037, 0.008), rot=(35, 0, 0))
+hitbox(G, boxshape("vent_shell", (0.42, 0.32, 0.03)), pos=(0, 0.15, 0.01), layer=3, name="Shell")
+screw_head = cyl("screw_head", E("mat_brass"), 0.011, 0.006, 16)
+screw_slot = box("screw_slot", S(unlit("screw_slot_mat", (0.1, 0.08, 0.05, 1))), (0.016, 0.003, 0.002))
+screw_shape = sphereshape("screw_shape", 0.028)
+for i, (sx, sy) in enumerate([(-0.18, 0.13), (0.18, 0.13), (-0.18, -0.13), (0.18, -0.13)]):
+    sp = N(f"Screw{i + 1}", "Node3D", V, position=(sx, sy, 0.016), rotation_degrees=(0, 0, 25 * i),
+           script=E("screw"))
+    mesh("Head", sp, "screw_head", rot=(90, 0, 0))
+    mesh("Slot", sp, "screw_slot", pos=(0, 0, 0.0035))
+    hitbox(sp, "screw_shape")
+N("Cameo", "Node3D", V, position=(-0.07, -0.13, -0.12), rotation_degrees=(-80, 30, 0), scale=(1.4, 1.4, 1.4),
+  script=E("6"), requires_flag=sn("vent_open"), item=E("it_cameo"), pick_radius=0.06)
+N("NotePiece0", "Node3D", V, position=(0.08, -0.14, -0.1), rotation_degrees=(-90, 0, 25), script=E("6"),
+  requires_flag=sn("vent_open"), item=E("it_note0"), pick_radius=0.07)
+
+# ---------------------------------------------------------------- spot the difference
+PW, PH = 0.64, 0.48
+canvas_o = sub("canvas_original", "QuadMesh", material=S(textured("mat_original", "tex_original", rough=0.6)),
+               size=(PW, PH))
+canvas_c = sub("canvas_copy", "QuadMesh", material=S(textured("mat_copy", "tex_copy", rough=0.6)), size=(PW, PH))
+frame_shape = boxshape("painting_shell", (PW + 0.12, PH + 0.12, 0.04))
+# The original, over the fireplace.
+O = N("Original", "Node3D", position=(-1.3, 1.95, 2.465), rotation_degrees=(0, 180, 0), script=E("3"),
+      view_offset=(0, 0, 0.95), prompt=q("Inspect painting"), clue_title=q("Whitlock in his Workshop"),
+      clue_text=q("The painting over the fireplace: Whitlock at his bench by night, his cat beside him."))
+mesh("Canvas", O, "canvas_original", pos=(0, 0, 0.012))
+N("Frame", "Node3D", O, position=(0, 0, 0.02), script=E("panel_frame"), size=(PW + 0.1, PH + 0.1), width=0.06,
+  depth=0.035, material=E("mat_brass"))
+label("Plaque", O, "WHITLOCK IN HIS WORKSHOP", (0, -PH / 2 - 0.075, 0.03), px=0.00035, fs=40,
+      color=(0.25, 0.16, 0.06, 1))
+hitbox(O, "painting_shell", pos=(0, 0, 0.02), layer=3, name="Shell")
+# The forger's copy, on the west wall: it swings open (hinged on its left) once every
+# difference is circled. A cubby in the wall behind it.
+N("CopyCubby", "CSGBox3D", "Room", operation=2, position=(-3.04, 1.6, 0.1), size=(0.16, 0.34, 0.44),
+  material=E("mat_velvet"))
+F = N("Forgery", "Node3D", position=(-2.955, 1.6, 0.1), rotation_degrees=(0, 90, 0), script=E("3"),
+      view_offset=(0, 0, 0.95), prompt=q("Inspect painting"))
+D = N("Door", "Node3D", F, position=(-(PW / 2 + 0.06), 0, 0), script=E("5"), flag=sn("forgery_spotted"),
+      rotate_by_degrees=(0, -100, 0), duration=1.2, delay=1.0, sfx=sn("door"))
+PIC = N("Picture", "Node3D", D, position=(PW / 2 + 0.06, 0, 0), script=E("spot_diff"),
+        solved_flag=sn("forgery_spotted"))
+mesh("Canvas", PIC, "canvas_copy", pos=(0, 0, 0.012))
+N("Frame", "Node3D", PIC, position=(0, 0, 0.02), script=E("panel_frame"), size=(PW + 0.1, PH + 0.1), width=0.06,
+  depth=0.035, material=E("mat_wood_polished"))
+label("Plaque", PIC, "WHITLOCK IN HIS WORKSHOP", (0, -PH / 2 - 0.075, 0.03), px=0.00035, fs=40,
+      color=(0.95, 0.85, 0.6, 1))
+label("Scrawl", PIC, "...or is it?  — R.", (PW / 2 - 0.08, -PH / 2 + 0.03, 0.0125), px=0.0005, font="font_hand",
+      fs=44, color=(0.55, 0.06, 0.05, 1))
+M = N("Miss", "Node3D", PIC, script=E("spot_miss"),
+      miss_text=q("That looks just the same as the painting over the fireplace."))
+hitbox(M, boxshape("canvas_miss", (PW, PH, 0.006)), pos=(0, 0, 0.012))
+for nm, (u, v, r) in DIFFS.items():
+    N(nm, "Node3D", PIC, position=(round((u - 0.5) * PW, 4), round((0.5 - v) * PH, 4), 0.02), script=E("spot"),
+      radius=round(r * PW, 4))
+hitbox(D, "painting_shell", pos=(PW / 2 + 0.06, 0, 0.02), layer=3, name="Shell")
+N("Snuffbox", "Node3D", F, position=(-0.1, -0.13, -0.08), rotation_degrees=(0, 20, 0), script=E("6"),
+  requires_flag=sn("forgery_spotted"), item=E("16"), pick_radius=0.06)
+N("NotePiece1", "Node3D", F, position=(0.09, 0.02, -0.075), rotation_degrees=(0, 0, 8), script=E("6"),
+  requires_flag=sn("forgery_spotted"), item=E("it_note1"), pick_radius=0.07)
+
+# ---------------------------------------------------------------- the globe gives a corner too
+N("NotePiece2", "Node3D", "GlobeBox", position=(-0.06, 0.926, 0.0), rotation_degrees=(-108, 20, 0), script=E("6"),
+  requires_flag=sn("globe_open"), item=E("it_note2"), pick_radius=0.06)
+
+# ---------------------------------------------------------------- the pinboard (east wall)
+cork = sub("cork_mat", "StandardMaterial3D", albedo_color=(0.72, 0.52, 0.32, 1), roughness=0.95)
+B = N("Pinboard", "Node3D", position=(2.965, 1.45, -0.55), rotation_degrees=(0, -90, 0), script=E("3"),
+      view_offset=(0, 0, 0.62), prompt=q("Inspect pinboard"))
+mesh("Cork", B, box("cork", S(cork), (0.56, 0.46, 0.02)), pos=(0, 0, 0.01))
+N("Frame", "Node3D", B, position=(0, 0, 0.022), script=E("panel_frame"), size=(0.6, 0.5), width=0.035,
+  depth=0.025, material=E("mat_wood_polished"))
+label("Title", B, "Torn up? Put me back together.  — W.", (0, 0.205, 0.0215), px=0.00028, font="font_hand", fs=44,
+      color=(0.2, 0.12, 0.08, 1))
+hitbox(B, boxshape("pinboard_shell", (0.6, 0.5, 0.03)), pos=(0, 0, 0.012), layer=3, name="Shell")
+NB = N("Note", "Node3D", B, position=(0, -0.015, 0.022), script=E("note_board"), solved_flag=sn("note_whole"),
+       journal_title=q("Whitlock's torn note"),
+       journal_text=q("My housekeeper keeps the town house. Ring 4 2 7 1 and ask her for the hour of my "
+                      "great idea. The cuckoo always tells it. Set my door to that hour. — W."))
+outline = unlit("slot_outline_mat", (0.45, 0.3, 0.18, 1))
+mesh_outline = box("slot_outline", S(outline), (0.145, 0.145, 0.001))
+slot_shape = boxshape("note_slot_shape", (0.14, 0.14, 0.01))
+pin = sub("pin_mesh", "SphereMesh", material=S(unlit("pin_mat", (0.85, 0.12, 0.1, 1))), radius=0.006, height=0.012,
+          radial_segments=8, rings=4)
+for i, (sx, sy, turns) in enumerate([(-0.0705, 0.0705, 1), (0.0705, 0.0705, 2), (-0.0705, -0.0705, 3),
+                                     (0.0705, -0.0705, 1)]):
+    sl = N(f"Slot{i}", "Node3D", NB, position=(sx, sy, 0))
+    mesh("Outline", sl, "slot_outline", pos=(0, 0, 0.0005))
+    so = N("Socket", "Node3D", sl, script=E("4"), accepts=sn(f"note_piece_{i}"),
+           filled_flag=sn(f"note_piece_{i}_pinned"), empty_hint=q("A corner of a note was pinned here"),
+           prompt=q("Pin the corner"))
+    N("Anchor", "Node3D", so, position=(0, 0, 0.003), rotation_degrees=(0, 0, -90 * turns))
+    hitbox(so, "note_slot_shape", pos=(0, 0, 0.005))
+    tu = N("Turner", "Node3D", sl, script=E("note_turner"), requires_flag=sn(f"note_piece_{i}_pinned"),
+           start_turns=turns)
+    hitbox(tu, "note_slot_shape", pos=(0, 0, 0.008))
+    mesh("Pin", tu, "pin_mesh", pos=(0, 0, 0.01))
+
+# ---------------------------------------------------------------- hints (one per puzzle)
+HINTS = [
+    ("Telephone", "The ringing telephone", "", "rival_heard", "PhoneStand", [
+        "Something on the desk is ringing.",
+        "Answer the candlestick telephone: inspect it and lift the earpiece off its hook."]),
+    ("Lockbox", "The counting lockbox", "", "lockbox_open", "Lockbox", [
+        "The lockbox lid has three pictures: an owl, an hourglass and a teacup.",
+        "Whitlock collected little curios. They're all over the room: shelves, the mantelpiece, the desk, "
+        "the side table, even the floor. Split up and count.",
+        "Count every owl, every hourglass and every teacup, and set the dials in the lid's order.",
+        "4 owls, 7 hourglasses, 3 teacups: 4 7 3."]),
+    ("Vent", "The vent", "lockbox_open", "vent_open", "Vent", [
+        "The lockbox held a screwdriver. Something in here is screwed shut.",
+        "There's a grille low on the east wall, held by four screws.",
+        "Hold the screwdriver and use it on each of the four screws."]),
+    ("Forgery", "The two paintings", "", "forgery_spotted", "Forgery", [
+        "There are two copies of “Whitlock in his Workshop”: one over the fireplace, one on the west wall.",
+        "R. says the one on the west wall is a copy. Find what the forger got wrong.",
+        "Have one player look at the original while the other circles differences on the copy. "
+        "There are four: look at the sky, the cat, the lamp and the clock.",
+        "The moon is missing, the cat has no tail, the lamp shade is red not green, and the clock reads "
+        "four instead of ten past ten."]),
+    ("Globe", "The globe", "", "globe_open", "GlobeBox", [
+        "The big globe by the window has a brass knob on its north pole.",
+        "Read the letter on the desk. Where did Whitlock have his great idea?",
+        "“The city of canals” is Venice. Spin the globe until Venice sits under the brass ring, then press "
+        "the knob."]),
+    ("Note", "The torn note", "", "note_whole", "Pinboard", [
+        "Whitlock tore a note in four and hid the corners. The pinboard on the east wall shows where they go.",
+        "The corners are in the lockbox, the vent, behind the forged painting and inside the globe.",
+        "Hold a corner and use it on its outline. Then click a pinned corner to turn it until the writing "
+        "lines up."]),
+    ("Call", "The town house", "note_whole", "housekeeper_heard", "PhoneStand", [
+        "The note gives a telephone number.",
+        "Dial 4 2 7 1 on the telephone's rotary dial and listen to the housekeeper.",
+        "Count the cuckoo's calls: that's the hour of Whitlock's great idea."]),
+    ("ExitDoor", "The door out", "", "exit_open", "ExitDoor/DoorClock", [
+        "The exit door has a clock on it: “At the hour of invention I open.”",
+        "The hour of Whitlock's great idea is on the other end of a telephone line. Piece together the "
+        "torn note to find the number.",
+        "The cuckoo calls five times: set the door clock to five o'clock."]),
+]
+N("Hints", "Node")
+for nm, title, req, done, spot, tiers in HINTS:
+    props = dict(script=E("15"), title=q(title))
+    if req:
+        props["requires_flag"] = sn(req)
+    props.update(done_flag=sn(done), tiers=psa(tiers), spot=Raw(f'NodePath("../../{spot}")'))
+    N(nm, "Node", "Hints", **props)
+
+# A soft fill from the window side so corners and the west wall aren't murky.
+N("FillLight", "OmniLight3D", position=(-1.6, 2.3, -0.6), light_color=(0.85, 0.9, 1.0, 1), light_energy=1.0,
+  omni_range=6.0, shadow_enabled=False)
+N("FillLight2", "OmniLight3D", position=(2.0, 2.3, 0.9), light_color=(0.85, 0.9, 1.0, 1), light_energy=0.9,
+  omni_range=6.0, shadow_enabled=False)
+
+# ---------------------------------------------------------------- write
+hdr_lines = head.split("\n")
+ext_end = max(i for i, ln in enumerate(hdr_lines) if ln.startswith("[ext_resource"))
+hdr_lines.insert(ext_end + 1, "".join(EXT).rstrip("\n"))
+head = "\n".join(hdr_lines)
+out = head.rstrip("\n") + "\n\n" + "\n".join(SUBS) + "\n" + body.rstrip("\n") + "\n\n" + "\n".join(NODES)
+open(OUT, "w").write(out)
+print("wrote", OUT)

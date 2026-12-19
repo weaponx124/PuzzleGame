@@ -7,6 +7,7 @@ extends TestCase
 
 const ROOMS := {
 	"res://scenes/levels/test_room.tscn": [],
+	"res://scenes/levels/study.tscn": [],
 	"res://scenes/levels/gadget_room.tscn": [],
 	"res://scenes/levels/music_room.tscn": [],
 	"res://scenes/levels/greenhouse.tscn": ["StoneSouth", "StoneNorth"],

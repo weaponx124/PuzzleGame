@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.45, 0.22, 0.1, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+transparency = 1
+albedo_color = Color(0.8, 0.92, 1, 0.35)
+roughness = 0.05
+metallic_specular = 0.9
+
+[sub_resource type="StandardMaterial3D" id="sand"]
+albedo_color = Color(0.98, 0.78, 0.35, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="cap"]
+material = SubResource("wood")
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.012
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="bulb"]
+material = SubResource("glass")
+top_radius = 0.026
+bottom_radius = 0.004
+height = 0.05
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="sand_m"]
+material = SubResource("sand")
+top_radius = 0.003
+bottom_radius = 0.02
+height = 0.024
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="rod"]
+material = ExtResource("mat_brass")
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.1
+radial_segments = 6
+
+[node name="Hourglass" type="Node3D"]
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0)
+mesh = SubResource("cap")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.118, 0)
+mesh = SubResource("cap")
+
+[node name="BulbTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.087, 0)
+mesh = SubResource("bulb")
+
+[node name="BulbBottom" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.037, 0)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("bulb")
+
+[node name="Sand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.024, 0)
+mesh = SubResource("sand_m")
+
+[node name="Rod1" type="MeshInstance3D" parent="."]
+position = Vector3(0.028, 0.062, 0)
+mesh = SubResource("rod")
+
+[node name="Rod2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.014, 0.062, 0.024)
+mesh = SubResource("rod")
+
+[node name="Rod3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.014, 0.062, -0.024)
+mesh = SubResource("rod")

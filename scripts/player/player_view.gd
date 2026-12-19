@@ -46,6 +46,7 @@ func _init(player_index: int) -> void:
 	add_child(hud)
 
 
+
 func attach(p: Player) -> void:
 	player = p
 	p.view = self

@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+
+[sub_resource type="StandardMaterial3D" id="handle"]
+albedo_color = Color(0.75, 0.18, 0.12, 1)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="grip"]
+material = SubResource("handle")
+top_radius = 0.013
+bottom_radius = 0.016
+height = 0.09
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="ferrule"]
+material = ExtResource("mat_brass")
+top_radius = 0.009
+bottom_radius = 0.012
+height = 0.014
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="shaft"]
+material = ExtResource("mat_iron")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.11
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="tip"]
+material = ExtResource("mat_iron")
+size = Vector3(0.009, 0.012, 0.002)
+
+[node name="Screwdriver" type="Node3D"]
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.06)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("grip")
+
+[node name="Ferrule" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.009)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("ferrule")
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.055)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("shaft")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.114)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("tip")

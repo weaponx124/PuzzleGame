@@ -119,6 +119,9 @@ The room as built (a puzzle web; see ROOM_REDESIGN.md):
 - [x] Part types: dial, button (momentary/toggle), lever (normal/spring/solo latch), drawer/slider,
       item socket, pickup; flag-driven reveals (FlagMover); two-person lock. See docs/TOOLKIT.md
 - [x] Interaction audio hooks with synthesized placeholder sounds
+- [x] Cartoon look (ink outlines, brighter grade, solve banner + confetti) and mini-game parts
+      (telephone, screws, spot the difference, torn note) in the rebuilt Study; the other rooms
+      follow after playtesting it
 - [x] Toolkit 2: ping, shared journal and readables, tiered hints, item combining, loot/take,
       settings, keypad, ring lock, sliding tiles, mirrors and light beams, room exits, save and continue
 - [x] Second room (gadget room), a puzzle web: rings + tiles → spyglass → telescope plaque +

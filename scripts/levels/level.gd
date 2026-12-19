@@ -5,8 +5,67 @@ extends Node3D
 @export var title := ""  ## Shown in the pause menu's Restart page.
 
 
+## The cartoon grade applied to every room's WorldEnvironment: brighter, warmer, more colour.
+const STYLE_SATURATION := 1.15
+const STYLE_BRIGHTNESS := 1.1
+const STYLE_CONTRAST := 1.06
+const STYLE_EXPOSURE := 1.15
+
+var celebration: Celebration
+
+
 func _ready() -> void:
 	add_to_group(&"level")
+	celebration = Celebration.new()
+	celebration.name = "Celebration"
+	add_child(celebration)
+	_apply_style()
+	_add_outlines.call_deferred()
+
+
+## Cartoon ink lines (shaders/toon_outline.gdshader) round every solid mesh in the room.
+## Flat things (quads, planes, paper, labels) and see-through materials are left alone.
+static var _outline: ShaderMaterial
+
+
+static func outline_material() -> ShaderMaterial:
+	if _outline == null:
+		_outline = ShaderMaterial.new()
+		_outline.shader = preload("res://shaders/toon_outline.gdshader")
+	return _outline
+
+
+func _add_outlines() -> void:
+	for n in find_children("*", "MeshInstance3D", true, false):
+		outline(n as MeshInstance3D)
+
+
+static func outline(mi: MeshInstance3D) -> void:
+	if mi.mesh == null or mi.material_overlay != null or mi.mesh is QuadMesh or mi.mesh is PlaneMesh:
+		return
+	var size := mi.mesh.get_aabb().size * mi.global_basis.get_scale().abs()
+	if minf(size.x, minf(size.y, size.z)) < 0.003 or size.length() > 12.0:
+		return
+	for i in mi.mesh.get_surface_count():
+		var m := mi.get_active_material(i) as BaseMaterial3D
+		if m and m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			return
+	mi.material_overlay = outline_material()
+
+
+func _apply_style() -> void:
+	for n in find_children("*", "WorldEnvironment", true, false):
+		var we := n as WorldEnvironment
+		if we.environment == null:
+			continue
+		var env := we.environment.duplicate() as Environment
+		env.adjustment_enabled = true
+		env.adjustment_saturation = maxf(env.adjustment_saturation, 1.0) * STYLE_SATURATION
+		env.adjustment_brightness = STYLE_BRIGHTNESS
+		env.adjustment_contrast = STYLE_CONTRAST
+		env.tonemap_exposure *= STYLE_EXPOSURE
+		env.ambient_light_energy *= 1.25
+		we.environment = env
 
 
 func get_spawn(player_index: int) -> Transform3D:

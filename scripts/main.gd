@@ -2,7 +2,9 @@ extends Node
 ## Game root: lobby (players join with any device), split-screen session, pause menu,
 ## moving between rooms and saving.
 
-const FIRST_LEVEL := "res://scenes/levels/test_room.tscn"
+const FIRST_LEVEL := "res://scenes/levels/study.tscn"
+## Tests and captures start in the toolkit sandbox (the old Study) unless they pick a level.
+const SANDBOX_LEVEL := "res://scenes/levels/test_room.tscn"
 const AUTOSAVE_DELAY := 1.0
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 
@@ -88,11 +90,12 @@ func start_game(count: int, virtual := false, save: Dictionary = {}) -> void:
 		SaveSystem.restore_game_state(save)
 	GameState.solo = count == 1
 
-	var path: String = save.get("level", DevTools.args.get("level", FIRST_LEVEL))
+	var first := SANDBOX_LEVEL if DevTools.is_scripted() else FIRST_LEVEL
+	var path: String = save.get("level", DevTools.args.get("level", first))
 	if not path.begins_with("res://"):
 		path = "res://scenes/levels/%s.tscn" % path  # --level=gadget_room
 	if not ResourceLoader.exists(path):
-		path = FIRST_LEVEL
+		path = first
 	room_starts = (save.get("room_starts", {}) as Dictionary).duplicate(true)
 	if not room_starts.has(path):
 		room_starts[path] = SaveSystem.snapshot_state()
@@ -195,6 +198,8 @@ func _spawn_player(i: int, inp: PlayerInput) -> Player:
 	p.set_spawn(level.get_spawn(i))
 	views[i].attach(p)
 	players.append(p)
+	for m in p.find_children("*", "MeshInstance3D", true, false):
+		Level.outline(m as MeshInstance3D)
 	return p
 
 

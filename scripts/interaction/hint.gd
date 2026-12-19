@@ -8,6 +8,8 @@ extends Node
 @export var requires_flag: StringName
 @export var done_flag: StringName
 @export_multiline var tiers: PackedStringArray = []
+## Where the "solved!" sparkles burst when done_flag turns on (scripts/fx/celebration.gd).
+@export var spot: NodePath
 
 
 func _ready() -> void:

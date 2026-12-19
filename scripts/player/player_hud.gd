@@ -9,6 +9,10 @@ var msg: Label
 var held: Label
 var title: Label
 var paper: PanelContainer  ## Reading / journal sheet.
+var banner_label: Label  ## "Solved!" pop-up (banner()).
+var subtitle_label: Label  ## Voices on the telephone (subtitle()).
+var _subtitle_left := 0.0
+var _banner_tween: Tween
 var paper_title: Label
 var paper_body: Label
 var paper_foot: Label
@@ -75,6 +79,22 @@ func _ready() -> void:
 	tag = _label(18)
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	tag.position = Vector2(20, 14)
+	banner_label = _label(44)
+	banner_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_span(banner_label, 90, 200)
+	banner_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.35))
+	banner_label.add_theme_color_override("font_outline_color", Color(0.35, 0.12, 0.05))
+	banner_label.add_theme_constant_override("outline_size", 10)
+	banner_label.pivot_offset = Vector2(440, 55)
+	banner_label.modulate.a = 0.0
+	subtitle_label = _label(26)
+	subtitle_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_span(subtitle_label, -260, -160)
+	subtitle_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	subtitle_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	subtitle_label.add_theme_color_override("font_color", Color(0.85, 0.95, 1.0))
+	subtitle_label.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.15))
+	subtitle_label.add_theme_constant_override("outline_size", 8)
 	_build_paper()
 
 
@@ -117,6 +137,25 @@ func _build_paper() -> void:
 	paper.visible = false
 
 
+## Show a line of speech at the bottom for `seconds`.
+func subtitle(text: String, seconds: float) -> void:
+	subtitle_label.text = text
+	_subtitle_left = seconds
+
+
+## Pop a big "<title> solved!" in the top middle: it bounces in and fades after a moment.
+func banner(text: String) -> void:
+	banner_label.text = "%s solved!" % text
+	if _banner_tween:
+		_banner_tween.kill()
+	banner_label.scale = Vector2(0.4, 0.4)
+	banner_label.modulate.a = 1.0
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(banner_label, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_banner_tween.tween_interval(1.8)
+	_banner_tween.tween_property(banner_label, "modulate:a", 0.0, 0.6)
+
+
 func _label(font_size: int) -> Label:
 	var l := Label.new()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -136,8 +175,12 @@ func _span(l: Label, top: float, bottom: float) -> void:
 	l.offset_right = 440
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	queue_redraw()
+	if _subtitle_left > 0.0:
+		_subtitle_left -= delta
+		if _subtitle_left <= 0.0:
+			subtitle_label.text = ""
 	if player == null or not is_instance_valid(player) or player.input == null:
 		return
 	var inp := player.input

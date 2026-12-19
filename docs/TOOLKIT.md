@@ -45,6 +45,10 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `TiltMaze` (knobs: `TiltKnob`) | A marble maze built in code from text rows (`#` wall, `o` start, `x` hole). Each `TiltKnob` (click or nudge) tilts it N/E/S/W and the marble rolls until a wall stops it; a knob with `dir` "R" starts again. The marble's cell is saved | maze: `layout`, `cell`, `solved_flag`, `wall_material`, `floor_material`; knob: `dir`, `maze_path` | `solved`, flag |
 | `Swing` | Something on a hinge (origin on the hinge): click toggles, drag swings, nudge opens/closes. Works while walking | `open_degrees`, `open_flag` (set once opened) | `opened`, flag |
 | `ClockHands` | A settable clock face built in code: turn the minute hand (drag, or nudge 5 minutes) and the hour hand follows | `target` (minutes after 12), `start`, `dial_material`, `solved_flag` | `solved`, flag |
+| `Telephone` (Node3D; parts `TelephoneHandset`, `DialHole`) | A talking candlestick phone. Rings at the start (`ring_on_start`) or when `ring_flag` turns on; lifting the handset answers `incoming`. Its rotary dial (`Plate` with `DialHole` children, one per digit) rings out to `numbers`. A call is a list of lines: "Name: words" is babbled (pitch from `voices`) and subtitled for both players, "~sound*N" plays a sound N times (the cuckoo), "..." pauses. At the end the transcript goes in the journal and `<call>_heard` is set | `incoming`, `numbers` (number → call), `calls` (call → lines), `voices`, `wrong_number`, `number_length` | `call_started`/`call_ended`, flags |
+| `ScrewPanel` (parts: `Screw`) | A panel held by screws. Hold the `tool` item (screwdriver) and click or nudge a screw, even while walking: it spins out and drops. All out: `solved_flag` (pair it with a `FlagMover` that drops the grille) | panel: `solved_flag`; screw: `tool`, `spin_axis`, `out_by` | flag |
+| `SpotDifference` (parts: `Spot`, `SpotMiss`) | Spot the difference on a picture against another one elsewhere in the room. `Spot` children (round hotspots built in code, `radius`) ring red when clicked; a `SpotMiss` hitbox behind them answers clicks on the plain canvas. Both show the same prompt, so hovering gives nothing away. All found: `solved_flag`, and the picture stops reacting | `solved_flag`, `ring_material`; spot: `radius` | `found`, `solved`, flag |
+| `NoteBoard` (per slot: `ItemSocket` + `NoteTurner`) | A torn note to piece together. Each slot has a socket for one piece and a turner beside it; a pinned piece goes up turned `start_turns` quarter turns, and clicking (nudging) it turns it. Every piece in and upright: `solved_flag`, and `journal_text` goes in the journal | board: `solved_flag`, `journal_title`, `journal_text`; turner: `socket_path`, `start_turns`, `requires_flag` (the socket's `filled_flag`) | `solved`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -169,7 +173,21 @@ eye (`eye_lit`) and the signet ring goes in the seal beside it (`seal_set`) → 
 
 ## Example chain (the Study)
 
-Open from the start: lockbox, globe, portrait, lantern, door clock. Lockbox code (note on the east
+`scenes/levels/study.tscn`, made by `tools/gen_study.py` (textures: `tools/gen_study_minigames.py`).
+Open from the start: the ringing telephone (R. taunts you), the counting lockbox, the two
+paintings, the globe. Count the curios round the room (4 owls, 7 hourglasses, 3 teacups) →
+lockbox 4-7-3 (`lockbox_open`) → screwdriver + a note corner → four screws on the vent
+(`ScrewPanel`, `vent_open`) → cameo + a corner. Circle the forger's four mistakes on the west-wall
+copy against the original over the fireplace (`SpotDifference`, `forgery_spotted`) → it swings
+open on the snuffbox + a corner. Letter ("the city of canals") → `GlobeBox` to Venice
+(`globe_open`) → astrolabe + a corner. Four corners on the pinboard, turned upright (`NoteBoard`,
+`note_whole`) → "ring 4 2 7 1" → dial it: the housekeeper holds the phone to the cuckoo, which
+calls five times (`housekeeper_heard`) → door clock to 5:00 (`exit_open`).
+
+## Example chain (the toolkit sandbox)
+
+`scenes/levels/test_room.tscn`, the previous Study. Tests and captures start here (main.gd
+`SANDBOX_LEVEL`); a new heist starts in the Study. Open from the start: lockbox, globe, portrait, lantern, door clock. Lockbox code (note on the east
 wall, 3-1-4) → brass gear → clock's empty axle (`gear_placed`) → compartment → brass key → desk
 keyhole (`drawer_unlocked`) → drawer → lantern slide. Letter on the desk ("the city of canals") →
 `GlobeBox` turned to Venice, pole pressed (`globe_open`) → riddle card ("take them down as you
@@ -180,6 +198,13 @@ eleven → `ClockHands` on the exit door (`exit_open`). Valuables: astrolabe (gl
 (niche behind the `Swing` portrait), silver snuffbox (side table).
 
 ## Art
+
+**Cartoon look.** Every solid mesh in a level (and the players) gets ink outlines: the inverted-hull
+shader `shaders/toon_outline.gdshader` as its `material_overlay` (`Level.outline()`; quads, planes and
+see-through materials are skipped). `Level` also brightens and saturates each room's environment
+(`STYLE_*` constants). Solving a puzzle is celebrated by `scripts/fx/celebration.gd`: when a Hint's
+`done_flag` turns on, both players get a "… solved!" banner, a fanfare plays and gold confetti
+bursts at the Hint's `spot` node. Give every Hint a `spot`.
 
 - **Materials** live in `materials/*.tres`, made by `tools/gen_materials.py` from Poly Haven
   textures (`tools/fetch_polyhaven.py` downloads them to `assets/textures/`). Use them by
