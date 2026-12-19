@@ -26,3 +26,6 @@
 - Art: materials from `materials/`, props from `scenes/decor/`; adding either is described in
   docs/TOOLKIT.md "Art". Every downloaded model must be CC0 or CC-BY and credited in CREDITS.md
   (tools/sketchfab.py does both). Shrink GLB textures with tools/shrink_glb.py before committing.
+- tests/test_walkability.gd flood-fills every room with the player's capsule: props must never wall
+  off a corner or a puzzle. Add a new room to its ROOMS list. Aim is forgiving (player.gd
+  FOCUS_SLACK_DEGREES / PICK_SLACK_PX): don't make hitboxes pixel-perfect to compensate.

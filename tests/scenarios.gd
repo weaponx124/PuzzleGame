@@ -94,8 +94,8 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			GameState.set_flag(&"beds_flowing")
 			(L.get_node("MazeStand/MarbleMaze/Maze") as TiltMaze).tilt("S")
 			await inspect(player(0), L.get_node("MazeStand/MarbleMaze"))
-			player(1).global_position = Vector3(-0.2, 0, 1.95)
-			player(1).face_point(Vector3(-1.0, 0.6, 1.4))
+			player(1).global_position = Vector3(-2.1, 0, 2.7)
+			player(1).face_point(Vector3(-3.5, 0.6, 1.4))
 			await tree.create_timer(4.5).timeout
 			await frames(2)
 		"greenhouse_drained":  # pond drained, briars cut, flower clock open

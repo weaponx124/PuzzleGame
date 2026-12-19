@@ -228,7 +228,7 @@ func test_sprinklers_wash_the_marigold_label() -> void:
 	var sock: ItemSocket = node("MarigoldBed/Socket")
 	p.inventory.add(item("sprinkler_rose"))
 	_hold(p, &"sprinkler_rose")
-	await _stand(p, Vector3(-0.88, 0, 2.3), sock.global_position)
+	await _stand(p, Vector3(-2.6, 0, 1.2), sock.global_position)
 	check(p.focused == sock, "looking at the standpipe (focus %s)" % [p.focused])
 	await tap(p, &"interact")
 	check(GameState.get_flag(&"rose_fitted"), "rose screwed onto the standpipe")

@@ -224,6 +224,9 @@ material = ExtResource("mat_brass")
 radius = 0.03
 height = 0.05
 
+[sub_resource type="BoxShape3D" id="entry_door_shape"]
+size = Vector3(1, 2.15, 0.08)
+
 [sub_resource type="ArrayMesh" id="card_mesh"]
 script = ExtResource("bevel")
 material = ExtResource("mat_paper")
@@ -1416,6 +1419,12 @@ mesh = SubResource("jamb")
 position = Vector3(0, 2.25, -0.04)
 mesh = SubResource("door_head")
 
+[node name="Body" type="StaticBody3D" parent="EntryDoor"]
+
+[node name="Shape" type="CollisionShape3D" parent="EntryDoor/Body"]
+position = Vector3(0, 1.075, 0)
+shape = SubResource("entry_door_shape")
+
 [node name="EntryCan" parent="." instance=ExtResource("decor_watering_can")]
 position = Vector3(-2, 0, 3.8)
 rotation_degrees = Vector3(0, -30, 0)
@@ -1917,10 +1926,6 @@ follow = true
 position = Vector3(0, 0, 0)
 cast_shadow = 0
 mesh = SubResource("trickle")
-
-[node name="Bench" parent="." instance=ExtResource("decor_garden_bench")]
-position = Vector3(-0.4, 0, 2.55)
-rotation_degrees = Vector3(0, 180, 0)
 
 [node name="PottingBench" type="Node3D" parent="."]
 position = Vector3(0.9, 0, 3.7)
@@ -2684,7 +2689,7 @@ position = Vector3(-0.6, 0.3, -3.8)
 rotation_degrees = Vector3(0, 140, 0)
 
 [node name="ShrubN" parent="." instance=ExtResource("decor_shrub")]
-position = Vector3(-0.55, 0, -2.45)
+position = Vector3(-0.4, 0, -3.25)
 
 [node name="SillPlant0" parent="." instance=ExtResource("decor_potted_plant")]
 position = Vector3(-3.8, 0.86, -4)
@@ -4540,7 +4545,8 @@ position = Vector3(0, -0.01, 0)
 shape = SubResource("maze_shell")
 
 [node name="MarigoldBed" type="Node3D" parent="."]
-position = Vector3(-1.3, 0, 1.4)
+position = Vector3(-3.55, 0, 1.55)
+rotation_degrees = Vector3(0, 90, 0)
 
 [node name="Wall" type="MeshInstance3D" parent="MarigoldBed"]
 position = Vector3(0, 0.17, 0)
@@ -4890,10 +4896,6 @@ scale = Vector3(0.6, 0.6, 0.6)
 [node name="ShrubSE" parent="Decor" instance=ExtResource("decor_shrub")]
 position = Vector3(1.65, 0, 3.55)
 rotation_degrees = Vector3(0, 30, 0)
-
-[node name="ShrubW" parent="Decor" instance=ExtResource("decor_shrub")]
-position = Vector3(-1.45, 0, -2.4)
-rotation_degrees = Vector3(0, 90, 0)
 
 [node name="PlantS" parent="Decor" instance=ExtResource("decor_potted_plant")]
 position = Vector3(-0.6, 0, 3.7)

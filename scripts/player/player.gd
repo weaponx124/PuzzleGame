@@ -538,9 +538,30 @@ func _apply_look() -> void:
 
 # --- Picking -----------------------------------------------------------------------
 
+## How far off-centre (degrees) the crosshair may be and still find something: aiming at a
+## keyhole shouldn't need pixel precision. Rings of rays are tried outward from the centre.
+const FOCUS_SLACK_DEGREES: Array[float] = [2.0, 4.0]
+## The same forgiveness for the close-up cursor, in pixels at 1080p.
+const PICK_SLACK_PX: Array[float] = [14.0, 28.0]
+
+
 func _find_focus() -> Interactable:
+	var it := _focus_along(-eye.global_basis.z)
+	if it:
+		return it
+	for deg in FOCUS_SLACK_DEGREES:
+		for k in 8:
+			var a := k * TAU / 8.0
+			var off := (eye.global_basis.x * cos(a) + eye.global_basis.y * sin(a)) * tan(deg_to_rad(deg))
+			it = _focus_along((-eye.global_basis.z + off).normalized())
+			if it:
+				return it
+	return null
+
+
+func _focus_along(dir: Vector3) -> Interactable:
 	var from := eye.global_position
-	var to := from - eye.global_basis.z * reach
+	var to := from + dir * reach
 	var hit := _ray(from, to, [get_rid(), handoff_body.get_rid()], WORLD_MASK | INTERACT_MASK)
 	if hit.is_empty():
 		return null
@@ -555,6 +576,20 @@ func _find_focus() -> Interactable:
 
 ## The PuzzlePart under a view-space point, within the current close-up or examined item.
 func pick_part(screen_pos: Vector2) -> PuzzlePart:
+	var part := _pick_at(screen_pos)
+	if part or view == null:
+		return part
+	var scale_px: float = view.size.y / 1080.0
+	for r in PICK_SLACK_PX:
+		for k in 8:
+			var a := k * TAU / 8.0
+			part = _pick_at(screen_pos + Vector2(cos(a), sin(a)) * r * scale_px)
+			if part:
+				return part
+	return null
+
+
+func _pick_at(screen_pos: Vector2) -> PuzzlePart:
 	var root: Node = inspecting if state == State.INSPECT else examine_stage
 	if view == null or root == null:
 		return null

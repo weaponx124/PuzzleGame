@@ -309,6 +309,8 @@ mesh("Knob", "EntryDoor", "knob", (0.38, 1.0, -0.06))
 mesh("JambL", "EntryDoor", "jamb", (-0.55, 1.125, -0.04))
 mesh("JambR", "EntryDoor", "jamb", (0.55, 1.125, -0.04))
 mesh("Head", "EntryDoor", "door_head", (0, 2.25, -0.04))
+boxshape("entry_door_shape", (1.0, 2.15, 0.08))
+body("Body", "EntryDoor", "entry_door_shape", (0, 1.075, 0))
 
 bevel("card_mesh", E("mat_paper"), (0.09, 0.002, 0.055), 0.00024)
 boxshape("card_shape", (0.2, 0.16, 0.18))
@@ -458,7 +460,6 @@ cyl("trickle", E("mat_water"), 0.008, 0.3, 8, 0.012)
 N("Trickle", "Node3D", "FeedPipe", position=(0.85, -0.47, 0), script=E("mover"), flag=sn("fountain_flowing"),
   move_by=(0, 0.72, 0), duration=0.8, delay=0.2, sfx=sn("water_flow"), follow=True)
 mesh("Stream", "FeedPipe/Trickle", "trickle", (0, 0, 0), cast_shadow=0)
-N("Bench", None, ".", inst="decor_garden_bench", position=(-0.4, 0, 2.55), rotation_degrees=(0, 180, 0))
 
 # ---------------------------------------------------------------- south: potting bench with the almanac
 bevel("pb_top", E("mat_wood"), (2.0, 0.05, 0.55), 0.01)
@@ -588,7 +589,7 @@ mesh("BedSoilN", ".", "bed_n", (-2.0, 0.3, -3.8))
 mesh("BedEdgeN", ".", "bed_wall_n", (-2.0, 0.175, -3.58))
 for i, x in enumerate([-3.6, -1.6, -0.6]):
     N(f"FernN{i}", None, ".", inst="decor_fern", position=(x, 0.3, -3.8), rotation_degrees=(0, 40 + i * 50, 0))
-N("ShrubN", None, ".", inst="decor_shrub", position=(-0.55, 0, -2.45))
+N("ShrubN", None, ".", inst="decor_shrub", position=(-0.4, 0, -3.25))
 for i, x in enumerate([-3.8, -2.2, -0.9, 0.9]):
     N(f"SillPlant{i}", None, ".", inst="decor_potted_plant", position=(x, 0.86, -4.0), scale=(0.55, 0.55, 0.55),
       rotation_degrees=(0, i * 77, 0))
@@ -809,7 +810,7 @@ for nm, d, pos in [("KnobN", "N", (0, 0.0, -0.225)), ("KnobS", "S", (0, 0.0, 0.2
     body("Hitbox", f"MazeStand/MarbleMaze/{nm}", "knob_shape", (0, 0.011, 0), layer=2)
 body("Shell", "MazeStand/MarbleMaze", "maze_shell", (0, -0.01, 0), layer=3)
 
-# ---------------------------------------------------------------- west of the fountain: the marigold bed
+# ---------------------------------------------------------------- west wall: the marigold bed
 # A raised bed of marigolds with a standpipe. Fit the sprinkler rose and send water out of pipe I
 # in the pump house, and the sprinkler rinses the mud off the marigold's label.
 bevel("mb_wall", E("mat_brick"), (1.1, 0.34, 0.6), 0.01)
@@ -821,7 +822,7 @@ boxshape("standpipe_shape", (0.12, 0.14, 0.12))
 cyl("dribble", E("mat_water"), 0.006, 0.42, 8, 0.01)
 cyl("spray_jet", E("mat_water"), 0.007, 0.5, 8, 0.022)
 bevel("mud", E("mat_soil"), (0.15, 0.095, 0.012), 0.003)
-N("MarigoldBed", "Node3D", position=(-1.3, 0, 1.4))
+N("MarigoldBed", "Node3D", position=(-3.55, 0, 1.55), rotation_degrees=(0, 90, 0))
 mesh("Wall", "MarigoldBed", "mb_wall", (0, 0.17, 0))
 mesh("Soil", "MarigoldBed", "mb_soil", (0, 0.33, 0))
 body("Body", "MarigoldBed", "mb_shape", (0, 0.17, 0))
@@ -866,7 +867,6 @@ N("Decor", "Node3D")
 N("PalmE", None, "Decor", inst="decor_palm", position=(1.8, 0, 0.0), rotation_degrees=(0, 140, 0))
 N("PotE", None, "Decor", inst="decor_terracotta_pot", position=(1.8, 0, -0.55), scale=(0.6, 0.6, 0.6))
 N("ShrubSE", None, "Decor", inst="decor_shrub", position=(1.65, 0, 3.55), rotation_degrees=(0, 30, 0))
-N("ShrubW", None, "Decor", inst="decor_shrub", position=(-1.45, 0, -2.4), rotation_degrees=(0, 90, 0))
 N("PlantS", None, "Decor", inst="decor_potted_plant", position=(-0.6, 0, 3.7))
 N("Dust", None, "Decor", inst="fx_dust", position=(0, 1.6, 0))
 
