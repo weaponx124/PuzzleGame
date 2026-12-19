@@ -12,6 +12,7 @@ const STYLE_CONTRAST := 1.06
 const STYLE_EXPOSURE := 1.15
 
 var celebration: Celebration
+var puzzle_lights: PuzzleLights
 
 
 func _ready() -> void:
@@ -19,6 +20,9 @@ func _ready() -> void:
 	celebration = Celebration.new()
 	celebration.name = "Celebration"
 	add_child(celebration)
+	puzzle_lights = PuzzleLights.new()
+	puzzle_lights.name = "PuzzleLights"
+	add_child(puzzle_lights)
 	_apply_style()
 	_add_outlines.call_deferred()
 	_tune_labels()

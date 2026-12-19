@@ -310,7 +310,10 @@ partly done (SSIL, firelight flicker, aim glow, dust, loot glint). Tools: docs/T
 2. **Material library.** Wood, brass, iron, paper, glass, leather, plaster: shared everywhere.
 3. **Mechanism kit.** Script-generated gears, dials, levers, hinges, locks, clock parts.
 4. **Prop kit.** Furniture and clutter sourced and converted to the material library.
-5. **Lighting pass.** Baked lighting, reflection probes, fog, depth of field in close-ups.
+5. **Lighting pass.** Done in real time: a reflection probe and volumetric fog per room, glare
+   tamed, firelight flicker, pools of light on open puzzles, a soft key light in close-ups.
+   Not done: baked lighting (needs lightmap UVs on every mesh and a GPU bake; worth it only once
+   the rooms are final) and depth of field (blurred the whole close-up in split screen).
 6. **Feedback visuals.** Hover outline, solved-puzzle glow, dust particles, glint on hidden loot.
 7. **Characters.** Two thieves with distinct silhouettes, plus first-person hands in close-ups.
    Started: P1 is a working-class burglar in a flat cap and waistcoat, P2 an adventuress in a

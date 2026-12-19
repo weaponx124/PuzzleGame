@@ -16,6 +16,11 @@ var _from := Transform3D.IDENTITY
 var _from_fov := 70.0
 var _t := 1.0
 var _last_state := -1
+## Close-ups get a soft key light (the thief's lantern) that fades in and out with them.
+## (Depth of field was tried and dropped: it blurred the whole close-up, object included.)
+const CLOSEUP_LIGHT := 0.35
+var key_light := OmniLight3D.new()
+var _closeup := 0.0
 
 
 func _init(player_index: int) -> void:
@@ -39,6 +44,16 @@ func _init(player_index: int) -> void:
 	camera.near = 0.03
 	camera.cull_mask = 0xFFFFF & ~(1 << (10 + player_index))
 	viewport.add_child(camera)
+	key_light.name = "KeyLight"
+	key_light.light_color = Color(1.0, 0.95, 0.86)
+	key_light.light_energy = 0.0
+	key_light.light_specular = 0.05
+	key_light.omni_range = 1.6
+	key_light.omni_attenuation = 1.5
+	key_light.shadow_enabled = false
+	key_light.position = Vector3(0.18, 0.22, 0.05)
+	key_light.visible = false
+	camera.add_child(key_light)
 
 	hud = PlayerHud.new()
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -81,3 +96,13 @@ func _process(delta: float) -> void:
 	else:
 		camera.global_transform = target
 		camera.fov = fov
+	_update_closeup(delta)
+
+
+## Eases the key light in or out. A zoomed view (the telescope) gets no lantern.
+func _update_closeup(delta: float) -> void:
+	var ins := player.inspecting if player.state == Player.State.INSPECT else null
+	var on := ins != null and ins.view_fov <= 0.0
+	_closeup = move_toward(_closeup, 1.0 if on else 0.0, delta / TRANSITION_SEC)
+	key_light.light_energy = CLOSEUP_LIGHT * _closeup
+	key_light.visible = _closeup > 0.001

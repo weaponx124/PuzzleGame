@@ -204,6 +204,13 @@ eleven → `ClockHands` on the exit door (`exit_open`). Valuables: astrolabe (gl
 
 ## Art
 
+**Lighting.** Every Level adds `PuzzleLights` (scripts/fx/puzzle_lights.gd): a soft warm pool of
+light over each open puzzle (an active Hint's `spot`), placed above it and out into the room; it
+fades when the puzzle is solved, so what's lit is what's left. Close-ups bring up a soft key light
+on the camera (`PlayerView.key_light`, the thief's lantern); zoomed views like the telescope don't.
+Keep main lights' `light_specular` low (about 0.3) to avoid white glare on polished wood.
+Depth of field in close-ups was tried and dropped: it blurred the whole close-up.
+
 **Text.** Both fonts are imported as MSDF, so Label3D text stays sharp at any size. `Level`
 slightly emboldens every Label3D without an outline (an outline in its own colour, more for the thin
 handwriting font). Keep in-world text at least ~1.5 cm tall (`pixel_size × font_size`), and put

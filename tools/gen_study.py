@@ -231,6 +231,8 @@ scene = set_block(scene, PLQ, "position", "Vector3(0, -0.205, 0.0185)")
 scene = set_block(scene, PLQ, "pixel_size", "0.00062")
 scene = set_block(scene, PLQ, "text", q("AT THE HOUR\nOF INVENTION\nI OPEN"))
 scene = set_block(scene, PLQ, "modulate", "Color(0.16, 0.1, 0.05, 1)")
+# The shell carries two reflection probes over the same room; keep the one that fits the walls.
+scene = re.sub(r'\[node name="Reflections" type="ReflectionProbe" parent="\."\]\n(?:[^\[\n][^\n]*\n)*\n?', "", scene)
 head, _, body = scene.partition('\n[node name="Study"')
 body = '[node name="Study"' + body
 
@@ -300,7 +302,7 @@ for nm, y in (("ShelfLow", SHELF_LO), ("ShelfHigh", SHELF_HI)):
 # ---------------------------------------------------------------- the telephone
 black = sub("phone_black", "StandardMaterial3D", albedo_color=(0.07, 0.065, 0.07, 1), roughness=0.6,
             metallic_specular=0.3)
-ivory = sub("phone_ivory", "StandardMaterial3D", albedo_color=(0.96, 0.93, 0.84, 1), roughness=0.3)
+ivory = sub("phone_ivory", "StandardMaterial3D", albedo_color=(0.82, 0.77, 0.66, 1), roughness=0.55)
 N("PhoneStand", "Node3D", position=(0.55, DESK, -1.82), rotation_degrees=(0, -18, 0),
   script=E("3"), view_offset=(0, 0.4, 0.3), focus_offset=(0, 0.1, 0.0), prompt=q("Inspect telephone"))
 CALLS = {
@@ -492,7 +494,7 @@ for i, (sx, sy, turns) in enumerate([(-0.0705, 0.0705, 1), (0.0705, 0.0705, 2), 
 HINTS = [
     ("Telephone", "The ringing telephone", "", "rival_heard", "PhoneStand", [
         "Something on the desk is ringing.",
-        "Answer the candlestick telephone: inspect it and lift the earpiece off its hook."]),
+        "Answer the candlestick telephone on the desk: walk up to it and pick it up."]),
     ("Lockbox", "The counting lockbox", "", "lockbox_open", "Lockbox", [
         "The lockbox lid has three pictures: an owl, an hourglass and a teacup.",
         "Whitlock collected little curios. They're all over the room: shelves, the mantelpiece, the desk, "
