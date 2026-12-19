@@ -31,7 +31,7 @@
 [ext_resource type="Resource" path="res://items/silver_baton.tres" id="it_baton"]
 [ext_resource type="Material" path="res://materials/ceiling.tres" id="mat_ceiling"]
 [ext_resource type="Material" path="res://materials/floor_parquet.tres" id="mat_floor"]
-[ext_resource type="Material" path="res://materials/wall_music.tres" id="mat_wall"]
+[ext_resource type="Material" path="res://materials/wallpaper_music.tres" id="mat_wall"]
 [ext_resource type="Material" path="res://materials/wainscot.tres" id="mat_wainscot"]
 [ext_resource type="Material" path="res://materials/wood.tres" id="mat_wood"]
 [ext_resource type="Material" path="res://materials/wood_world.tres" id="mat_wood_world"]
@@ -931,6 +931,7 @@ light_color = Color(1, 0.93, 0.82, 1)
 light_energy = 2.0
 shadow_enabled = true
 omni_range = 9
+light_specular = 0.3
 
 [node name="OrganLight" type="OmniLight3D" parent="."]
 position = Vector3(-0.6, 2.2, -2.5)
@@ -956,8 +957,9 @@ omni_range = 3.4
 [node name="FireLight" type="OmniLight3D" parent="."]
 position = Vector3(-2, 0.5, 3)
 light_color = Color(1, 0.55, 0.25, 1)
-light_energy = 1.2
+light_energy = 1.0
 omni_range = 3
+light_specular = 0.3
 
 [node name="VestLight" type="OmniLight3D" parent="."]
 position = Vector3(2.9, 2, -4.6)
@@ -1212,7 +1214,7 @@ mesh = SubResource("stop_rail")
 [node name="Plate" type="Label3D" parent="OrganKeys"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0.08, -0.018)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "THE ORGAN LEADS, THE PIANO ANSWERS"
 font_size = 48
 modulate = Color(0.98, 0.9, 0.7, 1)

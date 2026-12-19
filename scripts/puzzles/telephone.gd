@@ -183,12 +183,15 @@ func _say(line: String) -> void:
 	var speaker := line.get_slice(":", 0) if ":" in line else ""
 	var pitch: float = voices.get(speaker, 1.0)
 	_subtitle(line, 0.6 + line.length() * syllable * 0.5 / time_scale)
-	var n := maxi(2, line.length() / 3)
+	# A murmur, not a word per syllable: one soft sound every couple of letters, with a pause
+	# at each space now and then so it falls into words.
+	var n := maxi(2, line.length() / 4)
 	for i in n:
 		if not is_inside_tree():
 			return
-		Sfx.play_ui(StringName("babble_%d" % (randi() % 8)), -6.0, pitch * randf_range(0.92, 1.08))
-		await get_tree().create_timer(syllable * 1.5 / time_scale).timeout
+		if randf() > 0.2:
+			Sfx.play_ui(StringName("babble_%d" % (randi() % 8)), -14.0, pitch * randf_range(0.95, 1.05))
+		await get_tree().create_timer(syllable * 2.0 / time_scale).timeout
 	await get_tree().create_timer(0.45 / time_scale).timeout
 
 

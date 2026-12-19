@@ -575,6 +575,10 @@ roughness = 0.95
 material = SubResource("cork_mat")
 size = Vector3(0.56, 0.46, 0.02)
 
+[sub_resource type="BoxMesh" id="pinboard_card"]
+material = ExtResource("mat_paper")
+size = Vector3(0.46, 0.07, 0.004)
+
 [sub_resource type="BoxShape3D" id="pinboard_shell"]
 size = Vector3(0.6, 0.5, 0.03)
 
@@ -1793,7 +1797,7 @@ material = ExtResource("mat_brass")
 [node name="Plaque" type="Label3D" parent="Original"]
 font = ExtResource("font_serif")
 position = Vector3(0, -0.315, 0.03)
-pixel_size = 0.0003
+pixel_size = 0.0004
 text = "WHITLOCK IN HIS WORKSHOP"
 font_size = 40
 outline_size = 0
@@ -1849,7 +1853,7 @@ material = ExtResource("mat_wood_polished")
 [node name="Plaque" type="Label3D" parent="Forgery/Door/Picture"]
 font = ExtResource("font_serif")
 position = Vector3(0, -0.315, 0.03)
-pixel_size = 0.0003
+pixel_size = 0.0004
 text = "WHITLOCK IN HIS WORKSHOP"
 font_size = 40
 outline_size = 0
@@ -1947,10 +1951,14 @@ width = 0.035
 depth = 0.025
 material = ExtResource("mat_wood_polished")
 
+[node name="TitleCard" type="MeshInstance3D" parent="Pinboard"]
+position = Vector3(0, 0.3, 0.006)
+mesh = SubResource("pinboard_card")
+
 [node name="Title" type="Label3D" parent="Pinboard"]
 font = ExtResource("font_hand")
-position = Vector3(0, 0.205, 0.0215)
-pixel_size = 0.0003
+position = Vector3(0, 0.3, 0.0085)
+pixel_size = 0.0005
 text = "Torn up? Put me back together.  — W."
 font_size = 44
 outline_size = 0

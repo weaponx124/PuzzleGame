@@ -167,15 +167,7 @@ def main():
     save("phone_pickup", seq(thunk(220, 0.03, 0.12, 0.6), click(1800, 0.004, 500, 0.5), gap=0.04))
     save("phone_hangup", seq(click(1600, 0.004, 500, 0.6), thunk(160, 0.05, 0.2, 0.8), gap=0.02))
     save("dial_return", seq(*[click(3600, 0.0015, 1400, 0.35) for _ in range(6)], gap=0.035))
-    # Babble syllables: a buzzy voice through two vowel formants, like a cartoon on a crackly line.
-    vowels = [(730, 1090), (270, 2290), (300, 870), (530, 1840), (570, 840), (440, 1020), (660, 1720), (390, 1990)]
-    for i, (f1, f2) in enumerate(vowels):
-        def syl(t, f1=f1, f2=f2):
-            f0 = 150 * (1 + 0.15 * math.sin(t * 40))
-            src = sum(tone(f0 * h, t) / h for h in range(1, 14))
-            shaped = src * (0.5 + 0.5 * math.cos(2 * math.pi * f1 * t / 7)) + 0.4 * tone(f1, t) + 0.25 * tone(f2, t)
-            return 0.18 * min(1.0, t / 0.01) * min(1.0, (0.11 - t) / 0.03) * shaped
-        save("babble_%d" % i, render(0.11, syl))
+    babble()
     def cuckoo(t):
         a = 0.3 * env(t, 0.005, 0.12) * (tone(740, t) + 0.3 * tone(1480, t)) if t < 0.22 else 0.0
         u = t - 0.28
@@ -189,6 +181,20 @@ def main():
     arp = [523.25, 659.26, 783.99, 1046.5]
     save("solved", mix(seq(*[chime([f, f * 2], 0.16, 0.12, 0.35) for f in arp]),
                        [0.0] * int(0.48 * RATE) + chime([1046.5, 1318.5, 1567.98], 1.4, 0.5, 0.3)))
+
+
+def babble():
+    """Voice syllables for the telephone: a soft, rounded murmur (a few harmonics through two
+    vowel formants, eased in and out), like someone talking in the next room."""
+    vowels = [(730, 1090), (270, 2290), (300, 870), (530, 1840), (570, 840), (440, 1020), (660, 1720), (390, 1990)]
+    dur = 0.16
+    for i, (f1, f2) in enumerate(vowels):
+        def syl(t, f1=f1, f2=f2):
+            f0 = 140 * (1 + 0.06 * math.sin(t * 18))
+            src = sum(tone(f0 * h, t) / (h * h) for h in range(1, 6))
+            shaped = src + 0.12 * tone(f1, t) + 0.05 * tone(f2, t)
+            return 0.2 * math.sin(math.pi * t / dur) ** 2 * shaped
+        save("babble_%d" % i, render(dur, syl))
 
 
 if __name__ == "__main__":

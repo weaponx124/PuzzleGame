@@ -204,6 +204,14 @@ eleven → `ClockHands` on the exit door (`exit_open`). Valuables: astrolabe (gl
 
 ## Art
 
+**Text.** Both fonts are imported as MSDF, so Label3D text stays sharp at any size. `Level`
+slightly emboldens every Label3D without an outline (an outline in its own colour, more for the thin
+handwriting font). Keep in-world text at least ~1.5 cm tall (`pixel_size × font_size`), and put
+lettering on a plain, clean material: the mottled `brass` texture swallows small words.
+
+**Wallpaper.** Each room's walls use `materials/wallpaper_<room>.tres`, drawn by
+`tools/gen_wallpaper.py` (Study olive stripes, workshop teal lattice, music-room burgundy with notes).
+
 **Cartoon look.** Every solid mesh in a level (and the players) gets ink outlines: the inverted-hull
 shader `shaders/toon_outline.gdshader` as its `material_overlay` (`Level.outline()`; quads, planes and
 see-through materials are skipped). `Level` also brightens and saturates each room's environment

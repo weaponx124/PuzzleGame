@@ -163,6 +163,9 @@ func _label(font_size: int) -> Label:
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("shadow_offset_x", 2)
 	l.add_theme_constant_override("shadow_offset_y", 2)
+	# A dark outline too, so prompts stay readable over bright walls and warm wood.
+	l.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.03, 0.9))
+	l.add_theme_constant_override("outline_size", 6)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(l)
 	return l

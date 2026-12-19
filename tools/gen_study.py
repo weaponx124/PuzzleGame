@@ -417,7 +417,7 @@ O = N("Original", "Node3D", position=(-1.3, 1.95, 2.465), rotation_degrees=(0, 1
 mesh("Canvas", O, "canvas_original", pos=(0, 0, 0.012))
 N("Frame", "Node3D", O, position=(0, 0, 0.02), script=E("panel_frame"), size=(PW + 0.1, PH + 0.1), width=0.06,
   depth=0.035, material=E("mat_brass"))
-label("Plaque", O, "WHITLOCK IN HIS WORKSHOP", (0, -PH / 2 - 0.075, 0.03), px=0.00035, fs=40,
+label("Plaque", O, "WHITLOCK IN HIS WORKSHOP", (0, -PH / 2 - 0.075, 0.03), px=0.00045, fs=40,
       color=(0.25, 0.16, 0.06, 1))
 hitbox(O, "painting_shell", pos=(0, 0, 0.02), layer=3, name="Shell")
 # The forger's copy, on the west wall: it swings open (hinged on its left) once every
@@ -433,7 +433,7 @@ PIC = N("Picture", "Node3D", D, position=(PW / 2 + 0.06, 0, 0), script=E("spot_d
 mesh("Canvas", PIC, "canvas_copy", pos=(0, 0, 0.012))
 N("Frame", "Node3D", PIC, position=(0, 0, 0.02), script=E("panel_frame"), size=(PW + 0.1, PH + 0.1), width=0.06,
   depth=0.035, material=E("mat_wood_polished"))
-label("Plaque", PIC, "WHITLOCK IN HIS WORKSHOP", (0, -PH / 2 - 0.075, 0.03), px=0.00035, fs=40,
+label("Plaque", PIC, "WHITLOCK IN HIS WORKSHOP", (0, -PH / 2 - 0.075, 0.03), px=0.00045, fs=40,
       color=(0.95, 0.85, 0.6, 1))
 label("Scrawl", PIC, "...or is it?  — R.", (PW / 2 - 0.08, -PH / 2 + 0.03, 0.0125), px=0.0005, font="font_hand",
       fs=44, color=(0.55, 0.06, 0.05, 1))
@@ -460,7 +460,9 @@ B = N("Pinboard", "Node3D", position=(2.965, 1.45, -0.55), rotation_degrees=(0, 
 mesh("Cork", B, box("cork", S(cork), (0.56, 0.46, 0.02)), pos=(0, 0, 0.01))
 N("Frame", "Node3D", B, position=(0, 0, 0.022), script=E("panel_frame"), size=(0.6, 0.5), width=0.035,
   depth=0.025, material=E("mat_wood_polished"))
-label("Title", B, "Torn up? Put me back together.  — W.", (0, 0.205, 0.0215), px=0.00028, font="font_hand", fs=44,
+# Its title on a card pinned above the frame, big enough to read from the room.
+mesh("TitleCard", B, box("pinboard_card", E("mat_paper"), (0.46, 0.07, 0.004)), pos=(0, 0.3, 0.006))
+label("Title", B, "Torn up? Put me back together.  — W.", (0, 0.3, 0.0085), px=0.00048, font="font_hand", fs=44,
       color=(0.2, 0.12, 0.08, 1))
 hitbox(B, boxshape("pinboard_shell", (0.6, 0.5, 0.03)), pos=(0, 0, 0.012), layer=3, name="Shell")
 NB = N("Note", "Node3D", B, position=(0, -0.015, 0.022), script=E("note_board"), solved_flag=sn("note_whole"),

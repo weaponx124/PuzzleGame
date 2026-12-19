@@ -283,9 +283,14 @@ material = SubResource("lily_flower_mat")
 radius = 0.045
 height = 0.05
 
+[sub_resource type="StandardMaterial3D" id="plaque_brass"]
+albedo_color = Color(0.82, 0.64, 0.3, 1)
+metallic = 0.6
+roughness = 0.35
+
 [sub_resource type="ArrayMesh" id="plaque"]
 script = ExtResource("bevel")
-material = ExtResource("mat_brass")
+material = SubResource("plaque_brass")
 size = Vector3(0.42, 0.22, 0.012)
 bevel = 0.004
 
@@ -1406,6 +1411,7 @@ light_energy = 2.0
 shadow_enabled = true
 directional_shadow_max_distance = 30
 light_volumetric_fog_energy = 1.5
+light_specular = 0.5
 
 [node name="FillLight" type="OmniLight3D" parent="."]
 position = Vector3(0, 2.6, 0.5)
@@ -1612,7 +1618,7 @@ mesh = SubResource("plaque")
 [node name="Text" type="Label3D" parent="SluicePlaque"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0125)
-pixel_size = 0.0003
+pixel_size = 0.0006
 text = "THE SLUICE
 for company only"
 font_size = 48
@@ -4114,7 +4120,7 @@ outline_size = 0
 [node name="Gauge" type="Label3D" parent="PipePanel"]
 font = ExtResource("font_serif")
 position = Vector3(0, -0.235, 0.035)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "THE VALVE ON THE MAIN GIVES FULL PRESSURE"
 font_size = 48
 modulate = Color(0.92, 0.8, 0.5, 1)

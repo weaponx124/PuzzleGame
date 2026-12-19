@@ -97,7 +97,11 @@ func test_bench_memory_cards() -> void:
 	check(a.face_up, "a click turns a card over")
 	await click_part(p, wrong)
 	check(wrong.face_up, "the second card turns over")
-	await tree.create_timer(1.2).timeout
+	# (Polled: under load the headless run can lag behind real-time timers.)
+	var waited := 0.0
+	while (a.face_up or wrong.face_up or g.busy) and waited < 4.0:
+		await tree.create_timer(0.1).timeout
+		waited += 0.1
 	check(not a.face_up and not wrong.face_up, "a wrong pair flips back")
 	# Every shape with its name.
 	for c in g.cards:

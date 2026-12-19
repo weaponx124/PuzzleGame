@@ -21,6 +21,7 @@ func _ready() -> void:
 	add_child(celebration)
 	_apply_style()
 	_add_outlines.call_deferred()
+	_tune_labels()
 
 
 ## Cartoon ink lines (shaders/toon_outline.gdshader) round every solid mesh in the room.
@@ -51,6 +52,19 @@ static func outline(mi: MeshInstance3D) -> void:
 		if m and m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 			return
 	mi.material_overlay = outline_material()
+
+
+## Small in-world text is easier to read slightly emboldened (an outline in its own colour;
+## fonts are imported as MSDF so this stays crisp) and filtered for oblique views. The
+## handwriting font's strokes are thin, so it gets more.
+func _tune_labels() -> void:
+	for n in find_children("*", "Label3D", true, false):
+		var l := n as Label3D
+		l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		if l.outline_size == 0:
+			var hand := l.font != null and l.font.resource_path.contains("NothingYouCouldDo")
+			l.outline_modulate = l.modulate
+			l.outline_size = 7 if hand else 3
 
 
 func _apply_style() -> void:
