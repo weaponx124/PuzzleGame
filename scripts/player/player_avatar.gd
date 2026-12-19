@@ -24,7 +24,11 @@ extends Node3D
 ## in an A-pose hold a T-pose model's arms away from its sides.
 @export var arm_drop := 0.0
 
+const CROUCH_ANIM := &"landing"
+const CROUCH_TIME := 0.3
+
 var pitch := 0.0  ## Radians, + looks up. Set by the player each frame.
+var crouching := false  ## Set by the player; holds a squat pose instead of walking.
 
 var _anim: AnimationPlayer
 var _prefix := ""  ## "crew/" when the animations come from anim_source.
@@ -64,6 +68,13 @@ func setup(layer_bit: int) -> void:
 ## Called each physics frame with the player's horizontal speed (m/s).
 func set_ground_speed(speed: float) -> void:
 	if not _anim:
+		return
+	if crouching:
+		# No crouch-walk clip: hold the deepest frame of the landing squat.
+		if _anim.current_animation != _name(CROUCH_ANIM):
+			_anim.play(_name(CROUCH_ANIM), 0.2)
+			_anim.seek(CROUCH_TIME, true)
+		_anim.speed_scale = 0.0
 		return
 	var want := idle_anim
 	var scale := 1.0

@@ -69,6 +69,7 @@ The same actions work on both devices. Every interaction supports **drag** (mous
 | Drop it (deliberately) | Hold Q in the panel | Hold B in the panel |
 | Switch held item while walking | Scroll wheel | LB / RB |
 | Give held item | Look at partner + E | Look at partner + A |
+| Crouch / stand (toggle) | Ctrl | R3 (click right stick) |
 | Ping a spot for your partner | F or middle click | D-pad ↑ |
 | Journal (shared clues) | J | D-pad ↓ |
 | Pause (hints, settings) | Esc | Start |

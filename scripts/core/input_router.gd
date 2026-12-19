@@ -29,6 +29,7 @@ const KEY_MAP := {
 	&"ping": [KEY_F],
 	&"journal": [KEY_J],
 	&"combine": [KEY_C],
+	&"crouch": [KEY_CTRL],
 }
 const MOUSE_MAP := {
 	&"interact": MOUSE_BUTTON_LEFT,
@@ -46,6 +47,7 @@ const JOY_MAP := {
 	&"ping": [JOY_BUTTON_DPAD_UP],
 	&"journal": [JOY_BUTTON_DPAD_DOWN],
 	&"combine": [JOY_BUTTON_X],
+	&"crouch": [JOY_BUTTON_RIGHT_STICK],
 }
 
 var players: Array[PlayerInput] = []

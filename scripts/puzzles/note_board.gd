@@ -28,10 +28,11 @@ func check() -> void:
 	for t in turners:
 		if not t.is_unlocked() or t.turns != 0:
 			return
+	# Lock the pieces the moment they're right, so a click during the pause can't turn one away.
+	for t in turners:
+		t.enabled = false
 	await get_tree().create_timer(0.35).timeout
 	if journal_title != "":
 		GameState.add_journal(String(solved_flag), journal_title, journal_text)
 	GameState.set_flag(solved_flag, true)
-	for t in turners:
-		t.enabled = false
 	solved.emit()

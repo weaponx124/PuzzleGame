@@ -186,6 +186,35 @@ func test_torn_note_pinboard() -> void:
 	check(not board.turners[0].can_use(), "solved pieces stay put")
 
 
+func test_torn_note_extra_click_cant_unsolve() -> void:
+	await _enter()
+	var p := player(0)
+	for i in 4:
+		p.inventory.add(item("note_piece_%d" % i))
+	await inspect(p, node("Pinboard"))
+	for i in 4:
+		_hold(p, StringName("note_piece_%d" % i))
+		await click_part(p, node("Pinboard/Note/Slot%d/Socket" % i))
+	for i in 4:
+		var turner: NoteTurner = node("Pinboard/Note/Slot%d/Turner" % i)
+		if i < 3:
+			turner.turns = 0
+			turner.apply()
+		else:
+			turner.turns = 3  # one click from upright
+			turner.apply()
+	var last: NoteTurner = node("Pinboard/Note/Slot3/Turner")
+	# Two quick clicks: the first makes it right, the second lands before the board's pause ends.
+	last.press(p)
+	last.press(p)
+	await _wait_flag(&"note_whole", 2.0)
+	check(GameState.get_flag(&"note_whole"), "the note is whole")
+	check_eq(last.turns, 0, "the extra click didn't turn the piece away")
+	await tree.create_timer(0.4).timeout
+	var anchor: Node3D = node("Pinboard/Note/Slot3/Socket/Anchor")
+	check(is_zero_approx(wrapf(anchor.rotation_degrees.z, -180.0, 180.0)), "and it rests upright")
+
+
 func test_dial_the_town_house_and_count_the_cuckoo() -> void:
 	await _enter()
 	var p := player(0)

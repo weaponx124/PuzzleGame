@@ -9,6 +9,7 @@ extends PuzzlePart
 @export var start_turns := 1
 
 var turns := 0
+var _tween: Tween
 
 
 func _ready() -> void:
@@ -48,9 +49,16 @@ func _turn(dir: int) -> void:
 	Sfx.play_at(&"tick", self, -2.0)
 	var anchor := _anchor()
 	if anchor:
-		var t := create_tween()
-		t.tween_property(anchor, "rotation_degrees:z", anchor.rotation_degrees.z - 90.0 * dir, 0.15)
-		t.tween_callback(apply)
+		# Turn toward where this click leaves the piece, not 90 degrees on from wherever a
+		# half-finished turn has got to, so quick clicks never overshoot.
+		if _tween:
+			_tween.kill()
+		var target := -90.0 * turns
+		var cur := anchor.rotation_degrees.z
+		target = cur + wrapf(target - cur, -180.0, 180.0)
+		_tween = create_tween()
+		_tween.tween_property(anchor, "rotation_degrees:z", target, 0.15)
+		_tween.tween_callback(apply)
 	_board().check()
 
 

@@ -34,6 +34,8 @@ static func glyph(player: Node, action := &"interact") -> String:
 			return "[Tab] " if m else "(Y) "
 		&"combine":
 			return "[C] " if m else "(X) "
+		&"crouch":
+			return "[Ctrl] " if m else "(R3) "
 		_:
 			return "[E / Click] " if m else "(A) "
 

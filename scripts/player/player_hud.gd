@@ -212,6 +212,9 @@ func _process(delta: float) -> void:
 		Player.State.WALK:
 			if player.focused:
 				text = player.focused.get_hint(player)
+				# Something down by the floor: remind them they can get down to it.
+				if not player.crouching and player.focused.global_position.y < player.global_position.y + 0.7:
+					text += "    " + Interactable.glyph(player, &"crouch") + "Crouch"
 			if item:
 				var n := player.inventory.size()
 				held.text = "Holding: %s%s    %sPockets" % [item.display_name,

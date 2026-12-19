@@ -21,6 +21,12 @@ const EXAMINE_DISTANCE := 0.38
 const EXAMINE_RADIANS_PER_PIXEL := 0.012
 const PING_RANGE := 15.0
 const DROP_HOLD := 0.7  ## Seconds to hold Back in the inventory panel to drop an item.
+const STAND_EYE := 1.6
+const CROUCH_EYE := 0.9  ## Low enough to look straight at a vent or a bottom drawer.
+const STAND_HEIGHT := 1.75
+const CROUCH_HEIGHT := 1.05
+const CROUCH_SPEED := 0.5  ## Fraction of move_speed while crouched.
+const CROUCH_RATE := 6.0  ## How fast the eye glides between heights (1/s).
 
 @export var move_speed := 3.0
 @export var reach := 2.3
@@ -46,12 +52,15 @@ var reading_text := ""
 var journal_index := 0  ## Selected entry while the journal is open.
 var drop_progress := -1.0  ## 0..1 while Back is held in the inventory panel; -1 when not.
 
+var crouching := false  ## Toggled with the crouch button; stays down while there's no headroom.
+var _crouch_k := 0.0  ## 0 standing .. 1 fully crouched, eased toward `crouching`.
 var _rotating_item := false
 
 @onready var head: Node3D = $Head
 @onready var eye: Node3D = $Head/Eye
 var avatar: PlayerAvatar  ## This player's thief, seen only by the other player.
 @onready var handoff_body: StaticBody3D = $Handoff/Body
+@onready var body_shape: CollisionShape3D = $Collision
 
 
 func _ready() -> void:
@@ -59,6 +68,8 @@ func _ready() -> void:
 	avatar = (THIEVES[player_index % THIEVES.size()] as PackedScene).instantiate() as PlayerAvatar
 	avatar.name = "Avatar"
 	add_child(avatar)
+	# The capsule resource is shared by both players' scenes: give each its own to resize.
+	body_shape.shape = body_shape.shape.duplicate()
 	avatar.setup(1 << (10 + player_index))
 	examine_stage = Node3D.new()
 	examine_stage.name = "ExamineStage"
@@ -80,6 +91,9 @@ func _ready() -> void:
 
 func set_spawn(xform: Transform3D) -> void:
 	global_position = xform.origin
+	crouching = false
+	_crouch_k = 0.0
+	_apply_crouch()
 	yaw = xform.basis.get_euler().y
 	pitch = 0.0
 	_apply_look()
@@ -349,8 +363,9 @@ func _physics_process(delta: float) -> void:
 		dir = global_basis * Vector3(input.move.x, 0.0, -input.move.y)
 		dir.y = 0.0
 		dir = dir.limit_length(1.0)
-	velocity.x = dir.x * move_speed
-	velocity.z = dir.z * move_speed
+	var speed := move_speed * lerpf(1.0, CROUCH_SPEED, _crouch_k)
+	velocity.x = dir.x * speed
+	velocity.z = dir.z * speed
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
 	else:
@@ -360,6 +375,40 @@ func _physics_process(delta: float) -> void:
 	flat.y = 0.0
 	avatar.set_ground_speed(flat.length())
 	avatar.pitch = pitch
+	avatar.crouching = crouching
+	var k := move_toward(_crouch_k, 1.0 if crouching else 0.0, CROUCH_RATE * delta)
+	if k != _crouch_k:
+		_crouch_k = k
+		_apply_crouch()
+
+
+## Crouch or stand. Standing up waits until there's room overhead (under a desk, say).
+func toggle_crouch() -> void:
+	if crouching and not _room_to_stand():
+		notify("No room to stand up here")
+		return
+	crouching = not crouching
+
+
+func _room_to_stand() -> bool:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = (body_shape.shape as CapsuleShape3D).radius - 0.02
+	cap.height = STAND_HEIGHT - CROUCH_HEIGHT
+	q.shape = cap
+	q.transform = Transform3D(Basis(), global_position + Vector3.UP * (CROUCH_HEIGHT + cap.height * 0.5))
+	q.collision_mask = WORLD_MASK
+	q.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()
+
+
+func _apply_crouch() -> void:
+	var e := ease(_crouch_k, -2.0)  # smooth in and out
+	head.position.y = lerpf(STAND_EYE, CROUCH_EYE, e)
+	var h := lerpf(STAND_HEIGHT, CROUCH_HEIGHT, e)
+	var cap := body_shape.shape as CapsuleShape3D
+	cap.height = h
+	body_shape.position.y = h * 0.5
 
 
 func _process_walk() -> void:
@@ -367,6 +416,8 @@ func _process_walk() -> void:
 	pitch = clampf(pitch + input.look.y, -1.45, 1.45)
 	_apply_look()
 	focused = _find_focus()
+	if input.just_pressed(&"crouch"):
+		toggle_crouch()
 	if input.just_pressed(&"interact") and focused and focused.can_interact(self):
 		focused.interact(self)
 	elif input.just_pressed(&"inventory"):
