@@ -1,6 +1,8 @@
 # Room redesign: the puzzle web
 
-Status: **proposal, for review after the playtest.** Nothing here is built yet.
+Status: **being built, room by room.** The Study is rebuilt (the projector reads a clock face; the
+portrait swings on a hinge; the snuffbox stays on the side table instead of under the desk).
+Next: the Gadget Room, the Music Room, the Greenhouse.
 
 The four rooms so far are mostly single chains with one "hold this while I press that" moment.
 This plan rebuilds them around how a pair actually plays an escape room together.

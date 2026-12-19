@@ -15,9 +15,9 @@ func test_take_reward_from_solved_lockbox() -> void:
 
 func test_pickup_while_walking() -> void:
 	var p := player(0)
-	var pick := Pickup.spawn(item("brass_key"), level(), Vector3(0, 0, 0.5))
+	var pick := Pickup.spawn(item("brass_key"), level(), Vector3(0.9, 0, 0.5))
 	await frames(2)
-	p.global_position = Vector3(0, 0, 1.2)
+	p.global_position = Vector3(0.9, 0, 1.2)
 	await physics_frames(2)
 	p.face_point(pick.global_position)
 	await frames(2)
@@ -56,7 +56,7 @@ func test_cannot_give_with_empty_hands() -> void:
 func test_drop_and_partner_picks_up() -> void:
 	var a := player(0)
 	var b := player(1)
-	a.inventory.add(item("poem"))
+	a.inventory.add(item("riddle_card"))
 	a.global_position = Vector3(0, 0, 0.8)
 	a.face_point(Vector3(0, 1.0, -1.0))
 	await physics_frames(2)
@@ -76,7 +76,7 @@ func test_drop_and_partner_picks_up() -> void:
 	b.face_point(dropped.global_position)
 	await frames(2)
 	await tap(b, &"interact")
-	check(b.inventory.has(&"poem"), "partner picked it up")
+	check(b.inventory.has(&"riddle_card"), "partner picked it up")
 
 
 func test_drop_against_wall_stays_in_room() -> void:
@@ -94,7 +94,7 @@ func test_drop_against_wall_stays_in_room() -> void:
 func test_examine_turns_and_cycles_items() -> void:
 	var p := player(0)
 	p.inventory.add(item("brass_gear"))
-	p.inventory.add(item("poem"))
+	p.inventory.add(item("riddle_card"))
 	await frames(1)
 	await tap(p, &"inventory")
 	check_eq(p.state, Player.State.INVENTORY, "inventory button opens the pockets panel")
@@ -125,11 +125,11 @@ func test_socket_rejects_wrong_item_and_accepts_right_one() -> void:
 	var p := player(0)
 	var clock: Inspectable = node("ClockPanel")
 	var socket: ItemSocket = node("ClockPanel/GearSocket")
-	p.inventory.add(item("poem"))
+	p.inventory.add(item("riddle_card"))
 	await inspect(p, clock)
 	await click_part(p, socket)
-	check(socket.placed == null, "poem rejected")
-	check(p.inventory.has(&"poem"), "rejected item kept")
+	check(socket.placed == null, "riddle card rejected")
+	check(p.inventory.has(&"riddle_card"), "rejected item kept")
 	check(p.message.contains("doesn't fit"), "player told why")
 	p.inventory.add(item("brass_gear"))
 	await click_part(p, socket)
@@ -152,7 +152,7 @@ func test_back_never_drops_while_walking() -> void:
 
 func test_pockets_panel_selects_and_drops() -> void:
 	var p := player(0)
-	for id in ["brass_gear", "poem", "lens", "brass_key", "brass_tube", "spyglass"]:
+	for id in ["brass_gear", "riddle_card", "lens", "brass_key", "brass_tube", "spyglass"]:
 		p.inventory.add(item(id))
 	p.inventory.held = 0
 	await tap(p, &"inventory")

@@ -41,17 +41,17 @@ func test_drawer_locked_until_key_used() -> void:
 
 func test_closed_drawer_hides_its_contents() -> void:
 	var p := player(0)
-	var poem: Pickup = node("DeskDrawer/Moving/Poem")
+	var slide: Pickup = node("DeskDrawer/Moving/Slide")
 	await walk_to(p, node("DeskDrawer"), 0.7)
-	p.face_point(poem.global_position)
+	p.face_point(slide.global_position)
 	await frames(2)
-	check(p.focused != poem, "can't take the poem through the closed drawer")
+	check(p.focused != slide, "can't take the slide through the closed drawer")
 	GameState.set_flag(&"drawer_unlocked")
 	(node("DeskDrawer") as Drawer)._animate_to(1.0)
 	await tree.create_timer(0.5).timeout
-	p.face_point(poem.global_position)
+	p.face_point(slide.global_position)
 	await frames(2)
-	check_eq(p.focused, poem, "poem reachable once open")
+	check_eq(p.focused, slide, "slide reachable once open")
 
 
 func test_drawer_drag_in_closeup() -> void:
@@ -67,6 +67,7 @@ func test_drawer_drag_in_closeup() -> void:
 
 
 func test_button_press_animates_and_signals() -> void:
+	await lever_rig()
 	var p := player(0)
 	var button: PushButton = node("ButtonPanel/Button")
 	var count := [0]
@@ -77,6 +78,7 @@ func test_button_press_animates_and_signals() -> void:
 
 
 func test_spring_lever_returns_when_released_in_coop() -> void:
+	await lever_rig()
 	var p := player(0)
 	var lever: Lever = node("LeverPanel/Lever")
 	await inspect(p, node("LeverPanel"))
@@ -89,24 +91,26 @@ func test_spring_lever_returns_when_released_in_coop() -> void:
 
 
 func test_two_part_lock_needs_both_players() -> void:
+	await lever_rig()
 	var a := player(0)
 	var b := player(1)
 	var lever: Lever = node("LeverPanel/Lever")
 	await inspect(b, node("ButtonPanel"))
 	await click_part(b, node("ButtonPanel/Button"))
-	check(not GameState.get_flag(&"exit_open"), "button alone does nothing")
+	check(not GameState.get_flag(&"rig_open"), "button alone does nothing")
 	check(b.message != "", "presser gets feedback")
 
 	await inspect(a, node("LeverPanel"))
 	await drag_part(a, lever, Vector2(0, 260), 10, false)  # keep holding
 	check(lever.is_on, "A holds the lever")
 	await click_part(b, node("ButtonPanel/Button"))
-	check(GameState.get_flag(&"exit_open"), "exit opens with both")
+	check(GameState.get_flag(&"rig_open"), "exit opens with both")
 	a.input.v_down[&"interact"] = false
 	await frames(2)
 
 
 func test_lever_toggle_by_click_when_not_spring() -> void:
+	await lever_rig()
 	var lever: Lever = node("LeverPanel/Lever")
 	lever.spring_return = false
 	var p := player(0)

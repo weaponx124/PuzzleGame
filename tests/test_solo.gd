@@ -72,6 +72,7 @@ func test_idle_body_keeps_inspecting() -> void:
 
 func test_spring_lever_latches_in_solo() -> void:
 	await _start_solo()
+	await lever_rig()
 	var p := player(0)
 	var lever: Lever = node("LeverPanel/Lever")
 	await inspect(p, node("LeverPanel"))
@@ -82,11 +83,12 @@ func test_spring_lever_latches_in_solo() -> void:
 	await tap(p, &"back")
 	await inspect(p, node("ButtonPanel"))
 	await click_part(p, node("ButtonPanel/Button"))
-	check(GameState.get_flag(&"exit_open"), "solo player opens the two-person door")
+	check(GameState.get_flag(&"rig_open"), "solo player opens the two-person door")
 
 
 func test_test_partner_can_hold_lever() -> void:
 	await _start_solo()
+	await lever_rig()
 	var m := main()
 	m.set_test_partner(true)
 	await frames(2)
@@ -102,7 +104,7 @@ func test_test_partner_can_hold_lever() -> void:
 	check(lever.is_on, "parked body keeps holding")
 	await inspect(b, node("ButtonPanel"))
 	await click_part(b, node("ButtonPanel/Button"))
-	check(GameState.get_flag(&"exit_open"), "opened with the test partner holding")
+	check(GameState.get_flag(&"rig_open"), "opened with the test partner holding")
 	m.swap_control()
 	await tree.create_timer(0.4).timeout
 	check(not lever.is_on, "lever springs back once you return and let go")

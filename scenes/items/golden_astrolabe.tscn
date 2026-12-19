@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1, 0.78, 0.36, 1)
+metallic = 1
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.55, 0.38, 0.16, 1)
+metallic = 1
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="plate"]
+material = SubResource("dark")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.004
+radial_segments = 40
+
+[sub_resource type="TorusMesh" id="rim"]
+material = SubResource("gold")
+inner_radius = 0.043
+outer_radius = 0.05
+rings = 40
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="ring"]
+material = SubResource("gold")
+inner_radius = 0.008
+outer_radius = 0.012
+rings = 16
+ring_segments = 6
+
+[sub_resource type="BoxMesh" id="rule"]
+material = SubResource("gold")
+size = Vector3(0.09, 0.006, 0.002)
+
+[sub_resource type="BoxMesh" id="arm"]
+material = SubResource("gold")
+size = Vector3(0.003, 0.07, 0.002)
+
+[node name="GoldenAstrolabe" type="Node3D"]
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("plate")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("rim")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("ring")
+
+[node name="Rule" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.004)
+rotation_degrees = Vector3(0, 0, 25)
+mesh = SubResource("rule")
+
+[node name="Arm0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.003)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("arm")
+
+[node name="Arm1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.003)
+rotation_degrees = Vector3(0, 0, 30)
+mesh = SubResource("arm")
+
+[node name="Arm2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.003)
+rotation_degrees = Vector3(0, 0, 60)
+mesh = SubResource("arm")
+
+[node name="Arm3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.003)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("arm")
+
+[node name="Arm4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.003)
+rotation_degrees = Vector3(0, 0, 120)
+mesh = SubResource("arm")
+
+[node name="Arm5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.003)
+rotation_degrees = Vector3(0, 0, 150)
+mesh = SubResource("arm")

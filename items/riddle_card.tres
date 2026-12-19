@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/riddle_card.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"riddle_card"
+display_name = "Riddle card"
+description = "A stiff card from inside the globe, in Whitlock's hand:\n\nFour of my books are not books at all.\nEach wears my colours and bears my sign.\nTake them down as you would read my arms.\n- W."
+model = ExtResource("2")
+clue_text = "Four of my books are not books at all.\nEach wears my colours and bears my sign.\nTake them down as you would read my arms.\n- W."

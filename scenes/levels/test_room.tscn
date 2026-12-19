@@ -8,10 +8,6 @@
 [ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="6"]
 [ext_resource type="Resource" path="res://items/brass_key.tres" id="7"]
 [ext_resource type="Script" path="res://scripts/interaction/drawer.gd" id="8"]
-[ext_resource type="Resource" path="res://items/poem.tres" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/props/lever.tscn" id="10"]
-[ext_resource type="PackedScene" path="res://scenes/props/push_button.tscn" id="11"]
-[ext_resource type="Script" path="res://scripts/puzzles/two_part_lock.gd" id="12"]
 [ext_resource type="Script" path="res://scripts/items/procedural_gear.gd" id="13"]
 [ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="14"]
 [ext_resource type="Script" path="res://scripts/interaction/hint.gd" id="15"]
@@ -26,10 +22,8 @@
 [ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
 [ext_resource type="Material" path="res://materials/void.tres" id="mat_void"]
 [ext_resource type="PackedScene" path="res://scenes/decor/bankers_lamp.tscn" id="decor_bankers_lamp"]
-[ext_resource type="PackedScene" path="res://scenes/decor/bookshelf.tscn" id="decor_bookshelf"]
 [ext_resource type="PackedScene" path="res://scenes/decor/candlestick.tscn" id="decor_candlestick"]
 [ext_resource type="PackedScene" path="res://scenes/decor/desk_chair.tscn" id="decor_desk_chair"]
-[ext_resource type="PackedScene" path="res://scenes/decor/globe.tscn" id="decor_globe"]
 [ext_resource type="PackedScene" path="res://scenes/decor/magnifier.tscn" id="decor_magnifier"]
 [ext_resource type="PackedScene" path="res://scenes/decor/old_books.tscn" id="decor_old_books"]
 [ext_resource type="PackedScene" path="res://scenes/decor/portrait.tscn" id="decor_portrait"]
@@ -48,6 +42,26 @@
 [ext_resource type="FontFile" path="res://assets/fonts/NothingYouCouldDo-Regular.ttf" id="font_hand"]
 [ext_resource type="FontFile" path="res://assets/fonts/LibreBaskerville-Regular.ttf" id="font_serif"]
 [ext_resource type="Script" path="res://scripts/art/panel_frame.gd" id="panel_frame"]
+
+[ext_resource type="Resource" path="res://items/lantern_slide.tres" id="9"]
+[ext_resource type="Script" path="res://scripts/interaction/swing.gd" id="swing"]
+[ext_resource type="Script" path="res://scripts/interaction/readable.gd" id="readable"]
+[ext_resource type="Script" path="res://scripts/puzzles/globe_box.gd" id="globe_box"]
+[ext_resource type="Script" path="res://scripts/puzzles/bookcase.gd" id="bookcase"]
+[ext_resource type="Script" path="res://scripts/puzzles/magic_lantern.gd" id="magic_lantern"]
+[ext_resource type="Script" path="res://scripts/puzzles/clock_hands.gd" id="clock_hands"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/globe_map.jpg" id="tex_globe"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/book_spines.png" id="tex_spines"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/whitlock_arms.png" id="tex_arms"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/slide_0.png" id="tex_slide0"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/slide_1.png" id="tex_slide1"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/slide_2.png" id="tex_slide2"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/slide_3.png" id="tex_slide3"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/slide_4.png" id="tex_slide4"]
+[ext_resource type="Resource" path="res://items/riddle_card.tres" id="it_riddle"]
+[ext_resource type="Resource" path="res://items/oil_lamp.tres" id="it_lamp"]
+[ext_resource type="Resource" path="res://items/golden_astrolabe.tres" id="it_astrolabe"]
+[ext_resource type="Resource" path="res://items/cameo_locket.tres" id="it_cameo"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -274,6 +288,58 @@ size = Vector3(1.66, 0.05, 0.84)
 [sub_resource type="BoxShape3D" id="pedestal_shape"]
 size = Vector3(0.49, 0.72, 0.78)
 
+[sub_resource type="ArrayMesh" id="letter_sheet"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.21, 0.28, 0.002)
+bevel = 0.0003
+
+[sub_resource type="BoxShape3D" id="letter_shape"]
+size = Vector3(0.22, 0.29, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="arms_mat"]
+albedo_texture = ExtResource("tex_arms")
+roughness = 0.55
+clearcoat_enabled = true
+clearcoat = 0.4
+
+[sub_resource type="QuadMesh" id="arms_canvas"]
+material = SubResource("arms_mat")
+size = Vector2(0.56, 0.7)
+
+[sub_resource type="BoxShape3D" id="arms_shape"]
+size = Vector3(0.62, 0.76, 0.04)
+
+[sub_resource type="BoxShape3D" id="portrait_shape"]
+size = Vector3(0.66, 0.8, 0.06)
+
+[sub_resource type="QuadMesh" id="projection_quad"]
+size = Vector2(0.9, 0.9)
+
+[sub_resource type="BoxShape3D" id="door_clock_shape"]
+size = Vector3(0.36, 0.5, 0.03)
+
+[sub_resource type="ArrayMesh" id="door_clock_board"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.36, 0.5, 0.02)
+bevel = 0.005
+
+[sub_resource type="ArrayMesh" id="niche_back"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 0.26, 0.01)
+bevel = 0.002
+
+[sub_resource type="ArrayMesh" id="rival_card"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.1, 0.065, 0.002)
+bevel = 0.0003
+
+[sub_resource type="BoxShape3D" id="rival_card_shape"]
+size = Vector3(0.12, 0.085, 0.02)
+
 [node name="TestRoom" type="Node3D"]
 script = ExtResource("1")
 title = "The Study"
@@ -322,6 +388,12 @@ material = ExtResource("mat_wall_study")
 position = Vector3(3.1, 1.5, 0)
 size = Vector3(0.2, 3, 6)
 material = ExtResource("mat_wall_study")
+
+[node name="PortraitNiche" type="CSGBox3D" parent="Room"]
+operation = 2
+position = Vector3(-1.0, 1.8, -2.5)
+size = Vector3(0.32, 0.28, 0.12)
+material = ExtResource("mat_wood")
 
 [node name="WainscotN" type="CSGBox3D" parent="Room"]
 position = Vector3(0, 0.5, -2.48)
@@ -716,13 +788,6 @@ mesh = SubResource("drawer_pull")
 position = Vector3(0, -0.08, -0.22)
 mesh = SubResource("drawer_tray")
 
-[node name="Poem" type="Node3D" parent="DeskDrawer/Moving"]
-position = Vector3(0, -0.068, -0.12)
-rotation_degrees = Vector3(-90, 0, 10)
-script = ExtResource("6")
-item = ExtResource("9")
-pick_radius = 0.09
-
 [node name="Hitbox" type="StaticBody3D" parent="DeskDrawer/Moving"]
 collision_layer = 2
 collision_mask = 0
@@ -756,93 +821,6 @@ collision_mask = 0
 position = Vector3(0, 0, 0.015)
 shape = SubResource("keyhole_shape")
 
-[node name="LeverPanel" type="Node3D" parent="."]
-position = Vector3(-2.98, 1.25, 1.6)
-rotation_degrees = Vector3(0, 90, 0)
-script = ExtResource("3")
-view_offset = Vector3(0, 0.06, 0.55)
-focus_offset = Vector3(0, 0.02, 0)
-prompt = "Inspect lever"
-
-[node name="Board" type="MeshInstance3D" parent="LeverPanel"]
-position = Vector3(0, 0, 0.02)
-mesh = SubResource("panel_board")
-
-[node name="Frame" type="Node3D" parent="LeverPanel"]
-position = Vector3(0, 0, 0.05)
-script = ExtResource("panel_frame")
-size = Vector2(0.36, 0.46)
-width = 0.03
-depth = 0.018
-material = ExtResource("mat_wood")
-
-[node name="Sign" type="Label3D" parent="LeverPanel"]
-font = ExtResource("font_serif")
-position = Vector3(0, 0.165, 0.042)
-pixel_size = 0.0006
-text = "HOLD"
-font_size = 64
-outline_size = 0
-modulate = Color(0.9, 0.75, 0.5, 1)
-
-[node name="Lever" parent="LeverPanel" instance=ExtResource("10")]
-position = Vector3(0, -0.01, 0.04)
-spring_return = true
-
-[node name="Shell" type="StaticBody3D" parent="LeverPanel"]
-collision_layer = 3
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="LeverPanel/Shell"]
-position = Vector3(0, 0, 0.02)
-shape = SubResource("panel_shape")
-
-[node name="ButtonPanel" type="Node3D" parent="."]
-position = Vector3(2.98, 1.25, 1.6)
-rotation_degrees = Vector3(0, -90, 0)
-script = ExtResource("3")
-view_offset = Vector3(0, 0.04, 0.45)
-prompt = "Inspect button"
-
-[node name="Board" type="MeshInstance3D" parent="ButtonPanel"]
-position = Vector3(0, 0, 0.02)
-mesh = SubResource("panel_board")
-
-[node name="Frame" type="Node3D" parent="ButtonPanel"]
-position = Vector3(0, 0, 0.05)
-script = ExtResource("panel_frame")
-size = Vector2(0.36, 0.46)
-width = 0.03
-depth = 0.018
-material = ExtResource("mat_wood")
-
-[node name="Sign" type="Label3D" parent="ButtonPanel"]
-font = ExtResource("font_serif")
-position = Vector3(0, 0.15, 0.042)
-pixel_size = 0.0006
-text = "RELEASE"
-font_size = 64
-outline_size = 0
-modulate = Color(0.9, 0.75, 0.5, 1)
-
-[node name="Button" parent="ButtonPanel" instance=ExtResource("11")]
-position = Vector3(0, -0.02, 0.04)
-prompt = "Press"
-
-[node name="Shell" type="StaticBody3D" parent="ButtonPanel"]
-collision_layer = 3
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ButtonPanel/Shell"]
-position = Vector3(0, 0, 0.02)
-shape = SubResource("panel_shape")
-
-[node name="ExitLock" type="Node" parent="."]
-script = ExtResource("12")
-hold_part = NodePath("../LeverPanel/Lever")
-trigger_part = NodePath("../ButtonPanel/Button")
-solved_flag = &"exit_open"
-
 [node name="ReflectionProbe" type="ReflectionProbe" parent="."]
 position = Vector3(0, 1.5, 0)
 size = Vector3(6.9, 3.1, 5.9)
@@ -852,10 +830,10 @@ interior = true
 [node name="Spawns" type="Node3D" parent="."]
 
 [node name="Spawn1" type="Marker3D" parent="Spawns"]
-position = Vector3(-0.6, 0, 1.2)
+position = Vector3(-0.85, 0, 1.35)
 
 [node name="Spawn2" type="Marker3D" parent="Spawns"]
-position = Vector3(0.6, 0, 1.2)
+position = Vector3(0.35, 0, 1.3)
 
 [node name="Exit" type="Area3D" parent="."]
 position = Vector3(1.2, 1, 2.05)
@@ -880,7 +858,7 @@ pick_radius = 0.06
 script = ExtResource("15")
 title = "The lockbox"
 done_flag = &"lockbox_open"
-tiers = PackedStringArray("The lockbox on the desk has three number dials.", "There's a note pinned to the east wall.", "\"Every circle begins the same\" — think of the number every circle shares.", "Pi: set the dials to 3, 1, 4.")
+tiers = PackedStringArray("The lockbox on the desk has three number dials.", "There's a note pinned to the east wall.", "“Every circle begins the same”: think of the number every circle shares.", "Pi: set the dials to 3, 1, 4.")
 
 [node name="Clock" type="Node" parent="Hints"]
 script = ExtResource("15")
@@ -894,22 +872,37 @@ script = ExtResource("15")
 title = "The desk drawer"
 requires_flag = &"gear_placed"
 done_flag = &"drawer_open"
-tiers = PackedStringArray("The clock gave you a key.", "There's a keyhole on the right-hand desk drawer.", "Use the key on the keyhole, then pull the drawer open.")
+tiers = PackedStringArray("The clock gave you a key.", "There's a keyhole on the right-hand desk drawer.", "Use the key on the keyhole, then pull the drawer open. There's a lantern slide inside.")
+
+[node name="Globe" type="Node" parent="Hints"]
+script = ExtResource("15")
+title = "The globe"
+done_flag = &"globe_open"
+tiers = PackedStringArray("The big globe by the clock is more than it looks: there's a brass knob on its north pole.", "Read the letter on the desk. Where did Whitlock have his great idea?", "“The city of canals” is Venice. Spin the globe until Venice sits under the brass ring at the front.", "With Venice under the ring, press the knob on the pole.")
+
+[node name="Bookcase" type="Node" parent="Hints"]
+script = ExtResource("15")
+title = "The bookcase"
+requires_flag = &"globe_open"
+done_flag = &"shelf_open"
+tiers = PackedStringArray("The riddle card from the globe is about the bookcase on the west wall. Eight books there have gold signs on their spines.", "“My colours” and “my sign”: Whitlock's coat of arms hangs above the fireplace.", "Each quarter of the arms is a colour with a sign. Find the book with that colour and that sign. Read the arms like a page: top left, top right, bottom left, bottom right.", "Pull red key, blue moon, green star, black anchor, in that order.")
+
+[node name="Lantern" type="Node" parent="Hints"]
+script = ExtResource("15")
+title = "The magic lantern"
+done_flag = &"projector_focused"
+tiers = PackedStringArray("The brass box on the stand in the middle of the room is a magic lantern, a slide projector.", "It needs a lamp in its side door and a slide in the slot behind the lens. The slide is in the desk drawer; the lamp is in the bookcase cupboard.", "Once it's lit, turn the brass focus wheel. You can't see the wall from the wheel: have your partner watch the picture and call out sharper or worse. Alone, step back and look between turns.")
 
 [node name="ExitDoor" type="Node" parent="Hints"]
 script = ExtResource("15")
 title = "The door out"
 done_flag = &"exit_open"
-tiers = PackedStringArray("A lever on the west wall and a button on the east wall. They're far apart.", "The lever springs back when you let go. Someone has to hold it while the other presses the button.", "Playing alone? The lever latches in place in solo play: pull it all the way, then go press the button.")
+tiers = PackedStringArray("The exit door has a clock on it: “At the hour of invention I open.”", "The letter mentions the hour Whitlock will never forget. The lantern slide shows it.", "Focus the lantern on the east wall and read the clock in the picture, then set the door's clock to the same time.", "Ten to eleven: 10:50.")
 
 [node name="Decor" type="Node3D" parent="."]
 
 [node name="DeskLamp" parent="Lamp" instance=ExtResource("decor_bankers_lamp")]
 rotation_degrees = Vector3(0, 15, 0)
-
-[node name="Bookshelf" parent="Decor" instance=ExtResource("decor_bookshelf")]
-position = Vector3(-2.72, 0, -0.3)
-rotation_degrees = Vector3(0, 90, 0)
 
 [node name="BookPile" parent="Decor" instance=ExtResource("decor_old_books")]
 position = Vector3(-2.35, 0, -1.85)
@@ -918,13 +911,6 @@ rotation_degrees = Vector3(0, 30, 0)
 [node name="DeskChair" parent="Decor" instance=ExtResource("decor_desk_chair")]
 position = Vector3(-0.85, 0, -1.15)
 rotation_degrees = Vector3(0, 200, 0)
-
-[node name="Globe" parent="Decor" instance=ExtResource("decor_globe")]
-position = Vector3(2.5, 0, -1.95)
-rotation_degrees = Vector3(0, -30, 0)
-
-[node name="Portrait" parent="Decor" instance=ExtResource("decor_portrait")]
-position = Vector3(-1.0, 1.45, -2.44)
 
 [node name="Quill" parent="Decor" instance=ExtResource("decor_quill")]
 position = Vector3(0.48, 0.78, -2.0)
@@ -966,3 +952,249 @@ position = Vector3(0.3, 2.15, 0.2)
 
 [node name="Dust" parent="Decor" instance=ExtResource("fx_dust")]
 position = Vector3(0, 1.4, 0)
+
+[node name="Slide" type="Node3D" parent="DeskDrawer/Moving"]
+position = Vector3(0, -0.066, -0.12)
+rotation_degrees = Vector3(-90, 0, 10)
+script = ExtResource("6")
+item = ExtResource("9")
+pick_radius = 0.07
+
+[node name="Letter" type="Node3D" parent="."]
+position = Vector3(-0.36, 0.782, -1.68)
+rotation_degrees = Vector3(-90, 14, 0)
+script = ExtResource("readable")
+title = "A letter on the desk"
+text = "Sir,
+
+You ask where my great idea was born. Not in this study, I assure you. It came to me in a gondola, in the city of canals, as the bells struck the hour I shall never forget.
+
+I keep that city under my hand to this day, though they tell me the world turns perfectly well without me.
+
+Your servant,
+Whitlock"
+
+[node name="Sheet" type="MeshInstance3D" parent="Letter"]
+mesh = SubResource("letter_sheet")
+
+[node name="Text" type="Label3D" parent="Letter"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0, 0.0015)
+pixel_size = 0.00022
+text = "Sir,
+
+You ask where my great idea was born. Not in this study, I assure you. It came to me in a gondola, in the city of canals, as the bells struck the hour I shall never forget.
+
+I keep that city under my hand to this day, though they tell me the world turns perfectly well without me.
+
+Your servant,
+Whitlock"
+font_size = 40
+outline_size = 0
+modulate = Color(0.12, 0.08, 0.05, 1)
+autowrap_mode = 3
+width = 860.0
+
+[node name="Hitbox" type="StaticBody3D" parent="Letter"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Letter/Hitbox"]
+shape = SubResource("letter_shape")
+
+[node name="GlobeBox" type="Node3D" parent="."]
+position = Vector3(2.4, 0, -1.5)
+rotation_degrees = Vector3(0, -45, 0)
+script = ExtResource("globe_box")
+view_offset = Vector3(0, 1.25, 0.6)
+focus_offset = Vector3(0, 0.92, 0)
+map = ExtResource("tex_globe")
+target_step = 1
+start_step = 12
+wood = ExtResource("mat_wood_polished")
+brass = ExtResource("mat_brass")
+
+[node name="RiddleCard" type="Node3D" parent="GlobeBox"]
+position = Vector3(-0.06, 0.926, 0.0)
+rotation_degrees = Vector3(-108, 20, 0)
+script = ExtResource("6")
+requires_flag = &"globe_open"
+item = ExtResource("it_riddle")
+pick_radius = 0.06
+
+[node name="Astrolabe" type="Node3D" parent="GlobeBox"]
+position = Vector3(0.08, 0.915, -0.04)
+rotation_degrees = Vector3(-108, 0, 0)
+script = ExtResource("6")
+requires_flag = &"globe_open"
+item = ExtResource("it_astrolabe")
+pick_radius = 0.05
+
+[node name="Bookcase" type="Node3D" parent="."]
+position = Vector3(-2.79, 0, -0.3)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("bookcase")
+view_offset = Vector3(0, 1.3, 0.85)
+focus_offset = Vector3(0, 1.25, 0)
+books = PackedStringArray("blue:key", "green:star", "black:moon", "red:key", "black:anchor", "blue:moon", "red:star", "green:anchor")
+code = PackedInt32Array(3, 5, 1, 4)
+spine_texture = ExtResource("tex_spines")
+wood = ExtResource("mat_wood_polished")
+brass = ExtResource("mat_brass")
+
+[node name="Lamp" type="Node3D" parent="Bookcase"]
+position = Vector3(0.12, 0.095, 0.07)
+rotation_degrees = Vector3(0, -30, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+script = ExtResource("6")
+requires_flag = &"shelf_open"
+item = ExtResource("it_lamp")
+pick_radius = 0.08
+
+[node name="Arms" type="Node3D" parent="."]
+position = Vector3(-1.3, 1.92, 2.47)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("3")
+view_offset = Vector3(0, 0, 0.85)
+prompt = "Inspect painting"
+
+[node name="Canvas" type="MeshInstance3D" parent="Arms"]
+position = Vector3(0, 0, 0.012)
+mesh = SubResource("arms_canvas")
+
+[node name="Frame" type="Node3D" parent="Arms"]
+position = Vector3(0, 0, 0.02)
+script = ExtResource("panel_frame")
+size = Vector2(0.6, 0.74)
+width = 0.055
+depth = 0.035
+material = ExtResource("mat_brass")
+
+[node name="Shell" type="StaticBody3D" parent="Arms"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Arms/Shell"]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("arms_shape")
+
+[node name="Portrait" type="Node3D" parent="."]
+position = Vector3(-1.3125, 1.45, -2.44)
+script = ExtResource("swing")
+open_degrees = Vector3(0, -75, 0)
+open_flag = &"portrait_open"
+prompt = "Swing the portrait"
+
+[node name="Picture" parent="Portrait" instance=ExtResource("decor_portrait")]
+position = Vector3(0.3125, 0, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="Portrait"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Portrait/Hitbox"]
+position = Vector3(0.3125, 0.375, 0.02)
+shape = SubResource("portrait_shape")
+
+[node name="NicheBack" type="MeshInstance3D" parent="."]
+position = Vector3(-1.0, 1.8, -2.553)
+mesh = SubResource("niche_back")
+
+[node name="Cameo" type="Node3D" parent="."]
+position = Vector3(-1.0, 1.76, -2.538)
+rotation_degrees = Vector3(-8, 0, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+script = ExtResource("6")
+requires_flag = &"portrait_open"
+item = ExtResource("it_cameo")
+pick_radius = 0.05
+
+[node name="MagicLantern" type="Node3D" parent="."]
+position = Vector3(-0.15, 0, 0.55)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("magic_lantern")
+view_offset = Vector3(-0.05, 1.32, 0.5)
+focus_offset = Vector3(-0.05, 1.12, 0)
+projection = NodePath("../Projection")
+slides = Array[Texture2D]([ExtResource("tex_slide0"), ExtResource("tex_slide1"), ExtResource("tex_slide2"), ExtResource("tex_slide3"), ExtResource("tex_slide4")])
+focus_target = 8
+focus_start = 2
+body_material = ExtResource("mat_iron")
+brass = ExtResource("mat_brass")
+wood = ExtResource("mat_wood_polished")
+beam_pitch = 7.0
+
+[node name="Projection" type="MeshInstance3D" parent="."]
+position = Vector3(2.94, 1.5, 0.55)
+rotation_degrees = Vector3(0, -90, 0)
+mesh = SubResource("projection_quad")
+
+[node name="DoorClock" type="Node3D" parent="ExitDoor"]
+position = Vector3(0.5, 1.42, -0.068)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("3")
+view_offset = Vector3(0, -0.04, 0.55)
+focus_offset = Vector3(0, -0.04, 0)
+prompt = "Inspect the door's clock"
+
+[node name="Board" type="MeshInstance3D" parent="ExitDoor/DoorClock"]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("door_clock_board")
+
+[node name="Hands" type="Node3D" parent="ExitDoor/DoorClock"]
+position = Vector3(0, 0.03, 0.012)
+script = ExtResource("clock_hands")
+radius = 0.13
+target = 650
+solved_flag = &"exit_open"
+dial_material = ExtResource("mat_clock_dial")
+hand_material = ExtResource("mat_brass_dark")
+
+[node name="Plaque" type="Label3D" parent="ExitDoor/DoorClock"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.2, 0.012)
+pixel_size = 0.0005
+text = "AT THE HOUR OF INVENTION
+I OPEN"
+font_size = 40
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.5, 1)
+
+[node name="Shell" type="StaticBody3D" parent="ExitDoor/DoorClock"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="ExitDoor/DoorClock/Shell"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("door_clock_shape")
+
+[node name="RivalCard" type="Node3D" parent="ExitDoor"]
+position = Vector3(0.55, 1.3, 0.062)
+rotation_degrees = Vector3(0, 0, -6)
+script = ExtResource("readable")
+title = "Calling card"
+read_flag = &"study_card_read"
+text = "Ten to eleven? The old man's great idea struck him at ten to eleven, and he has been setting clocks by it ever since. Sentimental.
+
+The plans aren't here. Try the optics wing, if you can see your way through it.
+
+— R."
+
+[node name="Card" type="MeshInstance3D" parent="ExitDoor/RivalCard"]
+mesh = SubResource("rival_card")
+
+[node name="Initial" type="Label3D" parent="ExitDoor/RivalCard"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0, 0.0015)
+pixel_size = 0.0006
+text = "R."
+font_size = 64
+outline_size = 0
+modulate = Color(0.45, 0.06, 0.05, 1)
+
+[node name="Hitbox" type="StaticBody3D" parent="ExitDoor/RivalCard"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="ExitDoor/RivalCard/Hitbox"]
+shape = SubResource("rival_card_shape")

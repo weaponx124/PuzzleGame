@@ -93,15 +93,18 @@ where every room is a security contraption built to stop one burglar (see ROADMA
 Setting: the inventor's lamplit study, the first room of the break-in. Warm practical lights,
 dark wood, brass.
 
-Threads (draft):
-- **A — Desk:** 3-dial lockbox (code clue is on the far wall, i.e. the B side) → brass gear →
-  fit into the wall clock's gear train → clock strikes, a hidden panel opens.
-- **B — Bookshelf:** pull books in the order a poem describes (poem is in a desk drawer, A side) →
-  cabinet with a lantern slide → project it onto the wall to reveal symbols.
-- **Together:** the exit door has a two-person mechanism — one player holds the counterweight
-  lever while the other sets the time on the clock's hands to the projected symbols.
-- **Separated (stretch):** a dumbwaiter carries one player to a cramped workshop above;
-  they read gauges and describe them while the other adjusts valves below.
+The room as built (a puzzle web; see ROOM_REDESIGN.md):
+- **Open from the start:** the 3-dial lockbox (code on the east wall note), the globe puzzle box
+  (turn it to the city in the letter on the desk, press the pole), the swinging portrait (loot),
+  and the magic lantern and door clock to puzzle over.
+- **Things travel:** lockbox → brass gear → wall clock → brass key → desk drawer → lantern slide.
+  Globe → riddle card → bookcase. Bookcase cupboard → oil lamp. Slide and lamp, from the two
+  branches, both go into the magic lantern.
+- **Huddle:** the riddle card ("take them down as you would read my arms") only makes sense with
+  the Whitlock coat of arms above the fireplace: four quarters, each a colour and a sign.
+- **Together:** the person at the lantern's focus wheel can't see the wall; the other calls out
+  "sharper" or "worse", then reads the projected clock (ten to eleven) for the door's clock.
+  Solo: step back and look between turns.
 
 ## Status
 

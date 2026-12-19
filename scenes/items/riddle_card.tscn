@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/paper.tres" id="mat_paper"]
+[ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
+[ext_resource type="FontFile" path="res://assets/fonts/NothingYouCouldDo-Regular.ttf" id="font_hand"]
+
+[sub_resource type="ArrayMesh" id="card"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.14, 0.1, 0.002)
+bevel = 0.0003
+
+[node name="RiddleCard" type="Node3D"]
+
+[node name="Card" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("card")
+
+[node name="Text" type="Label3D" parent="."]
+font = ExtResource("font_hand")
+position = Vector3(0, 0, 0.0015)
+pixel_size = 0.00022
+text = "Four of my books are not books at all.
+Each wears my colours and bears my sign.
+Take them down as you would read my arms.
+- W."
+font_size = 40
+outline_size = 0
+modulate = Color(0.1, 0.06, 0.04, 1)
+autowrap_mode = 3
+width = 560

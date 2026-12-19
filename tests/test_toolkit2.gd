@@ -77,6 +77,7 @@ func test_combine_lens_and_tube_into_spyglass() -> void:
 
 
 func test_hold_toggle_keeps_lever_down() -> void:
+	await lever_rig()
 	Settings.hold_toggle = true
 	var p := player(0)
 	var lever: Lever = node("LeverPanel/Lever")

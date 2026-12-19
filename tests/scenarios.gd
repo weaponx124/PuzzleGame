@@ -132,7 +132,7 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await frames(2)
 		"pockets":
 			var a := player(0)
-			for id in ["lens", "brass_tube", "poem", "brass_key", "brass_gear"]:
+			for id in ["lens", "brass_tube", "riddle_card", "brass_key", "brass_gear"]:
 				a.inventory.add(item(id))
 			a.inventory.held = 0
 			player(1).inventory.add(item("pocket_watch"))
@@ -200,13 +200,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			main().swap_control()
 			player(1).face_point(box.global_position)
 		"clock":
-			# P1 has placed the gear; compartment open with the key. P2 examines the poem.
+			# P1 has placed the gear; compartment open with the key. P2 examines the riddle card.
 			player(0).inventory.add(item("brass_gear"))
 			await inspect(player(0), level().get_node("ClockPanel"))
 			await click_part(player(0), level().get_node("ClockPanel/GearSocket"))
 			await tree.create_timer(1.8).timeout
 			await aim_cursor_at(player(0), level().get_node("ClockPanel/BrassKey"))
-			player(1).inventory.add(item("poem"))
+			player(1).inventory.add(item("riddle_card"))
 			await tap(player(1), &"inventory")
 		"drawer":
 			GameState.set_flag(&"drawer_unlocked")
@@ -215,16 +215,62 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			drawer._animate_to(1.0)
 			await tree.create_timer(0.6).timeout
 			await walk_to(player(0), drawer, 0.75, -0.1)
-			player(0).face_point(drawer.get_node("Moving/Poem").global_position)
+			player(0).face_point(drawer.get_node("Moving/Slide").global_position)
 			player(1).inventory.add(item("brass_gear"))
 			await tap(player(1), &"inventory")
 			player(1).examine_stage.rotate_x(-0.6)
 			player(1).examine_stage.rotate_y(0.5)
-		"together":
-			await inspect(player(0), level().get_node("LeverPanel"))
-			await drag_part(player(0), level().get_node("LeverPanel/Lever"), Vector2(0, 260), 10, false)
-			await inspect(player(1), level().get_node("ButtonPanel"))
-			await aim_cursor_at(player(1), level().get_node("ButtonPanel/Button"))
+		"globe", "globe_open":
+			var globe: GlobeBox = level().get_node("GlobeBox")
+			if scenario == "globe_open":
+				globe.step(globe.target_step - globe.value)
+				await tree.create_timer(0.3).timeout
+				globe.try_open(null)
+				await tree.create_timer(1.8).timeout
+			await inspect(player(0), globe)
+			player(1).global_position = Vector3(-0.36, 0, -1.05)
+			await physics_frames(2)
+			player(1).face_point(level().get_node("Letter").global_position)
+			await frames(2)
+			await tap(player(1), &"interact")
+		"bookcase", "bookcase_open":
+			var case: Bookcase = level().get_node("Bookcase")
+			if scenario == "bookcase_open":
+				for i in case.code:
+					case.toggle(i)
+				await tree.create_timer(1.8).timeout
+				await walk_to(player(0), case, 1.1, -0.6)
+			else:
+				case.toggle(0)
+				case.toggle(3)
+				await tree.create_timer(0.4).timeout
+				await inspect(player(0), case)
+			await walk_to(player(1), level().get_node("Arms"), 1.3, 0.0)
+		"lantern", "lantern_blur":
+			var lantern: MagicLantern = level().get_node("MagicLantern")
+			lantern.lamp_socket.place(item("oil_lamp"))
+			lantern.slide_socket.place(item("lantern_slide"))
+			if scenario == "lantern":
+				lantern.focus.value = lantern.focus_target
+				lantern._refresh()
+			await inspect(player(0), lantern)
+			player(1).global_position = Vector3(0.4, 0, 0.2)
+			player(1).face_point(Vector3(2.94, 1.5, 0.55))
+			await tree.create_timer(0.5).timeout
+		"door_clock":
+			var hands: ClockHands = level().get_node("ExitDoor/DoorClock/Hands")
+			hands.set_minutes(600)
+			await inspect(player(0), level().get_node("ExitDoor/DoorClock"))
+			player(1).global_position = Vector3(-1.0, 0, 0.6)
+			player(1).face_point(Vector3(-1.3, 1.9, 2.47))
+		"portrait":
+			var portrait: Swing = level().get_node("Portrait")
+			portrait.toggle(null)
+			await tree.create_timer(0.8).timeout
+			player(0).global_position = Vector3(-0.8, 0, -1.3)
+			player(0).face_point(Vector3(-1.0, 1.7, -2.5))
+			player(1).global_position = Vector3(1.0, 0, 0.0)
+			player(1).face_point(Vector3(-0.15, 1.1, 0.55))
 		"exit":
 			GameState.set_flag(&"exit_open")
 			await tree.create_timer(2.6).timeout

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/oil_lamp.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"oil_lamp"
+display_name = "Oil lamp"
+description = "A small brass oil lamp with a glass chimney, still half full. Made to fit inside something."
+model = ExtResource("2")

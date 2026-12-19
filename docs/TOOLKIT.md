@@ -39,16 +39,29 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `NoteKeys` | A row of six gem-coloured keys (Ruby, Amber, Emerald, Sapphire, Amethyst, Pearl), built in code; each press plays `sound_prefix`+index. Solved when the last notes played match `tune` | `tune` (key indices), `solved_flag`, `requires_flag` (keys are mute until set) | flag |
 | `MusicBox` (the winding crank) | Click or nudge to play `tune`: rings `note_<i>`, spins a `Crank` child and flashes the matching jewel in a row built at `jewels_path`. Plays nothing until `cylinder_flag` is set. First full play writes the tune into the journal | `tune`, `cylinder_flag`, `heard_flag`, `note_gap`, `jewels_path` | `played`, flag |
 | `PipeGrid` (tiles: `PipeTile`) | A panel of pipe sections, built in code; click turns a section a quarter turn, nudge turns either way. Water enters at the source once `water_flag` is set; sight glasses light where it reaches; solved when it flows out of the sink | `layout` (rows of I/L/T/+, lower case = fixed), `rotations`, `source_cell`/`source_side`, `sink_cell`/`sink_side` (N 1, E 2, S 4, W 8), `water_flag`, `solved_flag` | `solved`, flag |
+| `Swing` | Something on a hinge (origin on the hinge): click toggles, drag swings, nudge opens/closes. Works while walking | `open_degrees`, `open_flag` (set once opened) | `opened`, flag |
+| `ClockHands` | A settable clock face built in code: turn the minute hand (drag, or nudge 5 minutes) and the hour hand follows | `target` (minutes after 12), `start`, `dial_material`, `solved_flag` | `solved`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
+
+## Puzzle boxes and set pieces (built in code)
+
+| Script | What it is | Key settings |
+|---|---|---|
+| `GlobeBox` (Inspectable) | A floor globe: spin it (drag / nudge, 24 steps) until the right city is under the brass meridian, press the pole knob, and the northern hemisphere lifts. Contents are Pickups under it requiring `open_flag` | `map` (equirectangular), `target_step` (= round(longitude / 15)), `start_step`, `open_flag` |
+| `Bookcase` (Inspectable) | A bookcase whose middle-shelf books are levers. Pull the right ones in order (`code`) and the cupboard opens; a wrong set thumps back | `books` ("colour:emblem"), `code`, `spine_texture`, `solved_flag` |
+| `MagicLantern` (Inspectable) | A slide projector on a stand with a `LampSocket`, a `SlideSocket` and a `Focus` dial. Lit, it throws the slide on the `projection` quad; the picture is blurred by the wheel's distance from `focus_target`. The wheel's close-up can't see the wall | `projection`, `slides` (sharp → blurred), `focus_target`, `lamp_flag`, `slide_flag`, `lit_flag`, `focused_flag` |
+
+Their textures (globe map, coat of arms, book spines, projected slides) come from
+`tools/gen_study_textures.py`.
 
 ## Reactions
 
 | Script | Behaviour | Key settings |
 |---|---|---|
 | `FlagMover` | Moves/rotates itself when a flag turns on: hidden panels, doors | `flag`, `move_by`, `rotate_by_degrees`, `duration`, `delay`, `sfx` |
-| `TwoPartLock` | Together puzzle: a lever must be held while a button is pressed | `hold_part`, `trigger_part`, `solved_flag` |
+| `TwoPartLock` | Together puzzle: a lever must be held while a button is pressed (no room uses it now; `TestCase.lever_rig()` keeps it tested) | `hold_part`, `trigger_part`, `solved_flag` |
 | `LightEmitter` | Beam along its -Z; bounces off Mirrors (kept level), blocked by walls and people | `requires_flag` (beam off until set), `color` |
 | `LightTarget` | Lights up and sets a flag when a beam reaches its layer-3 body; optional `Glow` mesh | `lit_flag` |
 | `PressurePlate` (Area3D) | A stone that sinks while a player stands on it; `pressed_flag` follows it. Solo: `latch_in_solo` makes it stay down once stepped on. Needs a CollisionShape3D child and a `Stone` child | `pressed_flag`, `latch_in_solo`, `sink` |
@@ -83,7 +96,7 @@ item needs no icon art.
 
 `Sfx.play_at(&"name", node)` plays `audio/sfx/name.ogg` or `.wav` at that node; missing files are
 silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_0`..`organ_5`, one
-per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
+per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Study: `book`, `clock_chime`, `lamp_on`. Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
 ## Solo variants
@@ -132,13 +145,17 @@ combine → spyglass → telescope cradle (`telescope_ready`) → telescope read
 (1867) → wall-safe keypad (`keypad_open`: signet ring + lamp on) → three mirrors steer the beam
 into the vault door's eye (`vault_open`). Optional: sliding tiles → bench drawer (cufflinks).
 
-## Example chain (test room)
+## Example chain (the Study)
 
-Lockbox code (clue on far wall) → brass gear → clock's empty axle (`ItemSocket`, sets
-`gear_placed`) → compartment door opens (`FlagMover`) → brass key (`Pickup`,
-`requires_flag = gear_placed`) → desk keyhole (`ItemSocket`, sets `drawer_unlocked`) → drawer
-(`requires_flag = drawer_unlocked`) → poem. Separately: HOLD lever (west wall) + RELEASE button
-(east wall) → exit door (`TwoPartLock` → `exit_open` → `FlagMover`).
+Open from the start: lockbox, globe, portrait, lantern, door clock. Lockbox code (note on the east
+wall, 3-1-4) → brass gear → clock's empty axle (`gear_placed`) → compartment → brass key → desk
+keyhole (`drawer_unlocked`) → drawer → lantern slide. Letter on the desk ("the city of canals") →
+`GlobeBox` turned to Venice, pole pressed (`globe_open`) → riddle card ("take them down as you
+would read my arms") + the Whitlock arms above the fireplace → `Bookcase` (red key, blue moon,
+green star, black anchor; `shelf_open`) → oil lamp. Lamp + slide → `MagicLantern`
+(`projector_lit`), focused while the partner watches the east wall (`projector_focused`) → ten to
+eleven → `ClockHands` on the exit door (`exit_open`). Valuables: astrolabe (globe), cameo locket
+(niche behind the `Swing` portrait), silver snuffbox (side table).
 
 ## Art
 

@@ -125,6 +125,11 @@ def main():
                    * (0.5 + 0.5 * abs(tone(3 + 6 * i / len(drain), i / RATE))) for i in range(len(drain))])
     save("snip", seq(click(5200, 0.002, 1800, 0.7), slide(0.12, 0.3), click(4800, 0.002, 1600, 0.6), gap=0.01))
 
+    # Study: pulling a book, a clock striking the hour, a magic lantern catching light.
+    save("book", seq(slide(0.18, 0.35), thunk(180, 0.03, 0.15, 0.6), gap=0.0))
+    save("clock_chime", seq(*[chime([523, 1046, 1569], 1.0, 0.5, 0.3) for _ in range(3)], gap=0.35))
+    save("lamp_on", mix(slide(0.5, 0.25), render(0.9, lambda t: 0.18 * env(t, 0.15, 0.5) * (tone(220, t) + 0.4 * tone(330, t)))))
+
 
 if __name__ == "__main__":
     main()

@@ -39,6 +39,11 @@ parquet, beige wall 001, white plaster 02, wooden panels, dark wood, wood table 
 metal plate 02, old stone wall, brick wall 001, checkered pavement tiles, brown mud leaves 01, leafy
 grass. Fetched with `tools/fetch_polyhaven.py`.
 
+The textures in `assets/textures/generated/` are drawn by our own scripts (`tools/gen_textures.py`,
+`tools/gen_study_textures.py`). The globe's coastlines come from the land mask in the
+[global-land-mask](https://github.com/toddkarin/global-land-mask) package, derived from the public-domain
+GLOBE dataset (NOAA).
+
 ## Sound
 
 Placeholder sound effects are synthesized by `tools/gen_placeholder_sfx.py`.

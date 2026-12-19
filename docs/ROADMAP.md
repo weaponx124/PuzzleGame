@@ -153,18 +153,19 @@ version.
 
 The break-in starts here: you climb in through the study window and it locks behind you.
 
-Builds on the test room. Two threads cross-feed, then join at the door.
+Rebuilt as a puzzle web (docs/ROOM_REDESIGN.md). Two branches braid together at the lantern.
 
-| # | Thread | Puzzle | Needs | Gives |
-|---|---|---|---|---|
-| 1 | Desk | Lockbox: three dials | Code painted on the B-side wall | Brass gear |
-| 2 | Desk | Wall clock gear train: place the gear so the hands run | Brass gear | Hidden compartment opens → key |
-| 3 | Desk | Locked desk drawer | Key | Poem (books' order by **colour and symbol**) |
-| 4 | Shelf | Bookshelf: pull books in the poem's order | Poem from the A side | Cabinet opens → lantern + glass slide |
-| 5 | Shelf | Lantern projector: insert the slide, focus, aim | Slide | A clock face projected on the wall: the **time** |
-| 6 | Both | Exit: one holds the counterweight lever while the other sets the clock hands to the projected time | Time (B) + clock (A) | Door opens |
+| # | Puzzle | Needs | Gives |
+|---|---|---|---|
+| 1 | Lockbox: three dials | Code on the east wall note | Brass gear |
+| 2 | Wall clock: fit the missing gear | Brass gear | Compartment opens → brass key |
+| 3 | Desk drawer | Brass key | Lantern slide |
+| 4 | Globe puzzle box: spin to the city, press the pole | The letter on the desk ("the city of canals") | Riddle card + astrolabe |
+| 5 | Bookcase (huddle): pull four books | Riddle card + the coat of arms above the fireplace | Cupboard opens → oil lamp |
+| 6 | Magic lantern (together): lamp + slide, then focus while the partner watches the wall | Lamp (5) + slide (3) | A clock face on the wall: ten to eleven |
+| 7 | Exit door clock: set the hands | The projected time | Door opens |
 
-Plus **3 hidden valuables**: behind a painting, inside the globe, taped under the desk (see §4).
+Plus **3 hidden valuables**: behind the portrait, inside the globe, on the side table (see §4).
 And the first of the rival's calling cards, tucked in the lockbox: *"Two of you? Cute."*
 
 ---

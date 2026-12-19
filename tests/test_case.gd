@@ -132,3 +132,48 @@ func solve_lockbox() -> void:
 		box.dials[i].value = box.code[i]
 	box._on_dial_changed()
 	await frames(2)
+
+
+## A HOLD lever on the west wall and a RELEASE button on the east wall of the Study, wired to a
+## TwoPartLock that sets `rig_open`. No room uses this pair any more; it keeps the parts tested.
+func lever_rig() -> void:
+	if level().has_node("LeverPanel"):
+		return
+	var lever_panel := _rig_panel("LeverPanel", Vector3(-2.95, 1.25, 1.6), 90.0)
+	var lever: Lever = (load("res://scenes/props/lever.tscn") as PackedScene).instantiate()
+	lever.name = "Lever"
+	lever.spring_return = true
+	lever.position = Vector3(0, -0.01, 0.04)
+	lever_panel.add_child(lever)
+	var button_panel := _rig_panel("ButtonPanel", Vector3(2.95, 1.25, 1.75), -90.0)
+	var button: PushButton = (load("res://scenes/props/push_button.tscn") as PackedScene).instantiate()
+	button.name = "Button"
+	button.position = Vector3(0, -0.02, 0.04)
+	button_panel.add_child(button)
+	var lock := TwoPartLock.new()
+	lock.name = "RigLock"
+	lock.hold_part = NodePath("../LeverPanel/Lever")
+	lock.trigger_part = NodePath("../ButtonPanel/Button")
+	lock.solved_flag = &"rig_open"
+	level().add_child(lock)
+	await frames(2)
+
+
+func _rig_panel(nm: String, at: Vector3, yaw: float) -> Inspectable:
+	var panel := Inspectable.new()
+	panel.name = nm
+	panel.view_offset = Vector3(0, 0.05, 0.5)
+	panel.position = at
+	panel.rotation_degrees.y = yaw
+	var shell := StaticBody3D.new()
+	shell.collision_layer = 3
+	shell.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(0.36, 0.46, 0.04)
+	cs.shape = b
+	cs.position.z = 0.02
+	shell.add_child(cs)
+	panel.add_child(shell)
+	level().add_child(panel)
+	return panel
