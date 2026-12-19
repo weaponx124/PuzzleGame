@@ -32,6 +32,9 @@ var _angle := 0.0  # clockwise, as seen from the front
 var _tween: Tween
 
 
+var _labels: Array[Label3D] = []
+
+
 func _ready() -> void:
 	if not symbols.is_empty():
 		positions = symbols.size()
@@ -113,6 +116,22 @@ func _snap() -> void:
 func _apply_angle() -> void:
 	if knob:
 		knob.rotation.z = -_angle
+	_light_current()
+
+
+## The number the notch points at is lit up (brighter and larger), so you can read the setting
+## at a glance from any angle.
+func _light_current() -> void:
+	if _labels.is_empty():
+		return
+	var cur := posmod(roundi(_angle / _step()), positions)
+	for i in _labels.size():
+		var l: Label3D = _labels[i]
+		var on := i == cur
+		l.modulate = Color(1.0, 1.0, 0.92) if on else label_color.darkened(0.15)
+		l.outline_size = 10 if on else 3
+		l.outline_modulate = Color(0.55, 0.35, 0.08) if on else l.modulate
+		l.scale = Vector3.ONE * (1.3 if on else 1.0)
 
 
 func _build_ring() -> void:
@@ -123,6 +142,7 @@ func _build_ring() -> void:
 		return
 	for c in ring.get_children():
 		c.queue_free()
+	_labels.clear()
 	for i in positions:
 		# On the plate, numbers run clockwise so the notch points at the value. On a
 		# turning ring, the label for value v must sit where the ring brings it to the top.
@@ -139,3 +159,5 @@ func _build_ring() -> void:
 		if labels_on_knob:
 			l.rotation.z = -a
 		ring.add_child(l)
+		_labels.append(l)
+	_light_current()

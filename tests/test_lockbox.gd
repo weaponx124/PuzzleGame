@@ -69,3 +69,15 @@ func test_wrong_code_stays_locked() -> void:
 	box.dials[2].value = 3
 	box._on_dial_changed()
 	check(not box.is_solved, "wrong code does not open")
+
+
+func test_dial_lights_its_current_number() -> void:
+	var d: Dial = _lockbox().dials[0]
+	d.value = 3
+	check(d._labels.size() == d.positions, "a label per position")
+	check(d._labels[3].scale.x > 1.1, "the set number is enlarged")
+	check(is_equal_approx(d._labels[0].scale.x, 1.0), "the others are not")
+	d.nudge(player(0), 1)
+	await tree.create_timer(0.4).timeout
+	check(d._labels[4].scale.x > 1.1 and is_equal_approx(d._labels[3].scale.x, 1.0),
+		"the light follows a nudge")

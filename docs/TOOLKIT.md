@@ -216,6 +216,13 @@ slightly emboldens every Label3D without an outline (an outline in its own colou
 handwriting font). Keep in-world text at least ~1.5 cm tall (`pixel_size × font_size`), and put
 lettering on a plain, clean material: the mottled `brass` texture swallows small words.
 
+**Close-up cameras.** An Inspectable's `view_offset` should look square on at what the player reads
+or presses, close enough that it fills most of the view (the inspect camera's vertical FOV is 70°,
+so a 0.3 m panel wants roughly 0.45 m). Nothing that sticks out (a knob, a frame rail) may hide the
+numbers. `tools/capture.sh closeups_<study|gadget|music|greenhouse>` renders every close-up of a room
+to `captures/closeups/` for review. A `Dial` lights the number it is set to, so it stays readable
+even when the knob hides part of the ring.
+
 **Wallpaper.** Each room's walls use `materials/wallpaper_<room>.tres`, drawn by
 `tools/gen_wallpaper.py` (Study olive stripes, workshop teal lattice, music-room burgundy with notes).
 

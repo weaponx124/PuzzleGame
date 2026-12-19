@@ -783,7 +783,8 @@ shape = SubResource("pedestal_shape")
 
 [node name="Lockbox" parent="." instance=ExtResource("2")]
 position = Vector3(0, 0.78, -1.75)
-view_offset = Vector3(0, 0.5, 0.36)
+view_offset = Vector3(0, 0.43, 0.43)
+focus_offset = Vector3(0, 0.14, 0.08)
 code = PackedInt32Array(4, 7, 3)
 
 [node name="Lamp" type="Node3D" parent="."]
@@ -1200,8 +1201,8 @@ shape = SubResource("curio_shelf_shape")
 position = Vector3(0.55, 0.78, -1.82)
 rotation_degrees = Vector3(0, -18, 0)
 script = ExtResource("3")
-view_offset = Vector3(0, 0.4, 0.3)
-focus_offset = Vector3(0, 0.1, 0)
+view_offset = Vector3(0, 0.26, 0.17)
+focus_offset = Vector3(0, 0.09, -0.01)
 prompt = "Inspect telephone"
 
 [node name="Telephone" type="Node3D" parent="PhoneStand"]
@@ -1327,10 +1328,10 @@ mesh = SubResource("dial_centre")
 [node name="Exchange" type="Label3D" parent="PhoneStand/Telephone/Plate"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0055)
-pixel_size = 0.0001
+pixel_size = 0.0002
 text = "WHITLOCK
 EXCHANGE"
-font_size = 40
+font_size = 36
 outline_size = 0
 modulate = Color(0.1, 0.06, 0.04, 1)
 
@@ -1346,7 +1347,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole1"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "1"
 font_size = 48
 outline_size = 0
@@ -1371,7 +1372,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole2"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "2"
 font_size = 48
 outline_size = 0
@@ -1396,7 +1397,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole3"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "3"
 font_size = 48
 outline_size = 0
@@ -1421,7 +1422,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole4"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "4"
 font_size = 48
 outline_size = 0
@@ -1446,7 +1447,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole5"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "5"
 font_size = 48
 outline_size = 0
@@ -1471,7 +1472,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole6"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "6"
 font_size = 48
 outline_size = 0
@@ -1496,7 +1497,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole7"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "7"
 font_size = 48
 outline_size = 0
@@ -1521,7 +1522,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole8"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "8"
 font_size = 48
 outline_size = 0
@@ -1546,7 +1547,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole9"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "9"
 font_size = 48
 outline_size = 0
@@ -1571,7 +1572,7 @@ mesh = SubResource("dial_hole")
 [node name="Num" type="Label3D" parent="PhoneStand/Telephone/Plate/Hole0"]
 font = ExtResource("font_serif")
 position = Vector3(0, 0, 0.0025)
-pixel_size = 0.0002
+pixel_size = 0.0003
 text = "0"
 font_size = 48
 outline_size = 0

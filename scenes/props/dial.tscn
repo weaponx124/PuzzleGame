@@ -10,9 +10,9 @@ roughness = 0.5
 
 [sub_resource type="CylinderMesh" id="knob"]
 material = ExtResource("mat_brass")
-top_radius = 0.032
-bottom_radius = 0.035
-height = 0.022
+top_radius = 0.025
+bottom_radius = 0.027
+height = 0.012
 radial_segments = 32
 
 [sub_resource type="CylinderMesh" id="plate"]
@@ -31,7 +31,7 @@ emission_energy_multiplier = 0.4
 [sub_resource type="ArrayMesh" id="notch"]
 script = ExtResource("bevel")
 material = SubResource("pointer")
-size = Vector3(0.005, 0.022, 0.003)
+size = Vector3(0.005, 0.02, 0.003)
 bevel = 0.00036
 
 [sub_resource type="BoxShape3D" id="shape"]
@@ -48,14 +48,14 @@ mesh = SubResource("plate")
 position = Vector3(0, 0, 0.0045)
 
 [node name="Knob" type="Node3D" parent="."]
-position = Vector3(0, 0, 0.012)
+position = Vector3(0, 0, 0.008)
 
 [node name="Mesh" type="MeshInstance3D" parent="Knob"]
 rotation_degrees = Vector3(90, 0, 0)
 mesh = SubResource("knob")
 
 [node name="Notch" type="MeshInstance3D" parent="Knob"]
-position = Vector3(0, 0.019, 0.0115)
+position = Vector3(0, 0.014, 0.0065)
 mesh = SubResource("notch")
 
 [node name="Hitbox" type="StaticBody3D" parent="."]

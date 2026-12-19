@@ -2146,7 +2146,7 @@ rotation_degrees = Vector3(0, 200, 0)
 position = Vector3(1.15, 1.62, 3.975)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("inspectable")
-view_offset = Vector3(0, 0, 0.85)
+view_offset = Vector3(0, 0, 0.55)
 prompt = "Look at the planting plan"
 clue_title = "Planting plan: the clock bed"
 clue_text = "A watercolour plan of a round bed in three rings, each painted with its own flower but none of them named. Outer ring: purple trumpet flowers. Middle ring: orange daisy-like flowers. Inner ring: white flowers sitting on green pads."
@@ -4120,7 +4120,7 @@ outline_size = 0
 [node name="Gauge" type="Label3D" parent="PipePanel"]
 font = ExtResource("font_serif")
 position = Vector3(0, -0.235, 0.035)
-pixel_size = 0.0003
+pixel_size = 0.0004
 text = "THE VALVE ON THE MAIN GIVES FULL PRESSURE"
 font_size = 48
 modulate = Color(0.92, 0.8, 0.5, 1)

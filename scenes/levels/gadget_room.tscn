@@ -1320,10 +1320,11 @@ shape = SubResource("board_shape")
 [node name="SafePanel" type="Node3D" parent="."]
 position = Vector3(1.7, 1.3, -2.98)
 script = ExtResource("2")
-view_offset = Vector3(0, 0, 0.6)
+view_offset = Vector3(0, -0.02, 0.48)
 prompt = "Inspect wall safe"
 clue_title = "Wall safe"
 clue_text = "A note taped by the keypad: \"My club's founding year. I'd never forget it — the tower reminds me every night.\""
+focus_offset = Vector3(0, 0.03, 0)
 
 [node name="Board" type="MeshInstance3D" parent="SafePanel"]
 position = Vector3(0, 0, 0.02)
@@ -2130,7 +2131,7 @@ lamp_path = NodePath("../../SignalLamp")
 
 [node name="Title" type="Label3D" parent="RingCabinet/Signal"]
 font = ExtResource("font_serif")
-position = Vector3(0, 0.2, 0)
+position = Vector3(0, 0.17, 0)
 pixel_size = 0.0004
 text = "SIGNAL ROOM
 repeat the lamp"

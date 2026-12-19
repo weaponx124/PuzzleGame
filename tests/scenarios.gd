@@ -17,6 +17,9 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 	elif scenario.begins_with("greenhouse"):
 		main().change_level("res://scenes/levels/greenhouse.tscn")
 		await frames(3)
+	if scenario.begins_with("closeups_"):
+		await _closeups(scenario.trim_prefix("closeups_"))
+		return
 	var lockbox: Node3D = level().get_node_or_null("Lockbox")
 	var L := level()
 	match scenario:
@@ -408,3 +411,34 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			push_error("unknown scenario: " + scenario)
 	for v in main().views:
 		v.snap_camera()
+
+
+## Every close-up in a room, one screenshot each (P1's half of the screen), to
+## captures/closeups/<room>_<node>.png. Rooms: study, gadget, music, greenhouse.
+func _closeups(room: String) -> void:
+	var scenes := {"study": "study", "gadget": "gadget_room", "music": "music_room", "greenhouse": "greenhouse"}
+	main().change_level("res://scenes/levels/%s.tscn" % scenes[room])
+	await frames(4)
+	var phone := level().get_node_or_null("PhoneStand/Telephone") as Telephone
+	if phone:
+		phone.ringing = false
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://captures/closeups"))
+	var p := player(0)
+	for n in level().find_children("*", "Inspectable", true, false):
+		var ins := n as Inspectable
+		if ins.view_fov > 0.0:
+			continue
+		ins.occupant = null
+		p.inspecting = ins
+		p.state = Player.State.INSPECT
+		ins.occupant = p
+		p.view.snap_camera()
+		for i in 12:
+			await tree.process_frame
+		await RenderingServer.frame_post_draw
+		var img: Image = p.view.viewport.get_texture().get_image()
+		var nm := String(level().get_path_to(ins)).replace("/", "_")
+		img.save_png("res://captures/closeups/%s_%s.png" % [room, nm])
+		ins.occupant = null
+	p.inspecting = null
+	p.state = Player.State.WALK

@@ -209,7 +209,9 @@ scene = set_block(scene, '[node name="RivalCard" type="Node3D" parent="ExitDoor"
     "crow about it. I had the plans out of his desk before the kettle boiled.\nThey're not here now. "
     "Try the gadget room, if you can work the gadgets.\n— R."))
 scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("2")]', "view_offset",
-                  "Vector3(0, 0.5, 0.36)")  # look down on the lid's pictures as well as the dials
+                  "Vector3(0, 0.43, 0.43)")  # face the dials, with the lid's pictures still in view
+scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("2")]', "focus_offset",
+                  "Vector3(0, 0.14, 0.08)")
 scene = set_block(scene, '[node name="Lockbox" parent="." instance=ExtResource("2")]', "code",
                   "PackedInt32Array(4, 7, 3)")
 # Brighter, cleaner light than the old moody Study: a cheerful cartoon room.
@@ -304,7 +306,7 @@ black = sub("phone_black", "StandardMaterial3D", albedo_color=(0.07, 0.065, 0.07
             metallic_specular=0.3)
 ivory = sub("phone_ivory", "StandardMaterial3D", albedo_color=(0.82, 0.77, 0.66, 1), roughness=0.55)
 N("PhoneStand", "Node3D", position=(0.55, DESK, -1.82), rotation_degrees=(0, -18, 0),
-  script=E("3"), view_offset=(0, 0.4, 0.3), focus_offset=(0, 0.1, 0.0), prompt=q("Inspect telephone"))
+  script=E("3"), view_offset=(0, 0.26, 0.17), focus_offset=(0, 0.09, -0.01), prompt=q("Inspect telephone"))
 CALLS = {
     "rival": ["R.: Good evening, Lord Whitlock's little helpers.",
               "R.: I'm afraid the plans have already left the building. With me.",
@@ -360,7 +362,7 @@ for i in range(len(CORD) - 1):
 P = N("Plate", "Node3D", T, position=(0, 0.053, 0.03), rotation_degrees=(-90, 0, 0))
 mesh("Disc", P, cyl("dial_disc", S(black), 0.068, 0.006, 40), rot=(90, 0, 0))
 mesh("Centre", P, cyl("dial_centre", S(ivory), 0.026, 0.008, 32), rot=(90, 0, 0), position=(0, 0, 0.001))
-label("Exchange", P, "WHITLOCK\nEXCHANGE", (0, 0, 0.0055), px=0.000145, fs=40, color=(0.1, 0.06, 0.04, 1))
+label("Exchange", P, "WHITLOCK\nEXCHANGE", (0, 0, 0.0055), px=0.0002, fs=36, color=(0.1, 0.06, 0.04, 1))
 hole = cyl("dial_hole", S(ivory), 0.011, 0.004, 16)
 hole_shape = sphereshape("dial_hole_shape", 0.0115)
 import math  # noqa: E402
@@ -370,7 +372,7 @@ for k in range(10):
     hp = (round(math.cos(a) * 0.047, 4), round(math.sin(a) * 0.047, 4), 0.004)
     hpath = N(f"Hole{digit}", "Node3D", P, position=hp, script=E("dial_hole"), digit=digit)
     mesh("Ring", hpath, "dial_hole", rot=(90, 0, 0))
-    label("Num", hpath, str(digit), (0, 0, 0.0025), px=0.00022, fs=48, color=(0.1, 0.07, 0.05, 1))
+    label("Num", hpath, str(digit), (0, 0, 0.0025), px=0.00026, fs=48, color=(0.1, 0.07, 0.05, 1))
     hitbox(hpath, "dial_hole_shape")
 mesh("FingerStop", P, box("finger_stop", E("mat_brass"), (0.006, 0.02, 0.006)),
      pos=(round(math.cos(math.radians(-50)) * 0.062, 4), round(math.sin(math.radians(-50)) * 0.062, 4), 0.006))
