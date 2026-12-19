@@ -55,9 +55,10 @@ func test_phone_rings_and_r_talks() -> void:
 	var p := player(0)
 	var phone: Telephone = node("PhoneStand/Telephone")
 	check(phone.ringing, "the telephone rings as the room starts")
+	check_eq((node("PhoneStand") as Inspectable).prompt, "Answer the telephone", "the prompt says to answer")
 	await inspect(p, node("PhoneStand"))
-	await click_part(p, phone.get_node("Handset"))
-	check(not phone.ringing, "lifting the earpiece answers")
+	check(not phone.ringing, "picking the telephone up answers it")
+	check_eq((node("PhoneStand") as Inspectable).prompt, "Inspect telephone", "back to a plain telephone")
 	check(phone.busy, "R. is talking")
 	await frames(3)
 	check(p.view.hud.subtitle_label.text.begins_with("R.:"), "R.'s words are subtitled (%s)" % p.view.hud.subtitle_label.text)
@@ -65,6 +66,20 @@ func test_phone_rings_and_r_talks() -> void:
 	await _wait_flag(&"rival_heard")
 	check(GameState.get_flag(&"rival_heard"), "the call ends")
 	check(GameState.journal.any(func(e: Dictionary) -> bool: return e.id == "call_rival"), "the call is in the journal")
+
+
+func test_phone_rings_in_spells() -> void:
+	await _enter()
+	var phone: Telephone = node("PhoneStand/Telephone")
+	await tree.create_timer(0.3).timeout
+	check(player(0).message.contains("ringing"), "everyone is told the phone is ringing: " + player(0).message)
+	phone._bursts = Telephone.BURSTS_PER_SPELL - 1
+	phone._ring_timer = 0.0
+	await frames(2)
+	check(phone._ring_timer > 20.0, "after a few rings it rests (%.1f s)" % phone._ring_timer)
+	check(phone.ringing, "but it's still waiting to be answered")
+	phone.lift()
+	await _wait_flag(&"rival_heard")
 
 
 func test_counting_lockbox_matches_the_curios() -> void:

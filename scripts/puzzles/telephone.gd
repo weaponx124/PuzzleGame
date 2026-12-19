@@ -34,6 +34,15 @@ var busy := false
 var dialed := ""
 var current := ""
 var _ring_timer := 0.0
+var _bursts := 0
+var _told := false
+var _stand_prompt := ""
+
+## A ring is one burst of the bell, then quiet; after `bursts_per_spell` it rests a while.
+const RING_EVERY := 4.5
+const BURSTS_PER_SPELL := 4
+const REST := 25.0
+const RING_DB := -5.0
 
 
 func _ready() -> void:
@@ -59,15 +68,28 @@ func start_ringing() -> void:
 		return
 	ringing = true
 	_ring_timer = 0.0
+	_bursts = 0
+	_set_stand_prompt(true)
 
 
 func _process(delta: float) -> void:
 	if not ringing:
 		return
+	# Walking up and picking the telephone up answers it: no need to find the earpiece.
+	var stand := get_parent() as Inspectable
+	if stand and stand.occupant != null:
+		lift()
+		return
 	_ring_timer -= delta
 	if _ring_timer <= 0.0:
-		_ring_timer = 2.6
-		Sfx.play_at(&"phone_ring", self, 2.0, 0.0)
+		_bursts += 1
+		_ring_timer = RING_EVERY
+		if _bursts % BURSTS_PER_SPELL == 0:
+			_ring_timer = REST
+		Sfx.play_at(&"phone_ring", self, RING_DB, 0.0)
+		if not _told:
+			_told = true
+			_tell_everyone("The telephone on the desk is ringing. Answer it!")
 		var t := create_tween()
 		for i in 8:
 			t.tween_property(self, "rotation_degrees:z", 3.0 if i % 2 == 0 else -3.0, 0.05)
@@ -81,9 +103,26 @@ func lift() -> void:
 	Sfx.play_at(&"phone_pickup", self)
 	if ringing:
 		ringing = false
+		_set_stand_prompt(false)
 		play_call(incoming)
 	else:
 		dialed = ""
+
+
+func _set_stand_prompt(ring: bool) -> void:
+	var stand := get_parent() as Inspectable
+	if stand == null:
+		return
+	if _stand_prompt == "":
+		_stand_prompt = stand.prompt
+	stand.prompt = "Answer the telephone" if ring else _stand_prompt
+
+
+func _tell_everyone(text: String) -> void:
+	var main := get_tree().get_first_node_in_group(&"main")
+	if main:
+		for pl: Player in main.players:
+			pl.notify(text)
 
 
 ## A finger hole was dialled.
