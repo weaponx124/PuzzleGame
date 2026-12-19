@@ -1,5 +1,7 @@
 extends TestCase
-## The second room: ring lock, spyglass and telescope, keypad safe, mirrors, tiles.
+## The second room, a puzzle web: ring lock and tile puzzle make the spyglass; the telescope
+## and the star chart open the safe; the workbench parts make the arc lamp; mirrors light the
+## vault eye and the safe's signet ring sets the seal.
 
 
 func _to_gadget() -> void:
@@ -50,8 +52,8 @@ func test_telescope_needs_spyglass_then_zooms() -> void:
 	await tap(p, &"interact")
 	check(p.inspecting == scope, "looking through the telescope")
 	p.view.snap_camera()
-	check(absf(p.view.camera.fov - 3.0) < 0.01, "telescope zooms in")
-	check(GameState.journal.any(func(e: Dictionary) -> bool: return "1867" in String(e.text)), "plaque reading noted")
+	check(absf(p.view.camera.fov - 4.5) < 0.01, "telescope zooms in")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "planet signs" in String(e.text)), "plaque reading noted")
 	await tap(p, &"back")
 	await tree.create_timer(0.5).timeout
 	check(absf(p.view.camera.fov - 70.0) < 0.5, "zoom resets")
@@ -69,13 +71,76 @@ func test_keypad_code_opens_safe_and_lamp() -> void:
 	for k in ["1", "8", "6", "7", "enter"]:
 		await click_part(p, pad.get_node("Key_" + k))
 	check(GameState.get_flag(&"keypad_open"), "1867 opens the safe")
-	check((node("Lamp/Beam") as LightEmitter).is_on(), "lamp switches on")
+	check(not (node("Lamp/Beam") as LightEmitter).is_on(), "the safe has nothing to do with the lamp")
 	check((node("SafePanel/SignetRing") as Pickup).is_pickable(), "ring inside is reachable")
+	check((node("SafePanel/Monocle") as Pickup).is_pickable(), "monocle inside is reachable")
+	check_eq((node("SafePanel/SignetRing") as Pickup).item.loot_value, 0, "the ring is a key, not loot")
+
+
+func test_star_chart_maps_plaque_signs() -> void:
+	await _to_gadget()
+	var p := player(0)
+	await inspect(p, node("StarChart"))
+	check(p.inspecting == node("StarChart"), "chart can be studied")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "counted outward" in String(e.text)), "chart noted")
+
+
+func _look_from(p: Player, stand: Vector3, target: Node3D) -> void:
+	p.global_position = stand
+	p.velocity = Vector3.ZERO
+	p.face_point(target.global_position)
+	await physics_frames(3)
+	await frames(2)
+
+
+func test_workbench_parts_make_arc_lamp() -> void:
+	await _to_gadget()
+	var p := player(0)
+	var beam: LightEmitter = node("Lamp/Beam")
+	check(not beam.is_on(), "lamp starts empty and dark")
+	# Each part can be spotted and taken while walking round the bench.
+	for pair in [["Clutter/CarbonRods", Vector3(-1.75, 0, 1.95)], ["Clutter/Reflector", Vector3(-2.0, 0, 1.7)], ["Clutter/BatteryCell", Vector3(-1.32, 0, 2.1)]]:
+		var part: Pickup = node(pair[0])
+		await _look_from(p, pair[1], part)
+		check(p.focused == part, "%s in sight (focus %s)" % [part.name, p.focused])
+		await tap(p, &"interact")
+		check(not is_instance_valid(part) or part.is_queued_for_deletion() or not part.visible, "%s taken" % [pair[0]])
+	check_eq(p.inventory.items.size(), 3, "three parts in pockets")
+	p.inventory.held = _index_of(p, &"carbon_rods")
+	check(p.combine_held(), "rods + reflector")
+	p.inventory.held = _index_of(p, &"arc_lamp_head")
+	check(p.combine_held(), "head + battery")
+	check_eq(p.inventory.items.size(), 1, "one arc lamp")
+	check_eq(String(p.inventory.held_item().id), "arc_lamp", "holding the arc lamp")
+	(node("Lamp/LampSocket") as ItemSocket).press(p)
+	check(GameState.get_flag(&"lamp_fitted"), "lamp fitted")
+	check(beam.is_on(), "beam on")
+	check(not GameState.get_flag(&"vault_open"), "the beam alone does not open the vault")
+
+
+func _index_of(p: Player, id: StringName) -> int:
+	for i in p.inventory.items.size():
+		if p.inventory.items[i].id == id:
+			return i
+	return -1
+
+
+func test_vault_needs_eye_and_seal() -> void:
+	await _to_gadget()
+	var p := player(0)
+	GameState.set_flag(&"eye_lit")
+	await frames(2)
+	check(not GameState.get_flag(&"vault_open"), "eye alone is not enough")
+	p.inventory.add(item("signet_ring"))
+	(node("VaultDoor/Seal") as ItemSocket).press(p)
+	check(GameState.get_flag(&"seal_set"), "ring set in the seal")
+	check(GameState.get_flag(&"vault_open"), "eye + seal open the vault")
 
 
 func test_mirrors_route_beam_to_vault() -> void:
 	await _to_gadget()
-	GameState.set_flag(&"keypad_open")
+	GameState.set_flag(&"lamp_fitted")
+	GameState.set_flag(&"seal_set")
 	var beam: LightEmitter = node("Lamp/Beam")
 	await physics_frames(2)
 	check(beam.lit_target == null, "starts unsolved")
@@ -92,12 +157,14 @@ func test_mirrors_route_beam_to_vault() -> void:
 	var steps := [node("MirrorA").step, node("MirrorB").step, node("MirrorC").step]
 	check_eq(steps, [3, 1, 1], "mirrors turned by clicking")
 	check(beam.lit_target != null, "beam reaches the vault eye (%s)" % [beam.segments])
-	check(GameState.get_flag(&"vault_open"), "vault opens")
+	check(GameState.get_flag(&"eye_lit"), "eye lit")
+	check(GameState.get_flag(&"vault_open"), "vault opens (seal already set)")
 
 
 func test_body_blocks_beam() -> void:
 	await _to_gadget()
-	GameState.set_flag(&"keypad_open")
+	GameState.set_flag(&"lamp_fitted")
+	GameState.set_flag(&"seal_set")
 	node("MirrorA").step = 3
 	node("MirrorB").step = 1
 	node("MirrorC").step = 5
@@ -130,6 +197,9 @@ func test_tiles_open_bench_drawer() -> void:
 	await frames(2)
 	check(GameState.get_flag(&"tiles_solved"), "puzzle solved")
 	check((node("BenchDrawer") as Drawer).can_use(), "drawer unlocked")
+	(node("BenchDrawer") as Drawer).interact(p)
+	await tree.create_timer(0.8).timeout
+	check((node("BenchDrawer/Moving/Lens") as Pickup).is_pickable(), "the lens is in the drawer")
 
 
 func test_gadget_room_solo_playthrough() -> void:
@@ -138,24 +208,47 @@ func test_gadget_room_solo_playthrough() -> void:
 	await frames(3)
 	await _to_gadget()
 	var p := player(0)
+	# Ring lock and tile puzzle: the two halves of the spyglass.
 	var lock: CodeLock = node("RingCabinet/Rings/Lock")
 	for i in 3:
 		lock.dials[i].value = lock.code[i]
 	lock._check()
+	var tiles: SlidingTiles = node("TilePuzzle/Tiles")
+	tiles.grid = PackedInt32Array([0, 1, 2, 3, 4, 5, 6, -1, 7])
+	tiles.move_tile(7)
 	await frames(2)
+	(node("BenchDrawer") as Drawer).interact(p)
+	await tree.create_timer(0.8).timeout
 	(node("RingCabinet/BrassTube") as Pickup).press(p)
-	(node("Lens") as Pickup).press(p)
-	check(p.combine_held(), "combined (rings %s, pockets %s)" % [GameState.get_flag(&"rings_open"), p.inventory.items.map(func(i: ItemDef) -> StringName: return i.id)])
+	(node("BenchDrawer/Moving/Lens") as Pickup).press(p)
+	check(p.combine_held(), "combined (pockets %s)" % [p.inventory.items.map(func(i: ItemDef) -> StringName: return i.id)])
 	(node("Cradle") as ItemSocket).press(p)
+	check(GameState.get_flag(&"telescope_ready"), "telescope fixed solo")
+	# Safe: plaque signs through the telescope, read with the star chart.
 	var pad: Keypad = node("SafePanel/Keypad")
 	for k in ["1", "8", "6", "7", "✓"]:
 		pad.key_pressed(k, p)
+	check(GameState.get_flag(&"keypad_open"), "safe opened solo")
+	await tree.create_timer(1.5).timeout
+	(node("SafePanel/SignetRing") as Pickup).press(p)
+	# Workbench parts: the arc lamp.
+	for path in ["Clutter/CarbonRods", "Clutter/Reflector", "Clutter/BatteryCell"]:
+		(node(path) as Pickup).press(p)
+	p.inventory.held = _index_of(p, &"carbon_rods")
+	check(p.combine_held(), "arc lamp head")
+	p.inventory.held = _index_of(p, &"arc_lamp_head")
+	check(p.combine_held(), "arc lamp")
+	(node("Lamp/LampSocket") as ItemSocket).press(p)
+	check(GameState.get_flag(&"lamp_fitted"), "lamp fitted solo")
+	# Finale: steer the beam, set the seal.
 	for pair in [["MirrorA", 3], ["MirrorB", 3], ["MirrorC", 7]]:
 		for n in pair[1]:
 			(node(pair[0]) as Mirror).press(p)
 	p.global_position = Vector3(-2.5, 0, -0.5)
 	await tree.create_timer(0.4).timeout
 	await physics_frames(3)
-	check(GameState.get_flag(&"telescope_ready"), "telescope fixed solo")
-	check(GameState.get_flag(&"keypad_open"), "safe opened solo")
+	check(GameState.get_flag(&"eye_lit"), "eye lit solo")
+	check(not GameState.get_flag(&"vault_open"), "still sealed")
+	p.inventory.held = _index_of(p, &"signet_ring")
+	(node("VaultDoor/Seal") as ItemSocket).press(p)
 	check(GameState.get_flag(&"vault_open"), "vault opened solo")

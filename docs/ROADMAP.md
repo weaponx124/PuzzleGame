@@ -168,6 +168,21 @@ Rebuilt as a puzzle web (docs/ROOM_REDESIGN.md). Two branches braid together at 
 Plus **3 hidden valuables**: behind the portrait, inside the globe, on the side table (see §4).
 And the first of the rival's calling cards, tucked in the lockbox: *"Two of you? Cute."*
 
+### The Gadget Room puzzle web
+
+Up the stairs from the study: the inventor's optics workshop and his club's vault. Three
+branches braid together at the vault door.
+
+| # | Puzzle | Needs | Gives |
+|---|---|---|---|
+| 1 | Ring lock: three letters | The calling card + the owl on the crest | Brass tube |
+| 2 | Sliding tiles | — | Bench drawer → lens + cufflinks |
+| 3 | Workbench search: three parts in the clutter, combined twice | — | Arc lamp |
+| 4 | Telescope (talking): fit the spyglass, read the courtyard plaque | Tube (1) + lens (2) | Four planet signs |
+| 5 | Wall safe (huddle): keypad | The signs (4) + the star chart's orbit count | Signet ring + monocle |
+| 6 | Mirror relay (together): fit the lamp, steer the beam into the vault eye; bodies block it | Arc lamp (3) | Eye lit |
+| 7 | Vault seal | Signet ring (5) + eye lit (6) | Vault opens |
+
 ---
 
 ## 4. Rewards & currency

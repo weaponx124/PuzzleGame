@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1, 0.8, 0.4, 1)
+metallic = 1
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.9, 0.95, 1, 0.3)
+metallic = 0
+roughness = 0.02
+transparency = 1
+metallic_specular = 1
+
+[sub_resource type="StandardMaterial3D" id="ruby"]
+albedo_color = Color(0.75, 0.05, 0.1, 1)
+metallic = 0.2
+roughness = 0.1
+
+[sub_resource type="TorusMesh" id="rim"]
+material = SubResource("gold")
+inner_radius = 0.019
+outer_radius = 0.023
+rings = 32
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="lens"]
+material = SubResource("glass")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.002
+radial_segments = 32
+
+[sub_resource type="SphereMesh" id="gem"]
+material = SubResource("ruby")
+radius = 0.004
+height = 0.008
+radial_segments = 16
+rings = 8
+
+[sub_resource type="TorusMesh" id="link"]
+material = SubResource("gold")
+inner_radius = 0.0015
+outer_radius = 0.003
+rings = 10
+ring_segments = 5
+
+[node name="JewelledMonocle" type="Node3D"]
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("rim")
+
+[node name="Lens" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("lens")
+
+[node name="Gem0" type="MeshInstance3D" parent="."]
+position = Vector3(0.01819, 0.0105, 0.003)
+mesh = SubResource("gem")
+
+[node name="Gem1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.021, 0.003)
+mesh = SubResource("gem")
+
+[node name="Gem2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.01819, 0.0105, 0.003)
+mesh = SubResource("gem")
+
+[node name="Gem3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.01819, -0.0105, 0.003)
+mesh = SubResource("gem")
+
+[node name="Gem4" type="MeshInstance3D" parent="."]
+position = Vector3(-0, -0.021, 0.003)
+mesh = SubResource("gem")
+
+[node name="Gem5" type="MeshInstance3D" parent="."]
+position = Vector3(0.01819, -0.0105, 0.003)
+mesh = SubResource("gem")
+
+[node name="Chain0" type="MeshInstance3D" parent="."]
+position = Vector3(0.024, -0.012, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("link")
+
+[node name="Chain1" type="MeshInstance3D" parent="."]
+position = Vector3(0.029, -0.018, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("link")
+
+[node name="Chain2" type="MeshInstance3D" parent="."]
+position = Vector3(0.034, -0.024, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("link")
+
+[node name="Chain3" type="MeshInstance3D" parent="."]
+position = Vector3(0.039, -0.03, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("link")
+
+[node name="Chain4" type="MeshInstance3D" parent="."]
+position = Vector3(0.044, -0.036, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("link")

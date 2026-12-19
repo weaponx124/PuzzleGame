@@ -99,9 +99,9 @@ func test_hints_follow_progress() -> void:
 	var t: Array = titles.call()
 	check(t.has("The ring lock") and t.has("The wall safe"), "open puzzles have hints: %s" % [t])
 	check(not t.has("The beam"), "locked puzzles don't")
-	GameState.set_flag(&"keypad_open")
+	GameState.set_flag(&"lamp_fitted")
 	t = titles.call()
-	check(t.has("The beam") and not t.has("The wall safe"), "hints move on with the puzzle: %s" % [t])
+	check(t.has("The beam") and not t.has("The wall lamp"), "hints move on with the puzzle: %s" % [t])
 	var h: Hint = main().active_hints().filter(func(x: Hint) -> bool: return x.title == "The beam")[0]
 	h.reveal_next()
 	check_eq(h.revealed().size(), 1, "one tier revealed")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/reflector.tscn" id="2"]
+[ext_resource type="Resource" path="res://items/arc_lamp_head.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"reflector"
+display_name = "Reflector"
+description = "A small polished silver dish with a clamp on its rim."
+model = ExtResource("2")
+combine_with = &"carbon_rods"
+combine_result = ExtResource("3")

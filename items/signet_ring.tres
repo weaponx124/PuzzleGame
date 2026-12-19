@@ -7,6 +7,5 @@
 script = ExtResource("1")
 id = &"signet_ring"
 display_name = "Signet ring"
-description = "The family seal: an owl over crossed keys."
+description = "The Owl Club seal: an owl over crossed keys. It would press neatly into wax, or into a matching socket."
 model = ExtResource("2")
-loot_value = 250

@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.92, 0.92, 0.95, 1)
+metallic = 1
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.82, 0.62, 0.3, 1)
+metallic = 1
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="carbon"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+metallic = 0.2
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="dish"]
+material = SubResource("silver")
+radius = 0.04
+height = 0.03
+radial_segments = 28
+rings = 8
+
+[sub_resource type="TorusMesh" id="rim"]
+material = SubResource("brass")
+inner_radius = 0.038
+outer_radius = 0.043
+rings = 32
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="rod"]
+material = SubResource("carbon")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.05
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="clamp"]
+material = SubResource("brass")
+size = Vector3(0.07, 0.006, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.55, 0.75, 0.65, 0.6)
+metallic = 0
+roughness = 0.05
+transparency = 1
+metallic_specular = 1
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="wire"]
+albedo_color = Color(0.6, 0.2, 0.1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="jar"]
+material = SubResource("glass")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.09
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="lid"]
+material = SubResource("wood")
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="stem"]
+material = SubResource("brass")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.05
+radial_segments = 10
+
+[node name="ArcLamp" type="Node3D"]
+
+[node name="Dish" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.11, -0.006)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 0.6)
+mesh = SubResource("dish")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.11, 0.002)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("rim")
+
+[node name="Clamp" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.11, 0.012)
+mesh = SubResource("clamp")
+
+[node name="RodA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.012, 0.11, 0.02)
+rotation_degrees = Vector3(0, 0, 60)
+mesh = SubResource("rod")
+
+[node name="RodB" type="MeshInstance3D" parent="."]
+position = Vector3(0.012, 0.11, 0.02)
+rotation_degrees = Vector3(0, 0, -60)
+mesh = SubResource("rod")
+
+[node name="Jar" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("jar")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.051, 0)
+mesh = SubResource("lid")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("stem")

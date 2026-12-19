@@ -50,6 +50,13 @@
 [ext_resource type="Script" path="res://scripts/art/panel_frame.gd" id="panel_frame"]
 [ext_resource type="Script" path="res://scripts/art/rivets.gd" id="rivets"]
 [ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="level_exit"]
+[ext_resource type="Script" path="res://scripts/interaction/flag_gate.gd" id="flag_gate"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/owl_plaque.png" id="tex_plaque"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/orrery_chart.png" id="tex_chart"]
+[ext_resource type="Resource" path="res://items/carbon_rods.tres" id="item_rods"]
+[ext_resource type="Resource" path="res://items/reflector.tres" id="item_reflector"]
+[ext_resource type="Resource" path="res://items/battery_cell.tres" id="item_battery"]
+[ext_resource type="Resource" path="res://items/jewelled_monocle.tres" id="item_monocle"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -472,6 +479,94 @@ size = Vector3(0.7, 0.02, 0.6)
 [sub_resource type="BoxShape3D" id="vault_exit"]
 size = Vector3(1.5, 2.0, 1.0)
 
+[sub_resource type="StandardMaterial3D" id="plaque_face_mat"]
+albedo_texture = ExtResource("tex_plaque")
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="QuadMesh" id="plaque_face"]
+material = SubResource("plaque_face_mat")
+size = Vector2(1.28, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="chart_face_mat"]
+albedo_texture = ExtResource("tex_chart")
+roughness = 0.85
+
+[sub_resource type="QuadMesh" id="chart_face"]
+material = SubResource("chart_face_mat")
+size = Vector2(0.56, 0.7)
+
+[sub_resource type="ArrayMesh" id="chart_frame"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.64, 0.78, 0.03)
+bevel = 0.01
+
+[sub_resource type="BoxShape3D" id="chart_shape"]
+size = Vector3(0.64, 0.78, 0.05)
+
+[sub_resource type="BoxShape3D" id="lamp_socket_shape"]
+size = Vector3(0.3, 0.24, 0.24)
+
+[sub_resource type="CylinderMesh" id="seal_plate"]
+material = ExtResource("mat_brass")
+top_radius = 0.06
+bottom_radius = 0.065
+height = 0.02
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="seal_well"]
+material = ExtResource("mat_iron")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.004
+radial_segments = 24
+
+[sub_resource type="BoxShape3D" id="seal_shape"]
+size = Vector3(0.16, 0.16, 0.08)
+
+[sub_resource type="CylinderMesh" id="pencil_jar"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.042
+bottom_radius = 0.038
+height = 0.12
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="pencil_mat"]
+albedo_color = Color(0.75, 0.55, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="pencil"]
+material = SubResource("pencil_mat")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.17
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="screw_dish"]
+material = ExtResource("mat_iron")
+top_radius = 0.075
+bottom_radius = 0.06
+height = 0.022
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="screw"]
+material = ExtResource("mat_brass")
+size = Vector3(0.006, 0.006, 0.024)
+
+[sub_resource type="CylinderMesh" id="wire_coil"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.07
+radial_segments = 16
+
+[sub_resource type="ArrayMesh" id="tool_box"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.34, 0.12, 0.18)
+bevel = 0.006
+
 [node name="GadgetRoom" type="Node3D"]
 script = ExtResource("1")
 title = "The Gadget Room"
@@ -665,17 +760,10 @@ material = ExtResource("mat_paper")
 position = Vector3(-17.99, 2.9, 0.4)
 mesh = SubResource("plaque")
 
-[node name="PlaqueText" type="Label3D" parent="Outside"]
-font = ExtResource("font_serif")
-position = Vector3(-17.97, 2.9, 0.4)
+[node name="PlaqueText" type="MeshInstance3D" parent="Outside"]
+position = Vector3(-17.978, 2.9, 0.4)
 rotation_degrees = Vector3(0, 90, 0)
-pixel_size = 0.0015
-text = "THE OWL CLUB
-EST. 1867"
-font_size = 60
-modulate = Color(0.98, 0.9, 0.7, 1)
-outline_modulate = Color(0.08, 0.05, 0.02, 1)
-outline_size = 10
+mesh = SubResource("plaque_face")
 
 [node name="PlaqueLight" type="OmniLight3D" parent="Outside"]
 position = Vector3(-17.2, 3.6, 0.4)
@@ -839,7 +927,7 @@ shape = SubResource("vault_shape")
 [node name="Eye" type="Node3D" parent="VaultDoor"]
 position = Vector3(0.6, 1.2, 0.08)
 script = ExtResource("15")
-lit_flag = &"vault_open"
+lit_flag = &"eye_lit"
 
 [node name="Rim" type="MeshInstance3D" parent="VaultDoor/Eye"]
 rotation_degrees = Vector3(90, 0, 0)
@@ -855,6 +943,39 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="VaultDoor/Eye/Body"]
 shape = SubResource("eye_shape")
+
+[node name="Seal" type="Node3D" parent="VaultDoor"]
+position = Vector3(0.95, 1.2, 0.07)
+script = ExtResource("3")
+require_inspect = false
+accepts = &"signet_ring"
+filled_flag = &"seal_set"
+empty_hint = "A seal socket in the shape of an owl ring"
+
+[node name="Plate" type="MeshInstance3D" parent="VaultDoor/Seal"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("seal_plate")
+
+[node name="Well" type="MeshInstance3D" parent="VaultDoor/Seal"]
+position = Vector3(0, 0, 0.011)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("seal_well")
+
+[node name="Anchor" type="Node3D" parent="VaultDoor/Seal"]
+position = Vector3(0, 0, 0.02)
+
+[node name="Hitbox" type="StaticBody3D" parent="VaultDoor/Seal"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="VaultDoor/Seal/Hitbox"]
+shape = SubResource("seal_shape")
+
+[node name="VaultGate" type="Node3D" parent="."]
+position = Vector3(0, 1.2, -2.85)
+script = ExtResource("flag_gate")
+flags = Array[StringName]([&"eye_lit", &"seal_set"])
+result_flag = &"vault_open"
 
 [node name="FinalCard" type="Node3D" parent="."]
 position = Vector3(0, 1.0, -4.1)
@@ -1103,9 +1224,9 @@ mesh = SubResource("note_mesh")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.22, 0.044)
 pixel_size = 0.0003
-text = "My club's founding year.
-I'd never forget it —
-the tower reminds me
+text = "The club's founding year.
+The tower spells it out
+in the stars' own letters
 every night."
 font_size = 48
 modulate = Color(0.15, 0.1, 0.07, 1)
@@ -1128,13 +1249,22 @@ position = Vector3(0.075, 0, 0)
 mesh = SubResource("safe_door")
 
 [node name="SignetRing" type="Node3D" parent="SafePanel"]
-position = Vector3(0.13, -0.03, 0.05)
+position = Vector3(0.1, -0.03, 0.05)
 rotation_degrees = Vector3(-60, 0, 0)
 script = ExtResource("5")
 require_inspect = true
 requires_flag = &"keypad_open"
 item = ExtResource("20")
 pick_radius = 0.045
+
+[node name="Monocle" type="Node3D" parent="SafePanel"]
+position = Vector3(0.165, -0.04, 0.05)
+rotation_degrees = Vector3(-30, 0, 0)
+script = ExtResource("5")
+require_inspect = true
+requires_flag = &"keypad_open"
+item = ExtResource("item_monocle")
+pick_radius = 0.035
 
 [node name="Shell" type="StaticBody3D" parent="SafePanel"]
 collision_layer = 3
@@ -1185,11 +1315,30 @@ mesh = SubResource("lamp_bracket")
 position = Vector3(0.03, -0.1, 0)
 mesh = SubResource("lamp_arm")
 
+[node name="LampSocket" type="Node3D" parent="Lamp"]
+position = Vector3(0.1, 0, 0)
+script = ExtResource("3")
+require_inspect = false
+accepts = &"arc_lamp"
+filled_flag = &"lamp_fitted"
+empty_hint = "The lamp housing is empty"
+
+[node name="Anchor" type="Node3D" parent="Lamp/LampSocket"]
+position = Vector3(0, 0.09, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="Lamp/LampSocket"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp/LampSocket/Hitbox"]
+shape = SubResource("lamp_socket_shape")
+
 [node name="Beam" type="Node3D" parent="Lamp"]
 position = Vector3(0.23, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 script = ExtResource("14")
-requires_flag = &"keypad_open"
+requires_flag = &"lamp_fitted"
 
 [node name="MirrorA" type="Node3D" parent="."]
 position = Vector3(2.0, 0, 1.5)
@@ -1432,12 +1581,12 @@ rotation_degrees = Vector3(0, 90, 0)
 script = ExtResource("2")
 view_offset = Vector3(0, 0, -0.1)
 focus_offset = Vector3(0, 1.45, -20.59)
-view_fov = 3.0
+view_fov = 4.5
 requires_flag = &"telescope_ready"
 locked_hint = "The telescope's cradle is empty"
 prompt = "Look through telescope"
 clue_title = "Through the telescope"
-clue_text = "A brass plaque on the clock tower across the courtyard: THE OWL CLUB — EST. 1867."
+clue_text = "A brass plaque on the clock tower across the courtyard: THE OWL CLUB, EST. — and where the year should be, four planet signs. Look again to read them."
 
 [node name="Shell" type="StaticBody3D" parent="TelescopeView"]
 collision_layer = 3
@@ -1513,14 +1662,6 @@ collision_mask = 0
 position = Vector3(0, 0.07, 0)
 shape = SubResource("card_shape")
 
-[node name="Lens" type="Node3D" parent="."]
-position = Vector3(-1.85, 0.905, 2.45)
-rotation_degrees = Vector3(-90, 0, 0)
-script = ExtResource("5")
-require_inspect = false
-item = ExtResource("16")
-pick_radius = 0.05
-
 [node name="TilePuzzle" type="Node3D" parent="."]
 position = Vector3(-2.55, 1.05, 2.7)
 rotation_degrees = Vector3(-15, 180, 0)
@@ -1582,6 +1723,13 @@ script = ExtResource("5")
 item = ExtResource("19")
 pick_radius = 0.06
 
+[node name="Lens" type="Node3D" parent="BenchDrawer/Moving"]
+position = Vector3(-0.08, -0.05, -0.15)
+rotation_degrees = Vector3(-90, 0, 0)
+script = ExtResource("5")
+item = ExtResource("16")
+pick_radius = 0.06
+
 [node name="Hitbox" type="StaticBody3D" parent="BenchDrawer/Moving"]
 collision_layer = 2
 collision_mask = 0
@@ -1589,6 +1737,94 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="BenchDrawer/Moving/Hitbox"]
 position = Vector3(0, 0, 0.01)
 shape = SubResource("drawer_shape")
+
+[node name="StarChart" type="Node3D" parent="."]
+position = Vector3(3.485, 1.65, 1.8)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("2")
+view_offset = Vector3(0, 0, 0.8)
+prompt = "Look at star chart"
+clue_title = "Star chart"
+clue_text = "SYSTEMA SOLARE: the Sun in the middle and eight rings around it, a planet sign on each. \"Each keeps its own ring, counted outward from the Sun.\""
+
+[node name="Frame" type="MeshInstance3D" parent="StarChart"]
+mesh = SubResource("chart_frame")
+
+[node name="Face" type="MeshInstance3D" parent="StarChart"]
+position = Vector3(0, 0, 0.0155)
+mesh = SubResource("chart_face")
+
+[node name="Shell" type="StaticBody3D" parent="StarChart"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="StarChart/Shell"]
+shape = SubResource("chart_shape")
+
+[node name="Clutter" type="Node3D" parent="."]
+
+[node name="PencilJar" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-1.75, 0.96, 2.75)
+mesh = SubResource("pencil_jar")
+
+[node name="Pencil1" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-1.765, 1.0, 2.735)
+rotation_degrees = Vector3(8, 0, 10)
+mesh = SubResource("pencil")
+
+[node name="Pencil2" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-1.73, 1.0, 2.765)
+rotation_degrees = Vector3(-10, 0, -6)
+mesh = SubResource("pencil")
+
+[node name="ScrewDish" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-2.0, 0.911, 2.42)
+mesh = SubResource("screw_dish")
+
+[node name="Screw1" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-1.96, 0.925, 2.45)
+rotation_degrees = Vector3(0, 30, 0)
+mesh = SubResource("screw")
+
+[node name="Screw2" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-2.045, 0.925, 2.39)
+rotation_degrees = Vector3(0, -50, 0)
+mesh = SubResource("screw")
+
+[node name="Screw3" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-2.03, 0.927, 2.46)
+rotation_degrees = Vector3(0, 80, 20)
+mesh = SubResource("screw")
+
+[node name="WireCoil" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-1.66, 0.935, 2.45)
+rotation_degrees = Vector3(90, 30, 0)
+mesh = SubResource("wire_coil")
+
+[node name="ToolBox" type="MeshInstance3D" parent="Clutter"]
+position = Vector3(-2.95, 0.96, 2.5)
+rotation_degrees = Vector3(0, 12, 0)
+mesh = SubResource("tool_box")
+
+[node name="CarbonRods" type="Node3D" parent="Clutter"]
+position = Vector3(-1.75, 1.0, 2.75)
+rotation_degrees = Vector3(0, 0, -4)
+script = ExtResource("5")
+item = ExtResource("item_rods")
+pick_radius = 0.06
+
+[node name="Reflector" type="Node3D" parent="Clutter"]
+position = Vector3(-2.0, 0.935, 2.42)
+rotation_degrees = Vector3(-90, 0, 0)
+script = ExtResource("5")
+item = ExtResource("item_reflector")
+pick_radius = 0.07
+
+[node name="BatteryCell" type="Node3D" parent="Clutter"]
+position = Vector3(-1.32, 0, 2.8)
+script = ExtResource("5")
+item = ExtResource("item_battery")
+pick_radius = 0.08
 
 [node name="Hints" type="Node" parent="."]
 
@@ -1598,31 +1834,42 @@ title = "The ring lock"
 done_flag = &"rings_open"
 tiers = PackedStringArray("The ring lock on the north wall wants a three-letter word.", "Someone left a calling card on the side table. Read it.", "Look at the crest on the south wall. The bird on it is the word.", "Turn the rings to O, W, L (outer ring to inner).")
 
+[node name="Tiles" type="Node" parent="Hints"]
+script = ExtResource("8")
+title = "The tile puzzle"
+done_flag = &"tiles_solved"
+tiers = PackedStringArray("The tile puzzle on the workbench locks the drawer below it.", "Order the tiles 1–8, left to right and top to bottom, with the gap bottom-right.", "Finish the top row first, then the left column; solve the last 2×2 by cycling round the gap.")
+
+[node name="Workbench" type="Node" parent="Hints"]
+script = ExtResource("8")
+title = "The wall lamp"
+done_flag = &"lamp_fitted"
+tiers = PackedStringArray("The lamp on the west wall has nothing inside it. Its parts are lying around the workbench.", "Search the bench: something in the pencil jar, something in the dish of screws, something on the floor nearby.", "Combine the carbon rods with the reflector, then add the battery cell. Fit the arc lamp into the wall lamp.")
+
 [node name="Spyglass" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The telescope"
-requires_flag = &"rings_open"
 done_flag = &"telescope_ready"
-tiers = PackedStringArray("The brass tube from the ring lock looks like half of something.", "There's a lens lying on the workbench. Carry both, then look at one of them closely (Tab / Y).", "While looking at the tube, press Combine to make a spyglass. It sits in the telescope cradle by the east wall.")
+tiers = PackedStringArray("The telescope by the east wall has an empty cradle. It needs a spyglass.", "The ring lock holds a brass tube. The tile puzzle's drawer holds a lens.", "Carry both, look at one closely (Tab / Y) and press Combine. Set the spyglass in the cradle.")
 
 [node name="Safe" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The wall safe"
 done_flag = &"keypad_open"
-tiers = PackedStringArray("Read the note on the safe. Which tower?", "Out of the west window there's a clock tower — much too far to read by eye.", "Get the telescope working and look through it at the tower.", "The code is 1 8 6 7.")
+tiers = PackedStringArray("Read the note on the safe. Which tower?", "Through the telescope, the tower's plaque gives the year in planet signs, not digits.", "The star chart on the east wall puts each planet sign on a numbered ring, counted out from the Sun.", "Mercury 1, Neptune 8, Saturn 6, Uranus 7: the code is 1 8 6 7.")
 
 [node name="Mirrors" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The beam"
-requires_flag = &"keypad_open"
-done_flag = &"vault_open"
-tiers = PackedStringArray("The lamp on the west wall is shining now. There's a glass eye on the vault door.", "Steer the beam into the eye with the three mirrors. Each one turns in eighth-turns.", "Lamp → east mirror (send it north) → north-east mirror (send it west) → centre mirror (send it into the vault).", "Bodies block light: make sure nobody's standing in the beam.")
+requires_flag = &"lamp_fitted"
+done_flag = &"eye_lit"
+tiers = PackedStringArray("The wall lamp is shining now. There's a glass eye on the vault door.", "Steer the beam into the eye with the three mirrors. Each one turns in eighth-turns.", "Lamp → east mirror (send it north) → north-east mirror (send it west) → centre mirror (send it into the vault).", "Bodies block light: make sure nobody's standing in the beam.")
 
-[node name="Tiles" type="Node" parent="Hints"]
+[node name="Seal" type="Node" parent="Hints"]
 script = ExtResource("8")
-title = "The tile puzzle (optional)"
-done_flag = &"tiles_solved"
-tiers = PackedStringArray("The tile puzzle on the workbench locks the drawer below it.", "Order the tiles 1–8, left to right and top to bottom, with the gap bottom-right.", "Finish the top row first, then the left column; solve the last 2×2 by cycling round the gap.")
+title = "The vault seal"
+done_flag = &"seal_set"
+tiers = PackedStringArray("Beside the eye on the vault door is an empty seal socket.", "It's shaped for a ring. The wall safe holds the club's signet ring.", "Set the signet ring in the seal. The vault opens when the seal is set and the eye is lit.")
 
 [node name="Spawns" type="Node3D" parent="."]
 

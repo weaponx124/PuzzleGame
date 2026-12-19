@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/arc_lamp_head.tscn" id="2"]
+[ext_resource type="Resource" path="res://items/arc_lamp.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"arc_lamp_head"
+display_name = "Arc lamp head"
+description = "Carbon rods clamped before a silver reflector. It needs power."
+model = ExtResource("2")
+combine_with = &"battery_cell"
+combine_result = ExtResource("3")

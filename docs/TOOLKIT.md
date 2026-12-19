@@ -140,10 +140,17 @@ while the partner holds the bellows lever (`bellows_on`; it latches solo) → co
 
 ## Example chain (gadget room)
 
-Calling card + crest → ring lock (O-W-L, `rings_open`) → brass tube; lens on the workbench;
-combine → spyglass → telescope cradle (`telescope_ready`) → telescope reads the courtyard plaque
-(1867) → wall-safe keypad (`keypad_open`: signet ring + lamp on) → three mirrors steer the beam
-into the vault door's eye (`vault_open`). Optional: sliding tiles → bench drawer (cufflinks).
+Open from the start: ring lock, tile puzzle, workbench, star chart. Calling card + crest → ring
+lock (O-W-L, `rings_open`) → brass tube. Sliding tiles (`tiles_solved`) → bench drawer → lens
+(and the cufflinks). Tube + lens → spyglass → telescope cradle (`telescope_ready`) → the
+courtyard plaque gives the founding year in planet signs; the star chart puts each sign on an
+orbit counted out from the Sun (☿ 1, ♆ 8, ♄ 6, ♅ 7) → wall-safe keypad 1867 (`keypad_open`) →
+signet ring + jewelled monocle. Workbench clutter hides carbon rods (pencil jar), a reflector
+(dish of screws) and a battery cell (floor) → rods + reflector → arc lamp head, + battery → arc
+lamp → the empty wall lamp (`lamp_fitted`) → three mirrors steer the beam into the vault door's
+eye (`eye_lit`) and the signet ring goes in the seal beside it (`seal_set`) → `FlagGate` →
+`vault_open`. Valuables: pocket watch (window sill), cufflinks (bench drawer), jewelled monocle
+(safe). The plaque and chart are drawn by `tools/gen_gadget_textures.py`.
 
 ## Example chain (the Study)
 

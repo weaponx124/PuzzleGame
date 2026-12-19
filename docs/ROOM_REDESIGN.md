@@ -2,7 +2,11 @@
 
 Status: **being built, room by room.** The Study is rebuilt (the projector reads a clock face; the
 portrait swings on a hinge; the snuffbox stays on the side table instead of under the desk).
-Next: the Gadget Room, the Music Room, the Greenhouse.
+The Gadget Room is rebuilt too, with three changes from the plan below: the keypad keeps its
+digits and the plaque's planet signs are translated by a star chart on the east wall (count the
+orbits out from the Sun) instead of a cipher on the telescope collar; the mirror relay keeps its
+three mirrors; the sliding tiles keep their numbers.
+Next: the Music Room, the Greenhouse.
 
 The four rooms so far are mostly single chains with one "hold this while I press that" moment.
 This plan rebuilds them around how a pair actually plays an escape room together.

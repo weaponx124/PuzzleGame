@@ -143,8 +143,30 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).input.using_mouse = false  # P2 walks: the hotbar under the hint
 			await tree.create_timer(0.3).timeout
 			await frames(2)
-		"gadget_beam":
+		"gadget_chart":
+			L.get_node("Cradle").place(item("spyglass"))
+			await inspect(player(0), L.get_node("StarChart"))
+			await inspect(player(1), L.get_node("TelescopeView"))
+		"gadget_safe":
 			GameState.set_flag(&"keypad_open")
+			await tree.create_timer(2.0).timeout
+			await inspect(player(0), L.get_node("SafePanel"))
+			player(1).global_position = Vector3(-2.3, 0, 1.55)
+			player(1).face_point(Vector3(-3.3, 1.25, 1.5))
+			L.get_node("Lamp/LampSocket").place(item("arc_lamp"))
+			await physics_frames(2)
+			await frames(2)
+		"gadget_seal":
+			L.get_node("VaultDoor/Seal").place(item("signet_ring"))
+			player(0).global_position = Vector3(0.4, 0, -1.9)
+			player(0).face_point(Vector3(0.35, 1.2, -2.86))
+			player(1).global_position = Vector3(-1.45, 0, 1.75)
+			player(1).face_point(Vector3(-1.4, 0.0, 2.8))
+			await physics_frames(2)
+			await frames(2)
+		"gadget_beam":
+			L.get_node("Lamp/LampSocket").place(item("arc_lamp"))
+			L.get_node("VaultDoor/Seal").place(item("signet_ring"))
 			L.get_node("MirrorA").step = 3
 			L.get_node("MirrorB").step = 1
 			L.get_node("MirrorC").step = 1

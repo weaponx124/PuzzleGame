@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.92, 0.92, 0.95, 1)
+metallic = 1
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.82, 0.62, 0.3, 1)
+metallic = 1
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="dish"]
+material = SubResource("silver")
+radius = 0.04
+height = 0.03
+radial_segments = 28
+rings = 8
+
+[sub_resource type="TorusMesh" id="rim"]
+material = SubResource("brass")
+inner_radius = 0.038
+outer_radius = 0.043
+rings = 32
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="boss"]
+material = SubResource("brass")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.01
+radial_segments = 12
+
+[node name="Reflector" type="Node3D"]
+
+[node name="Dish" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.006)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 0.6)
+mesh = SubResource("dish")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.002)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("rim")
+
+[node name="Boss" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.02)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("boss")

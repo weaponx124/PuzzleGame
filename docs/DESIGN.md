@@ -121,7 +121,9 @@ The room as built (a puzzle web; see ROOM_REDESIGN.md):
 - [x] Interaction audio hooks with synthesized placeholder sounds
 - [x] Toolkit 2: ping, shared journal and readables, tiered hints, item combining, loot/take,
       settings, keypad, ring lock, sliding tiles, mirrors and light beams, room exits, save and continue
-- [x] Second room (gadget room) in graybox: rings → spyglass → telescope → keypad → mirrors → vault
+- [x] Second room (gadget room), a puzzle web: rings + tiles → spyglass → telescope plaque +
+      star chart → safe → signet ring; workbench parts → arc lamp → mirrors → vault eye; eye + seal
+      open the vault
 - [x] Third room (music room): portrait → cabinet → winding key; programme → bench → cylinder;
       music box tune → organ duet with the bellows → conservatory
 - [x] Fourth room (greenhouse): stepping stones (together) → pond → shears → briars; plant labels →

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/jewelled_monocle.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"jewelled_monocle"
+display_name = "Jewelled monocle"
+description = "A gold monocle ringed with rubies, kept in the safe with the club seal."
+model = ExtResource("2")
+loot_value = 200
