@@ -57,13 +57,15 @@
 [ext_resource type="Resource" path="res://items/reflector.tres" id="item_reflector"]
 [ext_resource type="Resource" path="res://items/battery_cell.tres" id="item_battery"]
 [ext_resource type="Resource" path="res://items/jewelled_monocle.tres" id="item_monocle"]
+[ext_resource type="Script" path="res://scripts/puzzles/sequence_game.gd" id="sequence_game"]
+[ext_resource type="Script" path="res://scripts/puzzles/sequence_button.gd" id="sequence_button"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.02, 0.03, 0.07, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.45, 0.4, 0.34, 1)
-ambient_light_energy = 0.35
+ambient_light_color = Color(0.78, 0.74, 0.68, 1)
+ambient_light_energy = 0.85
 tonemap_mode = 4
 tonemap_exposure = 1.1
 ssao_enabled = true
@@ -567,6 +569,141 @@ material = ExtResource("mat_wood")
 size = Vector3(0.34, 0.12, 0.18)
 bevel = 0.006
 
+
+[sub_resource type="BoxShape3D" id="sig_btn_shape"]
+size = Vector3(0.1, 0.1, 0.04)
+
+[sub_resource type="CylinderMesh" id="sig_btn_rim"]
+material = ExtResource("mat_brass")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="sig_cap_mat_0"]
+albedo_color = Color(0.95, 0.15, 0.1, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.95, 0.15, 0.1, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="CylinderMesh" id="sig_cap_0"]
+material = SubResource("sig_cap_mat_0")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.016
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="sig_cap_mat_1"]
+albedo_color = Color(1, 0.7, 0.1, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.7, 0.1, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="CylinderMesh" id="sig_cap_1"]
+material = SubResource("sig_cap_mat_1")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.016
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="sig_cap_mat_2"]
+albedo_color = Color(0.15, 0.85, 0.3, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.15, 0.85, 0.3, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="CylinderMesh" id="sig_cap_2"]
+material = SubResource("sig_cap_mat_2")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.016
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="sig_cap_mat_3"]
+albedo_color = Color(0.2, 0.45, 1, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.2, 0.45, 1, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="CylinderMesh" id="sig_cap_3"]
+material = SubResource("sig_cap_mat_3")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.016
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="sig_housing"]
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.62, 0.2, 0.08)
+
+[sub_resource type="BoxMesh" id="sig_hood"]
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.66, 0.025, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="sig_lens_mat_0"]
+albedo_color = Color(0.95, 0.15, 0.1, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.95, 0.15, 0.1, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="SphereMesh" id="sig_lens_0"]
+material = SubResource("sig_lens_mat_0")
+radius = 0.06
+height = 0.06
+is_hemisphere = true
+radial_segments = 24
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="sig_lens_mat_1"]
+albedo_color = Color(1, 0.7, 0.1, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(1, 0.7, 0.1, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="SphereMesh" id="sig_lens_1"]
+material = SubResource("sig_lens_mat_1")
+radius = 0.06
+height = 0.06
+is_hemisphere = true
+radial_segments = 24
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="sig_lens_mat_2"]
+albedo_color = Color(0.15, 0.85, 0.3, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.15, 0.85, 0.3, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="SphereMesh" id="sig_lens_2"]
+material = SubResource("sig_lens_mat_2")
+radius = 0.06
+height = 0.06
+is_hemisphere = true
+radial_segments = 24
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="sig_lens_mat_3"]
+albedo_color = Color(0.2, 0.45, 1, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.2, 0.45, 1, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="SphereMesh" id="sig_lens_3"]
+material = SubResource("sig_lens_mat_3")
+radius = 0.06
+height = 0.06
+is_hemisphere = true
+radial_segments = 24
+rings = 8
+
 [node name="GadgetRoom" type="Node3D"]
 script = ExtResource("1")
 title = "The Gadget Room"
@@ -796,10 +933,10 @@ pick_radius = 0.06
 
 [node name="CeilingLight" type="OmniLight3D" parent="."]
 position = Vector3(0, 2.42, 0)
-light_color = Color(1, 0.85, 0.65, 1)
-light_energy = 1.0
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 2.0
 shadow_enabled = true
-omni_range = 7.0
+omni_range = 9.0
 
 [node name="BenchLight" type="OmniLight3D" parent="."]
 position = Vector3(-2.3, 1.6, 2.2)
@@ -1132,7 +1269,7 @@ shape = SubResource("vault_exit")
 position = Vector3(-1.7, 1.3, -2.98)
 script = ExtResource("2")
 view_offset = Vector3(0, 0, 0.62)
-prompt = "Inspect ring lock"
+prompt = "Inspect signal panel"
 
 [node name="Board" type="MeshInstance3D" parent="RingCabinet"]
 position = Vector3(0, 0, 0.02)
@@ -1145,18 +1282,6 @@ size = Vector2(0.5, 0.62)
 width = 0.035
 depth = 0.02
 material = ExtResource("mat_wood")
-
-[node name="Rings" type="Node3D" parent="RingCabinet"]
-position = Vector3(0, 0.08, 0.045)
-script = ExtResource("9")
-rings = Array[PackedStringArray]([PackedStringArray("K", "O", "R", "T", "M", "A", "S", "E"), PackedStringArray("E", "L", "A", "W", "N", "I", "R", "O"), PackedStringArray("N", "T", "X", "E", "B", "L", "D", "G")])
-outer_radius = 0.17
-ring_width = 0.045
-
-[node name="Lock" type="Node" parent="RingCabinet/Rings"]
-script = ExtResource("10")
-code = PackedInt32Array(1, 3, 5)
-solved_flag = &"rings_open"
 
 [node name="Cubby" type="MeshInstance3D" parent="RingCabinet"]
 position = Vector3(0, -0.22, 0.041)
@@ -1646,7 +1771,7 @@ script = ExtResource("7")
 title = "Calling card"
 text = "Pardon the mess, partners. I've been through already — the good silver is mine.
 
-The ring lock? Three letters. The old fool's crest gives it away.
+The signal panel? The old fool's lamp blinks the answer behind your back. Hope one of you can see colours.
 
 — R."
 
@@ -1830,33 +1955,38 @@ pick_radius = 0.08
 
 [node name="Rings" type="Node" parent="Hints"]
 script = ExtResource("8")
-title = "The ring lock"
+title = "The signal panel"
 done_flag = &"rings_open"
-tiers = PackedStringArray("The ring lock on the north wall wants a three-letter word.", "Someone left a calling card on the side table. Read it.", "Look at the crest on the south wall. The bird on it is the word.", "Turn the rings to O, W, L (outer ring to inner).")
+tiers = PackedStringArray("The panel on the north wall has four coloured buttons. Press one to start the signal.", "The signal shows on a lamp high on the south wall, behind whoever's at the panel.", "One player watches the lamp and calls out the colours; the other presses them in order. Three rounds, each longer. Alone, the buttons light up too.", "The full signal: green, red, blue, amber, red, green.")
+spot = NodePath("../../RingCabinet")
 
 [node name="Tiles" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The tile puzzle"
 done_flag = &"tiles_solved"
 tiers = PackedStringArray("The tile puzzle on the workbench locks the drawer below it.", "Order the tiles 1–8, left to right and top to bottom, with the gap bottom-right.", "Finish the top row first, then the left column; solve the last 2×2 by cycling round the gap.")
+spot = NodePath("../../TilePuzzle")
 
 [node name="Workbench" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The wall lamp"
 done_flag = &"lamp_fitted"
 tiers = PackedStringArray("The lamp on the west wall has nothing inside it. Its parts are lying around the workbench.", "Search the bench: something in the pencil jar, something in the dish of screws, something on the floor nearby.", "Combine the carbon rods with the reflector, then add the battery cell. Fit the arc lamp into the wall lamp.")
+spot = NodePath("../../Lamp")
 
 [node name="Spyglass" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The telescope"
 done_flag = &"telescope_ready"
 tiers = PackedStringArray("The telescope by the east wall has an empty cradle. It needs a spyglass.", "The ring lock holds a brass tube. The tile puzzle's drawer holds a lens.", "Carry both, look at one closely (Tab / Y) and press Combine. Set the spyglass in the cradle.")
+spot = NodePath("../../Telescope")
 
 [node name="Safe" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The wall safe"
 done_flag = &"keypad_open"
 tiers = PackedStringArray("Read the note on the safe. Which tower?", "Through the telescope, the tower's plaque gives the year in planet signs, not digits.", "The star chart on the east wall puts each planet sign on a numbered ring, counted out from the Sun.", "Mercury 1, Neptune 8, Saturn 6, Uranus 7: the code is 1 8 6 7.")
+spot = NodePath("../../SafePanel")
 
 [node name="Mirrors" type="Node" parent="Hints"]
 script = ExtResource("8")
@@ -1864,12 +1994,14 @@ title = "The beam"
 requires_flag = &"lamp_fitted"
 done_flag = &"eye_lit"
 tiers = PackedStringArray("The wall lamp is shining now. There's a glass eye on the vault door.", "Steer the beam into the eye with the three mirrors. Each one turns in eighth-turns.", "Lamp → east mirror (send it north) → north-east mirror (send it west) → centre mirror (send it into the vault).", "Bodies block light: make sure nobody's standing in the beam.")
+spot = NodePath("../../VaultDoor")
 
 [node name="Seal" type="Node" parent="Hints"]
 script = ExtResource("8")
 title = "The vault seal"
 done_flag = &"seal_set"
 tiers = PackedStringArray("Beside the eye on the vault door is an empty seal socket.", "It's shaped for a ring. The wall safe holds the club's signet ring.", "Set the signet ring in the seal. The vault opens when the seal is set and the eye is lit.")
+spot = NodePath("../../VaultDoor")
 
 [node name="Spawns" type="Node3D" parent="."]
 
@@ -1985,3 +2117,157 @@ size = Vector2(1.35, 2.31)
 spacing = 0.15
 radius = 0.012
 material = ExtResource("mat_iron")
+
+[node name="Signal" type="Node3D" parent="RingCabinet"]
+position = Vector3(0, 0.06, 0.045)
+script = ExtResource("sequence_game")
+solved_flag = &"rings_open"
+sequence = PackedInt32Array(2, 0, 3, 1, 0, 2)
+rounds = PackedInt32Array(3, 4, 6)
+lamp_path = NodePath("../../SignalLamp")
+
+[node name="Title" type="Label3D" parent="RingCabinet/Signal"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.2, 0)
+pixel_size = 0.0004
+text = "SIGNAL ROOM
+repeat the lamp"
+font_size = 40
+outline_size = 0
+modulate = Color(0.95, 0.85, 0.6, 1)
+
+[node name="Button0" type="Node3D" parent="RingCabinet/Signal"]
+position = Vector3(-0.065, 0.04, 0)
+script = ExtResource("sequence_button")
+index = 0
+colour_name = "red"
+
+[node name="Rim" type="MeshInstance3D" parent="RingCabinet/Signal/Button0"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_btn_rim")
+
+[node name="Cap" type="MeshInstance3D" parent="RingCabinet/Signal/Button0"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_cap_0")
+
+[node name="Hitbox" type="StaticBody3D" parent="RingCabinet/Signal/Button0"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RingCabinet/Signal/Button0/Hitbox"]
+position = Vector3(0, 0, 0.01)
+shape = SubResource("sig_btn_shape")
+
+[node name="Button1" type="Node3D" parent="RingCabinet/Signal"]
+position = Vector3(0.065, 0.04, 0)
+script = ExtResource("sequence_button")
+index = 1
+colour_name = "amber"
+
+[node name="Rim" type="MeshInstance3D" parent="RingCabinet/Signal/Button1"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_btn_rim")
+
+[node name="Cap" type="MeshInstance3D" parent="RingCabinet/Signal/Button1"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_cap_1")
+
+[node name="Hitbox" type="StaticBody3D" parent="RingCabinet/Signal/Button1"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RingCabinet/Signal/Button1/Hitbox"]
+position = Vector3(0, 0, 0.01)
+shape = SubResource("sig_btn_shape")
+
+[node name="Button2" type="Node3D" parent="RingCabinet/Signal"]
+position = Vector3(-0.065, -0.09, 0)
+script = ExtResource("sequence_button")
+index = 2
+colour_name = "green"
+
+[node name="Rim" type="MeshInstance3D" parent="RingCabinet/Signal/Button2"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_btn_rim")
+
+[node name="Cap" type="MeshInstance3D" parent="RingCabinet/Signal/Button2"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_cap_2")
+
+[node name="Hitbox" type="StaticBody3D" parent="RingCabinet/Signal/Button2"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RingCabinet/Signal/Button2/Hitbox"]
+position = Vector3(0, 0, 0.01)
+shape = SubResource("sig_btn_shape")
+
+[node name="Button3" type="Node3D" parent="RingCabinet/Signal"]
+position = Vector3(0.065, -0.09, 0)
+script = ExtResource("sequence_button")
+index = 3
+colour_name = "blue"
+
+[node name="Rim" type="MeshInstance3D" parent="RingCabinet/Signal/Button3"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_btn_rim")
+
+[node name="Cap" type="MeshInstance3D" parent="RingCabinet/Signal/Button3"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_cap_3")
+
+[node name="Hitbox" type="StaticBody3D" parent="RingCabinet/Signal/Button3"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RingCabinet/Signal/Button3/Hitbox"]
+position = Vector3(0, 0, 0.01)
+shape = SubResource("sig_btn_shape")
+
+[node name="SignalLamp" type="Node3D" parent="."]
+position = Vector3(-1.7, 2.15, 2.93)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Housing" type="MeshInstance3D" parent="SignalLamp"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("sig_housing")
+
+[node name="Hood" type="MeshInstance3D" parent="SignalLamp"]
+position = Vector3(0, 0.11, 0.04)
+mesh = SubResource("sig_hood")
+
+[node name="Lens0" type="MeshInstance3D" parent="SignalLamp"]
+position = Vector3(-0.225, 0, 0.04)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_lens_0")
+
+[node name="Lens1" type="MeshInstance3D" parent="SignalLamp"]
+position = Vector3(-0.075, 0, 0.04)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_lens_1")
+
+[node name="Lens2" type="MeshInstance3D" parent="SignalLamp"]
+position = Vector3(0.075, 0, 0.04)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_lens_2")
+
+[node name="Lens3" type="MeshInstance3D" parent="SignalLamp"]
+position = Vector3(0.225, 0, 0.04)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("sig_lens_3")
+
+[node name="Plate" type="Label3D" parent="SignalLamp"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.13, 0.042)
+pixel_size = 0.0006
+text = "SIGNAL"
+font_size = 40
+outline_size = 0
+modulate = Color(0.95, 0.85, 0.6, 1)
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(1.8, 2.3, 1.2)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 0.9
+omni_range = 6
+shadow_enabled = false

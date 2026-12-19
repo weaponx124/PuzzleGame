@@ -69,20 +69,49 @@ func test_portrait_hides_cabinet_key() -> void:
 	check(p.inventory.has(&"winding_key"), "winding key from the drawer")
 
 
-func test_bird_dials_open_the_bench() -> void:
+func _solve_cards() -> void:
+	var g: PairsGame = node("Bench/BenchLock/Cards")
+	for c in g.cards:
+		c.matched = true
+		c.set_up(true, false)
+	GameState.set_flag(&"bench_open", true)
+
+
+func test_bench_memory_cards() -> void:
 	await _to_music()
 	var p := player(0)
-	var lock: CodeLock = node("Bench/BenchLock/Lock")
-	check_eq(lock.code, PackedInt32Array([3, 1, 4]), "lark 3, owl 1, nightingale 4, by silhouette")
+	var g: PairsGame = node("Bench/BenchLock/Cards")
+	g.time_scale = 4.0
+	check_eq(g.cards.size(), 6, "six cards: three shapes, three names")
 	check(not (node("Bench/MusicCylinder") as Pickup).is_pickable(), "cylinder shut in the bench")
 	await inspect(p, node("Bench/BenchLock"))
-	check_eq(p.state, Player.State.INSPECT, "inspecting the bench lock")
-	for i in 3:
-		var dial: Dial = lock.dials[i]
-		await _aim_dial(p, dial)
-		check(p.hovered_part == dial, "cursor on dial %d (got %s)" % [i + 1, p.hovered_part])
-		for n in lock.code[i]:
-			await tap(p, &"nudge_right")
+	check_eq(p.state, Player.State.INSPECT, "inspecting the bench")
+	# A wrong pair turns back over.
+	var a: PairsCard = g.cards[0]
+	var wrong: PairsCard
+	for c in g.cards:
+		if c.pair != a.pair:
+			wrong = c
+			break
+	await click_part(p, a)
+	check(a.face_up, "a click turns a card over")
+	await click_part(p, wrong)
+	check(wrong.face_up, "the second card turns over")
+	await tree.create_timer(1.2).timeout
+	check(not a.face_up and not wrong.face_up, "a wrong pair flips back")
+	# Every shape with its name.
+	for c in g.cards:
+		if c.matched:
+			continue
+		var mate: PairsCard
+		for d in g.cards:
+			if d != c and d.pair == c.pair:
+				mate = d
+		# (The headless test view is only a few pixels wide, so outer cards are pressed directly.)
+		c.press(p)
+		mate.press(p)
+		await frames(2)
+		check(c.matched and mate.matched, "%s pair stays up" % c.pair)
 	await frames(2)
 	check(GameState.get_flag(&"bench_open"), "bench unlocks")
 	await tap(p, &"back")
@@ -95,10 +124,10 @@ func test_bird_dials_open_the_bench() -> void:
 	check(p.inventory.has(&"music_cylinder"), "took the cylinder from the open bench (focus %s)" % [p.focused])
 
 
-func test_programme_gives_the_bird_numbers() -> void:
+func test_programme_points_at_the_bench_and_print() -> void:
 	await _to_music()
 	var prog: Readable = node("MusicStand/Desk/Programme")
-	for want in ["Lark", "three", "Owl", "one", "Nightingale", "four", "shapes"]:
+	for want in ["Lark", "Owl", "Nightingale", "shape", "name", "print"]:
 		check(want in prog.text, "programme mentions %s" % want)
 	var p := player(0)
 	await inspect(p, node("BirdPrint"))
@@ -283,10 +312,7 @@ func test_music_room_solo_playthrough() -> void:
 	(node("Cabinet/Drawer") as Drawer).nudge(p, 1)
 	await tree.create_timer(0.5).timeout
 	(node("Cabinet/Drawer/Moving/WindingKey") as Pickup).press(p)
-	var lock: CodeLock = node("Bench/BenchLock/Lock")
-	for i in 3:
-		lock.dials[i].value = lock.code[i]
-	lock._check()
+	_solve_cards()
 	await frames(2)
 	(node("Bench/MusicCylinder") as Pickup).press(p)
 	check_eq(p.inventory.size(), 2, "carrying cylinder and winding key")
@@ -327,10 +353,7 @@ func test_save_and_continue_in_music_room() -> void:
 	(node("MusicBox/Winder/Crank/KeyHole") as ItemSocket).place(item("winding_key"))
 	(node("PortraitSlide") as Drawer).nudge(a, 1)
 	(node("SilverBaton") as Pickup).press(a)
-	var lock: CodeLock = node("Bench/BenchLock/Lock")
-	for i in 3:
-		lock.dials[i].value = lock.code[i]
-	lock._check()
+	_solve_cards()
 	await tree.create_timer(0.6).timeout
 	main().save_now()
 	var data := SaveSystem.read()

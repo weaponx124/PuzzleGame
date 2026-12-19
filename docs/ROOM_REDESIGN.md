@@ -16,6 +16,11 @@ rose rather than a seed packet; the briars cover the morning glory's label on th
 of a mister vent; the huddle is the flower clock (its rings lost their paint, and the planting plan
 over the potting bench shows which flower is which ring). The marble moves cell by cell rather than
 with physics. All four rooms are now puzzle webs.
+After the playtest ("make the puzzles feel like little games"), each room's driest lock became a
+mini-game: the Study got a telephone, screws, spot-the-difference and a torn note; the Gadget
+Room's ring lock is now a signal lamp (Simon says, one watches and one presses); the Music Room's
+bench dials are a memory-card game; the Greenhouse's briars thrash and both players swat shoots.
+The tables below are the earlier plan.
 
 The four rooms so far are mostly single chains with one "hold this while I press that" moment.
 This plan rebuilds them around how a pair actually plays an escape room together.

@@ -97,7 +97,7 @@ func test_hints_follow_progress() -> void:
 	var titles := func() -> Array:
 		return main().active_hints().map(func(h: Hint) -> String: return h.title)
 	var t: Array = titles.call()
-	check(t.has("The ring lock") and t.has("The wall safe"), "open puzzles have hints: %s" % [t])
+	check(t.has("The signal panel") and t.has("The wall safe"), "open puzzles have hints: %s" % [t])
 	check(not t.has("The beam"), "locked puzzles don't")
 	GameState.set_flag(&"lamp_fitted")
 	t = titles.call()

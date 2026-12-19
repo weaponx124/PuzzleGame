@@ -54,6 +54,9 @@
 [ext_resource type="PackedScene" path="res://scenes/decor/watering_can.tscn" id="decor_watering_can"]
 [ext_resource type="PackedScene" path="res://scenes/decor/orchid.tscn" id="decor_orchid"]
 [ext_resource type="PackedScene" path="res://scenes/fx/dust.tscn" id="fx_dust"]
+[ext_resource type="Script" path="res://scripts/puzzles/whack_game.gd" id="whack_game"]
+[ext_resource type="Script" path="res://scripts/puzzles/whack_target.gd" id="whack_target"]
+[ext_resource type="Script" path="res://scripts/puzzles/whack_start.gd" id="whack_start"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.36, 0.55, 0.78, 1)
@@ -69,7 +72,7 @@ sky_material = SubResource("sky_mat")
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 3
-ambient_light_energy = 0.55
+ambient_light_energy = 0.8
 ambient_light_sky_contribution = 0.8
 reflected_light_source = 2
 tonemap_mode = 4
@@ -888,6 +891,49 @@ material = ExtResource("mat_soil")
 size = Vector3(0.15, 0.095, 0.012)
 bevel = 0.003
 
+
+[sub_resource type="StandardMaterial3D" id="shoot_mat"]
+albedo_color = Color(0.36, 0.72, 0.22, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="shoot_bud_mat"]
+albedo_color = Color(0.92, 0.26, 0.38, 1)
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.92, 0.26, 0.38, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="CylinderMesh" id="shoot_stem"]
+material = SubResource("shoot_mat")
+top_radius = 0.012
+bottom_radius = 0.032
+height = 0.3
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="shoot_bud"]
+material = SubResource("shoot_bud_mat")
+radius = 0.05
+height = 0.1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="shoot_leaf"]
+material = SubResource("shoot_mat")
+radius = 0.05
+height = 0.1
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="shoot_thorn"]
+material = SubResource("shoot_mat")
+top_radius = 0
+bottom_radius = 0.01
+height = 0.05
+radial_segments = 6
+
+[sub_resource type="SphereShape3D" id="shoot_shape"]
+radius = 0.15
+
 [node name="Greenhouse" type="Node3D"]
 script = ExtResource("level")
 title = "The Greenhouse"
@@ -1356,7 +1402,7 @@ mesh = SubResource("hedge_6")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-32, 62, 0)
 light_color = Color(1, 0.92, 0.78, 1)
-light_energy = 1.7
+light_energy = 2.0
 shadow_enabled = true
 directional_shadow_max_distance = 30
 light_volumetric_fog_energy = 1.5
@@ -1364,8 +1410,8 @@ light_volumetric_fog_energy = 1.5
 [node name="FillLight" type="OmniLight3D" parent="."]
 position = Vector3(0, 2.6, 0.5)
 light_color = Color(0.85, 1, 0.9, 1)
-light_energy = 0.5
-omni_range = 6
+light_energy = 1.0
+omni_range = 8
 
 [node name="PumpLight" type="OmniLight3D" parent="."]
 position = Vector3(3.4, 2.2, 2)
@@ -3964,26 +4010,6 @@ position = Vector3(-0.018, 1.59, -0.089)
 scale = Vector3(0.2, 0.3, 0.38)
 mesh = SubResource("foliage")
 
-[node name="Snip" type="Node3D" parent="Briars"]
-position = Vector3(-0.06, 1.15, 0)
-script = ExtResource("socket")
-require_inspect = false
-accepts = &"pruning_shears"
-filled_flag = &"briars_cut"
-empty_hint = "Thorny briars, woven right through the trellis. Something sharp would cut them"
-
-[node name="Anchor" type="Node3D" parent="Briars/Snip"]
-position = Vector3(-0.04, 0, 0)
-rotation_degrees = Vector3(0, -90, 20)
-
-[node name="Hitbox" type="StaticBody3D" parent="Briars/Snip"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Briars/Snip/Hitbox"]
-position = Vector3(0, -0.15, 0)
-shape = SubResource("briar_shape")
-
 [node name="MainRiser" type="MeshInstance3D" parent="."]
 position = Vector3(4.42, 0.6, 1.35)
 scale = Vector3(1, 1.2, 1)
@@ -4910,30 +4936,35 @@ script = ExtResource("hint")
 title = "The lily pond"
 done_flag = &"pond_drained"
 tiers = PackedStringArray("The brass plaque on the pond says it drains only for company.", "Two flat stepping stones sink when stood on: one south of the pond, one north of it.", "Both of you stand on a stone at the same time.", "Playing alone? Each stone catches and stays down once you step on it.")
+spot = NodePath("../../PondBed")
 
 [node name="Maze" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The marble maze"
 done_flag = &"maze_solved"
 tiers = PackedStringArray("The knobs round the marble maze by the door tilt it. The marble rolls until a wall stops it.", "Work backwards from the hole: what could stop the marble right on it?", "From the start: toward you, right, away, left, toward you, right, toward you, right, away.")
+spot = NodePath("../../MazeStand")
 
 [node name="Sprinklers" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The marigold bed"
 done_flag = &"beds_watered"
 tiers = PackedStringArray("The label in the marigold bed is caked in mud. The bed's standpipe needs a sprinkler rose, and water.", "The sprinkler rose is in the drawer under the marble maze. Screw it onto the standpipe.", "The standpipe is fed by pipe I of the pipework in the pump house. Turn the sections so water leaves by I: whoever is at the bed will see it dribble.")
+spot = NodePath("../../MarigoldBed")
 
 [node name="Briars" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The briars on the trellis"
 done_flag = &"briars_cut"
-tiers = PackedStringArray("Briars have grown over the trellis on the north side, hiding a plant label.", "The calling card by the door says the shears are in the lily pond.", "Drain the pond, take the pruning shears from its bed, and use them on the briars.")
+tiers = PackedStringArray("Briars have grown over the trellis on the north side, hiding a plant label.", "The pruning shears are in the lily pond. Snip the briars' main stem with them, and the briars fight back.", "Shoots lash out all over the trellis. Swat eight of them before the timer runs out; two of you are faster.", "Drain the pond for the shears, snip the stem, then both of you swat shoots as they appear.")
+spot = NodePath("../../Briars")
 
 [node name="Clock" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The flower clock"
 done_flag = &"flower_clock_open"
 tiers = PackedStringArray("The flower clock's rings have lost their paint. Which flower belongs to which ring?", "The planting plan over the potting bench paints the clock bed: purple trumpets outside, orange in the middle, white lilies inside. The almanac says the hours are on the plant labels.", "Purple trumpets: the morning glory on the trellis. Orange: the marigold bed. White: the water lily in the pond.", "Outer ring V, middle ring IX, inner ring VII.")
+spot = NodePath("../../FlowerClock")
 
 [node name="Valve" type="Node" parent="Hints"]
 script = ExtResource("hint")
@@ -4941,6 +4972,7 @@ title = "The water main"
 requires_flag = &"flower_clock_open"
 done_flag = &"valve_fitted"
 tiers = PackedStringArray("The valve wheel from the flower clock fits something in the pump house.", "Hold the valve wheel and use it on the bare stem of the water main, left of the pipework.")
+spot = NodePath("../../ValveStem")
 
 [node name="Pipes" type="Node" parent="Hints"]
 script = ExtResource("hint")
@@ -4948,6 +4980,7 @@ title = "The fountain"
 requires_flag = &"valve_fitted"
 done_flag = &"pipes_connected"
 tiers = PackedStringArray("Full pressure is on. Where does pipe II go? Watch the fountain's spout while someone turns the pipework.", "Pipe II feeds the fountain. Turn the sections so the water runs from MAIN out by II.", "From the main: into the corner, up, right along the top row, down the fourth column, then right out of II.")
+spot = NodePath("../../PipePanel")
 
 [node name="Orchid" type="Node" parent="Hints"]
 script = ExtResource("hint")
@@ -4955,6 +4988,7 @@ title = "The orchid house"
 requires_flag = &"pipes_connected"
 done_flag = &"orchid_unlocked"
 tiers = PackedStringArray("Water in the fountain opened the iron flower. Look inside it.", "The orchid key opens the glass door of the orchid house in the north-east corner.")
+spot = NodePath("../../OrchidDoor")
 
 [node name="Spawns" type="Node3D" parent="."]
 
@@ -4965,3 +4999,379 @@ rotation_degrees = Vector3(0, 0, 0)
 [node name="Spawn2" type="Marker3D" parent="Spawns"]
 position = Vector3(-1.9, 0, 3.1)
 rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Snip" type="Node3D" parent="Briars"]
+position = Vector3(-0.06, 1.15, 0)
+script = ExtResource("whack_start")
+game_path = NodePath("../Thrash")
+prompt = "Snip the main stem"
+tool = &"pruning_shears"
+need_tool_text = "Thorny briars, woven right through the trellis. Something sharp would cut them."
+start_text = "The briars thrash! Swat the shoots back: eight before they regrow!"
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Snip"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Snip/Hitbox"]
+position = Vector3(0, -0.15, 0)
+shape = SubResource("briar_shape")
+
+[node name="Thrash" type="Node3D" parent="Briars"]
+position = Vector3(-0.16, 0, 0)
+script = ExtResource("whack_game")
+solved_flag = &"briars_cut"
+need = 8
+time_limit = 25
+lose_text = "Too slow! The briars grow back. Snip the stem to try again."
+
+[node name="Shoot0" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 0.5, -0.28)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot0"]
+rotation_degrees = Vector3(-60, 0, -25)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot0/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot0/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot0/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot0/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot0/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot0"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot0/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot1" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 0.62, 0.26)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot1"]
+rotation_degrees = Vector3(-13, 0, 6)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot1/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot1/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot1/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot1/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot1/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot1"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot1/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot2" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 0.9, -0.02)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot2"]
+rotation_degrees = Vector3(34, 0, -13)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot2/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot2/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot2/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot2/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot2/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot2"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot2/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot3" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 1.08, -0.36)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot3"]
+rotation_degrees = Vector3(-39, 0, 18)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot3/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot3/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot3/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot3/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot3/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot3"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot3/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot4" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 1.18, 0.34)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot4"]
+rotation_degrees = Vector3(8, 0, -1)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot4/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot4/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot4/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot4/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot4/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot4"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot4/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot5" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 1.4, -0.12)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot5"]
+rotation_degrees = Vector3(55, 0, -20)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot5/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot5/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot5/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot5/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot5/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot5"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot5/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot6" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 1.58, 0.3)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot6"]
+rotation_degrees = Vector3(-18, 0, 11)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot6/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot6/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot6/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot6/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot6/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot6"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot6/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot7" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 1.72, -0.3)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot7"]
+rotation_degrees = Vector3(29, 0, -8)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot7/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot7/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot7/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot7/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot7/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot7"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot7/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")
+
+[node name="Shoot8" type="Node3D" parent="Briars/Thrash"]
+position = Vector3(0, 0.78, 0.42)
+script = ExtResource("whack_target")
+
+[node name="Visual" type="Node3D" parent="Briars/Thrash/Shoot8"]
+rotation_degrees = Vector3(-44, 0, 23)
+
+[node name="Stem" type="MeshInstance3D" parent="Briars/Thrash/Shoot8/Visual"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shoot_stem")
+
+[node name="Bud" type="MeshInstance3D" parent="Briars/Thrash/Shoot8/Visual"]
+position = Vector3(-0.31, 0, 0)
+mesh = SubResource("shoot_bud")
+
+[node name="LeafA" type="MeshInstance3D" parent="Briars/Thrash/Shoot8/Visual"]
+position = Vector3(-0.12, 0.03, 0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="Briars/Thrash/Shoot8/Visual"]
+position = Vector3(-0.2, -0.03, -0.05)
+scale = Vector3(0.9, 0.25, 0.55)
+mesh = SubResource("shoot_leaf")
+
+[node name="Thorn" type="MeshInstance3D" parent="Briars/Thrash/Shoot8/Visual"]
+position = Vector3(-0.24, 0.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("shoot_thorn")
+
+[node name="Hitbox" type="StaticBody3D" parent="Briars/Thrash/Shoot8"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot8/Hitbox"]
+position = Vector3(-0.2, 0, 0)
+shape = SubResource("shoot_shape")

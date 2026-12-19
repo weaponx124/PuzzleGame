@@ -73,6 +73,9 @@ func _walk_targets() -> Array[Node3D]:
 			# A socket that sets off its own mover (briars cut away) is used before it moves.
 			if p is FlagMover and n is ItemSocket and (p as FlagMover).flag == (n as ItemSocket).filled_flag:
 				inside = true
+			# Likewise a whack game (briars thrashing) on the thing it clears away.
+			if p is FlagMover and (n is WhackStart or n is WhackTarget):
+				inside = true
 			p = p.get_parent()
 		if inside or (n is PuzzlePart and (n as PuzzlePart).require_inspect):
 			continue

@@ -78,9 +78,11 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await tree.create_timer(1.5).timeout
 			await inspect(player(0), L.get_node("PianoKeys"))
 			await inspect(player(1), L.get_node("BirdPrint"))
-		"music_hunt":  # P1 at the bench silhouettes, P2 spotting the needle tin; harp case open
+		"music_hunt":  # P1 at the bench memory cards (two turned up), P2 spotting the needle tin; harp case open
 			GameState.set_flag(&"harp_solved")
 			await inspect(player(0), L.get_node("Bench/BenchLock"))
+			(L.get_node("Bench/BenchLock/Cards/Card1") as PairsCard).set_up(true, false)
+			(L.get_node("Bench/BenchLock/Cards/Card4") as PairsCard).set_up(true, false)
 			player(1).global_position = Vector3(-1.3, 0, 2.0)
 			player(1).face_point(Vector3(-1.15, 1.31, 2.95))
 			await tree.create_timer(1.0).timeout
@@ -132,6 +134,20 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(1.15, 1.5, 3.97))
 			await physics_frames(2)
 			await frames(4)
+		"greenhouse_briars":  # the briars thrashing: both players swatting shoots
+			var thrash: WhackGame = L.get_node("Briars/Thrash")
+			thrash.start()
+			thrash.time_scale = 0.001
+			thrash.hits = 3
+			for i in [1, 2, 5, 6]:
+				(thrash.targets[i] as WhackTarget).pop(30.0)
+			player(0).global_position = Vector3(1.2, 0, -2.4)
+			player(0).face_point(Vector3(1.55, 1.1, -3.6))
+			player(1).global_position = Vector3(0.3, 0, -1.9)
+			player(1).face_point(Vector3(1.55, 1.2, -3.6))
+			await physics_frames(2)
+			await tree.create_timer(0.6).timeout
+			await frames(2)
 		"greenhouse_maze":  # P1 at the marble maze; P2 at the marigold bed, its sprinkler spraying
 			(L.get_node("MarigoldBed/Socket") as ItemSocket).place(load("res://items/sprinkler_rose.tres"))
 			GameState.set_flag(&"beds_flowing")
@@ -176,8 +192,12 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(2.6, 1.4, 0.4))
 		"gadget_rings":
 			await inspect(player(0), L.get_node("RingCabinet"))
-			await aim_cursor_at(player(0), L.get_node("RingCabinet/Rings/Ring2"))
-			await inspect(player(1), L.get_node("Crest"))
+			var sig: SequenceGame = L.get_node("RingCabinet/Signal")
+			sig.pressed(0)
+			player(1).global_position = Vector3(-1.4, 0, 0.6)
+			player(1).face_point(Vector3(-1.7, 2.1, 2.95))
+			await tree.create_timer(0.5).timeout
+			await aim_cursor_at(player(0), L.get_node("RingCabinet/Signal/Button1"))
 		"gadget_scope":
 			L.get_node("Cradle").place(item("spyglass"))
 			await inspect(player(0), L.get_node("TelescopeView"))

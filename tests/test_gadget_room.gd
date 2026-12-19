@@ -1,5 +1,5 @@
 extends TestCase
-## The second room, a puzzle web: ring lock and tile puzzle make the spyglass; the telescope
+## The second room, a puzzle web: signal-lamp game and tile puzzle make the spyglass; the telescope
 ## and the star chart open the safe; the workbench parts make the arc lamp; mirrors light the
 ## vault eye and the safe's signet ring sets the seal.
 
@@ -10,32 +10,75 @@ func _to_gadget() -> void:
 	await physics_frames(2)
 
 
-func _aim_ring(p: Player, ring: int) -> void:
-	var rs: RingStack = node("RingCabinet/Rings")
-	var r := rs.outer_radius - ring * rs.ring_width - rs.ring_width * 0.5
-	p.view.snap_camera()
-	p.cursor = p.view.camera.unproject_position(rs.to_global(Vector3(0, r, 0.02)))
-	await frames(2)
+## Watch the lamp's lenses: record each colour as it lights up.
+func _watch_lamp(game: SequenceGame) -> Array:
+	var seen := []
+	var lamp := node("SignalLamp")
+	var lit := {}
+	var t := 0.0
+	while game.playing or t < 0.5:
+		for i in 4:
+			var m := (lamp.get_node("Lens%d" % i) as MeshInstance3D).get_active_material(0) as StandardMaterial3D
+			var on := m.emission_energy_multiplier > 2.0
+			if on and not lit.get(i, false):
+				seen.append(i)
+			lit[i] = on
+		await frames(1)
+		t += get_process_delta()
+	return seen
 
 
-func test_ring_lock_spells_owl() -> void:
+func get_process_delta() -> float:
+	return tree.root.get_process_delta_time()
+
+
+func _press(p: Player, game: SequenceGame, i: int) -> void:
+	await click_part(p, game.buttons[i])
+
+
+func test_signal_lamp_game() -> void:
 	await _to_gadget()
 	var p := player(0)
-	var lock: CodeLock = node("RingCabinet/Rings/Lock")
+	var game: SequenceGame = node("RingCabinet/Signal")
+	game.time_scale = 4.0
 	await inspect(p, node("RingCabinet"))
 	check(not (node("RingCabinet/BrassTube") as Pickup).is_pickable(), "tube locked away")
-	for i in 3:
-		await _aim_ring(p, i)
-		check(p.hovered_part == lock.dials[i], "cursor picks ring %d (got %s)" % [i + 1, p.hovered_part])
-		for n in lock.code[i]:
-			await tap(p, &"nudge_right")
-	await frames(2)
-	var word := ""
-	for d in lock.dials:
-		word += d.symbols[d.value]
-	check_eq(word, "OWL", "rings read OWL")
-	check(GameState.get_flag(&"rings_open"), "ring lock opens")
+	check_eq(game.buttons.size(), 4, "four coloured buttons")
+	await _press(p, game, 0)
+	check(game.started and game.playing, "the first press starts the signal")
+	var seen := await _watch_lamp(game)
+	check_eq(seen, [2, 0, 3], "round one: three flashes on the lamp")
+	var btn_mat := (game.buttons[2].get_node("Cap") as MeshInstance3D).get_active_material(0) as StandardMaterial3D
+	check(btn_mat.emission_energy_multiplier < 1.0, "in co-op the buttons stay dark: the partner must call it")
+	# A wrong press buzzes and replays the round.
+	await _press(p, game, 1)
+	check(game.playing or game.pos == 0, "a wrong colour starts the round again")
+	await tree.create_timer(1.6).timeout
+	for r in game.rounds.size():
+		while game.playing:
+			await frames(1)
+		for k in game.rounds[r]:
+			await _press(p, game, game.sequence[k])
+		await tree.create_timer(0.4).timeout
+	check(GameState.get_flag(&"rings_open"), "three rounds open the cubby")
+	await tree.create_timer(1.5).timeout
 	check((node("RingCabinet/BrassTube") as Pickup).is_pickable(), "tube can be taken")
+
+
+func test_signal_lamp_solo_lights_the_buttons() -> void:
+	InputRouter.reset()
+	main().start_game(1, true)
+	await frames(3)
+	await _to_gadget()
+	var game: SequenceGame = node("RingCabinet/Signal")
+	game.time_scale = 4.0
+	game.pressed(0)
+	var lit_button := false
+	while game.playing:
+		var m := (game.buttons[game.sequence[0]].get_node("Cap") as MeshInstance3D).get_active_material(0) as StandardMaterial3D
+		lit_button = lit_button or m.emission_energy_multiplier > 2.0
+		await frames(1)
+	check(lit_button, "solo: the buttons flash along with the lamp")
 
 
 func test_telescope_needs_spyglass_then_zooms() -> void:
@@ -209,10 +252,7 @@ func test_gadget_room_solo_playthrough() -> void:
 	await _to_gadget()
 	var p := player(0)
 	# Ring lock and tile puzzle: the two halves of the spyglass.
-	var lock: CodeLock = node("RingCabinet/Rings/Lock")
-	for i in 3:
-		lock.dials[i].value = lock.code[i]
-	lock._check()
+	GameState.set_flag(&"rings_open", true)  # the signal game (tested above)
 	var tiles: SlidingTiles = node("TilePuzzle/Tiles")
 	tiles.grid = PackedInt32Array([0, 1, 2, 3, 4, 5, 6, -1, 7])
 	tiles.move_tile(7)

@@ -190,7 +190,7 @@ branches braid together at the vault door.
 
 | # | Puzzle | Needs | Gives |
 |---|---|---|---|
-| 1 | Ring lock: three letters | The calling card + the owl on the crest | Brass tube |
+| 1 | Signal panel (talking): Simon says; the lamp flashes across the room, the buttons stay dark | The calling card | Brass tube |
 | 2 | Sliding tiles | — | Bench drawer → lens + cufflinks |
 | 3 | Workbench search: three parts in the clutter, combined twice | — | Arc lamp |
 | 4 | Telescope (talking): fit the spyglass, read the courtyard plaque | Tube (1) + lens (2) | Four planet signs |
@@ -205,7 +205,7 @@ Up the ladder from the vault. Three branches meet at the duet.
 | # | Puzzle | Needs | Gives |
 |---|---|---|---|
 | 1 | Sliding portrait | — | Cabinet key → cabinet drawer → winding key |
-| 2 | Piano bench (huddle): three dials under bird silhouettes | The programme's verses + the bird print naming each shape | Music cylinder |
+| 2 | Piano bench (huddle): a memory game pairing bird shapes with bird names | The bird print naming each shape | Music cylinder |
 | 3 | Gramophone: fit the needles, play the record | Needle tin from the mantelpiece | Whitlock hums the harp's phrase |
 | 4 | Harp (by ear): pluck the phrase on the coloured strings | The record (3) | Fallboard key → piano keys |
 | 5 | Music box | Cylinder (2) + winding key (1) | The jewel tune |
@@ -219,7 +219,7 @@ Through the conservatory doors. The plumber and the gardener, but anyone can be 
 |---|---|---|---|
 | 1 | Stepping stones (together): stand on both at once | — | Pond drains: shears, jade frog, the water lily's label |
 | 2 | Marble maze: tilt it until the marble drops in the hole | — | Sprinkler rose |
-| 3 | Briars over the trellis | Shears (1) | The morning glory's label |
+| 3 | Thrashing briars (together): snip the stem, then swat eight shoots in 25 s | Shears (1) | The morning glory's label |
 | 4 | Pipework (talking): outlets stamped only I and II; the partner watches where water comes out | — | Pipe I feeds the marigold bed |
 | 5 | Marigold sprinkler | Rose (2) + pipe I (4) | Mud washed off the marigold's label |
 | 6 | Flower clock (huddle): the rings lost their paint | Planting plan + the three labels (1, 3, 5) | Valve wheel |

@@ -144,25 +144,73 @@ func test_pond_solo_stones_latch() -> void:
 	check(GameState.get_flag(&"pond_drained"), "solo: both stones down, the pond drains")
 
 
-func test_briars_hide_the_glory_label() -> void:
+## Swat every shoot that's up until the game is won (or `limit` seconds pass).
+func _swat_shoots(p: Player, game: WhackGame, limit := 20.0) -> void:
+	var t := 0.0
+	while game.running and t < limit:
+		for s in game.targets:
+			if s.up:
+				s.press(p)
+		await tree.create_timer(0.1).timeout
+		t += 0.1
+
+
+func test_briars_whack_game() -> void:
 	await _to_greenhouse()
 	var p := player(0)
 	var glory: Readable = node("GloryLabel")
-	var snip: ItemSocket = node("Briars/Snip")
+	var snip: WhackStart = node("Briars/Snip")
+	var game: WhackGame = node("Briars/Thrash")
+	check_eq(game.targets.size(), 9, "nine shoots on the trellis")
 	await _stand(p, Vector3(1.55, 0, -2.75), snip.global_position)
 	check(p.focused == snip, "looking at the briars on the trellis (focus %s)" % [p.focused])
 	await tap(p, &"interact")
-	check(not GameState.get_flag(&"briars_cut"), "bare hands don't cut briars")
+	check(not game.running, "bare hands don't start it")
 	p.inventory.add(item("pruning_shears"))
 	_hold(p, &"pruning_shears")
 	await tap(p, &"interact")
-	check(GameState.get_flag(&"briars_cut"), "the shears cut the briars")
-	check(not p.inventory.has(&"pruning_shears"), "shears left in the briars")
+	check(game.running, "the shears snip the stem: the briars thrash")
+	# A shoot can be swatted on foot.
+	game.time_scale = 0.01
+	var shoot: WhackTarget = node("Briars/Thrash/Shoot2")
+	shoot.pop(5.0)
+	await tree.create_timer(0.3).timeout
+	await _stand(p, Vector3(1.55, 0, -2.75), shoot.get_node("Hitbox").global_position)
+	check(p.focused == shoot, "a shoot in reach on foot (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check_eq(game.hits, 1, "swatted")
+	check(not shoot.up, "it ducks back")
+	game.time_scale = 3.0
+	await _swat_shoots(p, game)
+	check(GameState.get_flag(&"briars_cut"), "eight shoots: the briars give up")
+	check(not p.inventory.has(&"pruning_shears"), "the shears stay in the briars")
+	check(not snip.is_pickable(), "nothing more to snip")
 	await tree.create_timer(1.8).timeout
 	await _stand(p, Vector3(1.45, 0, -2.85), glory.global_position)
 	check(p.focused == glory, "the morning glory's label, uncovered (focus %s)" % [p.focused])
 	await tap(p, &"interact")
 	check(p.reading_text.contains("five"), "morning glory opens at five")
+
+
+func test_briars_grow_back_if_too_slow() -> void:
+	await _to_greenhouse()
+	var p := player(0)
+	var snip: WhackStart = node("Briars/Snip")
+	var game: WhackGame = node("Briars/Thrash")
+	game.time_limit = 0.6
+	p.inventory.add(item("pruning_shears"))
+	_hold(p, &"pruning_shears")
+	snip.press(p)
+	check(game.running, "started")
+	await tree.create_timer(1.2).timeout
+	check(not game.running, "time's up")
+	check(not GameState.get_flag(&"briars_cut"), "the briars grow back")
+	check(p.message.contains("grow back"), "told so: " + p.message)
+	check(p.inventory.has(&"pruning_shears"), "keep the shears to try again")
+	check(snip.is_pickable(), "the stem can be snipped again")
+	game.time_limit = 25.0
+	snip.press(p)
+	check(game.running, "second go")
 
 
 func test_glory_label_hidden_until_cut() -> void:
@@ -398,7 +446,12 @@ func test_greenhouse_solo_playthrough() -> void:
 	check(GameState.get_flag(&"pond_drained"), "solo drains the pond")
 	await tree.create_timer(0.3).timeout
 	(node("PruningShears") as Pickup).press(p)
-	(node("Briars/Snip") as ItemSocket).press(p)
+	var thrash: WhackGame = node("Briars/Thrash")
+	_hold(p, &"pruning_shears")
+	(node("Briars/Snip") as WhackStart).press(p)
+	check(thrash.running, "solo: the briars thrash")
+	thrash.time_scale = 3.0
+	await _swat_shoots(p, thrash)
 	check(GameState.get_flag(&"briars_cut"), "briars cut solo")
 	await _solve_maze()
 	await tree.create_timer(1.9).timeout

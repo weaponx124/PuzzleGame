@@ -58,13 +58,15 @@
 [ext_resource type="PackedScene" path="res://scenes/decor/candlestick.tscn" id="decor_candlestick"]
 [ext_resource type="PackedScene" path="res://scenes/decor/old_books.tscn" id="decor_old_books"]
 [ext_resource type="PackedScene" path="res://scenes/fx/dust.tscn" id="fx_dust"]
+[ext_resource type="Script" path="res://scripts/puzzles/pairs_game.gd" id="pairs_game"]
+[ext_resource type="Script" path="res://scripts/puzzles/pairs_card.gd" id="pairs_card"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.02, 0.03, 0.07, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.45, 0.38, 0.36, 1)
-ambient_light_energy = 0.35
+ambient_light_color = Color(0.78, 0.74, 0.7, 1)
+ambient_light_energy = 0.85
 tonemap_mode = 4
 tonemap_exposure = 1.1
 ssao_enabled = true
@@ -726,6 +728,50 @@ bevel = 0.01
 [sub_resource type="BoxShape3D" id="print_shape"]
 size = Vector3(0.9, 0.58, 0.05)
 
+
+[sub_resource type="StandardMaterial3D" id="card_back_mat"]
+albedo_color = Color(0.16, 0.2, 0.42, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="card_face_mat"]
+albedo_color = Color(0.96, 0.92, 0.8, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="card_back"]
+material = SubResource("card_back_mat")
+size = Vector3(0.12, 0.095, 0.003)
+
+[sub_resource type="BoxMesh" id="card_face"]
+material = SubResource("card_face_mat")
+size = Vector3(0.12, 0.095, 0.003)
+
+[sub_resource type="BoxShape3D" id="card_shape"]
+size = Vector3(0.12, 0.095, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="card_bird_mat_0"]
+transparency = 1
+albedo_color = Color(0.3, 0.2, 0.14, 1)
+albedo_texture = ExtResource("tex_birds")
+uv1_scale = Vector3(0.3333, 1, 1)
+uv1_offset = Vector3(0, 0, 0)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="card_bird_mat_1"]
+transparency = 1
+albedo_color = Color(0.3, 0.2, 0.14, 1)
+albedo_texture = ExtResource("tex_birds")
+uv1_scale = Vector3(0.3333, 1, 1)
+uv1_offset = Vector3(0.3333, 0, 0)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="card_bird_mat_2"]
+transparency = 1
+albedo_color = Color(0.3, 0.2, 0.14, 1)
+albedo_texture = ExtResource("tex_birds")
+uv1_scale = Vector3(0.3333, 1, 1)
+uv1_offset = Vector3(0.6667, 0, 0)
+roughness = 0.8
+
 [node name="MusicRoom" type="Node3D"]
 script = ExtResource("level")
 title = "The Music Room"
@@ -881,10 +927,10 @@ material = ExtResource("mat_stone")
 
 [node name="CeilingLight" type="OmniLight3D" parent="."]
 position = Vector3(0, 2.4, 0)
-light_color = Color(1, 0.85, 0.65, 1)
-light_energy = 1
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 2.0
 shadow_enabled = true
-omni_range = 7
+omni_range = 9
 
 [node name="OrganLight" type="OmniLight3D" parent="."]
 position = Vector3(-0.6, 2.2, -2.5)
@@ -1515,11 +1561,11 @@ title = "Concert programme"
 text = "A SOIRÉE OF BIRDSONG
 New music by Lord Whitlock
 
-I.   The Lark at Morning — three verses
-II.  The Owl's Lullaby — one verse
-III. The Nightingale — four verses
+I.   The Lark at Morning
+II.  The Owl's Lullaby
+III. The Nightingale
 
-In the margin, in a cramped hand: \"Every bird keeps its number. The piano bench knows them only by their shapes.\""
+In the margin, in a cramped hand: \"The piano bench plays at memory. Pair every bird's shape with its name, and mind the print by the window: it knows them all.\""
 
 [node name="Sheet" type="MeshInstance3D" parent="MusicStand/Desk/Programme"]
 mesh = SubResource("programme")
@@ -1794,48 +1840,22 @@ pick_radius = 0.07
 [node name="BenchLock" type="Node3D" parent="Bench"]
 position = Vector3(0, 0.21, 0.19)
 script = ExtResource("inspectable")
-view_offset = Vector3(0, 0.12, 0.5)
+view_offset = Vector3(0, 0.1, 0.4)
 focus_offset = Vector3(0, 0, 0)
-prompt = "Inspect bench lock"
+prompt = "Inspect the bench cards"
 clue_title = "The piano bench"
-clue_text = "The bench is locked by three number dials, each under a bird carved in silhouette. No names."
+clue_text = "Six cards set into the bench lid, face down: a memory game. Three show a bird's shape, three a bird's name. No pictures to go by."
 
 [node name="Panel" type="MeshInstance3D" parent="Bench/BenchLock"]
 position = Vector3(0, 0, 0.01)
 mesh = SubResource("bench_panel")
-
-[node name="Dial1" parent="Bench/BenchLock" instance=ExtResource("dial")]
-position = Vector3(-0.13, -0.025, 0.022)
-
-[node name="Bird1" type="MeshInstance3D" parent="Bench/BenchLock"]
-position = Vector3(-0.13, 0.072, 0.0215)
-mesh = SubResource("bird_quad_0")
-
-[node name="Dial2" parent="Bench/BenchLock" instance=ExtResource("dial")]
-position = Vector3(0, -0.025, 0.022)
-
-[node name="Bird2" type="MeshInstance3D" parent="Bench/BenchLock"]
-position = Vector3(0, 0.072, 0.0215)
-mesh = SubResource("bird_quad_1")
-
-[node name="Dial3" parent="Bench/BenchLock" instance=ExtResource("dial")]
-position = Vector3(0.13, -0.025, 0.022)
-
-[node name="Bird3" type="MeshInstance3D" parent="Bench/BenchLock"]
-position = Vector3(0.13, 0.072, 0.0215)
-mesh = SubResource("bird_quad_2")
-
-[node name="Lock" type="Node" parent="Bench/BenchLock"]
-script = ExtResource("code_lock")
-code = PackedInt32Array(3, 1, 4)
-solved_flag = &"bench_open"
 
 [node name="Shell" type="StaticBody3D" parent="Bench/BenchLock"]
 collision_layer = 3
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Bench/BenchLock/Shell"]
-position = Vector3(0, 0, 0.01)
+position = Vector3(0, 0, -0.005)
 shape = SubResource("bench_panel_shape")
 
 [node name="Cabinet" type="Node3D" parent="."]
@@ -2056,30 +2076,35 @@ script = ExtResource("hint")
 title = "The composer's portrait"
 done_flag = &"cabinet_unlocked"
 tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key is somewhere in this room.", "Paintings in this house rarely hang still. Try the portrait on the west wall.", "Slide the portrait along its rail: the key is in the niche behind it. Use it on the cabinet drawer.")
+spot = NodePath("../../PortraitSlide")
 
 [node name="Bench" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The piano bench"
 done_flag = &"bench_open"
-tiers = PackedStringArray("The piano bench is locked by three dials under three carved birds.", "The concert programme on the music stand gives each bird a number of verses.", "The bench shows only shapes. The bird print on the south wall names each shape.", "Lark 3, Owl 1, Nightingale 4: the dials read 3, 1, 4.")
+tiers = PackedStringArray("The piano bench lid hides six cards, face down. It's a memory game: turn two over at a time.", "Three cards show a bird's shape, three show a bird's name. A shape pairs with its own name.", "The bird print on the south wall names each shape. One of you look at the print while the other turns cards.", "Top row: OWL, lark shape, NIGHTINGALE. Bottom row: owl shape, LARK, nightingale shape.")
+spot = NodePath("../../Bench")
 
 [node name="Gramophone" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The gramophone"
 done_flag = &"record_heard"
 tiers = PackedStringArray("The gramophone on the cabinet has a record but no needle.", "There's a little tin of needles on the mantelpiece.", "Fit the needles to the tone arm (look at the gramophone, holding the tin), then turn the crank and listen.")
+spot = NodePath("../../Gramophone")
 
 [node name="Harp" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The harp"
 done_flag = &"fallboard_open"
 tiers = PackedStringArray("The harp has five coloured strings. The gramophone record tells you what to play.", "Listen to the four notes Whitlock hums, then pluck them on the coloured strings (longest is lowest).", "The notes are: gold, green, red, blue. The key in the case at the harp's foot opens the piano's fallboard.")
+spot = NodePath("../../Harp")
 
 [node name="MusicBox" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The music box"
 done_flag = &"tune_heard"
 tiers = PackedStringArray("The music box on the west table is missing two things.", "The pinned cylinder is in the piano bench; the winding key is in the cabinet drawer.", "Fit both (look at the box closely, holding each item), then turn the key.")
+spot = NodePath("../../MusicBox")
 
 [node name="Organ" type="Node" parent="Hints"]
 script = ExtResource("hint")
@@ -2087,6 +2112,7 @@ title = "The duet"
 requires_flag = &"tune_heard"
 done_flag = &"organ_solved"
 tiers = PackedStringArray("The organ's keys are the colours of the music box jewels, and so are the piano's.", "\"The organ leads; the piano answers\": the tune alternates, organ first, then piano, then organ.", "Amethyst (organ), emerald (piano), sapphire (organ), amber (piano), emerald (organ), ruby (piano).", "Together, each note follows quickly on the last. Playing alone? Take your time: walk between them.")
+spot = NodePath("../../Duet")
 
 [node name="Spawns" type="Node3D" parent="."]
 
@@ -2097,3 +2123,270 @@ rotation_degrees = Vector3(0, 40, 0)
 [node name="Spawn2" type="Marker3D" parent="Spawns"]
 position = Vector3(2.8, 0, 1.5)
 rotation_degrees = Vector3(0, 60, 0)
+
+[node name="Cards" type="Node3D" parent="Bench/BenchLock"]
+position = Vector3(0, 0, 0.021)
+script = ExtResource("pairs_game")
+solved_flag = &"bench_open"
+
+[node name="Card0" type="Node3D" parent="Bench/BenchLock/Cards"]
+position = Vector3(-0.135, 0.055, 0.004)
+script = ExtResource("pairs_card")
+pair = &"owl"
+
+[node name="Flip" type="Node3D" parent="Bench/BenchLock/Cards/Card0"]
+
+[node name="Back" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card0/Flip"]
+position = Vector3(0, 0, 0.0015)
+mesh = SubResource("card_back")
+
+[node name="Mark" type="Label3D" parent="Bench/BenchLock/Cards/Card0/Flip"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0032)
+pixel_size = 0.0006
+text = "?"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.4, 1)
+
+[node name="Face" type="Node3D" parent="Bench/BenchLock/Cards/Card0/Flip"]
+position = Vector3(0, 0, -0.0015)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card0/Flip/Face"]
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Bench/BenchLock/Cards/Card0/Flip/Face"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0017)
+pixel_size = 0.0003
+text = "OWL"
+font_size = 40
+outline_size = 0
+modulate = Color(0.2, 0.12, 0.06, 1)
+
+[node name="Hitbox" type="StaticBody3D" parent="Bench/BenchLock/Cards/Card0"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/BenchLock/Cards/Card0/Hitbox"]
+position = Vector3(0, 0, 0.004)
+shape = SubResource("card_shape")
+
+[node name="Card1" type="Node3D" parent="Bench/BenchLock/Cards"]
+position = Vector3(0, 0.055, 0.004)
+script = ExtResource("pairs_card")
+pair = &"lark"
+
+[node name="Flip" type="Node3D" parent="Bench/BenchLock/Cards/Card1"]
+
+[node name="Back" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card1/Flip"]
+position = Vector3(0, 0, 0.0015)
+mesh = SubResource("card_back")
+
+[node name="Mark" type="Label3D" parent="Bench/BenchLock/Cards/Card1/Flip"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0032)
+pixel_size = 0.0006
+text = "?"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.4, 1)
+
+[node name="Face" type="Node3D" parent="Bench/BenchLock/Cards/Card1/Flip"]
+position = Vector3(0, 0, -0.0015)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card1/Flip/Face"]
+mesh = SubResource("card_face")
+
+[node name="Bird" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card1/Flip/Face"]
+position = Vector3(0, 0, 0.0017)
+scale = Vector3(1.15, 1.15, 1)
+mesh = SubResource("bird_quad_0")
+material_override = SubResource("card_bird_mat_0")
+
+[node name="Hitbox" type="StaticBody3D" parent="Bench/BenchLock/Cards/Card1"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/BenchLock/Cards/Card1/Hitbox"]
+position = Vector3(0, 0, 0.004)
+shape = SubResource("card_shape")
+
+[node name="Card2" type="Node3D" parent="Bench/BenchLock/Cards"]
+position = Vector3(0.135, 0.055, 0.004)
+script = ExtResource("pairs_card")
+pair = &"nightingale"
+
+[node name="Flip" type="Node3D" parent="Bench/BenchLock/Cards/Card2"]
+
+[node name="Back" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card2/Flip"]
+position = Vector3(0, 0, 0.0015)
+mesh = SubResource("card_back")
+
+[node name="Mark" type="Label3D" parent="Bench/BenchLock/Cards/Card2/Flip"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0032)
+pixel_size = 0.0006
+text = "?"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.4, 1)
+
+[node name="Face" type="Node3D" parent="Bench/BenchLock/Cards/Card2/Flip"]
+position = Vector3(0, 0, -0.0015)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card2/Flip/Face"]
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Bench/BenchLock/Cards/Card2/Flip/Face"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0017)
+pixel_size = 0.0003
+text = "NIGHTINGALE"
+font_size = 40
+outline_size = 0
+modulate = Color(0.2, 0.12, 0.06, 1)
+
+[node name="Hitbox" type="StaticBody3D" parent="Bench/BenchLock/Cards/Card2"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/BenchLock/Cards/Card2/Hitbox"]
+position = Vector3(0, 0, 0.004)
+shape = SubResource("card_shape")
+
+[node name="Card3" type="Node3D" parent="Bench/BenchLock/Cards"]
+position = Vector3(-0.135, -0.055, 0.004)
+script = ExtResource("pairs_card")
+pair = &"owl"
+
+[node name="Flip" type="Node3D" parent="Bench/BenchLock/Cards/Card3"]
+
+[node name="Back" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card3/Flip"]
+position = Vector3(0, 0, 0.0015)
+mesh = SubResource("card_back")
+
+[node name="Mark" type="Label3D" parent="Bench/BenchLock/Cards/Card3/Flip"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0032)
+pixel_size = 0.0006
+text = "?"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.4, 1)
+
+[node name="Face" type="Node3D" parent="Bench/BenchLock/Cards/Card3/Flip"]
+position = Vector3(0, 0, -0.0015)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card3/Flip/Face"]
+mesh = SubResource("card_face")
+
+[node name="Bird" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card3/Flip/Face"]
+position = Vector3(0, 0, 0.0017)
+scale = Vector3(1.15, 1.15, 1)
+mesh = SubResource("bird_quad_1")
+material_override = SubResource("card_bird_mat_1")
+
+[node name="Hitbox" type="StaticBody3D" parent="Bench/BenchLock/Cards/Card3"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/BenchLock/Cards/Card3/Hitbox"]
+position = Vector3(0, 0, 0.004)
+shape = SubResource("card_shape")
+
+[node name="Card4" type="Node3D" parent="Bench/BenchLock/Cards"]
+position = Vector3(0, -0.055, 0.004)
+script = ExtResource("pairs_card")
+pair = &"lark"
+
+[node name="Flip" type="Node3D" parent="Bench/BenchLock/Cards/Card4"]
+
+[node name="Back" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card4/Flip"]
+position = Vector3(0, 0, 0.0015)
+mesh = SubResource("card_back")
+
+[node name="Mark" type="Label3D" parent="Bench/BenchLock/Cards/Card4/Flip"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0032)
+pixel_size = 0.0006
+text = "?"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.4, 1)
+
+[node name="Face" type="Node3D" parent="Bench/BenchLock/Cards/Card4/Flip"]
+position = Vector3(0, 0, -0.0015)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card4/Flip/Face"]
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Bench/BenchLock/Cards/Card4/Flip/Face"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0017)
+pixel_size = 0.0003
+text = "LARK"
+font_size = 40
+outline_size = 0
+modulate = Color(0.2, 0.12, 0.06, 1)
+
+[node name="Hitbox" type="StaticBody3D" parent="Bench/BenchLock/Cards/Card4"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/BenchLock/Cards/Card4/Hitbox"]
+position = Vector3(0, 0, 0.004)
+shape = SubResource("card_shape")
+
+[node name="Card5" type="Node3D" parent="Bench/BenchLock/Cards"]
+position = Vector3(0.135, -0.055, 0.004)
+script = ExtResource("pairs_card")
+pair = &"nightingale"
+
+[node name="Flip" type="Node3D" parent="Bench/BenchLock/Cards/Card5"]
+
+[node name="Back" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card5/Flip"]
+position = Vector3(0, 0, 0.0015)
+mesh = SubResource("card_back")
+
+[node name="Mark" type="Label3D" parent="Bench/BenchLock/Cards/Card5/Flip"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0032)
+pixel_size = 0.0006
+text = "?"
+font_size = 64
+outline_size = 0
+modulate = Color(0.9, 0.75, 0.4, 1)
+
+[node name="Face" type="Node3D" parent="Bench/BenchLock/Cards/Card5/Flip"]
+position = Vector3(0, 0, -0.0015)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card5/Flip/Face"]
+mesh = SubResource("card_face")
+
+[node name="Bird" type="MeshInstance3D" parent="Bench/BenchLock/Cards/Card5/Flip/Face"]
+position = Vector3(0, 0, 0.0017)
+scale = Vector3(1.15, 1.15, 1)
+mesh = SubResource("bird_quad_2")
+material_override = SubResource("card_bird_mat_2")
+
+[node name="Hitbox" type="StaticBody3D" parent="Bench/BenchLock/Cards/Card5"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/BenchLock/Cards/Card5/Hitbox"]
+position = Vector3(0, 0, 0.004)
+shape = SubResource("card_shape")
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(-1.8, 2.3, 1.2)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 0.9
+omni_range = 6
+shadow_enabled = false

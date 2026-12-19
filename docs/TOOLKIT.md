@@ -49,6 +49,9 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `ScrewPanel` (parts: `Screw`) | A panel held by screws. Hold the `tool` item (screwdriver) and click or nudge a screw, even while walking: it spins out and drops. All out: `solved_flag` (pair it with a `FlagMover` that drops the grille) | panel: `solved_flag`; screw: `tool`, `spin_axis`, `out_by` | flag |
 | `SpotDifference` (parts: `Spot`, `SpotMiss`) | Spot the difference on a picture against another one elsewhere in the room. `Spot` children (round hotspots built in code, `radius`) ring red when clicked; a `SpotMiss` hitbox behind them answers clicks on the plain canvas. Both show the same prompt, so hovering gives nothing away. All found: `solved_flag`, and the picture stops reacting | `solved_flag`, `ring_material`; spot: `radius` | `found`, `solved`, flag |
 | `NoteBoard` (per slot: `ItemSocket` + `NoteTurner`) | A torn note to piece together. Each slot has a socket for one piece and a turner beside it; a pinned piece goes up turned `start_turns` quarter turns, and clicking (nudging) it turns it. Every piece in and upright: `solved_flag`, and `journal_text` goes in the journal | board: `solved_flag`, `journal_title`, `journal_text`; turner: `socket_path`, `start_turns`, `requires_flag` (the socket's `filled_flag`) | `solved`, flag |
+| `SequenceGame` (buttons: `SequenceButton`) | Simon says. The first press starts the show: a lamp elsewhere (`lamp_path`, children `Lens0..N`) flashes the first `rounds[0]` notes of `sequence`, and the buttons must repeat them; each round adds notes. A wrong press buzzes and replays the round. In co-op the buttons stay dark, so one player watches the lamp and calls out; solo (or `show_on_buttons`) the button caps flash too. Each button has a `Cap` mesh with its own emissive material | `sequence`, `rounds`, `lamp_path`, `sound_prefix`, `flash_time`, `gap`, `solved_flag`; button: `index`, `colour_name` | flag |
+| `PairsGame` (cards: `PairsCard`) | A memory game. Each card has a `Flip` child (back on +Z, face turned 180°) and a `pair` name; turn two over, a match stays up, a miss flips back after `show_time`. All matched: `solved_flag`. Matched cards are saved | `solved_flag`, `show_time`; card: `pair` | flag |
+| `WhackGame` (targets: `WhackTarget`; starter: `WhackStart`) | Whack-a-mole, on foot. `WhackStart` (hold its `tool`) starts a round: targets pop up one by one (their `Visual` child grows in) and anyone swats them; `need` hits within `time_limit` sets `solved_flag`, else "grows back" and the starter works again. Solo, targets stay up longer (`solo_pop_time`). A counter floats above. The starter takes the tool on a win | `need`, `time_limit`, `pop_time`, `solo_pop_time`, `interval`, `solved_flag`; start: `game_path`, `tool`, `start_text` | `solved`, `lost`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -128,8 +131,8 @@ saved with their position. FlagMovers and locks restore themselves from flags in
 Open from the start: the stepping stones, the marble maze, the pump house. Both stand on the
 stepping stones at once (`plate_south` + `plate_north` → `FlagGate` → `pond_drained`; solo, they
 latch) → pruning shears and the water lily's label (a `Readable` with `requires_flag`) on the pond
-bed; the shears cut the briars over the trellis (`briars_cut`) and uncover the morning glory's
-label. The marble maze (`TiltMaze`, `maze_solved`) opens a drawer on the sprinkler rose → the
+bed; the shears snip the briars' stem and the briars thrash: swat eight shoots in 25 seconds
+(`WhackGame`, `briars_cut`) and they fall away from the morning glory's label. The marble maze (`TiltMaze`, `maze_solved`) opens a drawer on the sprinkler rose → the
 marigold bed's standpipe (`rose_fitted`). The pipework (`PipeGrid`) trickles from the start; its
 outlets are stamped only I and II, so the person at the panel needs a partner watching: pipe I
 (`beds_flowing`, live) dribbles at the standpipe, and with the rose `FlagGate` → `beds_watered`
@@ -147,9 +150,9 @@ vestibule once its card is read (`music_card_read`). The planting plan comes fro
 
 Open from the start: portrait, bench, gramophone, music box. Portrait on the west wall slides
 aside (`portrait_moved`) → cabinet key → cabinet keyhole (`cabinet_unlocked`) → drawer → winding
-key. Programme (Lark 3, Owl 1, Nightingale 4) + the bench's unnamed bird silhouettes + the bird
-print on the south wall that names each shape → bench dials 3-1-4 (`bench_open`) → music
-cylinder. Needle tin on the mantelpiece → gramophone (`needle_fitted`) → Whitlock's record
+key. The piano bench is a memory game (`PairsGame`): three cards show a bird's shape, three a
+bird's name, and only the bird print on the south wall says which shape is which (`bench_open`)
+→ music cylinder. Needle tin on the mantelpiece → gramophone (`needle_fitted`) → Whitlock's record
 (`record_heard`) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case
 at the harp's foot → fallboard key → piano fallboard (`fallboard_open`). Cylinder + winding key in
 the music box → its tune (`tune_heard`) → `Duet`: organ leads, piano answers, quickly in co-op
@@ -159,8 +162,10 @@ card is read (`final_card_read`). The bird textures come from `tools/gen_music_t
 
 ## Example chain (gadget room)
 
-Open from the start: ring lock, tile puzzle, workbench, star chart. Calling card + crest → ring
-lock (O-W-L, `rings_open`) → brass tube. Sliding tiles (`tiles_solved`) → bench drawer → lens
+Open from the start: signal panel, tile puzzle, workbench, star chart. The calling card points
+at the signal lamp over the door: it flashes a colour sequence and the panel by the cabinet has
+four dark buttons, so one watches and calls while the other presses, three rounds
+(`SequenceGame`, `rings_open`) → brass tube. Sliding tiles (`tiles_solved`) → bench drawer → lens
 (and the cufflinks). Tube + lens → spyglass → telescope cradle (`telescope_ready`) → the
 courtyard plaque gives the founding year in planet signs; the star chart puts each sign on an
 orbit counted out from the Sun (☿ 1, ♆ 8, ♄ 6, ♅ 7) → wall-safe keypad 1867 (`keypad_open`) →
