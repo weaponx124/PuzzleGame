@@ -6,9 +6,9 @@ extends Node3D
 
 
 ## The cartoon grade applied to every room's WorldEnvironment: brighter, warmer, more colour.
-const STYLE_SATURATION := 1.15
+const STYLE_SATURATION := 1.25
 const STYLE_BRIGHTNESS := 1.1
-const STYLE_CONTRAST := 1.06
+const STYLE_CONTRAST := 1.1
 const STYLE_EXPOSURE := 1.15
 
 var celebration: Celebration

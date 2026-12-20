@@ -6,9 +6,9 @@ shader_type spatial;
 render_mode unshaded, cull_front, shadows_disabled, fog_disabled;
 
 uniform vec4 ink : source_color = vec4(0.12, 0.07, 0.05, 1.0);
-uniform float width_px = 2.8;
-uniform float fade_start = 4.0;
-uniform float fade_end = 11.0;
+uniform float width_px = 3.4;
+uniform float fade_start = 6.0;
+uniform float fade_end = 16.0;
 
 void vertex() {
 	vec4 view = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
