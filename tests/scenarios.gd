@@ -259,6 +259,11 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(-4.2, 1.5, -1.0))
 			await tree.create_timer(2.8).timeout
 			await frames(2)
+		"music_gramophone":  # P1 at the gramophone close up (speed knob, record label); P2 looks over the pond stones
+			GameState.set_flag(&"needle_fitted")
+			await inspect(player(0), L.get_node("Gramophone"))
+			await tree.create_timer(2.6).timeout
+			await frames(2)
 		"music_cabinet":  # the drinks cabinet open on the needle tin
 			GameState.set_flag(&"glasses_tuned")
 			player(0).global_position = Vector3(-6.6, 0, -2.0)
@@ -279,6 +284,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(0).face_point(Vector3(-1.0, 1.2, 4.0))
 			player(1).global_position = Vector3(-1.5, 0, 13.5)
 			player(1).face_point(Vector3(8.0, 1.0, 14.0))
+			await physics_frames(2)
+			await frames(4)
+		"greenhouse_stones":  # both players by the lily pond, looking down at the carved stepping stones
+			player(0).global_position = Vector3(-6.5, 0, 15.2)
+			player(0).face_point(Vector3(-6.5, 0.0, 12.6))
+			player(1).global_position = Vector3(-6.5, 0, 6.6)
+			player(1).face_point(Vector3(-7.4, 0.0, 9.6))
 			await physics_frames(2)
 			await frames(4)
 		"greenhouse_gnomes":  # P1 by Sleepy looking up at the gazebo's cockerel; P2 by the Reader and the shadows

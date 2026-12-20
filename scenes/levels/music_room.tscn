@@ -72,6 +72,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_queen.png" id="tex_card_queen_spades"]
 [ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_three.png" id="tex_card_three"]
 [ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_ten.png" id="tex_card_ten"]
+[ext_resource type="Script" path="res://scripts/puzzles/gramophone_speed.gd" id="gramophone_speed"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -1152,6 +1153,32 @@ size = Vector3(0.46, 0.21, 0.004)
 
 [sub_resource type="BoxShape3D" id="dcab_shell"]
 size = Vector3(1.2, 0.26, 0.44)
+
+
+[sub_resource type="StandardMaterial3D" id="knob_dark"]
+albedo_color = Color(0.12, 0.08, 0.06, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="speed_plate"]
+material = ExtResource("mat_brass")
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.006
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="speed_needle"]
+material = SubResource("knob_dark")
+size = Vector3(0.008, 0.04, 0.006)
+
+[sub_resource type="CylinderMesh" id="speed_hub"]
+material = SubResource("knob_dark")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.014
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="speed_shape"]
+size = Vector3(0.11, 0.11, 0.04)
 
 [node name="MusicRoom" type="Node3D"]
 script = ExtResource("level")
@@ -2325,7 +2352,7 @@ view_offset = Vector3(0, 0.42, 0.55)
 focus_offset = Vector3(-0.05, 0.18, 0)
 prompt = "Inspect gramophone"
 clue_title = "The gramophone"
-clue_text = "A record waits on the turntable, labelled in Whitlock's hand: \"For whoever gets this far.\" The tone arm has no needle."
+clue_text = "A record waits on the turntable, labelled in Whitlock's hand: \"For whoever gets this far\", and \"78 r.p.m.\" round the spindle. A speed knob on the cabinet front reads 33, 45 and 78. The tone arm has no needle."
 
 [node name="Model" parent="Gramophone" instance=ExtResource("decor_gramophone")]
 
@@ -2363,6 +2390,9 @@ requires_flag = &"needle_fitted"
 heard_flag = &"record_heard"
 journal_title = "Whitlock's record"
 transcript = "A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my needles, so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she opens only for her own song. Listen.\" Then he hums four notes, and the record runs out."
+speed_knob = NodePath("../SpeedKnob")
+slow_transcript = "A crackle, then a voice so slow and deep it could be a foghorn: Lord Whitlock, dragged through treacle. \"If... you... can... hear... this...\" Four low, groaning notes, far below anything the harp can play, and the record runs out. Something's not right with the playing."
+fast_transcript = "A crackle, then Lord Whitlock's voice, squeaky and gabbling like a mouse's. Four shrill notes, higher than any of the harp's strings, and the record whirls to its end. Something's not right with the playing."
 
 [node name="Hitbox" type="StaticBody3D" parent="Gramophone/Crank"]
 collision_layer = 2
@@ -2463,7 +2493,7 @@ spot = NodePath("../../Bench")
 script = ExtResource("hint")
 title = "The gramophone"
 done_flag = &"record_heard"
-tiers = PackedStringArray("The gramophone on the cabinet has a record but no needle.", "The needle tin is shut in the parlour's drinks cabinet. The musical glasses on top of it open it.", "Fit the needles to the tone arm (look at the gramophone, holding the tin), then turn the crank and listen.")
+tiers = PackedStringArray("The gramophone on the cabinet has a record but no needle.", "The needle tin is shut in the parlour's drinks cabinet. The musical glasses on top of it open it.", "Fit the needles to the tone arm (look at the gramophone, holding the tin), then turn the crank and listen.", "If Whitlock sounds like a foghorn or a mouse, the record is playing at the wrong speed. The label in the middle of the record says 78: set the knob on the front to 78.")
 spot = NodePath("../../Gramophone")
 
 [node name="Harp" type="Node" parent="Hints"]
@@ -3493,3 +3523,79 @@ title = "The musical glasses"
 done_flag = &"glasses_tuned"
 tiers = PackedStringArray("Six glasses on the parlour's drinks cabinet, three tied with ribbons. The card beside them says each ribbon sings with the organ pipe of its own colour.", "Tap a glass to hear it; pour to change its note: more water, lower note. Play the organ key of the same colour and match it by ear. Quickest with one of you at the organ and one at the glasses.", "Ruby is the organ's lowest key: fill the ruby glass right up (5). Emerald: 3. Sapphire: 2.")
 spot = NodePath("../../DrinksCabinet")
+
+[node name="SpeedKnob" type="Node3D" parent="Gramophone"]
+position = Vector3(0.05, 0.1, 0.15)
+scale = Vector3(0.65, 0.65, 0.65)
+script = ExtResource("gramophone_speed")
+index = 1
+
+[node name="Plate" type="MeshInstance3D" parent="Gramophone/SpeedKnob"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("speed_plate")
+
+[node name="Pointer" type="Node3D" parent="Gramophone/SpeedKnob"]
+position = Vector3(0, 0, 0.006)
+
+[node name="Needle" type="MeshInstance3D" parent="Gramophone/SpeedKnob/Pointer"]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("speed_needle")
+
+[node name="Hub" type="MeshInstance3D" parent="Gramophone/SpeedKnob"]
+position = Vector3(0, 0, 0.006)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("speed_hub")
+
+[node name="Mark33" type="Label3D" parent="Gramophone/SpeedKnob"]
+font = ExtResource("font_serif")
+position = Vector3(-0.0306, 0.0257, 0.0035)
+pixel_size = 0.0002
+text = "33"
+font_size = 64
+outline_size = 0
+modulate = Color(0.1, 0.06, 0.04, 1)
+
+[node name="Mark45" type="Label3D" parent="Gramophone/SpeedKnob"]
+font = ExtResource("font_serif")
+position = Vector3(-0, 0.04, 0.0035)
+pixel_size = 0.0002
+text = "45"
+font_size = 64
+outline_size = 0
+modulate = Color(0.1, 0.06, 0.04, 1)
+
+[node name="Mark78" type="Label3D" parent="Gramophone/SpeedKnob"]
+font = ExtResource("font_serif")
+position = Vector3(0.0306, 0.0257, 0.0035)
+pixel_size = 0.0002
+text = "78"
+font_size = 64
+outline_size = 0
+modulate = Color(0.1, 0.06, 0.04, 1)
+
+[node name="Hitbox" type="StaticBody3D" parent="Gramophone/SpeedKnob"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Gramophone/SpeedKnob/Hitbox"]
+shape = SubResource("speed_shape")
+
+[node name="Speed" type="Label3D" parent="Gramophone/Turntable"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.0035, 0.012)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0002
+text = "78"
+font_size = 80
+outline_size = 0
+modulate = Color(0.96, 0.86, 0.5, 1)
+
+[node name="Rpm" type="Label3D" parent="Gramophone/Turntable"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.0035, -0.016)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0001
+text = "r.p.m."
+font_size = 64
+outline_size = 0
+modulate = Color(0.96, 0.86, 0.5, 1)

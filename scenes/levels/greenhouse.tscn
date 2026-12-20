@@ -63,6 +63,10 @@
 [ext_resource type="Texture2D" path="res://assets/textures/generated/maze_plan.png" id="tex_maze_plan"]
 [ext_resource type="Material" path="res://materials/hedge.tres" id="mat_hedge"]
 [ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="level_exit"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/pond_frog.png" id="tex_pond_frog"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/pond_dragonfly.png" id="tex_pond_dragonfly"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/pond_heron.png" id="tex_pond_heron"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/pond_fish.png" id="tex_pond_fish"]
 
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
@@ -1825,6 +1829,43 @@ size = Vector3(0.07, 0.34, 0.03)
 material = SubResource("vane_iron")
 size = Vector3(0.025, 0.14, 0.025)
 
+
+[sub_resource type="StandardMaterial3D" id="pond_frog_mat"]
+albedo_texture = ExtResource("tex_pond_frog")
+transparency = 1
+roughness = 0.9
+
+[sub_resource type="QuadMesh" id="pond_frog_quad"]
+material = SubResource("pond_frog_mat")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="pond_dragonfly_mat"]
+albedo_texture = ExtResource("tex_pond_dragonfly")
+transparency = 1
+roughness = 0.9
+
+[sub_resource type="QuadMesh" id="pond_dragonfly_quad"]
+material = SubResource("pond_dragonfly_mat")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="pond_heron_mat"]
+albedo_texture = ExtResource("tex_pond_heron")
+transparency = 1
+roughness = 0.9
+
+[sub_resource type="QuadMesh" id="pond_heron_quad"]
+material = SubResource("pond_heron_mat")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="pond_fish_mat"]
+albedo_texture = ExtResource("tex_pond_fish")
+transparency = 1
+roughness = 0.9
+
+[sub_resource type="QuadMesh" id="pond_fish_quad"]
+material = SubResource("pond_fish_mat")
+size = Vector2(0.4, 0.4)
+
 [node name="Greenhouse" type="Node3D"]
 script = ExtResource("level")
 title = "The Greenhouse"
@@ -2470,7 +2511,7 @@ script = ExtResource("readable")
 title = "The sluice"
 text = "THE SLUICE
 
-This pond drains only for company. Stand on both stepping stones together and the sluice opens.
+This pond drains only for company: the frog, and the one he'd sooner have for supper. Stand on their stones together and the sluice opens.
 
 A lone burglar may stand on one stone for as long as he likes.
 
@@ -2541,6 +2582,7 @@ position = Vector3(-6.5, 0.2, 11.0)
 script = ExtResource("flag_gate")
 flags = Array[StringName]([&"plate_south", &"plate_north"])
 result_flag = &"pond_drained"
+forbid = Array[StringName]([&"plate_west", &"plate_east"])
 
 [node name="LilyLabel" type="Node3D" parent="."]
 position = Vector3(-6.15, 0.13, 10.75)
@@ -5811,7 +5853,7 @@ position = Vector3(0, 1.6, 0)
 script = ExtResource("hint")
 title = "The lily pond"
 done_flag = &"pond_drained"
-tiers = PackedStringArray("The brass plaque on the pond says it drains only for company.", "Two flat stepping stones sink when stood on: one south of the pond, one north of it.", "Both of you stand on a stone at the same time.", "Playing alone? Each stone catches and stays down once you step on it.")
+tiers = PackedStringArray("The brass plaque on the pond says it drains only for company.", "Four stepping stones round the pond, each carved with a creature. The plaque names the frog and \"the one he'd sooner have for supper\".", "What does a frog eat? Not the fish, and the heron would sooner eat the frog. Somebody on a wrong stone keeps the sluice shut.", "The frog's stone (south) and the dragonfly's (north), stood on together. Playing alone? Those stones catch and stay down once you step on them; a wrong stone lets them spring back up.")
 spot = NodePath("../../PondBed")
 
 [node name="Maze" type="Node" parent="Hints"]
@@ -8253,3 +8295,65 @@ mesh = SubResource("vane_leg")
 [node name="Leg1" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
 position = Vector3(0.02, -0.2, 0.03)
 mesh = SubResource("vane_leg")
+
+[node name="Carving" type="MeshInstance3D" parent="StoneSouth/Stone"]
+position = Vector3(0, 0.0315, 0)
+rotation_degrees = Vector3(-90, 360, 0)
+mesh = SubResource("pond_frog_quad")
+
+[node name="Carving" type="MeshInstance3D" parent="StoneNorth/Stone"]
+position = Vector3(0, 0.0315, 0)
+rotation_degrees = Vector3(-90, 180, 0)
+mesh = SubResource("pond_dragonfly_quad")
+
+[node name="StoneWest" type="Area3D" parent="."]
+position = Vector3(-8.6, 0, 11)
+script = ExtResource("plate")
+pressed_flag = &"plate_west"
+latch_in_solo = false
+resets = Array[NodePath]([NodePath("../StoneSouth"), NodePath("../StoneNorth")])
+
+[node name="Stone" type="Node3D" parent="StoneWest"]
+position = Vector3(0, 0.03, 0)
+
+[node name="Disc" type="MeshInstance3D" parent="StoneWest/Stone"]
+mesh = SubResource("stone_disc")
+
+[node name="Inlay" type="MeshInstance3D" parent="StoneWest/Stone"]
+position = Vector3(0, 0.031, 0)
+mesh = SubResource("inlay")
+
+[node name="Shape" type="CollisionShape3D" parent="StoneWest"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("plate_shape")
+
+[node name="Carving" type="MeshInstance3D" parent="StoneWest/Stone"]
+position = Vector3(0, 0.0315, 0)
+rotation_degrees = Vector3(-90, 270, 0)
+mesh = SubResource("pond_heron_quad")
+
+[node name="StoneEast" type="Area3D" parent="."]
+position = Vector3(-4.4, 0, 11)
+script = ExtResource("plate")
+pressed_flag = &"plate_east"
+latch_in_solo = false
+resets = Array[NodePath]([NodePath("../StoneSouth"), NodePath("../StoneNorth")])
+
+[node name="Stone" type="Node3D" parent="StoneEast"]
+position = Vector3(0, 0.03, 0)
+
+[node name="Disc" type="MeshInstance3D" parent="StoneEast/Stone"]
+mesh = SubResource("stone_disc")
+
+[node name="Inlay" type="MeshInstance3D" parent="StoneEast/Stone"]
+position = Vector3(0, 0.031, 0)
+mesh = SubResource("inlay")
+
+[node name="Shape" type="CollisionShape3D" parent="StoneEast"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("plate_shape")
+
+[node name="Carving" type="MeshInstance3D" parent="StoneEast/Stone"]
+position = Vector3(0, 0.0315, 0)
+rotation_degrees = Vector3(-90, 90, 0)
+mesh = SubResource("pond_fish_quad")

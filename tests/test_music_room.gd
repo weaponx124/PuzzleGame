@@ -270,8 +270,17 @@ func test_needles_and_gramophone_play_the_record() -> void:
 	await inspect(p, node("Gramophone"))
 	await click_part(p, node("Gramophone/NeedleSocket"))
 	check(GameState.get_flag(&"needle_fitted"), "needle on the tone arm")
+	var knob: GramophoneSpeed = node("Gramophone/SpeedKnob")
+	check_eq(knob.rpm(), 45, "the knob starts on the wrong speed")
 	await click_part(p, crank)
 	check(crank.playing, "the record plays")
+	check(crank.speed() < 0.6, "at 45 r.p.m. a 78 record drags")
+	await tree.create_timer(crank.duration / crank.speed() + 0.5).timeout
+	check(not GameState.get_flag(&"record_heard"), "the dragging tune doesn't count")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "foghorn" in String(e.text)), "the journal says it sounded wrong")
+	knob.nudge(p, 1)
+	check_eq(knob.rpm(), 78, "the knob turned to 78, as on the record's label")
+	crank.press(p)
 	await tree.create_timer(crank.duration + 0.5).timeout
 	check(GameState.get_flag(&"record_heard"), "record heard")
 	check(GameState.journal.any(func(e: Dictionary) -> bool: return "hums four notes" in String(e.text)), "transcript in the journal")
@@ -423,6 +432,7 @@ func test_music_room_solo_playthrough() -> void:
 	(node("Needles") as Pickup).press(p)
 	(node("Gramophone/NeedleSocket") as ItemSocket).press(p)
 	var crank: Gramophone = node("Gramophone/Crank")
+	(node("Gramophone/SpeedKnob") as GramophoneSpeed).press(p)
 	crank.press(p)
 	await tree.create_timer(crank.duration + 0.5).timeout
 	check(GameState.get_flag(&"record_heard"), "record heard solo")

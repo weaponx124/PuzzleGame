@@ -1255,7 +1255,7 @@ numbers = {
 }
 calls = {
 "rival": PackedStringArray("R.: Good evening, Lord Whitlock's little helpers.", "R.: I'm afraid the plans have already left the building. With me.", "R.: But do have a look around. The old man hid such charming puzzles.", "R.: Mind his wires, mind his mice... and don't trust every painting you see.", "R.: Ta-ta!"),
-"housekeeper": PackedStringArray("Mrs. Pell: Whitlock residence, Mrs. Pell speaking.", "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.", "Mrs. Pell: He has the cuckoo clock call it out for visitors. Hold the line, dear...", "...", "~cuckoo*5", "...", "Mrs. Pell: There. Did you count them all? Good night, dear."),
+"housekeeper": PackedStringArray("Mrs. Pell: Whitlock residence, Mrs. Pell speaking.", "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.", "Mrs. Pell: He has the cuckoo clock call it out for visitors. Hold the line, dear...", "...", "~cuckoo*6", "...", "Mrs. Pell: There. Mind, it's run an hour fast ever since the master took it apart to see what made it tick. Good night, dear."),
 "wrong": PackedStringArray("Operator: I'm sorry, caller, that number is not in service.", "Operator: Please check the number and dial again.")
 }
 wrong_number = "wrong"
@@ -2540,14 +2540,14 @@ script = ExtResource("15")
 title = "The town house"
 requires_flag = &"note_whole"
 done_flag = &"housekeeper_heard"
-tiers = PackedStringArray("The torn note tells you who to ring.", "The note says to dial the housekeeper by name: P-E-L-L. Look closely at the telephone's dial: each number has letters under it.", "P is on 7, E on 3, L on 5: dial 7 3 5 5 and listen to the housekeeper.", "Count the cuckoo's calls: that's the hour of Whitlock's great idea.")
+tiers = PackedStringArray("The torn note tells you who to ring.", "The note says to dial the housekeeper by name: P-E-L-L. Look closely at the telephone's dial: each number has letters under it.", "P is on 7, E on 3, L on 5: dial 7 3 5 5 and listen to the housekeeper.", "Count the cuckoo's calls, and listen to what Mrs. Pell says about that clock afterwards.")
 spot = NodePath("../../PhoneStand")
 
 [node name="ExitDoor" type="Node" parent="Hints"]
 script = ExtResource("15")
 title = "The door out"
 done_flag = &"exit_open"
-tiers = PackedStringArray("The exit door has a clock on it: “At the hour of invention I open.”", "The hour of Whitlock's great idea is on the other end of a telephone line. Piece together the torn note to find the number.", "The cuckoo calls five times: set the door clock to five o'clock.")
+tiers = PackedStringArray("The exit door has a clock on it: “At the hour of invention I open.”", "The hour of Whitlock's great idea is on the other end of a telephone line. Piece together the torn note to find the number.", "The cuckoo calls six times, but Mrs. Pell says it runs an hour fast: set the door clock to five o'clock.")
 spot = NodePath("../../ExitDoor/DoorClock")
 
 [node name="FillLight" type="OmniLight3D" parent="."]

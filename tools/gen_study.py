@@ -323,9 +323,9 @@ CALLS = {
                     "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.",
                     "Mrs. Pell: He has the cuckoo clock call it out for visitors. Hold the line, dear...",
                     "...",
-                    "~cuckoo*5",
+                    "~cuckoo*6",
                     "...",
-                    "Mrs. Pell: There. Did you count them all? Good night, dear."],
+                    "Mrs. Pell: There. Mind, it's run an hour fast ever since the master took it apart to see what made it tick. Good night, dear."],
     "wrong": ["Operator: I'm sorry, caller, that number is not in service.",
               "Operator: Please check the number and dial again."],
 }
@@ -617,12 +617,12 @@ HINTS = [
         "The note says to dial the housekeeper by name: P-E-L-L. Look closely at the telephone's dial: "
         "each number has letters under it.",
         "P is on 7, E on 3, L on 5: dial 7 3 5 5 and listen to the housekeeper.",
-        "Count the cuckoo's calls: that's the hour of Whitlock's great idea."]),
+        "Count the cuckoo's calls, and listen to what Mrs. Pell says about that clock afterwards."]),
     ("ExitDoor", "The door out", "", "exit_open", "ExitDoor/DoorClock", [
         "The exit door has a clock on it: “At the hour of invention I open.”",
         "The hour of Whitlock's great idea is on the other end of a telephone line. Piece together the "
         "torn note to find the number.",
-        "The cuckoo calls five times: set the door clock to five o'clock."]),
+        "The cuckoo calls six times, but Mrs. Pell says it runs an hour fast: set the door clock to five o'clock."]),
 ]
 N("Hints", "Node")
 for nm, title, req, done, spot, tiers in HINTS:

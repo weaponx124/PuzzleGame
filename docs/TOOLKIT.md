@@ -166,9 +166,11 @@ the cockerel weathervane on the gazebo, `tools/convert_gnome_riddles.py`); turn 
 `SwivelSet`, `gnomes_minded`) and the shed door swings open on the potting bench and the planting
 plan. Hedge maze: walk it while a partner on the gazebo deck calls the turns (solo: read the maze
 plan on the deck's wall first); the cherub at its heart holds the pump house key → the pump house
-gate's lock (`ItemSocket`, `pump_unlocked`) → the pipe panel and the valve stem. Both stand on the
-stepping stones at once (`plate_south` + `plate_north` → `FlagGate` → `pond_drained`; solo, they
-latch) → pruning shears and the water lily's label (a `Readable` with `requires_flag`) on the pond
+gate's lock (`ItemSocket`, `pump_unlocked`) → the pipe panel and the valve stem. Four carved
+stepping stones ring the pond, and the plaque wants "the frog, and the one he'd sooner have for
+supper": both stand on the frog's and the dragonfly's at once (`plate_south` + `plate_north` →
+`FlagGate`, which `forbid`s the heron's and the fish's → `pond_drained`; solo, the right ones latch
+and a wrong one springs them back up via `PressurePlate.resets`) → pruning shears and the water lily's label (a `Readable` with `requires_flag`) on the pond
 bed; the shears snip the briars' stem and the briars thrash: swat eight shoots in 25 seconds
 (`WhackGame`, `briars_cut`) and they fall away from the morning glory's label. The marble maze (`TiltMaze`, `maze_solved`) opens a drawer on the sprinkler rose → the
 marigold bed's standpipe (`rose_fitted`). The pipework (`PipeGrid`) trickles once the pump house
@@ -204,7 +206,7 @@ the drinks cabinet wear ribbons (ruby, emerald, sapphire) and "each ribbon sings
 pipe of its own colour": play the organ key, pour until the glass matches (`TuneGlass` +
 `GlassSet`, `glasses_tuned`; one at the organ, one at the glasses, or walk between them solo) → the
 cabinet's cupboard opens on the needle tin → gramophone (`needle_fitted`) → Whitlock's record
-(`record_heard`) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case
+(`record_heard`; only at 78 r.p.m. on its `GramophoneSpeed` knob, which starts at 45 so Whitlock drawls) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case
 at the harp's foot → fallboard key → piano fallboard (`fallboard_open`). Cylinder + winding key in
 the music box → its tune (`tune_heard`) → `Duet`: organ leads, piano answers, quickly in co-op
 (`organ_solved`) → conservatory doors. Valuables: pearls (music box drawer), emerald brooch (organ
@@ -248,7 +250,8 @@ Letter (his London watch read seven while the city's bells struck noon; each mer
 five lines east → `GlobeBox` to Bombay (`globe_open`, `tools/convert_globe_hours.py`) → astrolabe + a corner. Four
 corners on the pinboard, turned upright (`NoteBoard`, `note_whole`) → "dial her by name:
 P-E-L-L" → the letters under the dial's numbers give 7 3 5 5: the housekeeper holds the phone to
-the cuckoo, which calls five times (`housekeeper_heard`) → door clock to 5:00 (`exit_open`).
+the cuckoo, which calls six times, but she says it runs an hour fast (`housekeeper_heard`) → door
+clock to 5:00 (`exit_open`).
 
 ## Example chain (the toolkit sandbox)
 

@@ -129,6 +129,41 @@ func test_pond_drains_only_for_two() -> void:
 	check_eq(GameState.take, 140, "jade frog in the take")
 
 
+func test_pond_wrong_stones() -> void:
+	await _to_greenhouse()
+	var a := player(0)
+	var b := player(1)
+	check(String(node("SluicePlaque").text).contains("sooner have for"), "the plaque's riddle")
+	a.global_position = Vector3(-6.5, 0.0, 13.75)  # the frog
+	b.global_position = Vector3(-8.6, 0.0, 11.0)  # the heron: he'd eat the frog
+	await physics_frames(4)
+	check(GameState.get_flag(&"plate_west"), "the heron's stone sinks")
+	check(not GameState.get_flag(&"pond_drained"), "frog and heron: no")
+	b.global_position = Vector3(-4.4, 0.0, 11.0)  # the fish
+	await physics_frames(4)
+	check(not GameState.get_flag(&"pond_drained"), "frog and fish: no")
+	b.global_position = Vector3(-6.5, 0.0, 8.3)  # the dragonfly: his supper
+	await physics_frames(4)
+	check(GameState.get_flag(&"pond_drained"), "frog and dragonfly: the sluice opens")
+
+
+func test_pond_solo_wrong_stone_resets() -> void:
+	InputRouter.reset()
+	main().start_game(1, true)
+	await frames(3)
+	await _to_greenhouse()
+	var p := player(0)
+	p.global_position = Vector3(-6.5, 0.0, 13.75)
+	await physics_frames(4)
+	p.global_position = Vector3(-8.6, 0.0, 11.0)
+	await physics_frames(4)
+	check(not (node("StoneSouth") as PressurePlate).latched, "the heron's stone lets the frog's spring back up")
+	check(not (node("StoneWest") as PressurePlate).latched, "wrong stones never latch")
+	p.global_position = Vector3(-1.0, 0, 2.6)
+	await physics_frames(4)
+	check(not GameState.get_flag(&"plate_west"), "and rises when you step off")
+
+
 func test_pond_solo_stones_latch() -> void:
 	InputRouter.reset()
 	main().start_game(1, true)

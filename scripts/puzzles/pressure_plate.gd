@@ -13,8 +13,12 @@ signal changed(pressed: bool)
 @export var sink := 0.03
 @export var stone_path: NodePath = ^"Stone"
 @export var sfx_press: StringName = &"plate"
+## A wrong stone: stepping on it lets the stones named here spring back up, latched or not
+## (so a solo player can't simply latch every stone in turn).
+@export var resets: Array[NodePath] = []
 
 var latched := false
+var _sprung := false  # sprung back by a wrong stone: no latching until stepped on afresh
 var is_pressed := false
 var _on: Array[Node] = []
 var _stone: Node3D
@@ -40,6 +44,7 @@ func _ready() -> void:
 func _on_enter(body: Node) -> void:
 	if body is Player and not _on.has(body):
 		_on.append(body)
+		_sprung = false
 		_update(true)
 
 
@@ -54,13 +59,20 @@ func _update(animate: bool) -> void:
 	if not is_inside_tree():
 		return
 	var now := latched or not _on.is_empty()
-	if now and GameState.solo and latch_in_solo and not latched:
+	if _sprung and _on.is_empty():
+		_sprung = false
+	if now and GameState.solo and latch_in_solo and not latched and not _sprung:
 		latched = true
 		if animate:
 			Sfx.play_at(&"latch", self, -4.0)
 	if now == is_pressed:
 		return
 	is_pressed = now
+	if now and animate:
+		for path in resets:
+			var other := get_node_or_null(path) as PressurePlate
+			if other:
+				other.unlatch()
 	_move_stone(animate)
 	if animate:
 		Sfx.play_at(sfx_press, self, -2.0, 0.1 if now else 0.0)
@@ -80,6 +92,14 @@ func _move_stone(animate: bool) -> void:
 		return
 	_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(_stone, "position:y", y, 0.15)
+
+
+## Spring back up if nobody is standing on it.
+func unlatch() -> void:
+	if latched:
+		latched = false
+		_sprung = true
+		_update(true)
 
 
 func save_state() -> Dictionary:

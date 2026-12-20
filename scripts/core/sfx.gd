@@ -8,7 +8,7 @@ const DIR := "res://audio/sfx/"
 var _cache: Dictionary = {}
 
 
-func play_at(sound: StringName, at: Node3D, volume_db := 0.0, pitch_jitter := 0.06) -> void:
+func play_at(sound: StringName, at: Node3D, volume_db := 0.0, pitch_jitter := 0.06, pitch := 1.0) -> void:
 	if sound == &"" or at == null or not at.is_inside_tree():
 		return
 	var stream := _stream(sound)
@@ -17,7 +17,7 @@ func play_at(sound: StringName, at: Node3D, volume_db := 0.0, pitch_jitter := 0.
 	var p := AudioStreamPlayer3D.new()
 	p.stream = stream
 	p.volume_db = volume_db
-	p.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
+	p.pitch_scale = pitch * (1.0 + randf_range(-pitch_jitter, pitch_jitter))
 	p.unit_size = 4.0
 	p.max_distance = 15.0
 	var host: Node = at.get_tree().get_first_node_in_group(&"level")

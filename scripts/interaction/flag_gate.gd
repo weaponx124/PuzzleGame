@@ -7,6 +7,8 @@ extends Node3D
 signal opened
 
 @export var flags: Array[StringName] = []
+## Flags that must be off at that moment (somebody on the wrong stepping stone).
+@export var forbid: Array[StringName] = []
 @export var result_flag: StringName
 @export var sfx: StringName = &"unlock"
 
@@ -24,6 +26,9 @@ func check() -> void:
 		return
 	for f in flags:
 		if not GameState.get_flag(f):
+			return
+	for f in forbid:
+		if GameState.get_flag(f):
 			return
 	GameState.set_flag(result_flag, true)
 	Sfx.play_at(sfx, self)

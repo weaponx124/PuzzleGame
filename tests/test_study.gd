@@ -288,7 +288,8 @@ func test_dial_the_town_house_and_count_the_cuckoo() -> void:
 	await _wait_flag(&"housekeeper_heard", 8.0)
 	check(GameState.get_flag(&"housekeeper_heard"), "Mrs. Pell answers")
 	var entry: Array = GameState.journal.filter(func(e: Dictionary) -> bool: return e.id == "call_housekeeper")
-	check(entry.size() == 1 and "cuckoo ×5" in String(entry[0].text), "the cuckoo calls five times")
+	check(entry.size() == 1 and "cuckoo ×6" in String(entry[0].text), "the cuckoo calls six times")
+	check(entry.size() == 1 and "an hour fast" in String(entry[0].text), "and Mrs. Pell says it runs an hour fast")
 
 
 func test_wrong_number_gets_the_operator() -> void:
