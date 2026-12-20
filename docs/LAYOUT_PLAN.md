@@ -50,7 +50,7 @@ open, so you walk round, and the signal buttons flash along with the lamp as the
 New: `PassHatch` (two sockets, one each side, that hand an item across), the partition and its
 door (`FlagMover`).
 
-## 3. The Music Wing: open floor plan
+## 3. The Music Wing: open floor plan (built)
 
 The music room keeps its size; a wide archway in its west wall opens onto a new **parlour**
 (5 × 7 m) with a fireplace, a card table, a drinks cabinet and the bird print. The vestibule to
@@ -63,7 +63,8 @@ the courtyard stays north-east. Puzzles move between the two rooms so you keep c
 
 - **Musical glasses [new]:** six crystal glasses on the drinks cabinet. Drag (or step) to pour
   water in and out; the more water, the lower the note when you tap it. Three are marked with
-  ribbons; tune them to the three notes the music box's tune starts with. Tuned: the cabinet's
+  ribbons (ruby, emerald, sapphire); tune each to the organ pipe of its colour, by ear, across the
+  arch (as built: the organ rather than the music box, so the glasses are open from the start). Tuned: the cabinet's
   lower door swings open on the gramophone needle tin. Solo and co-op the same.
 - **Card table + mantel clock [new]:** four playing cards are dealt face up, each with a pencilled
   arrow; the hands of the parlour clock are set by the cards (the king is the hour hand, the jack

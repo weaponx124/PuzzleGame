@@ -115,13 +115,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await tree.create_timer(1.5).timeout
 			await inspect(player(0), L.get_node("PianoKeys"))
 			await inspect(player(1), L.get_node("BirdPrint"))
-		"music_hunt":  # P1 at the bench memory cards (two turned up), P2 spotting the needle tin; harp case open
+		"music_hunt":  # P1 at the bench memory cards (two turned up), P2 at the parlour's mantel clock; harp case open
 			GameState.set_flag(&"harp_solved")
 			await inspect(player(0), L.get_node("Bench/BenchLock"))
 			(L.get_node("Bench/BenchLock/Cards/Card1") as PairsCard).set_up(true, false)
 			(L.get_node("Bench/BenchLock/Cards/Card4") as PairsCard).set_up(true, false)
-			player(1).global_position = Vector3(-1.3, 0, 2.0)
-			player(1).face_point(Vector3(-1.15, 1.31, 2.95))
+			player(1).global_position = Vector3(-7.4, 0, -0.4)
+			player(1).face_point(Vector3(-8.6, 1.55, -0.4))
 			await tree.create_timer(1.0).timeout
 			await frames(2)
 		"music_locked":  # the piano fallboard shut, the harp case shut
@@ -153,9 +153,42 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			(L.get_node("PortraitSlide") as Drawer).nudge(player(1), 1)
 			player(0).global_position = Vector3(1.9, 0, 0.6)
 			player(0).face_point(Vector3(3.3, 0.6, 0.6))
-			player(1).global_position = Vector3(-2.3, 0, 1.0)
-			player(1).face_point(Vector3(-4.0, 1.45, 1.9))
+			player(1).global_position = Vector3(-5.8, 0, 0.2)
+			player(1).face_point(Vector3(-4.2, 1.5, -1.2))
 			await tree.create_timer(2.5).timeout
+			await frames(2)
+		"music_parlour":  # P1 in the archway looking into the parlour; P2 by the card table facing the portrait wall
+			player(0).global_position = Vector3(-3.2, 0, 1.8)
+			player(0).face_point(Vector3(-8.0, 1.2, -0.6))
+			player(1).global_position = Vector3(-7.4, 0, 0.6)
+			player(1).face_point(Vector3(-4.2, 1.3, -1.6))
+			await physics_frames(2)
+			await frames(4)
+		"music_parlour_close":  # P1 at the glasses, P2 at the card table; clock set, cabinet open
+			GameState.set_flag(&"parlour_clock_set")
+			GameState.set_flag(&"portrait_moved")
+			await inspect(player(0), L.get_node("DrinksCabinet"))
+			await aim_cursor_at(player(0), L.get_node("DrinksCabinet/Glasses/Glass1"))
+			await inspect(player(1), L.get_node("CardTable"))
+			await tree.create_timer(2.6).timeout
+			await frames(2)
+		"music_mantel":  # P1 at the set mantel clock, door open on the key; P2 at the bird print
+			GameState.set_flag(&"parlour_clock_set")
+			GameState.set_flag(&"glasses_tuned")
+			(L.get_node("PortraitSlide") as Drawer).nudge(player(1), 1)
+			player(0).global_position = Vector3(-7.6, 0, -0.4)
+			player(0).face_point(Vector3(-8.6, 1.4, -0.4))
+			player(1).global_position = Vector3(-5.6, 0, -0.6)
+			player(1).face_point(Vector3(-4.2, 1.5, -1.0))
+			await tree.create_timer(2.8).timeout
+			await frames(2)
+		"music_cabinet":  # the drinks cabinet open on the needle tin
+			GameState.set_flag(&"glasses_tuned")
+			player(0).global_position = Vector3(-6.6, 0, -2.0)
+			player(0).face_point(Vector3(-6.6, 0.4, -3.2))
+			player(1).global_position = Vector3(-5.0, 0, 2.6)
+			player(1).face_point(Vector3(-8.0, 1.0, 1.0))
+			await tree.create_timer(2.8).timeout
 			await frames(2)
 		"greenhouse":  # from the door: pond and fountain; P2 looks at the pump house and orchid house
 			player(0).global_position = Vector3(-2.2, 0, 3.4)

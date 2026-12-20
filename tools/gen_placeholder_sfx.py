@@ -196,6 +196,14 @@ def main():
     save("swivel", [0.5 * grind[i] * math.sin(math.pi * i / len(grind)) * (0.6 + 0.4 * tone(31, i / RATE))
                     for i in range(len(grind))])
 
+    # The parlour: musical glasses (an octave above the organ's pipes) and water poured into one.
+    for i, f in enumerate(NOTES):
+        save("glass_%d" % i, render(2.2, lambda t, f=f: 0.3 * env(t, 0.004, 0.9)
+                                     * (tone(f, t) * (1 + 0.08 * math.sin(t * 31)) + 0.18 * tone(f * 2.76, t) * math.exp(-t * 5))))
+    trickle = lowpass([noise() for _ in range(int(0.35 * RATE))], 0.18)
+    save("pour", [0.45 * trickle[i] * math.sin(math.pi * i / len(trickle)) * (0.55 + 0.45 * abs(tone(14, i / RATE)))
+                  for i in range(len(trickle))])
+
 
 def babble():
     """Voice syllables for the telephone: a soft, rounded murmur (a few harmonics through two

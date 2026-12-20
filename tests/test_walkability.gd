@@ -16,6 +16,7 @@ const ROOMS := {
 }
 const GATED := {
 	"res://scenes/levels/greenhouse.tscn": ["PipePanel", "ValveStem", "GildedScarab", "PottingBench", "PlantingPlan"],
+	"res://scenes/levels/music_room.tscn": ["CabinetKey", "Needles", "BirdPrint"],
 }
 const STEP := 0.1
 const SPAN := 26.0

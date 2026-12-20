@@ -39,8 +39,13 @@ func test_crouched_walk_is_slower() -> void:
 	await tap(p, &"crouch")
 	await tree.create_timer(0.4).timeout
 	p.input.v_move = Vector2(0, 1)
-	await physics_frames(2)
-	var v := Vector2(p.velocity.x, p.velocity.z).length()
+	# (Polled: under load a few physics frames can pass before the walk starts.)
+	var v := 0.0
+	for i in 30:
+		await physics_frames(1)
+		v = Vector2(p.velocity.x, p.velocity.z).length()
+		if v > 0.01:
+			break
 	p.input.v_move = Vector2.ZERO
 	check(is_equal_approx(v, p.move_speed * Player.CROUCH_SPEED), "creeps at half speed (%.2f m/s)" % v)
 

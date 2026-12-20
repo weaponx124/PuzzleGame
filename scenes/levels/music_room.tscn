@@ -60,6 +60,17 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/dust.tscn" id="fx_dust"]
 [ext_resource type="Script" path="res://scripts/puzzles/pairs_game.gd" id="pairs_game"]
 [ext_resource type="Script" path="res://scripts/puzzles/pairs_card.gd" id="pairs_card"]
+[ext_resource type="Script" path="res://scripts/puzzles/tune_glass.gd" id="tune_glass"]
+[ext_resource type="Script" path="res://scripts/puzzles/glass_set.gd" id="glass_set"]
+[ext_resource type="Script" path="res://scripts/puzzles/clock_hands.gd" id="clock_hands"]
+[ext_resource type="Material" path="res://materials/clock_dial.tres" id="mat_clock_dial"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="mat_glass"]
+[ext_resource type="Material" path="res://materials/wallpaper_study.tres" id="mat_wall_parlour"]
+[ext_resource type="PackedScene" path="res://scenes/decor/potted_plant.tscn" id="decor_potted_plant"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_king.png" id="tex_card_king"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_jack.png" id="tex_card_jack"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_queen.png" id="tex_card_queen"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_ace.png" id="tex_card_ace"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -772,6 +783,377 @@ uv1_scale = Vector3(0.3333, 1, 1)
 uv1_offset = Vector3(0.6667, 0, 0)
 roughness = 0.8
 
+
+[sub_resource type="BoxMesh" id="arch_jamb"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.34, 2.6, 0.1)
+
+[sub_resource type="BoxMesh" id="arch_head"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.34, 0.14, 2.1)
+
+[sub_resource type="ArrayMesh" id="clock_case"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.34, 0.34, 0.2)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="clock_cap"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.3, 0.06, 0.18)
+bevel = 0.02
+
+[sub_resource type="CylinderMesh" id="clock_bezel"]
+material = ExtResource("mat_brass")
+top_radius = 0.125
+bottom_radius = 0.125
+height = 0.02
+radial_segments = 32
+
+[sub_resource type="BoxMesh" id="clock_basebottom"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.34, 0.015, 0.2)
+
+[sub_resource type="BoxMesh" id="clock_basetop"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.34, 0.015, 0.2)
+
+[sub_resource type="BoxMesh" id="clock_baseback"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.34, 0.12, 0.015)
+
+[sub_resource type="BoxMesh" id="clock_basel"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.015, 0.12, 0.2)
+
+[sub_resource type="BoxMesh" id="clock_baser"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.015, 0.12, 0.2)
+
+[sub_resource type="BoxMesh" id="clock_inside"]
+material = ExtResource("mat_velvet")
+size = Vector3(0.31, 0.004, 0.17)
+
+[sub_resource type="BoxMesh" id="clock_door_leaf"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.32, 0.1, 0.012)
+
+[sub_resource type="SphereMesh" id="clock_knob"]
+material = ExtResource("mat_brass")
+radius = 0.008
+height = 0.016
+
+[sub_resource type="BoxShape3D" id="clock_shell"]
+size = Vector3(0.34, 0.42, 0.2)
+
+[sub_resource type="BoxShape3D" id="clock_door_block"]
+size = Vector3(0.32, 0.1, 0.02)
+
+[sub_resource type="CylinderMesh" id="card_table_top"]
+material = ExtResource("mat_wood_polished")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.04
+radial_segments = 40
+
+[sub_resource type="StandardMaterial3D" id="baize"]
+albedo_color = Color(0.1, 0.36, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="card_table_baize"]
+material = SubResource("baize")
+top_radius = 0.44
+bottom_radius = 0.44
+height = 0.004
+radial_segments = 40
+
+[sub_resource type="CylinderMesh" id="card_table_ped"]
+material = ExtResource("mat_wood_polished")
+top_radius = 0.05
+bottom_radius = 0.07
+height = 0.68
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="card_table_foot"]
+material = ExtResource("mat_wood_polished")
+top_radius = 0.28
+bottom_radius = 0.3
+height = 0.05
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="card_table_body"]
+radius = 0.5
+height = 0.76
+
+[sub_resource type="StandardMaterial3D" id="card_mat_king"]
+albedo_texture = ExtResource("tex_card_king")
+roughness = 0.7
+
+[sub_resource type="QuadMesh" id="card_king"]
+material = SubResource("card_mat_king")
+size = Vector2(0.1, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="card_mat_jack"]
+albedo_texture = ExtResource("tex_card_jack")
+roughness = 0.7
+
+[sub_resource type="QuadMesh" id="card_jack"]
+material = SubResource("card_mat_jack")
+size = Vector2(0.1, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="card_mat_queen"]
+albedo_texture = ExtResource("tex_card_queen")
+roughness = 0.7
+
+[sub_resource type="QuadMesh" id="card_queen"]
+material = SubResource("card_mat_queen")
+size = Vector2(0.1, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="card_mat_ace"]
+albedo_texture = ExtResource("tex_card_ace")
+roughness = 0.7
+
+[sub_resource type="QuadMesh" id="card_ace"]
+material = SubResource("card_mat_ace")
+size = Vector2(0.1, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="whist_note_mat"]
+albedo_color = Color(0.95, 0.92, 0.84, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="whist_note"]
+material = SubResource("whist_note_mat")
+size = Vector3(0.22, 0.002, 0.12)
+
+[sub_resource type="BoxShape3D" id="card_table_shell"]
+size = Vector3(0.9, 0.06, 0.6)
+
+[sub_resource type="BoxMesh" id="dcab_top"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(1.24, 0.04, 0.47)
+
+[sub_resource type="BoxMesh" id="dcab_sidel"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.04, 0.88, 0.44)
+
+[sub_resource type="BoxMesh" id="dcab_sider"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.04, 0.88, 0.44)
+
+[sub_resource type="BoxMesh" id="dcab_back"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(1.12, 0.88, 0.02)
+
+[sub_resource type="BoxMesh" id="dcab_bottom"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(1.12, 0.06, 0.44)
+
+[sub_resource type="BoxMesh" id="dcab_shelf"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(1.12, 0.03, 0.44)
+
+[sub_resource type="BoxMesh" id="dcab_panell"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.27, 0.4, 0.02)
+
+[sub_resource type="BoxMesh" id="dcab_panelr"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.27, 0.4, 0.02)
+
+[sub_resource type="BoxShape3D" id="dcab_upper"]
+size = Vector3(1.2, 0.46, 0.44)
+
+[sub_resource type="BoxShape3D" id="dcab_bodyl"]
+size = Vector3(0.04, 0.46, 0.44)
+
+[sub_resource type="BoxShape3D" id="dcab_bodyr"]
+size = Vector3(0.04, 0.46, 0.44)
+
+[sub_resource type="BoxShape3D" id="dcab_bodyback"]
+size = Vector3(1.2, 0.46, 0.04)
+
+[sub_resource type="BoxShape3D" id="dcab_bodypanell"]
+size = Vector3(0.3, 0.46, 0.04)
+
+[sub_resource type="BoxShape3D" id="dcab_bodypanelr"]
+size = Vector3(0.3, 0.46, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="bottle_mat"]
+albedo_color = Color(0.25, 0.4, 0.2, 0.85)
+roughness = 0.15
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="decanter_mat"]
+albedo_color = Color(0.75, 0.42, 0.1, 0.8)
+roughness = 0.1
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="decanter"]
+material = SubResource("decanter_mat")
+top_radius = 0.06
+bottom_radius = 0.075
+height = 0.2
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="stopper"]
+material = ExtResource("mat_glass")
+radius = 0.03
+height = 0.06
+
+[sub_resource type="StandardMaterial3D" id="shelf_bottle_mat_0"]
+albedo_color = Color(0.45, 0.12, 0.15, 0.85)
+roughness = 0.15
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="shelf_bottle_0"]
+material = SubResource("shelf_bottle_mat_0")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.3
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="shelf_bottle_mat_1"]
+albedo_color = Color(0.2, 0.35, 0.2, 0.85)
+roughness = 0.15
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="shelf_bottle_1"]
+material = SubResource("shelf_bottle_mat_1")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="shelf_bottle_mat_2"]
+albedo_color = Color(0.6, 0.45, 0.15, 0.85)
+roughness = 0.15
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="shelf_bottle_2"]
+material = SubResource("shelf_bottle_mat_2")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.32
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="shelf_bottle_mat_3"]
+albedo_color = Color(0.25, 0.25, 0.4, 0.85)
+roughness = 0.15
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="shelf_bottle_3"]
+material = SubResource("shelf_bottle_mat_3")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.22
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="bottle"]
+material = SubResource("bottle_mat")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.28
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="dcab_door"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.58, 0.4, 0.02)
+
+[sub_resource type="SphereMesh" id="dcab_knob"]
+material = ExtResource("mat_brass")
+radius = 0.014
+height = 0.028
+
+[sub_resource type="BoxShape3D" id="dcab_door_shape"]
+size = Vector3(0.58, 0.4, 0.03)
+
+[sub_resource type="CylinderMesh" id="tune_glass"]
+material = ExtResource("mat_glass")
+top_radius = 0.045
+bottom_radius = 0.034
+height = 0.15
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="tune_glass_foot"]
+material = ExtResource("mat_glass")
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.006
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="tune_water_mat"]
+albedo_color = Color(0.42, 0.68, 0.92, 0.7)
+roughness = 0.05
+metallic_specular = 0.9
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="tune_water"]
+material = SubResource("tune_water_mat")
+top_radius = 0.038
+bottom_radius = 0.033
+height = 1
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="tune_glass_hit"]
+size = Vector3(0.13, 0.2, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="ribbon_ruby"]
+albedo_color = Color(0.85, 0.1, 0.15, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="ribbon_band_ruby"]
+material = SubResource("ribbon_ruby")
+top_radius = 0.0462
+bottom_radius = 0.0456
+height = 0.01
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="ribbon_bow_ruby"]
+material = SubResource("ribbon_ruby")
+size = Vector3(0.032, 0.016, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="ribbon_emerald"]
+albedo_color = Color(0.1, 0.65, 0.3, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="ribbon_band_emerald"]
+material = SubResource("ribbon_emerald")
+top_radius = 0.0462
+bottom_radius = 0.0456
+height = 0.01
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="ribbon_bow_emerald"]
+material = SubResource("ribbon_emerald")
+size = Vector3(0.032, 0.016, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="ribbon_sapphire"]
+albedo_color = Color(0.12, 0.3, 0.85, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="ribbon_band_sapphire"]
+material = SubResource("ribbon_sapphire")
+top_radius = 0.0462
+bottom_radius = 0.0456
+height = 0.01
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="ribbon_bow_sapphire"]
+material = SubResource("ribbon_sapphire")
+size = Vector3(0.032, 0.016, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="glasses_card_mat"]
+albedo_color = Color(0.96, 0.93, 0.86, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="glasses_card"]
+material = SubResource("glasses_card_mat")
+size = Vector3(0.2, 0.12, 0.004)
+
+[sub_resource type="BoxShape3D" id="dcab_shell"]
+size = Vector3(1.2, 0.26, 0.44)
+
 [node name="MusicRoom" type="Node3D"]
 script = ExtResource("level")
 title = "The Music Room"
@@ -812,12 +1194,6 @@ material = ExtResource("mat_wall")
 position = Vector3(-4.1, 1.6, 0)
 size = Vector3(0.2, 3.2, 7)
 material = ExtResource("mat_wall")
-
-[node name="PortraitNiche" type="CSGBox3D" parent="Room"]
-operation = 2
-position = Vector3(-4.02, 1.45, 1.9)
-size = Vector3(0.2, 0.36, 0.3)
-material = ExtResource("mat_wood")
 
 [node name="WallE" type="CSGBox3D" parent="Room"]
 position = Vector3(4.1, 1.6, 0)
@@ -1567,7 +1943,7 @@ I.   The Lark at Morning
 II.  The Owl's Lullaby
 III. The Nightingale
 
-In the margin, in a cramped hand: \"The piano bench plays at memory. Pair every bird's shape with its name, and mind the print by the window: it knows them all.\""
+In the margin, in a cramped hand: \"The piano bench plays at memory. Pair every bird's shape with its name, and mind the print behind the composer's portrait in the parlour: it knows them all.\""
 
 [node name="Sheet" type="MeshInstance3D" parent="MusicStand/Desk/Programme"]
 mesh = SubResource("programme")
@@ -1589,22 +1965,19 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="MusicStand/Desk/Programme/Hitbox"]
 shape = SubResource("stand_shape")
 
-[node name="NicheBack" type="MeshInstance3D" parent="."]
-position = Vector3(-4.1, 1.45, 1.9)
-mesh = SubResource("niche_back")
-
 [node name="PortraitRail" type="MeshInstance3D" parent="."]
-position = Vector3(-3.97, 1.99, 2.2)
+position = Vector3(-4.235, 1.99, -1.42)
 mesh = SubResource("rail")
 
 [node name="PortraitSlide" type="Node3D" parent="."]
-position = Vector3(-3.94, 1.5, 1.9)
+position = Vector3(-4.28, 1.5, -1.0)
 script = ExtResource("drawer")
 require_inspect = false
 axis = Vector3(0, 0, 1)
-travel = 0.6
+travel = 0.85
 drag_direction = Vector2(1, 0)
 open_flag = &"portrait_moved"
+rotation_degrees = Vector3(0, 180, 0)
 
 [node name="Moving" type="Node3D" parent="PortraitSlide"]
 
@@ -1621,11 +1994,11 @@ position = Vector3(0.02, 0.05, 0)
 shape = SubResource("portrait_shape")
 
 [node name="CabinetKey" type="Node3D" parent="."]
-position = Vector3(-4, 1.42, 1.9)
+position = Vector3(-8.6, 1.355, -0.4)
 rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.6, 1.6, 1.6)
+scale = Vector3(1.4, 1.4, 1.4)
 script = ExtResource("pickup")
-requires_flag = &"portrait_moved"
+requires_flag = &"parlour_clock_set"
 item = ExtResource("it_cabkey")
 pick_radius = 0.05
 
@@ -2010,21 +2383,23 @@ position = Vector3(0, 0.3, 0)
 shape = SubResource("gram_shell")
 
 [node name="Needles" type="Node3D" parent="."]
-position = Vector3(-1.15, 1.31, 2.95)
+position = Vector3(-6.55, 0.1, -3.09)
 rotation_degrees = Vector3(0, 25, 0)
 scale = Vector3(1.5, 1.5, 1.5)
 script = ExtResource("pickup")
 item = ExtResource("it_needle")
 pick_radius = 0.06
+requires_flag = &"glasses_tuned"
 
 [node name="BirdPrint" type="Node3D" parent="."]
-position = Vector3(0.95, 1.65, 3.48)
-rotation_degrees = Vector3(0, 180, 0)
+position = Vector3(-4.216, 1.55, -1.0)
+rotation_degrees = Vector3(0, -90, 0)
 script = ExtResource("inspectable")
 view_offset = Vector3(0, 0, 0.8)
 prompt = "Look at the print"
 clue_title = "Birds of the garden at dusk"
 clue_text = "A natural-history print of three birds, each named beneath: the owl, the nightingale, the lark."
+scale = Vector3(0.75, 0.75, 0.75)
 
 [node name="Frame" type="MeshInstance3D" parent="BirdPrint"]
 mesh = SubResource("print_frame")
@@ -2061,7 +2436,7 @@ position = Vector3(-0.3, 0.002, 0)
 position = Vector3(0, 2.25, 0)
 
 [node name="Books" parent="Decor" instance=ExtResource("decor_old_books")]
-position = Vector3(-3.6, 0, 1.25)
+position = Vector3(-8.5, 0, 2.95)
 rotation_degrees = Vector3(0, 30, 0)
 
 [node name="SideTable2" parent="Decor" instance=ExtResource("decor_side_table")]
@@ -2075,23 +2450,23 @@ position = Vector3(0, 1.4, 0)
 
 [node name="Portrait" type="Node" parent="Hints"]
 script = ExtResource("hint")
-title = "The composer's portrait"
+title = "The parlour clock"
 done_flag = &"cabinet_unlocked"
-tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key is somewhere in this room.", "Paintings in this house rarely hang still. Try the portrait on the west wall.", "Slide the portrait along its rail: the key is in the niche behind it. Use it on the cabinet drawer.")
-spot = NodePath("../../PortraitSlide")
+tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key is in the parlour, through the arch.", "The cards on the parlour's card table each have a little clock pencilled on them. The note beside them says which cards set the mantel clock.", "The King's pencilled hand gives the hour (4), the Jack's the minutes (9 on the dial: 45). Set the mantel clock to 4:45: its base opens on the cabinet key.")
+spot = NodePath("../../MantelClock")
 
 [node name="Bench" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The piano bench"
 done_flag = &"bench_open"
-tiers = PackedStringArray("The piano bench lid hides six cards, face down. It's a memory game: turn two over at a time.", "Three cards show a bird's shape, three show a bird's name. A shape pairs with its own name.", "The bird print on the south wall names each shape. One of you look at the print while the other turns cards.", "Top row: OWL, lark shape, NIGHTINGALE. Bottom row: owl shape, LARK, nightingale shape.")
+tiers = PackedStringArray("The piano bench lid hides six cards, face down. It's a memory game: turn two over at a time.", "Three cards show a bird's shape, three show a bird's name. A shape pairs with its own name.", "The bird print hangs in the parlour, behind the portrait: slide the portrait aside. One of you look at the print while the other turns cards.", "Top row: OWL, lark shape, NIGHTINGALE. Bottom row: owl shape, LARK, nightingale shape.")
 spot = NodePath("../../Bench")
 
 [node name="Gramophone" type="Node" parent="Hints"]
 script = ExtResource("hint")
 title = "The gramophone"
 done_flag = &"record_heard"
-tiers = PackedStringArray("The gramophone on the cabinet has a record but no needle.", "There's a little tin of needles on the mantelpiece.", "Fit the needles to the tone arm (look at the gramophone, holding the tin), then turn the crank and listen.")
+tiers = PackedStringArray("The gramophone on the cabinet has a record but no needle.", "The needle tin is shut in the parlour's drinks cabinet. The musical glasses on top of it open it.", "Fit the needles to the tone arm (look at the gramophone, holding the tin), then turn the crank and listen.")
 spot = NodePath("../../Gramophone")
 
 [node name="Harp" type="Node" parent="Hints"]
@@ -2392,3 +2767,727 @@ light_color = Color(0.85, 0.9, 1, 1)
 light_energy = 0.9
 omni_range = 6
 shadow_enabled = false
+
+[node name="Archway" type="CSGBox3D" parent="Room"]
+operation = 2
+position = Vector3(-4.1, 1.255, 1.8)
+size = Vector3(0.6, 2.5, 1.8)
+material = ExtResource("mat_wood")
+
+[node name="ArchTrim" type="Node3D" parent="."]
+
+[node name="JambS" type="MeshInstance3D" parent="ArchTrim"]
+position = Vector3(-4.1, 1.3, 2.75)
+mesh = SubResource("arch_jamb")
+
+[node name="JambN" type="MeshInstance3D" parent="ArchTrim"]
+position = Vector3(-4.1, 1.3, 0.85)
+mesh = SubResource("arch_jamb")
+
+[node name="Head" type="MeshInstance3D" parent="ArchTrim"]
+position = Vector3(-4.1, 2.57, 1.8)
+mesh = SubResource("arch_head")
+
+[node name="Parlour" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, -0.1, 0)
+size = Vector3(4.8, 0.2, 7.2)
+material = ExtResource("mat_floor")
+
+[node name="Ceiling" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 3.3, 0)
+size = Vector3(4.8, 0.2, 7.2)
+material = ExtResource("mat_ceiling")
+
+[node name="WallN" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 1.6, -3.6)
+size = Vector3(5, 3.2, 0.2)
+material = ExtResource("mat_wall_parlour")
+
+[node name="WallS" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 1.6, 3.6)
+size = Vector3(5, 3.2, 0.2)
+material = ExtResource("mat_wall_parlour")
+
+[node name="WallW" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-9.1, 1.6, 0)
+size = Vector3(0.2, 3.2, 7)
+material = ExtResource("mat_wall_parlour")
+
+[node name="WallE_N" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-4.21, 1.6, -1.3)
+size = Vector3(0.02, 3.2, 4.4)
+material = ExtResource("mat_wall_parlour")
+
+[node name="WallE_S" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-4.21, 1.6, 3.1)
+size = Vector3(0.02, 3.2, 0.8)
+material = ExtResource("mat_wall_parlour")
+
+[node name="WallE_Top" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-4.21, 2.92, 1.8)
+size = Vector3(0.02, 0.56, 1.8)
+material = ExtResource("mat_wall_parlour")
+
+[node name="WainscotN" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 0.5, -3.475)
+size = Vector3(4.8, 1, 0.05)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotS" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 0.5, 3.475)
+size = Vector3(4.8, 1, 0.05)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotW" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-8.975, 0.5, 0)
+size = Vector3(0.05, 1, 7)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotE_N" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-4.245, 0.5, -1.35)
+size = Vector3(0.05, 1, 4.3)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotE_S" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-4.245, 0.5, 3.15)
+size = Vector3(0.05, 1, 0.7)
+material = ExtResource("mat_wainscot")
+
+[node name="RailN" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 1.02, -3.46)
+size = Vector3(4.8, 0.05, 0.08)
+material = ExtResource("mat_wood")
+
+[node name="RailS" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 1.02, 3.46)
+size = Vector3(4.8, 0.05, 0.08)
+material = ExtResource("mat_wood")
+
+[node name="RailW" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-8.96, 1.02, 0)
+size = Vector3(0.08, 0.05, 7)
+material = ExtResource("mat_wood")
+
+[node name="CorniceN" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 3.14, -3.44)
+size = Vector3(4.8, 0.12, 0.12)
+material = ExtResource("mat_wood")
+
+[node name="CorniceS" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-6.6, 3.14, 3.44)
+size = Vector3(4.8, 0.12, 0.12)
+material = ExtResource("mat_wood")
+
+[node name="CorniceW" type="CSGBox3D" parent="Parlour"]
+position = Vector3(-8.94, 3.14, 0)
+size = Vector3(0.12, 0.12, 7)
+material = ExtResource("mat_wood")
+
+[node name="ParlourLight" type="OmniLight3D" parent="."]
+position = Vector3(-6.6, 2.6, 0.3)
+light_color = Color(1, 0.85, 0.66, 1)
+light_energy = 1.5
+omni_range = 6.5
+shadow_enabled = true
+
+[node name="ParlourFireLight" type="OmniLight3D" parent="."]
+position = Vector3(-8.16, 0.45, -0.4)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.9
+omni_range = 3.2
+shadow_enabled = false
+
+[node name="ParlourDecor" type="Node3D" parent="."]
+
+[node name="Fireplace" parent="ParlourDecor" instance=ExtResource("decor_fireplace")]
+position = Vector3(-8.61, 0, -0.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Chandelier" parent="ParlourDecor" instance=ExtResource("decor_chandelier")]
+position = Vector3(-6.6, 2.25, 0.3)
+
+[node name="Rug" parent="ParlourDecor" instance=ExtResource("decor_rug")]
+position = Vector3(-6.5, 0.002, 1.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Armchair" parent="ParlourDecor" instance=ExtResource("decor_armchair")]
+position = Vector3(-7.75, 0, 2.7)
+rotation_degrees = Vector3(0, 125, 0)
+
+[node name="SideTable" parent="ParlourDecor" instance=ExtResource("decor_side_table")]
+position = Vector3(-8.55, 0, -2.95)
+
+[node name="Candlestick" parent="ParlourDecor" instance=ExtResource("decor_candlestick")]
+position = Vector3(-8.55, 0.725, -2.95)
+
+[node name="Plant" parent="ParlourDecor" instance=ExtResource("decor_potted_plant")]
+position = Vector3(-8.55, 0, 3)
+
+[node name="Plant2" parent="ParlourDecor" instance=ExtResource("decor_potted_plant")]
+position = Vector3(-4.6, 0, 3.1)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="MantelClock" type="Node3D" parent="."]
+position = Vector3(-8.62, 1.31, -0.4)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0.3, 0.6)
+focus_offset = Vector3(0, 0.27, 0)
+prompt = "Look at the mantel clock"
+clue_title = "The parlour clock"
+clue_text = "A walnut mantel clock, stopped. Its base has a little brass-hinged door."
+
+[node name="Case" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0, 0.29, 0)
+mesh = SubResource("clock_case")
+
+[node name="Cap" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0, 0.49, 0)
+mesh = SubResource("clock_cap")
+
+[node name="Bezel" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0, 0.3, 0.1)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("clock_bezel")
+
+[node name="Hands" type="Node3D" parent="MantelClock"]
+position = Vector3(0, 0.3, 0.112)
+script = ExtResource("clock_hands")
+radius = 0.11
+target = 285
+start = 180
+solved_flag = &"parlour_clock_set"
+dial_material = ExtResource("mat_clock_dial")
+hand_material = ExtResource("mat_brass_dark")
+
+[node name="BaseBottom" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0, 0.0075, 0)
+mesh = SubResource("clock_basebottom")
+
+[node name="BaseTop" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0, 0.1125, 0)
+mesh = SubResource("clock_basetop")
+
+[node name="BaseBack" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0, 0.06, -0.0925)
+mesh = SubResource("clock_baseback")
+
+[node name="BaseL" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(-0.1625, 0.06, 0)
+mesh = SubResource("clock_basel")
+
+[node name="BaseR" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0.1625, 0.06, 0)
+mesh = SubResource("clock_baser")
+
+[node name="BaseInside" type="MeshInstance3D" parent="MantelClock"]
+position = Vector3(0, 0.017, 0)
+mesh = SubResource("clock_inside")
+
+[node name="BaseDoor" type="Node3D" parent="MantelClock"]
+position = Vector3(-0.16, 0.06, 0.1)
+script = ExtResource("mover")
+flag = &"parlour_clock_set"
+rotate_by_degrees = Vector3(0, -105, 0)
+duration = 0.8
+delay = 1.6
+sfx = &"reveal"
+
+[node name="Leaf" type="MeshInstance3D" parent="MantelClock/BaseDoor"]
+position = Vector3(0.16, 0, 0.006)
+mesh = SubResource("clock_door_leaf")
+
+[node name="Knob" type="MeshInstance3D" parent="MantelClock/BaseDoor"]
+position = Vector3(0.29, 0, 0.016)
+mesh = SubResource("clock_knob")
+
+[node name="Plate" type="Label3D" parent="MantelClock"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.145, 0.102)
+pixel_size = 0.0003
+text = "SET BY THE DEAL"
+font_size = 40
+outline_size = 0
+modulate = Color(0.95, 0.82, 0.5, 1)
+
+[node name="Shell" type="StaticBody3D" parent="MantelClock"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MantelClock/Shell"]
+position = Vector3(0, 0.33, 0)
+shape = SubResource("clock_shell")
+
+[node name="Body" type="StaticBody3D" parent="MantelClock/BaseDoor"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MantelClock/BaseDoor/Body"]
+position = Vector3(0.16, 0, 0.006)
+shape = SubResource("clock_door_block")
+
+[node name="CardTable" type="Node3D" parent="."]
+position = Vector3(-6.5, 0, 1.4)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 1.45, 0.42)
+focus_offset = Vector3(0, 0.74, -0.02)
+prompt = "Look at the cards"
+clue_title = "The last hand of whist"
+clue_text = "Four cards left face up on the card table, each with a little clock pencilled on it: the King's hand points to 4, the Jack's to 9, the Queen's to 2, the Ace's to 7. Lady Whitlock's note: \"I set the parlour clock by the deal. The King keeps the hours; the Jack minds the minutes.\""
+
+[node name="Top" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("card_table_top")
+
+[node name="Baize" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(0, 0.742, 0)
+mesh = SubResource("card_table_baize")
+
+[node name="Pedestal" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(0, 0.36, 0)
+mesh = SubResource("card_table_ped")
+
+[node name="Foot" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(0, 0.025, 0)
+mesh = SubResource("card_table_foot")
+
+[node name="Body" type="StaticBody3D" parent="CardTable"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CardTable/Body"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("card_table_body")
+
+[node name="CardKing" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(-0.24, 0.746, -0.06)
+rotation_degrees = Vector3(-90, 4, 0)
+mesh = SubResource("card_king")
+
+[node name="CardJack" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(-0.08, 0.746, -0.04)
+rotation_degrees = Vector3(-90, -3, 0)
+mesh = SubResource("card_jack")
+
+[node name="CardQueen" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(0.08, 0.746, -0.06)
+rotation_degrees = Vector3(-90, 6, 0)
+mesh = SubResource("card_queen")
+
+[node name="CardAce" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(0.24, 0.746, -0.04)
+rotation_degrees = Vector3(-90, -5, 0)
+mesh = SubResource("card_ace")
+
+[node name="Note" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(0, 0.745, 0.17)
+rotation_degrees = Vector3(0, -4, 0)
+mesh = SubResource("whist_note")
+
+[node name="NoteText" type="Label3D" parent="CardTable"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.7475, 0.17)
+rotation_degrees = Vector3(-90, -4, 0)
+pixel_size = 0.0003
+text = "I set the parlour clock by the deal.
+The King keeps the hours;
+the Jack minds the minutes.
+— Lady W."
+font_size = 40
+outline_size = 0
+modulate = Color(0.2, 0.18, 0.3, 1)
+
+[node name="Shell" type="StaticBody3D" parent="CardTable"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CardTable/Shell"]
+position = Vector3(0, 0.77, 0.02)
+shape = SubResource("card_table_shell")
+
+[node name="DrinksCabinet" type="Node3D" parent="."]
+position = Vector3(-6.6, 0, -3.22)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 1.5, 0.78)
+focus_offset = Vector3(0, 1, 0)
+prompt = "Look at the glasses"
+clue_title = "Lady Whitlock's musical glasses"
+clue_text = "Six crystal glasses on the drinks cabinet, three tied with ribbons: ruby, emerald, sapphire. A card: \"Each ribbon sings with the organ pipe of its own colour.\" More water, lower note."
+
+[node name="Top" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("dcab_top")
+
+[node name="SideL" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(-0.58, 0.44, 0)
+mesh = SubResource("dcab_sidel")
+
+[node name="SideR" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0.58, 0.44, 0)
+mesh = SubResource("dcab_sider")
+
+[node name="Back" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0, 0.44, -0.21)
+mesh = SubResource("dcab_back")
+
+[node name="Bottom" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("dcab_bottom")
+
+[node name="Shelf" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("dcab_shelf")
+
+[node name="PanelL" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(-0.43, 0.26, 0.21)
+mesh = SubResource("dcab_panell")
+
+[node name="PanelR" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0.43, 0.26, 0.21)
+mesh = SubResource("dcab_panelr")
+
+[node name="Body" type="StaticBody3D" parent="DrinksCabinet"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Body"]
+position = Vector3(0, 0.69, 0)
+shape = SubResource("dcab_upper")
+
+[node name="BodyL" type="StaticBody3D" parent="DrinksCabinet"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/BodyL"]
+position = Vector3(-0.58, 0.23, 0)
+shape = SubResource("dcab_bodyl")
+
+[node name="BodyR" type="StaticBody3D" parent="DrinksCabinet"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/BodyR"]
+position = Vector3(0.58, 0.23, 0)
+shape = SubResource("dcab_bodyr")
+
+[node name="BodyBack" type="StaticBody3D" parent="DrinksCabinet"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/BodyBack"]
+position = Vector3(0, 0.23, -0.2)
+shape = SubResource("dcab_bodyback")
+
+[node name="BodyPanelL" type="StaticBody3D" parent="DrinksCabinet"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/BodyPanelL"]
+position = Vector3(-0.45, 0.23, 0.2)
+shape = SubResource("dcab_bodypanell")
+
+[node name="BodyPanelR" type="StaticBody3D" parent="DrinksCabinet"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/BodyPanelR"]
+position = Vector3(0.45, 0.23, 0.2)
+shape = SubResource("dcab_bodypanelr")
+
+[node name="Decanter" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(-0.5, 1.02, -0.1)
+mesh = SubResource("decanter")
+
+[node name="Stopper" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(-0.5, 1.15, -0.1)
+mesh = SubResource("stopper")
+
+[node name="ShelfBottle0" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(-0.38, 0.625, -0.05)
+mesh = SubResource("shelf_bottle_0")
+
+[node name="ShelfBottle1" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(-0.26, 0.605, -0.05)
+mesh = SubResource("shelf_bottle_1")
+
+[node name="ShelfBottle2" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0.3, 0.635, -0.05)
+mesh = SubResource("shelf_bottle_2")
+
+[node name="ShelfBottle3" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0.4, 0.585, -0.05)
+mesh = SubResource("shelf_bottle_3")
+
+[node name="Bottle" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0.52, 1.06, -0.12)
+mesh = SubResource("bottle")
+
+[node name="LowerDoor" type="Node3D" parent="DrinksCabinet"]
+position = Vector3(-0.29, 0.26, 0.215)
+script = ExtResource("mover")
+flag = &"glasses_tuned"
+rotate_by_degrees = Vector3(0, -100, 0)
+duration = 1
+delay = 1.4
+sfx = &"reveal"
+
+[node name="Leaf" type="MeshInstance3D" parent="DrinksCabinet/LowerDoor"]
+position = Vector3(0.29, 0, 0.01)
+mesh = SubResource("dcab_door")
+
+[node name="Knob" type="MeshInstance3D" parent="DrinksCabinet/LowerDoor"]
+position = Vector3(0.53, 0, 0.03)
+mesh = SubResource("dcab_knob")
+
+[node name="Body" type="StaticBody3D" parent="DrinksCabinet/LowerDoor"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/LowerDoor/Body"]
+position = Vector3(0.29, 0, 0.01)
+shape = SubResource("dcab_door_shape")
+
+[node name="Glasses" type="Node3D" parent="DrinksCabinet"]
+position = Vector3(0, 0.92, 0.06)
+script = ExtResource("glass_set")
+solved_flag = &"glasses_tuned"
+
+[node name="Glass0" type="Node3D" parent="DrinksCabinet/Glasses"]
+position = Vector3(-0.4, 0, 0)
+script = ExtResource("tune_glass")
+max_water = 5
+water_base = 0.012
+water_height = 0.12
+water = 2
+prompt = "Tap the glass"
+
+[node name="Bowl" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass0"]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("tune_glass")
+
+[node name="Foot" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass0"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("tune_glass_foot")
+
+[node name="Water" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass0"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("tune_water")
+
+[node name="Hitbox" type="StaticBody3D" parent="DrinksCabinet/Glasses/Glass0"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Glasses/Glass0/Hitbox"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("tune_glass_hit")
+
+[node name="Glass1" type="Node3D" parent="DrinksCabinet/Glasses"]
+position = Vector3(-0.24, 0, 0)
+script = ExtResource("tune_glass")
+max_water = 5
+water_base = 0.012
+water_height = 0.12
+water = 1
+target_water = 5
+prompt = "Tap the ruby glass"
+
+[node name="Bowl" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass1"]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("tune_glass")
+
+[node name="Foot" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass1"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("tune_glass_foot")
+
+[node name="Water" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass1"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("tune_water")
+
+[node name="Ribbon" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass1"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("ribbon_band_ruby")
+
+[node name="Bow" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass1"]
+position = Vector3(0, 0.125, 0.047)
+rotation_degrees = Vector3(0, 0, 18)
+mesh = SubResource("ribbon_bow_ruby")
+
+[node name="Hitbox" type="StaticBody3D" parent="DrinksCabinet/Glasses/Glass1"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Glasses/Glass1/Hitbox"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("tune_glass_hit")
+
+[node name="Glass2" type="Node3D" parent="DrinksCabinet/Glasses"]
+position = Vector3(-0.08, 0, 0)
+script = ExtResource("tune_glass")
+max_water = 5
+water_base = 0.012
+water_height = 0.12
+water = 4
+prompt = "Tap the glass"
+
+[node name="Bowl" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass2"]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("tune_glass")
+
+[node name="Foot" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass2"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("tune_glass_foot")
+
+[node name="Water" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass2"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("tune_water")
+
+[node name="Hitbox" type="StaticBody3D" parent="DrinksCabinet/Glasses/Glass2"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Glasses/Glass2/Hitbox"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("tune_glass_hit")
+
+[node name="Glass3" type="Node3D" parent="DrinksCabinet/Glasses"]
+position = Vector3(0.08, 0, 0)
+script = ExtResource("tune_glass")
+max_water = 5
+water_base = 0.012
+water_height = 0.12
+water = 5
+target_water = 3
+prompt = "Tap the emerald glass"
+
+[node name="Bowl" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass3"]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("tune_glass")
+
+[node name="Foot" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass3"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("tune_glass_foot")
+
+[node name="Water" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass3"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("tune_water")
+
+[node name="Ribbon" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass3"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("ribbon_band_emerald")
+
+[node name="Bow" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass3"]
+position = Vector3(0, 0.125, 0.047)
+rotation_degrees = Vector3(0, 0, 18)
+mesh = SubResource("ribbon_bow_emerald")
+
+[node name="Hitbox" type="StaticBody3D" parent="DrinksCabinet/Glasses/Glass3"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Glasses/Glass3/Hitbox"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("tune_glass_hit")
+
+[node name="Glass4" type="Node3D" parent="DrinksCabinet/Glasses"]
+position = Vector3(0.24, 0, 0)
+script = ExtResource("tune_glass")
+max_water = 5
+water_base = 0.012
+water_height = 0.12
+water = 0
+target_water = 2
+prompt = "Tap the sapphire glass"
+
+[node name="Bowl" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass4"]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("tune_glass")
+
+[node name="Foot" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass4"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("tune_glass_foot")
+
+[node name="Water" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass4"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("tune_water")
+
+[node name="Ribbon" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass4"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("ribbon_band_sapphire")
+
+[node name="Bow" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass4"]
+position = Vector3(0, 0.125, 0.047)
+rotation_degrees = Vector3(0, 0, 18)
+mesh = SubResource("ribbon_bow_sapphire")
+
+[node name="Hitbox" type="StaticBody3D" parent="DrinksCabinet/Glasses/Glass4"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Glasses/Glass4/Hitbox"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("tune_glass_hit")
+
+[node name="Glass5" type="Node3D" parent="DrinksCabinet/Glasses"]
+position = Vector3(0.4, 0, 0)
+script = ExtResource("tune_glass")
+max_water = 5
+water_base = 0.012
+water_height = 0.12
+water = 3
+prompt = "Tap the glass"
+
+[node name="Bowl" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass5"]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("tune_glass")
+
+[node name="Foot" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass5"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("tune_glass_foot")
+
+[node name="Water" type="MeshInstance3D" parent="DrinksCabinet/Glasses/Glass5"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("tune_water")
+
+[node name="Hitbox" type="StaticBody3D" parent="DrinksCabinet/Glasses/Glass5"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Glasses/Glass5/Hitbox"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("tune_glass_hit")
+
+[node name="Card" type="MeshInstance3D" parent="DrinksCabinet"]
+position = Vector3(0, 0.99, -0.16)
+rotation_degrees = Vector3(-12, 0, 0)
+mesh = SubResource("glasses_card")
+
+[node name="CardText" type="Label3D" parent="DrinksCabinet"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.99, -0.1575)
+rotation_degrees = Vector3(-12, 0, 0)
+pixel_size = 0.0003
+text = "Each ribbon sings with the
+organ pipe of its own colour.
+— Lady W."
+font_size = 40
+outline_size = 0
+modulate = Color(0.2, 0.18, 0.3, 1)
+
+[node name="Shell" type="StaticBody3D" parent="DrinksCabinet"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DrinksCabinet/Shell"]
+position = Vector3(0, 1.04, 0.02)
+shape = SubResource("dcab_shell")
+
+[node name="Glasses" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The musical glasses"
+done_flag = &"glasses_tuned"
+tiers = PackedStringArray("Six glasses on the parlour's drinks cabinet, three tied with ribbons. The card beside them says each ribbon sings with the organ pipe of its own colour.", "Tap a glass to hear it; pour to change its note: more water, lower note. Play the organ key of the same colour and match it by ear. Quickest with one of you at the organ and one at the glasses.", "Ruby is the organ's lowest key: fill the ruby glass right up (5). Emerald: 3. Sapphire: 2.")
+spot = NodePath("../../DrinksCabinet")

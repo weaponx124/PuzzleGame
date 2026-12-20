@@ -45,16 +45,33 @@ func test_vault_ladder_leads_upstairs() -> void:
 	check_eq(level().scene_file_path, MUSIC, "both in the vault: up the ladder to the music room")
 
 
-func test_portrait_hides_cabinet_key() -> void:
+func test_mantel_clock_gives_cabinet_key() -> void:
 	await _to_music()
 	var p := player(0)
 	var key: Pickup = node("CabinetKey")
-	check(not key.is_pickable(), "key hidden behind the portrait")
-	await walk_to(p, node("PortraitSlide"), 0.9, 0.0)
+	check(not key.is_pickable(), "key shut in the clock's base")
+	var hands: ClockHands = node("MantelClock/Hands")
+	check_eq(hands.target, 4 * 60 + 45, "the King's hour and the Jack's minutes: 4:45")
+	await inspect(p, node("CardTable"))
+	check(p.inspecting == node("CardTable"), "the cards can be studied")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "King keeps the hours" in String(e.text)),
+		"Lady Whitlock's note goes in the journal")
+	await tap(p, &"back")
+	await inspect(p, node("MantelClock"))
+	check(p.inspecting == node("MantelClock"), "inspecting the mantel clock")
+	var guard := 0
+	while not hands.is_solved and guard < 200:
+		hands.nudge(p, 1)
+		guard += 1
+	check(GameState.get_flag(&"parlour_clock_set"), "the clock is set (%s)" % hands.time_text())
+	await tap(p, &"back")
+	await tree.create_timer(2.8).timeout
+	check(key.is_pickable(), "the base door opens on the key")
+	await walk_to(p, key, 0.9, 0.0)
+	p.face_point(key.global_position)
+	await frames(2)
+	check(p.focused == key, "the key in the clock's base is in reach (focus %s)" % [p.focused])
 	await tap(p, &"interact")
-	await tree.create_timer(0.5).timeout
-	check(GameState.get_flag(&"portrait_moved"), "portrait slides aside")
-	key.press(p)
 	check(p.inventory.has(&"cabinet_key"), "took the cabinet key")
 	var drawer: Drawer = node("Cabinet/Drawer")
 	check(not drawer.can_use(), "cabinet drawer locked")
@@ -67,6 +84,66 @@ func test_portrait_hides_cabinet_key() -> void:
 	check(GameState.get_flag(&"cabinet_open"), "drawer slides open")
 	(node("Cabinet/Drawer/Moving/WindingKey") as Pickup).press(p)
 	check(p.inventory.has(&"winding_key"), "winding key from the drawer")
+
+
+func test_portrait_hides_the_bird_print() -> void:
+	await _to_music()
+	var p := player(0)
+	var portrait: Node3D = node("PortraitSlide")
+	await walk_to(p, portrait, 0.9, 0.0)
+	check(p.focused == portrait, "the portrait comes first (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	await tree.create_timer(0.8).timeout
+	check(GameState.get_flag(&"portrait_moved"), "portrait slides aside")
+	var print_: Inspectable = node("BirdPrint")
+	await walk_to(p, print_, 0.9, 0.0)
+	check(p.focused == print_, "the bird print behind it is uncovered (focus %s)" % [p.focused])
+
+
+func test_glasses_tune_to_the_organ() -> void:
+	await _to_music()
+	var p := player(0)
+	var set_: GlassSet = node("DrinksCabinet/Glasses")
+	var tuned := set_.glasses.filter(func(g: TuneGlass) -> bool: return g.counts())
+	check_eq(set_.glasses.size(), 6, "six glasses")
+	check_eq(tuned.size(), 3, "three of them ribboned")
+	check(not set_.is_solved(), "out of tune at first")
+	var needles: Pickup = node("Needles")
+	check(not needles.is_pickable(), "the needle tin is shut in the cupboard")
+	# A glass's note matches the organ key of the same index: full = the lowest (ruby).
+	var g0: TuneGlass = tuned[0]
+	g0.water = g0.max_water
+	check_eq(g0.note(), 0, "a full glass sings the lowest note")
+	g0.water = 0
+	check_eq(g0.note(), g0.max_water, "an empty one the highest")
+	await inspect(p, node("DrinksCabinet"))
+	check(p.inspecting == node("DrinksCabinet"), "looking at the glasses")
+	for g in tuned:
+		var tg := g as TuneGlass
+		while tg.water != tg.target_water:
+			tg.nudge(p, signi(tg.target_water - tg.water))
+		await frames(1)
+	check(GameState.get_flag(&"glasses_tuned"), "all three ribboned glasses in tune")
+	var w := (tuned[0] as TuneGlass).water
+	(tuned[0] as TuneGlass).nudge(p, -1)
+	check_eq((tuned[0] as TuneGlass).water, w, "tuned glasses stay put")
+	await tap(p, &"back")
+	await tree.create_timer(2.6).timeout
+	check(needles.is_pickable(), "the cupboard door opens on the needle tin")
+	await _before_cupboard(p)
+	await frames(2)
+	check(p.focused == needles, "the needle tin in the cupboard is in reach (focus %s)" % [p.focused])
+
+
+## Standing in front of the drinks cabinet, looking down into its open cupboard at the needle tin.
+func _before_cupboard(p: Player) -> void:
+	var tin: Node3D = node("Needles")
+	var cab: Node3D = node("DrinksCabinet")
+	p.global_position = Vector3(tin.global_position.x, 0, cab.global_position.z + 0.75)
+	p.velocity = Vector3.ZERO
+	await physics_frames(2)
+	p.face_point(tin.global_position)
+	await physics_frames(1)
 
 
 func _solve_cards() -> void:
@@ -86,8 +163,15 @@ func test_bench_memory_cards() -> void:
 	check(not (node("Bench/MusicCylinder") as Pickup).is_pickable(), "cylinder shut in the bench")
 	await inspect(p, node("Bench/BenchLock"))
 	check_eq(p.state, Player.State.INSPECT, "inspecting the bench")
-	# A wrong pair turns back over.
+	# A wrong pair turns back over. (Click the card nearest the middle of the view: the headless
+	# test view can be only a few pixels wide, too small to pick a card at its edge.)
+	p.view.snap_camera()
+	var mid := Vector2(p.view.size) / 2.0
 	var a: PairsCard = g.cards[0]
+	for c in g.cards:
+		if p.view.camera.unproject_position(c.global_position).distance_to(mid) \
+				< p.view.camera.unproject_position(a.global_position).distance_to(mid):
+			a = c
 	var wrong: PairsCard
 	for c in g.cards:
 		if c.pair != a.pair:
@@ -95,7 +179,7 @@ func test_bench_memory_cards() -> void:
 			break
 	await click_part(p, a)
 	check(a.face_up, "a click turns a card over")
-	await click_part(p, wrong)
+	wrong.press(p)
 	check(wrong.face_up, "the second card turns over")
 	# (Polled: under load the headless run can lag behind real-time timers.)
 	var waited := 0.0
@@ -134,6 +218,8 @@ func test_programme_points_at_the_bench_and_print() -> void:
 	for want in ["Lark", "Owl", "Nightingale", "shape", "name", "print"]:
 		check(want in prog.text, "programme mentions %s" % want)
 	var p := player(0)
+	(node("PortraitSlide") as Drawer).nudge(p, 1)
+	await tree.create_timer(0.8).timeout
 	await inspect(p, node("BirdPrint"))
 	check(p.inspecting == node("BirdPrint"), "the bird print can be studied")
 	check(GameState.has_journal("clue:" + String(level().get_path_to(node("BirdPrint")))) or GameState.journal.any(func(e: Dictionary) -> bool: return "nightingale" in String(e.text)), "print noted")
@@ -174,15 +260,11 @@ func test_needles_and_gramophone_play_the_record() -> void:
 	var crank: Gramophone = node("Gramophone/Crank")
 	check(not crank.can_use(), "no needle, no music")
 	player(1).global_position = Vector3(1.5, 0, 0.5)
-	p.global_position = Vector3(-1.2, 0, 2.15)
-	p.velocity = Vector3.ZERO
-	p.face_point(node("Needles").global_position)
-	await physics_frames(2)
+	GameState.set_flag(&"glasses_tuned")
+	await tree.create_timer(2.6).timeout
+	await _before_cupboard(p)
 	await frames(2)
-	p.face_point(node("Needles").global_position)
-	await physics_frames(2)
-	await frames(2)
-	check(p.focused == node("Needles"), "needle tin spotted on the mantel (focus %s)" % [p.focused])
+	check(p.focused == node("Needles"), "needle tin spotted in the cupboard (focus %s)" % [p.focused])
 	await tap(p, &"interact")
 	check(p.inventory.has(&"gramophone_needle"), "took the needles")
 	await inspect(p, node("Gramophone"))
@@ -311,6 +393,9 @@ func test_music_room_solo_playthrough() -> void:
 	var p := player(0)
 	(node("PortraitSlide") as Drawer).nudge(p, 1)
 	await tree.create_timer(0.5).timeout
+	var hands: ClockHands = node("MantelClock/Hands")
+	while not hands.is_solved:
+		hands.nudge(p, 1)
 	(node("CabinetKey") as Pickup).press(p)
 	(node("Cabinet/Drawer/Moving/Keyhole") as ItemSocket).press(p)
 	(node("Cabinet/Drawer") as Drawer).nudge(p, 1)
@@ -329,7 +414,12 @@ func test_music_room_solo_playthrough() -> void:
 	box.press(p)
 	await tree.create_timer(box.note_gap * TUNE.size() + 0.8).timeout
 	check(GameState.get_flag(&"tune_heard"), "tune heard solo")
-	# The gramophone and the harp: the fallboard key.
+	# The glasses, the gramophone and the harp: the fallboard key.
+	for g in (node("DrinksCabinet/Glasses") as GlassSet).glasses:
+		while g.counts() and g.water != g.target_water:
+			g.pour(signi(g.target_water - g.water))
+	await frames(2)
+	check(GameState.get_flag(&"glasses_tuned"), "glasses tuned solo")
 	(node("Needles") as Pickup).press(p)
 	(node("Gramophone/NeedleSocket") as ItemSocket).press(p)
 	var crank: Gramophone = node("Gramophone/Crank")

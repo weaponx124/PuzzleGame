@@ -54,6 +54,7 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `PairsGame` (cards: `PairsCard`) | A memory game. Each card has a `Flip` child (back on +Z, face turned 180°) and a `pair` name; turn two over, a match stays up, a miss flips back after `show_time`. All matched: `solved_flag`. Matched cards are saved | `solved_flag`, `show_time`; card: `pair` | flag |
 | `WhackGame` (targets: `WhackTarget`; starter: `WhackStart`) | Whack-a-mole, on foot. `WhackStart` (hold its `tool`) starts a round: targets pop up one by one (their `Visual` child grows in) and anyone swats them; `need` hits within `time_limit` sets `solved_flag`, else "grows back" and the starter works again. Solo, targets stay up longer (`solo_pop_time`). A counter floats above. The starter takes the tool on a win | `need`, `time_limit`, `pop_time`, `solo_pop_time`, `interval`, `solved_flag`; start: `game_path`, `tool`, `start_text` | `solved`, `lost`, flag |
 | `Swivel` (a set: `SwivelSet`, a Node3D) | Something that turns on the spot in `steps` (a garden gnome on its plinth): click turns it one step, nudge either way, even while walking. Its `Turn` child rotates; step 0 faces local +Z, steps go anticlockwise seen from above. `SwivelSet` watches every Swivel under it: all on `target` → they lock and `solved_flag` is set | `steps`, `step`, `target`; set: `solved_flag` | `turned`; set: `solved`, flag |
+| `TuneGlass` (a set: `GlassSet`, a Node3D) | A musical glass. Click taps it (rings `sound_prefix` + note); scroll / LB-RB or drag up and down pours water in or out. More water, lower note: `water` 0..`max_water` rings note `max_water - water`. Needs a `Water` child (a 1 m tall mesh it scales). `GlassSet` watches the glasses under it: every glass with a `target_water` (>= 0) holding it → `solved_flag`, and they can't be poured any more | `water`, `target_water`, `max_water`, `water_height`; set: `solved_flag` | `poured`; set: `solved`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -109,7 +110,7 @@ item needs no icon art.
 
 `Sfx.play_at(&"name", node)` plays `audio/sfx/name.ogg` or `.wav` at that node; missing files are
 silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_0`..`organ_5`, one
-per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`, `swivel` (a stone gnome grinding round). Study: `book`, `clock_chime`, `lamp_on`, `mouse_wind`, `mouse_skitter`, `mouse_squeak`, `mouse_trap`, `mouse_poof`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
+per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`, `swivel` (a stone gnome grinding round). Parlour: `glass_0`..`glass_5` (musical glasses, an octave above the organ's `organ_0`..`organ_5`), `pour`. Study: `book`, `clock_chime`, `lamp_on`, `mouse_wind`, `mouse_skitter`, `mouse_squeak`, `mouse_trap`, `mouse_poof`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
 ## Solo variants
@@ -158,19 +159,29 @@ pendant (orchid house). Reached from the music room's vestibule once its card is
 courtyard (walls, shed, gnomes, maze, gazebo) from the one-off `tools/convert_courtyard.py`, which
 also draws the maze plan.
 
-## Example chain (music room)
+## Example chain (music room and parlour)
 
-Open from the start: portrait, bench, gramophone, music box. Portrait on the west wall slides
-aside (`portrait_moved`) → cabinet key → cabinet keyhole (`cabinet_unlocked`) → drawer → winding
-key. The piano bench is a memory game (`PairsGame`): three cards show a bird's shape, three a
-bird's name, and only the bird print on the south wall says which shape is which (`bench_open`)
-→ music cylinder. Needle tin on the mantelpiece → gramophone (`needle_fitted`) → Whitlock's record
+The music wing is two rooms: the music room and, through a wide archway in its west wall, the
+parlour (fireplace, card table, drinks cabinet, portrait). Open from the start: the portrait, the
+card table and mantel clock, the musical glasses, the bench, the music box (to look at). Cards: four
+playing cards lie on the card table, each with a little clock pencilled on it; Lady Whitlock's note
+says the King keeps the hours and the Jack the minutes → set the mantel clock (`ClockHands`, 4:45,
+`parlour_clock_set`) → its base opens on the cabinet key → cabinet keyhole (`cabinet_unlocked`) →
+drawer → winding key. The portrait on the parlour wall slides aside (`portrait_moved`) and uncovers
+the bird print. The piano bench is a memory game (`PairsGame`): three cards show a bird's shape,
+three a bird's name, and only the bird print in the parlour says which shape is which
+(`bench_open`): a call-out through the arch → music cylinder. Glasses: three of the six glasses on
+the drinks cabinet wear ribbons (ruby, emerald, sapphire) and "each ribbon sings with the organ
+pipe of its own colour": play the organ key, pour until the glass matches (`TuneGlass` +
+`GlassSet`, `glasses_tuned`; one at the organ, one at the glasses, or walk between them solo) → the
+cabinet's cupboard opens on the needle tin → gramophone (`needle_fitted`) → Whitlock's record
 (`record_heard`) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case
 at the harp's foot → fallboard key → piano fallboard (`fallboard_open`). Cylinder + winding key in
 the music box → its tune (`tune_heard`) → `Duet`: organ leads, piano answers, quickly in co-op
 (`organ_solved`) → conservatory doors. Valuables: pearls (music box drawer), emerald brooch (organ
 drawer), silver baton (on the piano). Reached by the ladder in the gadget vault once the vault
-card is read (`final_card_read`). The bird textures come from `tools/gen_music_textures.py`.
+card is read (`final_card_read`). The bird textures come from `tools/gen_music_textures.py`; the
+parlour, its cards and glasses from the one-off `tools/convert_music_wing.py`.
 
 ## Example chain (gadget room)
 
