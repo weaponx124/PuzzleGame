@@ -403,9 +403,16 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await aim_cursor_at(player(0), L.get_node("RingCabinet/Signal/Button1"))
 		"gadget_scope":
 			L.get_node("Cradle").place(item("spyglass"))
-			await inspect(player(0), L.get_node("TelescopeView"))
+			# Stand at the eyepiece (the default approach would put P1 behind the east wall).
+			player(0).global_position = Vector3(1.8, 0, 0.4)
+			player(0).face_point(Vector3(2.6, 1.45, 0.4))
+			await physics_frames(2)
+			await tap(player(0), &"interact")
+			player(0).view.snap_camera()
 			await inspect(player(1), L.get_node("SafePanel"))
 			await aim_cursor_at(player(1), L.get_node("SafePanel/Keypad/Key_7"))
+			await tree.create_timer(2.6).timeout
+			await frames(2)
 		"gadget_tiles":
 			GameState.set_flag(&"vault_open")
 			await inspect(player(0), L.get_node("TilePuzzle"))

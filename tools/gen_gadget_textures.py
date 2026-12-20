@@ -3,6 +3,9 @@
 
 owl_plaque.png   - the brass plaque on the clock tower, read through the telescope. The founding
                    year is written in planet signs, not digits: Mercury Neptune Saturn Uranus.
+                   Drawn upside down: an astronomical telescope turns what it sees on its head
+                   (the plaque is too far off to read without it), so read naively, right way
+                   up, the signs give 7 6 8 1.
 orrery_chart.png - the framed star chart on the east wall (the safe's huddle hint): the Sun and
                    eight orbits, one planet sign on each. Counting orbits from the Sun turns the
                    plaque's signs into the safe code 1 8 6 7.
@@ -47,7 +50,7 @@ def plaque(w=1300, h=500):
     sym = ImageFont.truetype(SYMBOLS, 150)
     for i, digit in enumerate(YEAR):
         centred(d, (w * (0.40 + i * 0.16), h * 0.68), PLANETS[int(digit) - 1], sym, ink)
-    img.save(os.path.join(OUT, "owl_plaque.png"))
+    img.rotate(180).save(os.path.join(OUT, "owl_plaque.png"))
 
 
 def chart(w=1024, h=1280):

@@ -28,9 +28,10 @@ Rules for climbing the curve:
   earlier rooms or the whole heist (5).
 - **Traps**: from tier 3 on, a riddle should have a tempting wrong answer (the heron, New York).
 - **Less hand-holding text**: early notes say what to do; later ones only hint.
-- The Gadget Room is the room nearest the floor of its tier; if it feels flat after the Study,
-  tighten it first (e.g. make the planet signs need the star chart *and* the telescope's orbit
-  reading, or hide which mirror is which).
+- The Gadget Room was the room nearest the floor of its tier, so it was tightened: the telescope
+  shows the plaque upside down (read naively the signs give 7 6 8 1, not 1867), and the sliding
+  tiles carry letters with no picture to match. The tag above them says "PROPERTY OF ________",
+  so players must work out that the eight letters spell WHITLOCK.
 
 ## Guessing and spamming
 
@@ -79,8 +80,8 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 | Study | Torn note → dial P-E-L-L | Real solve | The letters under the dial are a nice aha. |
 | Study | Door clock (cuckoo) | Real solve | ✔ Second pass. |
 | Gadget | Signal lamp (Simon) | Real solve | Skill and memory. |
-| Gadget | Sliding tiles | Real solve | |
-| Gadget | Planet signs → orbit numbers → safe | Real solve | |
+| Gadget | Sliding tiles | Real solve | Letters, no target shown: the tag implies WHITLOCK. |
+| Gadget | Planet signs → orbit numbers → safe | Real solve | The eyepiece inverts the plaque: the naive read is 7681. |
 | Gadget | Arc lamp + mirrors | Real solve | |
 | Music | Bird memory cards | Real solve | |
 | Music | Glasses by ear | Real solve | The card says which pipe goes with which glass; the work is matching pitch. |

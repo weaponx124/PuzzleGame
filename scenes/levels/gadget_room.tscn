@@ -61,6 +61,7 @@
 [ext_resource type="Script" path="res://scripts/puzzles/sequence_button.gd" id="sequence_button"]
 
 
+
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.02, 0.03, 0.07, 1)
@@ -706,6 +707,11 @@ radial_segments = 24
 rings = 8
 
 
+
+
+[sub_resource type="BoxMesh" id="tile_tag"]
+material = ExtResource("mat_brass")
+size = Vector3(0.26, 0.05, 0.004)
 
 [node name="GadgetRoom" type="Node3D"]
 script = ExtResource("1")
@@ -1720,7 +1726,7 @@ requires_flag = &"telescope_ready"
 locked_hint = "The telescope's cradle is empty"
 prompt = "Look through telescope"
 clue_title = "Through the telescope"
-clue_text = "A brass plaque on the clock tower across the courtyard: THE OWL CLUB, EST. — and where the year should be, four planet signs. Look again to read them."
+clue_text = "A brass plaque on the clock tower across the courtyard, upside down in the eyepiece: THE OWL CLUB, EST. — and where the year should be, four planet signs. Look again to read them."
 
 [node name="Shell" type="StaticBody3D" parent="TelescopeView"]
 collision_layer = 3
@@ -1802,6 +1808,8 @@ rotation_degrees = Vector3(-15, 180, 0)
 script = ExtResource("2")
 view_offset = Vector3(0, 0, 0.42)
 prompt = "Inspect tile puzzle"
+clue_title = "The tile puzzle"
+clue_text = "Eight lettered tiles in a brass frame, all jumbled. A tag above: PROPERTY OF ________."
 
 [node name="Board" type="MeshInstance3D" parent="TilePuzzle"]
 mesh = SubResource("tile_board")
@@ -1819,6 +1827,7 @@ position = Vector3(0, 0, 0.012)
 script = ExtResource("12")
 tile_size = 0.07
 solved_flag = &"tiles_solved"
+labels = PackedStringArray("W", "H", "I", "T", "L", "O", "C", "K")
 
 [node name="Shell" type="StaticBody3D" parent="TilePuzzle"]
 collision_layer = 3
@@ -1974,7 +1983,7 @@ spot = NodePath("../../RingCabinet")
 script = ExtResource("8")
 title = "The tile puzzle"
 done_flag = &"tiles_solved"
-tiers = PackedStringArray("The tile puzzle on the workbench locks the drawer below it.", "Order the tiles 1–8, left to right and top to bottom, with the gap bottom-right.", "Finish the top row first, then the left column; solve the last 2×2 by cycling round the gap.")
+tiers = PackedStringArray("The tile puzzle on the workbench locks the drawer below it.", "The tag above the frame says whose puzzle it is, but the name is left blank. The tiles have the letters.", "Eight letters: the inventor's own name. Slide WHITLOCK into order, left to right and top to bottom, with the gap bottom-right.", "Finish the top row first (W H I), then the left column; solve the last 2×2 by cycling round the gap.")
 spot = NodePath("../../TilePuzzle")
 
 [node name="Workbench" type="Node" parent="Hints"]
@@ -1995,7 +2004,7 @@ spot = NodePath("../../Telescope")
 script = ExtResource("8")
 title = "The wall safe"
 done_flag = &"keypad_open"
-tiers = PackedStringArray("Read the note on the safe. Which tower?", "Through the telescope, the tower's plaque gives the year in planet signs, not digits.", "The star chart on the east wall puts each planet sign on a numbered ring, counted out from the Sun.", "Mercury 1, Neptune 8, Saturn 6, Uranus 7: the code is 1 8 6 7.")
+tiers = PackedStringArray("Read the note on the safe. Which tower?", "Through the telescope, the tower's plaque gives the year in planet signs, not digits.", "Look at the words on the plaque: a telescope shows everything upside down. Turn the signs the right way up, and read them from the other end.", "The star chart on the east wall puts each planet sign on a ring, counted out from the Sun.", "Mercury 1, Neptune 8, Saturn 6, Uranus 7: the code is 1 8 6 7.")
 spot = NodePath("../../SafePanel")
 
 [node name="Mirrors" type="Node" parent="Hints"]
@@ -2282,3 +2291,17 @@ light_energy = 0.9
 omni_range = 6
 shadow_enabled = false
 
+[node name="Tag" type="Node3D" parent="TilePuzzle"]
+position = Vector3(0, 0.166, 0.012)
+
+[node name="Plate" type="MeshInstance3D" parent="TilePuzzle/Tag"]
+mesh = SubResource("tile_tag")
+
+[node name="Text" type="Label3D" parent="TilePuzzle/Tag"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0, 0.0025)
+pixel_size = 0.00028
+text = "PROPERTY OF ________"
+font_size = 64
+outline_size = 0
+modulate = Color(0.06, 0.035, 0.01, 1)

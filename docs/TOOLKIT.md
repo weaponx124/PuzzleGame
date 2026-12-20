@@ -228,10 +228,12 @@ A small single room (6.4 × 6 m): the workbench, tiles, signal lamp, telescope, 
 arc lamp on the south and west, the signal buttons, wall safe and vault on the north wall. The calling card points at the signal lamp over the
 door: it flashes a colour sequence and the four dark buttons are across the room on the north
 wall, so one watches and calls the colours while the other presses, three rounds
-(`SequenceGame`, `rings_open`) → brass tube. Sliding tiles (`tiles_solved`) → bench
+(`SequenceGame`, `rings_open`) → brass tube. Sliding tiles lettered W H I T L O C K, with a
+"PROPERTY OF ________" tag above the frame, so the target is the owner's name (`tiles_solved`) → bench
 drawer → lens (and the cufflinks), on the bench. Tube + lens → spyglass
 → telescope cradle (`telescope_ready`) → the courtyard plaque gives the founding year in planet
-signs; the star chart puts each sign on an orbit counted out from the Sun (☿ 1, ♆ 8, ♄ 6, ♅ 7) →
+signs, upside down as a telescope shows it (owl_plaque.png is drawn rotated 180°; read naively it
+gives 7681); the star chart puts each sign on an orbit counted out from the Sun (☿ 1, ♆ 8, ♄ 6, ♅ 7) →
 the wall-safe keypad 1867 (`keypad_open`) → signet ring + jewelled
 monocle. Workbench clutter hides carbon rods (pencil jar), a
 reflector (dish of screws) and a battery cell (floor) → rods + reflector → arc lamp head, + battery
@@ -239,7 +241,8 @@ reflector (dish of screws) and a battery cell (floor) → rods + reflector → a
 into the vault door's eye (`eye_lit`) and the signet ring goes in the seal beside it (`seal_set`) →
 `FlagGate` → `vault_open`. Valuables: pocket watch (window sill), cufflinks (bench drawer), jewelled
 monocle (safe). The plaque and chart are drawn by `tools/gen_gadget_textures.py`; the narrowing
-comes from the one-off `tools/convert_gadget_narrow.py`.
+comes from the one-off `tools/convert_gadget_narrow.py`; the letters, tag and inverted plaque
+from `tools/convert_gadget_tighten.py`.
 
 ## Example chain (the Study)
 
