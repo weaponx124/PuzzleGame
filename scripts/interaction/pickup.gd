@@ -7,6 +7,11 @@ signal taken(player: Node)
 
 @export var item: ItemDef
 @export var pick_radius := 0.07
+## Hide the item while it's locked away (behind a door, in a drawer, under petals), so it
+## can never show through the lid; it appears reveal_delay s after its flag is set, as the
+## lid opens. Turn off for things meant to be seen before they can be taken (in the pond).
+@export var hide_while_locked := true
+@export var reveal_delay := 0.6
 
 
 func _init() -> void:
@@ -35,6 +40,24 @@ func _ready() -> void:
 		g.name = "Glint"
 		g.position = Vector3(0.02, 0.05, 0.01)
 		add_child(g)
+	if hide_while_locked and requires_flag != &"" and not is_unlocked():
+		_show(false)
+		GameState.flag_changed.connect(_on_flag)
+
+
+func _on_flag(flag: StringName, value: Variant) -> void:
+	if flag != requires_flag or not bool(value):
+		return
+	GameState.flag_changed.disconnect(_on_flag)
+	if reveal_delay > 0.0 and is_inside_tree():
+		await get_tree().create_timer(reveal_delay).timeout
+	_show(true)
+
+
+func _show(on: bool) -> void:
+	for c in get_children():
+		if c is Node3D and not c is CollisionObject3D:
+			(c as Node3D).visible = on
 
 
 func is_pickable() -> bool:

@@ -45,9 +45,7 @@ func trace() -> void:
 		var dir := -global_basis.z.normalized()
 		var exclude: Array[RID] = []
 		var remaining := max_length
-		var bounces := 0
-		var panes := 0
-		while bounces <= max_bounces and panes < 8:
+		for _b in max_bounces + 1:
 			var to := from + dir * remaining
 			var q := PhysicsRayQueryParameters3D.create(from, to, LIGHT_MASK, exclude)
 			q.collide_with_areas = true
@@ -58,12 +56,6 @@ func trace() -> void:
 			var p: Vector3 = hit.position
 			segments.append(PackedVector3Array([from, p]))
 			remaining -= from.distance_to(p)
-			# Clear glass (a body with metadata clear_glass = true) lets the beam straight through.
-			if hit.collider is Object and (hit.collider as Object).get_meta(&"clear_glass", false):
-				panes += 1
-				from = p + dir * 0.01
-				exclude.append(hit.rid)
-				continue
 			var owner_node := _owner_of(hit.collider)
 			if owner_node is Mirror:
 				var n: Vector3 = (owner_node as Mirror).normal()
@@ -74,7 +66,6 @@ func trace() -> void:
 				dir = dir.normalized()
 				from = p + dir * 0.01
 				exclude = [hit.rid]
-				bounces += 1
 				continue
 			if owner_node is LightTarget:
 				lit_target = owner_node

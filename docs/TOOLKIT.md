@@ -32,7 +32,7 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `Lever` / `props/lever.tscn` | Throw by drag or click; `Handle` pivots | `spring_return`, `latch_in_solo`, `on_flag` | `switched`, flag mirrors state |
 | `Drawer` | Slides `Moving` along an axis: drawers, panels, hatches | `travel`, `axis`, `drag_direction`, `open_flag` | `opened`, `closed` |
 | `ItemSocket` | Takes a specific item (gear on axle, key in lock) | `accepts` (item id), `filled_flag`, `empty_hint`; child `Anchor` | `filled` |
-| `Pickup` | An item lying in the world | `item` (an `ItemDef`) | `taken` |
+| `Pickup` | An item lying in the world. With a `requires_flag` it stays hidden until the flag is set and appears `reveal_delay` s later, as its lid opens, so it can't show through a door; `hide_while_locked = false` for things meant to be seen first (in the pond) | `item` (an `ItemDef`), `hide_while_locked`, `reveal_delay` | `taken` |
 | `RingStack` + `CodeLock` | Concentric letter/symbol rings, built in code; the lock is solved when every dial under it shows `code` | `rings` (one symbol list per ring); lock: `code`, `solved_flag` | flag |
 | `Keypad` | 12-key pad with a display; ✓ checks the entry | `code` (string), `solved_flag` | `solved`, flag |
 | `SlidingTiles` | N×N sliding-tile puzzle, seeded legal shuffle | `size`, `labels`, `tile_size`, `shuffle_seed`, `solved_flag` | `solved`, flag |
@@ -55,7 +55,6 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `WhackGame` (targets: `WhackTarget`; starter: `WhackStart`) | Whack-a-mole, on foot. `WhackStart` (hold its `tool`) starts a round: targets pop up one by one (their `Visual` child grows in) and anyone swats them; `need` hits within `time_limit` sets `solved_flag`, else "grows back" and the starter works again. Solo, targets stay up longer (`solo_pop_time`). A counter floats above. The starter takes the tool on a win | `need`, `time_limit`, `pop_time`, `solo_pop_time`, `interval`, `solved_flag`; start: `game_path`, `tool`, `start_text` | `solved`, `lost`, flag |
 | `Swivel` (a set: `SwivelSet`, a Node3D) | Something that turns on the spot in `steps` (a garden gnome on its plinth): click turns it one step, nudge either way, even while walking. Its `Turn` child rotates; step 0 faces local +Z, steps go anticlockwise seen from above. `SwivelSet` watches every Swivel under it: all on `target` → they lock and `solved_flag` is set | `steps`, `step`, `target`; set: `solved_flag` | `turned`; set: `solved`, flag |
 | `TuneGlass` (a set: `GlassSet`, a Node3D) | A musical glass. Click taps it (rings `sound_prefix` + note); scroll / LB-RB or drag up and down pours water in or out. More water, lower note: `water` 0..`max_water` rings note `max_water - water`. Needs a `Water` child (a 1 m tall mesh it scales). `GlassSet` watches the glasses under it: every glass with a `target_water` (>= 0) holding it → `solved_flag`, and they can't be poured any more | `water`, `target_water`, `max_water`, `water_height`; set: `solved_flag` | `poured`; set: `solved`, flag |
-| `PassHatch` (one per side, each pointing at the `other`) | A hatch through a glass wall. Hold an item and press (while walking): it leaves your pockets and waits as a Pickup on the other side's tray, at that side's `Anchor` | `other` | `passed` |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -77,10 +76,10 @@ Their textures (globe map, coat of arms, book spines, projected slides) come fro
 |---|---|---|
 | `FlagMover` | Moves/rotates itself when a flag turns on: hidden panels, doors. With `follow` it moves back when the flag goes off (water that runs only while fed) | `flag`, `move_by`, `rotate_by_degrees`, `duration`, `delay`, `sfx`, `follow` |
 | `TwoPartLock` | Together puzzle: a lever must be held while a button is pressed (no room uses it now; `TestCase.lever_rig()` keeps it tested) | `hold_part`, `trigger_part`, `solved_flag` |
-| `LightEmitter` | Beam along its -Z; bounces off Mirrors (kept level), blocked by walls and people. Passes through clear glass: any body with metadata `clear_glass = true` | `requires_flag` (beam off until set), `color` |
+| `LightEmitter` | Beam along its -Z; bounces off Mirrors (kept level), blocked by walls and people. | `requires_flag` (beam off until set), `color` |
 | `LightTarget` | Lights up and sets a flag when a beam reaches its layer-3 body; optional `Glow` mesh | `lit_flag` |
 | `PressurePlate` (Area3D) | A stone that sinks while a player stands on it; `pressed_flag` follows it. Solo: `latch_in_solo` makes it stay down once stepped on. Needs a CollisionShape3D child and a `Stone` child | `pressed_flag`, `latch_in_solo`, `sink` |
-| `FlagGate` | Sets `result_flag` for good once all `flags` are on at the same time (two plates stood on together). `open_in_solo` sets it at once in a solo game (a door that only keeps two players apart) | `flags`, `result_flag`, `sfx`, `open_in_solo` |
+| `FlagGate` | Sets `result_flag` for good once all `flags` are on at the same time (two plates stood on together). | `flags`, `result_flag`, `sfx` |
 | `LevelExit` (Area3D) | When every player stands inside, none is still reading or inspecting, and the flag is set, go to the next room | `next_level`, `requires_flag` |
 
 ## Clues, hints and loot
@@ -186,26 +185,22 @@ parlour, its cards and glasses from the one-off `tools/convert_music_wing.py`.
 
 ## Example chain (gadget room)
 
-A compact room (6.4 × 6 m) split in two by a clear glass partition, 2.3 m high, with a brass frame: the workshop
-(south, where you climb in: workbench, tiles, signal lamp, telescope, star chart, arc lamp, first
-mirror) and the observatory (north: signal buttons, wall safe, vault, the other two mirrors).
-Player 2 starts on the observatory side; the partition door opens with the safe (`keypad_open` →
-`FlagGate` → `partition_open`; `open_in_solo`, so solo it is open from the start). Things cross
-through the pass-through hatch (`PassHatch`). The calling card points at the signal lamp over the
-workshop's door: it flashes a colour sequence and the four dark buttons are on the observatory
-side, so one watches and calls through the glass while the other presses, three rounds
-(`SequenceGame`, `rings_open`) → brass tube (observatory). Sliding tiles (`tiles_solved`) → bench
-drawer → lens (and the cufflinks), in the workshop. Tube and lens meet through the hatch → spyglass
+A small single room (6.4 × 6 m): the workbench, tiles, signal lamp, telescope, star chart and
+arc lamp on the south and west, the signal buttons, wall safe and vault on the north wall. The calling card points at the signal lamp over the
+door: it flashes a colour sequence and the four dark buttons are across the room on the north
+wall, so one watches and calls the colours while the other presses, three rounds
+(`SequenceGame`, `rings_open`) → brass tube. Sliding tiles (`tiles_solved`) → bench
+drawer → lens (and the cufflinks), on the bench. Tube + lens → spyglass
 → telescope cradle (`telescope_ready`) → the courtyard plaque gives the founding year in planet
 signs; the star chart puts each sign on an orbit counted out from the Sun (☿ 1, ♆ 8, ♄ 6, ♅ 7) →
-called through the glass to the wall-safe keypad 1867 (`keypad_open`) → signet ring + jewelled
-monocle, and the partition door swings open. Workbench clutter hides carbon rods (pencil jar), a
+the wall-safe keypad 1867 (`keypad_open`) → signet ring + jewelled
+monocle. Workbench clutter hides carbon rods (pencil jar), a
 reflector (dish of screws) and a battery cell (floor) → rods + reflector → arc lamp head, + battery
-→ arc lamp → the empty wall lamp (`lamp_fitted`) → three mirrors steer the beam through the glass
+→ arc lamp → the empty wall lamp (`lamp_fitted`) → three mirrors steer the beam
 into the vault door's eye (`eye_lit`) and the signet ring goes in the seal beside it (`seal_set`) →
 `FlagGate` → `vault_open`. Valuables: pocket watch (window sill), cufflinks (bench drawer), jewelled
 monocle (safe). The plaque and chart are drawn by `tools/gen_gadget_textures.py`; the narrowing
-and the partition come from the one-off `tools/convert_gadget_split.py`.
+comes from the one-off `tools/convert_gadget_narrow.py`.
 
 ## Example chain (the Study)
 

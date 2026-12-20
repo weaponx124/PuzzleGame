@@ -276,35 +276,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 		"gadget":
 			player(0).face_point(Vector3(0, 1.3, -3))
 			player(1).face_point(Vector3(-3.2, 1.6, 0.4))
-		"gadget_obs":  # P1 in the observatory looking west over the open partition door (the playtest view)
-			GameState.set_flag(&"partition_open")
+		"gadget_obs":  # P1 by the safe looking west down the room (the playtest view)
 			player(0).global_position = Vector3(0.6, 0, -1.6)
 			player(0).face_point(Vector3(-2.5, 0.9, -0.6))
 			player(1).global_position = Vector3(1.8, 0, 1.6)
 			player(1).face_point(Vector3(-1.5, 1.4, -2.8))
 			await tree.create_timer(2.5).timeout
 			await frames(2)
-		"gadget_split":  # P1 in the workshop looking through the glass; P2 in the observatory looking back
-			player(0).global_position = Vector3(-0.8, 0, 1.6)
-			player(0).face_point(Vector3(-0.6, 1.2, -3.0))
-			player(1).global_position = Vector3(0.9, 0, -2.2)
-			player(1).face_point(Vector3(-1.5, 1.2, 2.5))
-			GameState.set_flag(&"lamp_fitted")
-			L.get_node("MirrorA").step = 3
-			L.get_node("MirrorB").step = 1
-			await physics_frames(2)
-			await frames(4)
-		"gadget_hatch":  # the pass-through hatch from the workshop side, the tube waiting on the far tray
-			var hatch: PassHatch = L.get_node("Partition/PassHatch/South")
-			player(0).inventory.add(item("brass_tube"))
-			player(0).inventory.held = 0
-			hatch.press(player(0))
-			player(0).global_position = Vector3(-1.75, 0, 0.6)
-			player(0).face_point(Vector3(-1.75, 1.1, -0.3))
-			player(1).global_position = Vector3(-1.75, 0, -1.3)
-			player(1).face_point(Vector3(-1.75, 1.05, -0.5))
-			await physics_frames(2)
-			await frames(4)
 		"gadget_back":
 			await walk_to(player(0), L.get_node("MirrorC"), 0.0, 1.4)
 			player(0).face_point(Vector3(-2.0, 1.0, 2.8))
