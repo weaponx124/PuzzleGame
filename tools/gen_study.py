@@ -315,7 +315,7 @@ CALLS = {
     "rival": ["R.: Good evening, Lord Whitlock's little helpers.",
               "R.: I'm afraid the plans have already left the building. With me.",
               "R.: But do have a look around. The old man hid such charming puzzles.",
-              "R.: Count his curios, mind his mice... and don't trust every painting you see.",
+              "R.: Mind his wires, mind his mice... and don't trust every painting you see.",
               "R.: Ta-ta!"],
     "housekeeper": ["Mrs. Pell: Whitlock residence, Mrs. Pell speaking.",
                     "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.",

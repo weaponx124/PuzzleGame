@@ -272,11 +272,17 @@ def count_plate():
     img = Image.new("RGB", (768, 366), (34, 26, 22))
     d = ImageDraw.Draw(img)
     d.rectangle([8, 8, 759, 357], outline=(222, 178, 74), width=8)
-    font = ImageFont.truetype(SERIF, 30)
+    small = ImageFont.truetype(SERIF, 26)
     for i, k in enumerate(COUNT_ICONS):
         cx = 128 + i * 256
-        icon(d, k, cx, 160, 200, (232, 196, 100))
-        d.text((cx, 310), "Put me through", font=font, fill=(200, 160, 80), anchor="mm")
+        gold = (232, 196, 100)
+        icon(d, k, cx, 128, 140, gold)
+        # A patch cord hangs from each picture down to its plug, like the switchboard's.
+        cord = [(cx + 9 * math.sin(2 * math.pi * t / 24), 204 + t * 2.2) for t in range(25)]
+        d.line(cord, fill=gold, width=6, joint="curve")
+        d.rounded_rectangle([cx - 11, 256, cx + 11, 278], radius=4, fill=gold)
+        d.rectangle([cx - 4, 278, cx + 4, 290], fill=gold)
+        d.text((cx, 322), "Put me through", font=small, fill=(200, 160, 80), anchor="mm")
         if i:
             d.line([i * 256, 40, i * 256, 326], fill=(150, 116, 60), width=4)
     return img

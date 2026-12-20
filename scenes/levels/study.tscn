@@ -1252,7 +1252,7 @@ numbers = {
 "7355": "housekeeper"
 }
 calls = {
-"rival": PackedStringArray("R.: Good evening, Lord Whitlock's little helpers.", "R.: I'm afraid the plans have already left the building. With me.", "R.: But do have a look around. The old man hid such charming puzzles.", "R.: Count his curios, mind his mice... and don't trust every painting you see.", "R.: Ta-ta!"),
+"rival": PackedStringArray("R.: Good evening, Lord Whitlock's little helpers.", "R.: I'm afraid the plans have already left the building. With me.", "R.: But do have a look around. The old man hid such charming puzzles.", "R.: Mind his wires, mind his mice... and don't trust every painting you see.", "R.: Ta-ta!"),
 "housekeeper": PackedStringArray("Mrs. Pell: Whitlock residence, Mrs. Pell speaking.", "Mrs. Pell: The hour of the master's great idea? Oh, he's ever so proud of it.", "Mrs. Pell: He has the cuckoo clock call it out for visitors. Hold the line, dear...", "...", "~cuckoo*5", "...", "Mrs. Pell: There. Did you count them all? Good night, dear."),
 "wrong": PackedStringArray("Operator: I'm sorry, caller, that number is not in service.", "Operator: Please check the number and dial again.")
 }
