@@ -572,13 +572,14 @@ material = ExtResource("mat_wood")
 font = ExtResource("font_hand")
 position = Vector3(2.97, 1.55, -0.4)
 rotation_degrees = Vector3(0, -90, 0)
-pixel_size = 0.0012
 text = "Every circle
 begins the same:
 3 · 1 · 4"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.07, 1)
-outline_size = 0
+pixel_size = 0.00048
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.042, 1)
+outline_modulate = Color(0.09, 0.06, 0.042, 1)
 
 [node name="Doorway" type="MeshInstance3D" parent="."]
 position = Vector3(1.2, 1.05, 2.495)
@@ -980,7 +981,6 @@ mesh = SubResource("letter_sheet")
 [node name="Text" type="Label3D" parent="Letter"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0, 0.0015)
-pixel_size = 0.00022
 text = "Sir,
 
 You ask where my great idea was born. Not in this study, I assure you. It came to me in a gondola, in the city of canals, as the bells struck the hour I shall never forget.
@@ -989,11 +989,13 @@ I keep that city under my hand to this day, though they tell me the world turns 
 
 Your servant,
 Whitlock"
-font_size = 40
-outline_size = 0
-modulate = Color(0.12, 0.08, 0.05, 1)
 autowrap_mode = 3
-width = 860.0
+width = 2580.0
+pixel_size = 0.000073
+font_size = 120
+outline_size = 10
+modulate = Color(0.072, 0.048, 0.03, 1)
+outline_modulate = Color(0.072, 0.048, 0.03, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Letter"]
 collision_layer = 2
@@ -1186,11 +1188,12 @@ mesh = SubResource("rival_card")
 [node name="Initial" type="Label3D" parent="ExitDoor/RivalCard"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0, 0.0015)
-pixel_size = 0.0006
 text = "R."
-font_size = 64
-outline_size = 0
-modulate = Color(0.45, 0.06, 0.05, 1)
+pixel_size = 0.00024
+font_size = 160
+outline_size = 13
+modulate = Color(0.27, 0.036, 0.03, 1)
+outline_modulate = Color(0.27, 0.036, 0.03, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="ExitDoor/RivalCard"]
 collision_layer = 2

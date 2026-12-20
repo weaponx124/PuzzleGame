@@ -1399,21 +1399,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Miss Finch"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_MissFinch/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Miss Finch"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_MissFinch"]
 collision_layer = 2
@@ -1444,21 +1446,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Lord Whitlock"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_LordWhitlock/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Lord Whitlock"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_LordWhitlock"]
 collision_layer = 2
@@ -1489,21 +1493,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Mr. Rook"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_MrRook/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Mr. Rook"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_MrRook"]
 collision_layer = 2
@@ -1534,21 +1540,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Colonel Bly"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_ColonelBly/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Colonel Bly"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_ColonelBly"]
 collision_layer = 2
@@ -1579,21 +1587,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Professor Hale"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_ProfessorHale/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Professor Hale"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_ProfessorHale"]
 collision_layer = 2
@@ -1624,21 +1634,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Lady Whitlock"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_LadyWhitlock/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Lady Whitlock"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_LadyWhitlock"]
 collision_layer = 2
@@ -1669,21 +1681,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "The Vicar"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_theVicar/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "The Vicar"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_theVicar"]
 collision_layer = 2
@@ -1714,21 +1728,23 @@ mesh = SubResource("card_face")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, 0.0195)
 rotation_degrees = Vector3(-20, 0, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Countess Vane"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="NameBack" type="Label3D" parent="Seating/Card_CountessVane/Card"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.03, -0.0195)
 rotation_degrees = Vector3(20, 180, 0)
-pixel_size = 0.0002
+pixel_size = 0.0001
 text = "Countess Vane"
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Seating/Card_CountessVane"]
 collision_layer = 2
@@ -3140,11 +3156,12 @@ shape = SubResource("tg_shape")
 font = ExtResource("font_hand")
 position = Vector3(0.35, 0.785, 0.1)
 rotation_degrees = Vector3(-90, 0, 0)
-pixel_size = 0.0003
+pixel_size = 0.0001
 text = "WIRE FROM R."
-font_size = 64
-modulate = Color(0.15, 0.1, 0.08, 1)
-outline_size = 0
+font_size = 160
+outline_size = 13
+modulate = Color(0.09, 0.06, 0.048, 1)
+outline_modulate = Color(0.09, 0.06, 0.048, 1)
 
 [node name="Pedestal" type="Node3D" parent="."]
 position = Vector3(7, 0, -1.7)

@@ -160,8 +160,9 @@ rooms in the order he robbed them) → `bells_rung` → the prize door on R.'s c
 The greenhouse is a walled garden (22 × 17 m, outdoors) with the glasshouse along its north side;
 you come in at the iron gate in the south wall. Open from the start, spread over the garden: the
 stepping stones (west lawn), the three gnomes, the hedge maze (east) and the marble maze (in the
-glasshouse). Gnomes: a rhyme on the potting shed says where each looks (the Fisher at his pond,
-the Reader up at the gazebo, Sleepy home at the glasshouse); turn all three (`Swivel`s in a
+glasshouse). Gnomes: a riddle rhyme on the potting shed (the Fisher's heart is in his pond; the
+Reader mustn't have the sun in his eyes, so he faces along his own shadow; Sleepy turns his back on
+the cockerel weathervane on the gazebo, `tools/convert_gnome_riddles.py`); turn all three (`Swivel`s in a
 `SwivelSet`, `gnomes_minded`) and the shed door swings open on the potting bench and the planting
 plan. Hedge maze: walk it while a partner on the gazebo deck calls the turns (solo: read the maze
 plan on the deck's wall first); the cherub at its heart holds the pump house key → the pump house
@@ -190,8 +191,10 @@ also draws the maze plan.
 The music wing is two rooms: the music room and, through a wide archway in its west wall, the
 parlour (fireplace, card table, drinks cabinet, portrait). Open from the start: the portrait, the
 card table and mantel clock, the musical glasses, the bench, the music box (to look at). Cards: four
-playing cards lie on the card table, each with a little clock pencilled on it; Lady Whitlock's note
-says the King keeps the hours and the Jack the minutes → set the mantel clock (`ClockHands`, 4:45,
+playing cards lie on the card table (7♥, Q♠, 3♦, 10♣), each with one pencilled clock hand; Lady
+Whitlock's note is a little whist deduction (My Lord's card gives the hours, Hobbs's the minutes; she and
+Hobbs held one colour, hers higher; Mrs. Pell held the highest card) → 10♣ and 3♦ → set the mantel
+clock (`ClockHands`, 4:45, `tools/convert_whist_clock.py`,
 `parlour_clock_set`) → its base opens on the cabinet key → cabinet keyhole (`cabinet_unlocked`) →
 drawer → winding key. The portrait on the parlour wall swings open on a hinge (`Swing`, `portrait_moved`) and uncovers
 the bird print. The piano bench is a memory game (`PairsGame`): three cards show a bird's shape,
@@ -241,7 +244,8 @@ by Whitlock's blueprint of the mouse-ways on the east wall (one reads, one pulls
 (`vent_open`; wrong turns meet a mousetrap, the fireplace or the pinboard ledge) → cameo + a
 corner. Circle the forger's four mistakes on the west-wall copy against the original over the
 fireplace (`SpotDifference`, `forgery_spotted`) → it swings open on the snuffbox + a corner.
-Letter ("the city of canals") → `GlobeBox` to Venice (`globe_open`) → astrolabe + a corner. Four
+Letter (his London watch read seven while the city's bells struck noon; each meridian is an hour) →
+five lines east → `GlobeBox` to Bombay (`globe_open`, `tools/convert_globe_hours.py`) → astrolabe + a corner. Four
 corners on the pinboard, turned upright (`NoteBoard`, `note_whole`) → "dial her by name:
 P-E-L-L" → the letters under the dial's numbers give 7 3 5 5: the housekeeper holds the phone to
 the cuckoo, which calls five times (`housekeeper_heard`) → door clock to 5:00 (`exit_open`).
@@ -260,6 +264,11 @@ eleven → `ClockHands` on the exit door (`exit_open`). Valuables: astrolabe (gl
 (niche behind the `Swing` portrait), silver snuffbox (side table).
 
 ## Art
+
+**Handwriting.** Handwritten notes (Label3D with the NothingYouCouldDo font) are rendered large and
+scaled down, with an outline in the ink colour to thicken the strokes: get the numbers from
+`handwriting()` in `tools/convert_handwriting.py` (it also rescales an autowrap `width`). Put them on
+paper that isn't pure white (about 0.84 albedo) so the page doesn't glare.
 
 **Lighting.** Every Level adds `PuzzleLights` (scripts/fx/puzzle_lights.gd): a soft warm pool of
 light over each open puzzle (an active Hint's `spot`), placed above it and out into the room; it

@@ -392,6 +392,8 @@ func test_solo_whole_room() -> void:
 	await _take(p, node("Forgery/NotePiece1"))
 	# Globe.
 	var globe: GlobeBox = node("GlobeBox")
+	check(String(node("Letter").text).contains("seven in the morning"), "the letter gives the watch and the bells")
+	check_eq(globe.target_step, 5, "noon there at seven in London: five hours, five lines east, Bombay")
 	await inspect(p, globe)
 	await aim_cursor_at(p, globe.spin)
 	for i in globe.steps:

@@ -36,17 +36,17 @@ puzzle asks for and build our own version in the Whitlock mansion, never a copy 
 | | Three mirrors steer a light beam (`Mirror`, `LightEmitter`) | Gadget Room |
 | **Word / letter** | Dial a name on the phone (letters under the numbers) | Study |
 | | Torn note: pin the pieces, turn them upright (`NoteBoard`) | Study |
-| **Geography / reference** | Turn the globe to the city in the letter (`GlobeBox`) | Study |
+| **Geography / reference** | Count meridians east by the time difference, turn the globe there (`GlobeBox`) | Study |
 | | Planet signs counted out as orbits → safe code (star chart) | Gadget Room |
 | **Memory** | Signal lamp Simon-says, one watches and calls (`SequenceGame`) | Gadget Room |
 | | Bird memory cards matched to a print (`PairsGame`) | Music Room |
 | **Music / sound** | Tune the glasses to the organ (`TuneGlass`) | Parlour |
 | | Hum the record's notes on the harp (`HarpStrings`) | Music Room |
 | | Organ-and-piano duet (`Duet`) | Music Room |
-| **Time / dials** | Set a clock from pencilled card clues (`ClockHands`) | Parlour, Study door |
+| **Time / dials** | Whist deduction: whose card sets the clock (`ClockHands`) | Parlour, Study door |
 | | Ring stack painted by a planting plan (`RingStack`) | Greenhouse |
 | **Spatial / sliding** | Sliding tiles picture (`SlidingTiles`) | Gadget Room |
-| | Turn the gnomes to where a rhyme says they look (`Swivel`) | Courtyard |
+| | Turn the gnomes by a riddle: pond, own shadow, back to the cockerel (`Swivel`) | Courtyard |
 | **Action** | Snip-the-creepers whack-a-mole (`WhackGame`) | Greenhouse |
 | | Stand on two plates at once (`PressurePlate`) | Courtyard |
 | **Assembly** | Combine items (tube + lens → spyglass), sockets, keys, hidden pickups | Everywhere |

@@ -288,16 +288,23 @@ func test_gnomes_open_the_shed() -> void:
 
 func test_gnomes_face_what_the_rhyme_says() -> void:
 	await _to_greenhouse()
-	var looks := {"Fisher": node("Pond"), "Reader": node("Courtyard/Gazebo/Mound"), "Sleepy": node("EntryDoor")}
-	for nm: String in looks:
-		var g: Swivel = node("Courtyard/Gnomes/" + nm)
+	var sun: DirectionalLight3D = node("Sun")
+	var shadow := -sun.global_basis.z  # the way the light travels, so the way shadows fall
+	var vane: Node3D = node("Courtyard/Gazebo/Weathervane")
+	var g: Swivel
+	for nm: String in ["Fisher", "Reader", "Sleepy"]:
+		g = node("Courtyard/Gnomes/" + nm)
 		g.step = g.target
 		var face: Vector3 = (g.get_node("Turn") as Node3D).global_basis.z
-		var to: Vector3 = (looks[nm] as Node3D).global_position - g.global_position
+		var want: Vector3
+		match nm:
+			"Fisher": want = (node("Pond") as Node3D).global_position - g.global_position
+			"Reader": want = shadow
+			_: want = g.global_position - vane.global_position
 		face.y = 0.0
-		to.y = 0.0
-		check(rad_to_deg(face.angle_to(to)) < 25.0, "%s at its target looks at its thing (%.0f degrees off)"
-			% [nm, rad_to_deg(face.angle_to(to))])
+		want.y = 0.0
+		check(rad_to_deg(face.angle_to(want)) < 25.0, ("%s at its target: pond / along its shadow / back to the "
+			+ "cockerel (%.0f degrees off)") % [nm, rad_to_deg(face.angle_to(want))])
 
 
 func test_marble_maze() -> void:

@@ -68,10 +68,10 @@
 [ext_resource type="Material" path="res://materials/glass.tres" id="mat_glass"]
 [ext_resource type="Material" path="res://materials/wallpaper_study.tres" id="mat_wall_parlour"]
 [ext_resource type="PackedScene" path="res://scenes/decor/potted_plant.tscn" id="decor_potted_plant"]
-[ext_resource type="Texture2D" path="res://assets/textures/generated/card_king.png" id="tex_card_king"]
-[ext_resource type="Texture2D" path="res://assets/textures/generated/card_jack.png" id="tex_card_jack"]
-[ext_resource type="Texture2D" path="res://assets/textures/generated/card_queen.png" id="tex_card_queen"]
-[ext_resource type="Texture2D" path="res://assets/textures/generated/card_ace.png" id="tex_card_ace"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_seven.png" id="tex_card_seven"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_queen.png" id="tex_card_queen_spades"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_three.png" id="tex_card_three"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_ten.png" id="tex_card_ten"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -885,45 +885,45 @@ radial_segments = 24
 radius = 0.5
 height = 0.76
 
-[sub_resource type="StandardMaterial3D" id="card_mat_king"]
-albedo_texture = ExtResource("tex_card_king")
+[sub_resource type="StandardMaterial3D" id="card_mat_seven"]
+albedo_texture = ExtResource("tex_card_seven")
 roughness = 0.7
 
-[sub_resource type="QuadMesh" id="card_king"]
-material = SubResource("card_mat_king")
+[sub_resource type="QuadMesh" id="card_seven"]
+material = SubResource("card_mat_seven")
 size = Vector2(0.1, 0.14)
 
-[sub_resource type="StandardMaterial3D" id="card_mat_jack"]
-albedo_texture = ExtResource("tex_card_jack")
+[sub_resource type="StandardMaterial3D" id="card_mat_queen_spades"]
+albedo_texture = ExtResource("tex_card_queen_spades")
 roughness = 0.7
 
-[sub_resource type="QuadMesh" id="card_jack"]
-material = SubResource("card_mat_jack")
+[sub_resource type="QuadMesh" id="card_queen_spades"]
+material = SubResource("card_mat_queen_spades")
 size = Vector2(0.1, 0.14)
 
-[sub_resource type="StandardMaterial3D" id="card_mat_queen"]
-albedo_texture = ExtResource("tex_card_queen")
+[sub_resource type="StandardMaterial3D" id="card_mat_three"]
+albedo_texture = ExtResource("tex_card_three")
 roughness = 0.7
 
-[sub_resource type="QuadMesh" id="card_queen"]
-material = SubResource("card_mat_queen")
+[sub_resource type="QuadMesh" id="card_three"]
+material = SubResource("card_mat_three")
 size = Vector2(0.1, 0.14)
 
-[sub_resource type="StandardMaterial3D" id="card_mat_ace"]
-albedo_texture = ExtResource("tex_card_ace")
+[sub_resource type="StandardMaterial3D" id="card_mat_ten"]
+albedo_texture = ExtResource("tex_card_ten")
 roughness = 0.7
 
-[sub_resource type="QuadMesh" id="card_ace"]
-material = SubResource("card_mat_ace")
+[sub_resource type="QuadMesh" id="card_ten"]
+material = SubResource("card_mat_ten")
 size = Vector2(0.1, 0.14)
 
 [sub_resource type="StandardMaterial3D" id="whist_note_mat"]
-albedo_color = Color(0.95, 0.92, 0.84, 1)
+albedo_color = Color(0.84, 0.8, 0.7, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="whist_note"]
 material = SubResource("whist_note_mat")
-size = Vector3(0.22, 0.002, 0.12)
+size = Vector3(0.36, 0.002, 0.18)
 
 [sub_resource type="BoxShape3D" id="card_table_shell"]
 size = Vector3(0.9, 0.06, 0.6)
@@ -1143,12 +1143,12 @@ material = SubResource("ribbon_sapphire")
 size = Vector3(0.032, 0.016, 0.006)
 
 [sub_resource type="StandardMaterial3D" id="glasses_card_mat"]
-albedo_color = Color(0.96, 0.93, 0.86, 1)
+albedo_color = Color(0.84, 0.8, 0.7, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="glasses_card"]
 material = SubResource("glasses_card_mat")
-size = Vector3(0.2, 0.12, 0.004)
+size = Vector3(0.46, 0.21, 0.004)
 
 [sub_resource type="BoxShape3D" id="dcab_shell"]
 size = Vector3(1.2, 0.26, 0.44)
@@ -2449,7 +2449,7 @@ position = Vector3(0, 1.4, 0)
 script = ExtResource("hint")
 title = "The parlour clock"
 done_flag = &"cabinet_unlocked"
-tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key is in the parlour, through the arch.", "The cards on the parlour's card table each have a little clock pencilled on them. The note beside them says which cards set the mantel clock.", "The King's pencilled hand gives the hour (4), the Jack's the minutes (9 on the dial: 45). Set the mantel clock to 4:45: its base opens on the cabinet key.")
+tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key is in the parlour, through the arch.", "Each card on the parlour's card table has one clock hand pencilled on it. Lady Whitlock's note says whose card sets the hours and whose the minutes, but not who held which card: work it out from her two other remarks.", "Mrs. Pell held the highest card: the Queen. If Lady Whitlock and Hobbs shared black she'd hold the Queen herself, so they held the reds: her 7 of hearts, his 3 of diamonds. That leaves His Lordship the 10 of clubs.", "The 10 of clubs points to 4 (the hour), the 3 of diamonds to 9 (45 minutes). Set the mantel clock to 4:45: its base opens on the cabinet key.")
 spot = NodePath("../../MantelClock")
 
 [node name="Bench" type="Node" parent="Hints"]
@@ -3034,7 +3034,7 @@ view_offset = Vector3(0, 1.45, 0.42)
 focus_offset = Vector3(0, 0.74, -0.02)
 prompt = "Look at the cards"
 clue_title = "The last hand of whist"
-clue_text = "Four cards left face up on the card table, each with a little clock pencilled on it: the King's hand points to 4, the Jack's to 9, the Queen's to 2, the Ace's to 7. Lady Whitlock's note: \"I set the parlour clock by the deal. The King keeps the hours; the Jack minds the minutes.\""
+clue_text = "Four cards left face up on the card table, each with one clock hand pencilled on it: the 7 of hearts points to 2, the Queen of spades to 7, the 3 of diamonds to 9, the 10 of clubs to 4. Lady Whitlock's note: \"I set the parlour clock by our last hand. We each pencilled a hand on our card: My Lord's keeps the hours, Hobbs's the minutes. Hobbs and I held the same colour, and mine was the higher. Mrs. Pell held the highest card of all.\""
 
 [node name="Top" type="MeshInstance3D" parent="CardTable"]
 position = Vector3(0, 0.72, 0)
@@ -3060,25 +3060,25 @@ collision_mask = 0
 position = Vector3(0, 0.38, 0)
 shape = SubResource("card_table_body")
 
-[node name="CardKing" type="MeshInstance3D" parent="CardTable"]
+[node name="CardSeven" type="MeshInstance3D" parent="CardTable"]
 position = Vector3(-0.24, 0.746, -0.06)
 rotation_degrees = Vector3(-90, 4, 0)
-mesh = SubResource("card_king")
-
-[node name="CardJack" type="MeshInstance3D" parent="CardTable"]
-position = Vector3(-0.08, 0.746, -0.04)
-rotation_degrees = Vector3(-90, -3, 0)
-mesh = SubResource("card_jack")
+mesh = SubResource("card_seven")
 
 [node name="CardQueen" type="MeshInstance3D" parent="CardTable"]
+position = Vector3(-0.08, 0.746, -0.04)
+rotation_degrees = Vector3(-90, -3, 0)
+mesh = SubResource("card_queen_spades")
+
+[node name="CardThree" type="MeshInstance3D" parent="CardTable"]
 position = Vector3(0.08, 0.746, -0.06)
 rotation_degrees = Vector3(-90, 6, 0)
-mesh = SubResource("card_queen")
+mesh = SubResource("card_three")
 
-[node name="CardAce" type="MeshInstance3D" parent="CardTable"]
+[node name="CardTen" type="MeshInstance3D" parent="CardTable"]
 position = Vector3(0.24, 0.746, -0.04)
 rotation_degrees = Vector3(-90, -5, 0)
-mesh = SubResource("card_ace")
+mesh = SubResource("card_ten")
 
 [node name="Note" type="MeshInstance3D" parent="CardTable"]
 position = Vector3(0, 0.745, 0.17)
@@ -3089,14 +3089,18 @@ mesh = SubResource("whist_note")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.7475, 0.17)
 rotation_degrees = Vector3(-90, -4, 0)
-pixel_size = 0.0003
-text = "I set the parlour clock by the deal.
-The King keeps the hours;
-the Jack minds the minutes.
+text = "I set the parlour clock by our last hand.
+We each pencilled a hand on our card:
+My Lord's keeps the hours, Hobbs's the minutes.
+Hobbs and I held the same colour,
+and mine was the higher.
+Mrs. Pell held the highest card of all.
 — Lady W."
-font_size = 40
-outline_size = 0
-modulate = Color(0.2, 0.18, 0.3, 1)
+pixel_size = 0.00013
+font_size = 120
+outline_size = 10
+modulate = Color(0.12, 0.108, 0.18, 1)
+outline_modulate = Color(0.12, 0.108, 0.18, 1)
 
 [node name="Shell" type="StaticBody3D" parent="CardTable"]
 collision_layer = 3
@@ -3458,21 +3462,22 @@ position = Vector3(0, 0.1, 0)
 shape = SubResource("tune_glass_hit")
 
 [node name="Card" type="MeshInstance3D" parent="DrinksCabinet"]
-position = Vector3(0, 0.99, -0.16)
+position = Vector3(0, 1.05, -0.16)
 rotation_degrees = Vector3(-12, 0, 0)
 mesh = SubResource("glasses_card")
 
 [node name="CardText" type="Label3D" parent="DrinksCabinet"]
 font = ExtResource("font_hand")
-position = Vector3(0, 0.99, -0.1575)
+position = Vector3(0, 1.05, -0.1575)
 rotation_degrees = Vector3(-12, 0, 0)
-pixel_size = 0.0003
 text = "Each ribbon sings with the
 organ pipe of its own colour.
 — Lady W."
-font_size = 40
-outline_size = 0
-modulate = Color(0.2, 0.18, 0.3, 1)
+pixel_size = 0.00024
+font_size = 120
+outline_size = 10
+modulate = Color(0.12, 0.108, 0.18, 1)
+outline_modulate = Color(0.12, 0.108, 0.18, 1)
 
 [node name="Shell" type="StaticBody3D" parent="DrinksCabinet"]
 collision_layer = 3

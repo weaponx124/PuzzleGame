@@ -199,11 +199,13 @@ def set_block(text, header_prefix, prop, value):
     return text[:i] + blk + text[j:]
 
 
-LETTER = ("Sir,\nYou ask where my great idea was born. Not in this study, I assure you. It came to me in a "
-          "gondola, in the city of canals.\nI keep that city under my hand to this day, though they tell me "
-          "the world turns perfectly well without me.\nYour servant,\nWhitlock")
+LETTER = ("Sir,\nYou ask where my great idea was born. Not in this study, I assure you, but far from home. "
+          "My pocket watch, which I never set from London time, said seven in the morning; the city's bells "
+          "were striking noon, and the sun stood over my head.\nOn my globe each line from pole to pole is one "
+          "hour of the sun's road. Find my city and you will find what I keep there.\nYour servant,\nWhitlock")
 scene = set_block(scene, '[node name="Letter" type="Node3D" parent="."]', "text", q(LETTER))
 scene = set_block(scene, '[node name="Text" type="Label3D" parent="Letter"]', "text", q(LETTER))
+scene = set_block(scene, '[node name="GlobeBox" type="Node3D" parent="."]', "target_step", "5")  # Bombay
 scene = set_block(scene, '[node name="Hands" type="Node3D" parent="ExitDoor/DoorClock"]', "target", "300")
 scene = set_block(scene, '[node name="RivalCard" type="Node3D" parent="ExitDoor"]', "text", q(
     "Five o'clock! The old fool's great idea came to him at teatime, and he taught a cuckoo to "
@@ -600,9 +602,11 @@ HINTS = [
         "four instead of ten past ten."]),
     ("Globe", "The globe", "", "globe_open", "GlobeBox", [
         "The big globe by the window has a brass knob on its north pole.",
-        "Read the letter on the desk. Where did Whitlock have his great idea?",
-        "“The city of canals” is Venice. Spin the globe until Venice sits under the brass ring, then press "
-        "the knob."]),
+        "Read the letter on the desk. Whitlock's watch kept London time while the bells kept the city's: how "
+        "many hours apart were they?",
+        "Noon in the city at seven in London: the city is five hours ahead. The sun comes up in the east, so "
+        "places east of London are ahead of it. Count five lines east from London on the globe.",
+        "Five lines east of London is Bombay. Spin it under the brass ring, then press the knob."]),
     ("Note", "The torn note", "", "note_whole", "Pinboard", [
         "Whitlock tore a note in four and hid the corners. The pinboard on the east wall shows where they go.",
         "The corners are in the lockbox, behind the vent grille, behind the forged painting and inside the globe.",

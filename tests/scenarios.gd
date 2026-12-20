@@ -33,6 +33,11 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(-3.0, 1.3, -0.2))
 			await physics_frames(2)
 			await frames(4)
+		"new_study_letter":  # P1 reads the letter on the desk; P2 at the globe
+			L.get_node("Letter").interact(player(0))
+			await inspect(player(1), L.get_node("GlobeBox"))
+			await tree.create_timer(2.6).timeout
+			await frames(2)
 		"new_study_east":  # P1 at the curio shelves and globe; P2 at the pinboard and vent
 			player(0).global_position = Vector3(0.6, 0, -0.4)
 			player(0).face_point(Vector3(2.0, 1.2, -2.5))
@@ -274,6 +279,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(0).face_point(Vector3(-1.0, 1.2, 4.0))
 			player(1).global_position = Vector3(-1.5, 0, 13.5)
 			player(1).face_point(Vector3(8.0, 1.0, 14.0))
+			await physics_frames(2)
+			await frames(4)
+		"greenhouse_gnomes":  # P1 by Sleepy looking up at the gazebo's cockerel; P2 by the Reader and the shadows
+			player(0).global_position = Vector3(-3.0, 0, 9.0)
+			player(0).face_point(Vector3(8.5, 6.4, 18.4))
+			player(1).global_position = Vector3(-0.4, 0, 17.6)
+			player(1).face_point(Vector3(-2.4, 0.3, 18.6))
 			await physics_frames(2)
 			await frames(4)
 		"greenhouse_west":  # the pond and the potting shed; P2 at the gnomes

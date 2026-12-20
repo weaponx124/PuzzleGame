@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjt1fhn2ao460"
-path.s3tc="res://.godot/imported/card_king.png-d3fcf2208e1ffb4319ef9b9daa70dce6.s3tc.ctex"
+uid="uid://0eeroe2aivs0"
+path.s3tc="res://.godot/imported/card_whist_ten.png-63a6fe100cf448cf8d8b0945424f52cc.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/textures/generated/card_king.png"
-dest_files=["res://.godot/imported/card_king.png-d3fcf2208e1ffb4319ef9b9daa70dce6.s3tc.ctex"]
+source_file="res://assets/textures/generated/card_whist_ten.png"
+dest_files=["res://.godot/imported/card_whist_ten.png-63a6fe100cf448cf8d8b0945424f52cc.s3tc.ctex"]
 
 [params]
 

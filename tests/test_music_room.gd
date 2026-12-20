@@ -51,10 +51,10 @@ func test_mantel_clock_gives_cabinet_key() -> void:
 	var key: Pickup = node("CabinetKey")
 	check(not key.is_pickable(), "key shut in the clock's base")
 	var hands: ClockHands = node("MantelClock/Hands")
-	check_eq(hands.target, 4 * 60 + 45, "the King's hour and the Jack's minutes: 4:45")
+	check_eq(hands.target, 4 * 60 + 45, "His Lordship's 10 of clubs gives the hour, Hobbs's 3 of diamonds the minutes: 4:45")
 	await inspect(p, node("CardTable"))
 	check(p.inspecting == node("CardTable"), "the cards can be studied")
-	check(GameState.journal.any(func(e: Dictionary) -> bool: return "King keeps the hours" in String(e.text)),
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "Mrs. Pell held the highest card" in String(e.text)),
 		"Lady Whitlock's note goes in the journal")
 	await tap(p, &"back")
 	await inspect(p, node("MantelClock"))

@@ -64,6 +64,7 @@
 [ext_resource type="Material" path="res://materials/hedge.tres" id="mat_hedge"]
 [ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="level_exit"]
 
+
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.36, 0.55, 0.78, 1)
 sky_horizon_color = Color(0.78, 0.84, 0.86, 1)
@@ -1762,6 +1763,68 @@ height = 0.06
 [sub_resource type="BoxShape3D" id="dining_exit"]
 size = Vector3(1.6, 2.0, 1.4)
 
+
+[sub_resource type="StandardMaterial3D" id="vane_iron"]
+albedo_color = Color(0.1, 0.09, 0.08, 1)
+roughness = 0.5
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="vane_comb"]
+albedo_color = Color(0.75, 0.12, 0.08, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="vane_spindle"]
+material = SubResource("vane_iron")
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.9
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="vane_arm"]
+material = SubResource("vane_iron")
+size = Vector3(0.7, 0.025, 0.025)
+
+[sub_resource type="SphereMesh" id="vane_body"]
+material = SubResource("vane_iron")
+radius = 0.2
+height = 0.3
+
+[sub_resource type="BoxMesh" id="vane_neck"]
+material = SubResource("vane_iron")
+size = Vector3(0.1, 0.24, 0.04)
+
+[sub_resource type="SphereMesh" id="vane_head"]
+material = SubResource("vane_iron")
+radius = 0.08
+height = 0.16
+
+[sub_resource type="CylinderMesh" id="vane_beak"]
+material = SubResource("vane_iron")
+top_radius = 0
+bottom_radius = 0.03
+height = 0.08
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="vane_wattle"]
+material = SubResource("vane_comb")
+size = Vector3(0.04, 0.07, 0.03)
+
+[sub_resource type="BoxMesh" id="vane_tail0"]
+material = SubResource("vane_iron")
+size = Vector3(0.07, 0.38, 0.03)
+
+[sub_resource type="BoxMesh" id="vane_tail1"]
+material = SubResource("vane_iron")
+size = Vector3(0.07, 0.42, 0.03)
+
+[sub_resource type="BoxMesh" id="vane_tail2"]
+material = SubResource("vane_iron")
+size = Vector3(0.07, 0.34, 0.03)
+
+[sub_resource type="BoxMesh" id="vane_leg"]
+material = SubResource("vane_iron")
+size = Vector3(0.025, 0.14, 0.025)
+
 [node name="Greenhouse" type="Node3D"]
 script = ExtResource("level")
 title = "The Greenhouse"
@@ -2228,7 +2291,7 @@ position = Vector3(-6.5, 0.9, -10)
 mesh = SubResource("hedge_6")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-32, 62, 0)
+rotation_degrees = Vector3(-32, 90, 0)
 light_color = Color(1, 0.92, 0.78, 1)
 light_energy = 2.0
 shadow_enabled = true
@@ -2505,21 +2568,23 @@ mesh = SubResource("tag")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.075, 0.016)
 rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
 text = "Nymphaea alba"
-font_size = 64
+pixel_size = 0.00008
+font_size = 160
+outline_size = 13
 modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
+outline_modulate = Color(0.92, 0.92, 0.88, 1)
 
 [node name="Common" type="Label3D" parent="LilyLabel"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.045, 0.02)
 rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
 text = "White water lily"
-font_size = 64
+pixel_size = 0.00008
+font_size = 160
+outline_size = 13
 modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
+outline_modulate = Color(0.92, 0.92, 0.88, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="LilyLabel"]
 collision_layer = 2
@@ -3493,21 +3558,23 @@ mesh = SubResource("tag")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.075, 0.016)
 rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
 text = "Ipomoea purpurea"
-font_size = 64
+pixel_size = 0.00008
+font_size = 160
+outline_size = 13
 modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
+outline_modulate = Color(0.92, 0.92, 0.88, 1)
 
 [node name="Common" type="Label3D" parent="GloryLabel"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.045, 0.02)
 rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
 text = "Morning glory"
-font_size = 64
+pixel_size = 0.00008
+font_size = 160
+outline_size = 13
 modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
+outline_modulate = Color(0.92, 0.92, 0.88, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="GloryLabel"]
 collision_layer = 2
@@ -5679,21 +5746,23 @@ mesh = SubResource("tag")
 font = ExtResource("font_hand")
 position = Vector3(0, 0.075, 0.016)
 rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
 text = "Calendula officinalis"
-font_size = 64
+pixel_size = 0.00008
+font_size = 160
+outline_size = 13
 modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
+outline_modulate = Color(0.92, 0.92, 0.88, 1)
 
 [node name="Common" type="Label3D" parent="MarigoldBed/MarigoldLabel"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.045, 0.02)
 rotation_degrees = Vector3(-15, 0, 0)
-pixel_size = 0.0002
 text = "Pot marigold"
-font_size = 64
+pixel_size = 0.00008
+font_size = 160
+outline_size = 13
 modulate = Color(0.92, 0.92, 0.88, 1)
-outline_size = 0
+outline_modulate = Color(0.92, 0.92, 0.88, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="MarigoldBed/MarigoldLabel"]
 collision_layer = 2
@@ -6578,7 +6647,7 @@ script = ExtResource("inspectable")
 view_offset = Vector3(0, 0, 0.6)
 prompt = "Read the sign"
 clue_title = "The gnome rhyme"
-clue_text = "Shed's locked till my gnomes are minded: the Fisher keeps watch on his pond, the Reader looks up to the gazebo, and Sleepy faces home, the warm glasshouse. — W."
+clue_text = "Shed's locked till my gnomes are minded. The Fisher's heart is in his pond; the Reader mustn't have the sun in his eyes; and Sleepy can't abide the cockerel. — W."
 
 [node name="Board" type="MeshInstance3D" parent="Courtyard/GnomeRhyme"]
 position = Vector3(0, 0, 0.015)
@@ -6587,15 +6656,16 @@ mesh = SubResource("rhyme_board")
 [node name="Text" type="Label3D" parent="Courtyard/GnomeRhyme"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0, 0.032)
-pixel_size = 0.0004
-text = "Shed's locked till my gnomes are minded:
-the Fisher keeps watch on his pond,
-the Reader looks up to the gazebo,
-and Sleepy faces home, the warm glasshouse.
+text = "Shed's locked till my gnomes are minded.
+The Fisher's heart is in his pond;
+the Reader mustn't have the sun in his eyes;
+and Sleepy can't abide the cockerel.
 — W."
-font_size = 40
-outline_size = 0
+pixel_size = 0.000133
+font_size = 120
+outline_size = 10
 modulate = Color(0.98, 0.94, 0.84, 1)
+outline_modulate = Color(0.98, 0.94, 0.84, 1)
 
 [node name="Shell" type="StaticBody3D" parent="Courtyard/GnomeRhyme"]
 collision_layer = 3
@@ -6693,8 +6763,8 @@ shape = SubResource("gnome_hit")
 [node name="Reader" type="Node3D" parent="Courtyard/Gnomes"]
 position = Vector3(-2.4, 0, 18.6)
 script = ExtResource("swivel")
-target = 2
-step = 6
+target = 6
+step = 2
 prompt = "Turn the Reader"
 
 [node name="Plinth" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader"]
@@ -6780,8 +6850,8 @@ shape = SubResource("gnome_hit")
 [node name="Sleepy" type="Node3D" parent="Courtyard/Gnomes"]
 position = Vector3(-4.2, 0, 6.6)
 script = ExtResource("swivel")
-target = 3
-step = 0
+target = 5
+step = 1
 prompt = "Turn Sleepy"
 
 [node name="Plinth" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy"]
@@ -8059,7 +8129,7 @@ mesh = SubResource("topiary_stem")
 script = ExtResource("hint")
 title = "The garden gnomes"
 done_flag = &"gnomes_minded"
-tiers = PackedStringArray("Three garden gnomes stand round the lawn on plinths that turn. The sign by the potting shed door has a rhyme about them.", "Each gnome should face the thing the rhyme gives it: the Fisher his pond, the Reader the gazebo, Sleepy the glasshouse.", "Click a gnome to turn it an eighth of the way round. Turn each until it looks straight at its thing.")
+tiers = PackedStringArray("Three garden gnomes stand round the lawn on plinths that turn. The sign by the potting shed door has a rhyme about them.", "Each gnome has to face the right way. The Fisher is easy: his pond. The other two lines say what each must NOT look at.", "Read with the sun behind you: every shadow in the garden points away from the sun. Look up at the gazebo roof for the cockerel.", "The Fisher faces the lily pond. The Reader faces the way his own shadow falls. Sleepy turns his back on the gazebo's weathervane.")
 spot = NodePath("../../Courtyard/Gnomes/Fisher")
 
 [node name="HedgeMaze" type="Node" parent="Hints"]
@@ -8111,3 +8181,75 @@ requires_flag = &"greenhouse_card_read"
 
 [node name="Shape" type="CollisionShape3D" parent="DiningExit"]
 shape = SubResource("dining_exit")
+
+[node name="Weathervane" type="Node3D" parent="Courtyard/Gazebo"]
+position = Vector3(8.5, 5.95, 18.4)
+
+[node name="Spindle" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("vane_spindle")
+
+[node name="Arm0" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane"]
+position = Vector3(0, 0.35, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("vane_arm")
+
+[node name="Arm1" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane"]
+position = Vector3(0, 0.35, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("vane_arm")
+
+[node name="Cockerel" type="Node3D" parent="Courtyard/Gazebo/Weathervane"]
+position = Vector3(0, 1.0, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="Body" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.2, 0.9, 0.18)
+mesh = SubResource("vane_body")
+
+[node name="Neck" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0.2, 0.18, 0)
+rotation_degrees = Vector3(0, 0, -20)
+mesh = SubResource("vane_neck")
+
+[node name="Head" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0.26, 0.32, 0)
+scale = Vector3(1, 1, 0.4)
+mesh = SubResource("vane_head")
+
+[node name="Beak" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0.36, 0.32, 0)
+rotation_degrees = Vector3(0, 0, -90)
+mesh = SubResource("vane_beak")
+
+[node name="Comb" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0.25, 0.41, 0)
+mesh = SubResource("vane_comb")
+
+[node name="Wattle" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0.31, 0.25, 0)
+mesh = SubResource("vane_wattle")
+
+[node name="Tail0" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(-0.2659, 0.253, 0)
+rotation_degrees = Vector3(0, 0, 35)
+mesh = SubResource("vane_tail0")
+
+[node name="Tail1" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(-0.2855, 0.267, 0)
+rotation_degrees = Vector3(0, 0, 55)
+mesh = SubResource("vane_tail1")
+
+[node name="Tail2" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(-0.2973, 0.239, 0)
+rotation_degrees = Vector3(0, 0, 75)
+mesh = SubResource("vane_tail2")
+
+[node name="Leg0" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0.02, -0.2, -0.03)
+mesh = SubResource("vane_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Courtyard/Gazebo/Weathervane/Cockerel"]
+position = Vector3(0.02, -0.2, 0.03)
+mesh = SubResource("vane_leg")

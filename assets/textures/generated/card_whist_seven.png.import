@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxw7tcmp6rbua"
-path.s3tc="res://.godot/imported/card_ace.png-60030751117b44d4b3c96fafd7e3e676.s3tc.ctex"
+uid="uid://dxbtx1e08lvwv"
+path.s3tc="res://.godot/imported/card_whist_seven.png-43bf9119fbd6e98438236cca992af23d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/textures/generated/card_ace.png"
-dest_files=["res://.godot/imported/card_ace.png-60030751117b44d4b3c96fafd7e3e676.s3tc.ctex"]
+source_file="res://assets/textures/generated/card_whist_seven.png"
+dest_files=["res://.godot/imported/card_whist_seven.png-43bf9119fbd6e98438236cca992af23d.s3tc.ctex"]
 
 [params]
 

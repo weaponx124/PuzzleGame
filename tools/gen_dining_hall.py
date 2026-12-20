@@ -12,11 +12,14 @@ The puzzle web (see docs/DINING_HALL_REVIEW.md for the solutions and the knobs t
   bell engine finale: handle + marbles, flip the gates so the marbles ring R.'s tune
 """
 import itertools
+import os
 import math
 import random
 import sys
 
 OUT = sys.argv[1]
+sys.path.insert(0, os.path.dirname(__file__))
+from convert_handwriting import handwriting  # noqa: E402
 
 EXT = [
     ("Script", "res://scripts/levels/level.gd", "level"),
@@ -206,6 +209,12 @@ def label(name, parent, text, pos, size_px=0.0006, font="font_serif", fs=56, col
     p = {"font": E(font), "position": pos}
     if rot:
         p["rotation_degrees"] = rot
+    if font == "font_hand":  # thin pen strokes: render big and thicken (see convert_handwriting.py)
+        fs, size_px, ol, color = handwriting(fs, size_px, color)
+        p.update(pixel_size=round(size_px, 6), text=q(text), font_size=fs, outline_size=ol, modulate=color,
+                 outline_modulate=color)
+        N(name, "Label3D", parent, **p)
+        return
     p.update(pixel_size=size_px, text=q(text), font_size=fs, modulate=color, outline_size=0)
     N(name, "Label3D", parent, **p)
 

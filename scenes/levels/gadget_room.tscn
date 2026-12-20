@@ -1355,14 +1355,15 @@ mesh = SubResource("note_mesh")
 [node name="NoteText" type="Label3D" parent="SafePanel"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.22, 0.044)
-pixel_size = 0.0003
 text = "The club's founding year.
 The tower spells it out
 in the stars' own letters
 every night."
-font_size = 48
-modulate = Color(0.15, 0.1, 0.07, 1)
-outline_size = 0
+pixel_size = 0.0001
+font_size = 144
+outline_size = 12
+modulate = Color(0.09, 0.06, 0.042, 1)
+outline_modulate = Color(0.09, 0.06, 0.042, 1)
 
 [node name="SafeCubby" type="MeshInstance3D" parent="SafePanel"]
 position = Vector3(0.13, -0.02, 0.041)

@@ -999,8 +999,8 @@ rotation_degrees = Vector3(-90, 14, 0)
 script = ExtResource("readable")
 title = "A letter on the desk"
 text = "Sir,
-You ask where my great idea was born. Not in this study, I assure you. It came to me in a gondola, in the city of canals.
-I keep that city under my hand to this day, though they tell me the world turns perfectly well without me.
+You ask where my great idea was born. Not in this study, I assure you, but far from home. My pocket watch, which I never set from London time, said seven in the morning; the city's bells were striking noon, and the sun stood over my head.
+On my globe each line from pole to pole is one hour of the sun's road. Find my city and you will find what I keep there.
 Your servant,
 Whitlock"
 
@@ -1010,17 +1010,18 @@ mesh = SubResource("letter_sheet")
 [node name="Text" type="Label3D" parent="Letter"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0, 0.0015)
-pixel_size = 0.00022
 text = "Sir,
-You ask where my great idea was born. Not in this study, I assure you. It came to me in a gondola, in the city of canals.
-I keep that city under my hand to this day, though they tell me the world turns perfectly well without me.
+You ask where my great idea was born. Not in this study, I assure you, but far from home. My pocket watch, which I never set from London time, said seven in the morning; the city's bells were striking noon, and the sun stood over my head.
+On my globe each line from pole to pole is one hour of the sun's road. Find my city and you will find what I keep there.
 Your servant,
 Whitlock"
-font_size = 40
-outline_size = 0
-modulate = Color(0.12, 0.08, 0.05, 1)
 autowrap_mode = 3
-width = 860.0
+width = 2580.0
+pixel_size = 0.000073
+font_size = 120
+outline_size = 10
+modulate = Color(0.072, 0.048, 0.03, 1)
+outline_modulate = Color(0.072, 0.048, 0.03, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="Letter"]
 collision_layer = 2
@@ -1036,7 +1037,7 @@ script = ExtResource("globe_box")
 view_offset = Vector3(0, 1.25, 0.6)
 focus_offset = Vector3(0, 0.92, 0)
 map = ExtResource("tex_globe")
-target_step = 1
+target_step = 5
 start_step = 12
 wood = ExtResource("mat_wood_polished")
 brass = ExtResource("mat_brass")
@@ -1105,11 +1106,12 @@ mesh = SubResource("rival_card")
 [node name="Initial" type="Label3D" parent="ExitDoor/RivalCard"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0, 0.0015)
-pixel_size = 0.0006
 text = "R."
-font_size = 64
-outline_size = 0
-modulate = Color(0.45, 0.06, 0.05, 1)
+pixel_size = 0.00024
+font_size = 160
+outline_size = 13
+modulate = Color(0.27, 0.036, 0.03, 1)
+outline_modulate = Color(0.27, 0.036, 0.03, 1)
 
 [node name="Hitbox" type="StaticBody3D" parent="ExitDoor/RivalCard"]
 collision_layer = 2
@@ -2003,11 +2005,12 @@ modulate = Color(0.95, 0.86, 0.6, 1)
 [node name="Sign" type="Label3D" parent="MouseHole"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.2, 0.003)
-pixel_size = 0.0005
 text = "Mind the mouse!  — W."
-font_size = 60
-outline_size = 0
+pixel_size = 0.000188
+font_size = 160
+outline_size = 13
 modulate = Color(0.98, 0.9, 0.7, 1)
+outline_modulate = Color(0.98, 0.9, 0.7, 1)
 
 [node name="MouseWays" type="Node3D" parent="."]
 
@@ -2164,11 +2167,12 @@ modulate = Color(0.95, 0.85, 0.6, 1)
 [node name="Scrawl" type="Label3D" parent="Forgery/Door/Picture"]
 font = ExtResource("font_hand")
 position = Vector3(0.24, -0.21, 0.0125)
-pixel_size = 0.0005
 text = "...or is it?  — R."
-font_size = 44
-outline_size = 0
-modulate = Color(0.55, 0.06, 0.05, 1)
+pixel_size = 0.000167
+font_size = 132
+outline_size = 11
+modulate = Color(0.33, 0.036, 0.03, 1)
+outline_modulate = Color(0.33, 0.036, 0.03, 1)
 
 [node name="Miss" type="Node3D" parent="Forgery/Door/Picture"]
 script = ExtResource("spot_miss")
@@ -2260,11 +2264,12 @@ mesh = SubResource("pinboard_card")
 [node name="Title" type="Label3D" parent="Pinboard"]
 font = ExtResource("font_hand")
 position = Vector3(0, 0.3, 0.0085)
-pixel_size = 0.0005
 text = "Torn up? Put me back together.  — W."
-font_size = 44
-outline_size = 0
-modulate = Color(0.2, 0.12, 0.08, 1)
+pixel_size = 0.000167
+font_size = 132
+outline_size = 11
+modulate = Color(0.12, 0.072, 0.048, 1)
+outline_modulate = Color(0.12, 0.072, 0.048, 1)
 
 [node name="Shell" type="StaticBody3D" parent="Pinboard"]
 collision_layer = 3
@@ -2520,7 +2525,7 @@ spot = NodePath("../../Forgery")
 script = ExtResource("15")
 title = "The globe"
 done_flag = &"globe_open"
-tiers = PackedStringArray("The big globe by the window has a brass knob on its north pole.", "Read the letter on the desk. Where did Whitlock have his great idea?", "“The city of canals” is Venice. Spin the globe until Venice sits under the brass ring, then press the knob.")
+tiers = PackedStringArray("The big globe by the window has a brass knob on its north pole.", "Read the letter on the desk. Whitlock's watch kept London time while the bells kept the city's: how many hours apart were they?", "Noon in the city at seven in London: the city is five hours ahead. The sun comes up in the east, so places east of London are ahead of it. Count five lines east from London on the globe.", "Five lines east of London is Bombay. Spin it under the brass ring, then press the knob.")
 spot = NodePath("../../GlobeBox")
 
 [node name="Note" type="Node" parent="Hints"]
