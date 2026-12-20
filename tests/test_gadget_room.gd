@@ -1,7 +1,9 @@
 extends TestCase
-## The second room, a puzzle web: signal-lamp game and tile puzzle make the spyglass; the telescope
-## and the star chart open the safe; the workbench parts make the arc lamp; mirrors light the
-## vault eye and the safe's signet ring sets the seal.
+## The second room, a puzzle web split by a glass partition: the signal lamp (workshop side) and
+## its buttons (observatory side) give the tube, the tile puzzle the lens, and they meet through
+## the pass-through hatch; the telescope and the star chart (workshop) give the code for the safe
+## (observatory), which opens the partition door; the workbench parts make the arc lamp; mirrors
+## light the vault eye and the safe's signet ring sets the seal.
 
 
 func _to_gadget() -> void:
@@ -142,7 +144,7 @@ func test_workbench_parts_make_arc_lamp() -> void:
 	var beam: LightEmitter = node("Lamp/Beam")
 	check(not beam.is_on(), "lamp starts empty and dark")
 	# Each part can be spotted and taken while walking round the bench.
-	for pair in [["Clutter/CarbonRods", Vector3(-1.75, 0, 1.95)], ["Clutter/Reflector", Vector3(-2.0, 0, 1.7)], ["Clutter/BatteryCell", Vector3(-1.32, 0, 2.1)]]:
+	for pair in [["Clutter/CarbonRods", Vector3(-0.95, 0, 1.95)], ["Clutter/Reflector", Vector3(-1.2, 0, 1.7)], ["Clutter/BatteryCell", Vector3(-0.52, 0, 2.1)]]:
 		var part: Pickup = node(pair[0])
 		await _look_from(p, pair[1], part)
 		check(p.focused == part, "%s in sight (focus %s)" % [part.name, p.focused])
@@ -194,7 +196,7 @@ func test_mirrors_route_beam_to_vault() -> void:
 		await walk_to(p, m, 0.9, 1.2)
 		for n in pair[1]:
 			await tap(p, &"interact")
-	p.global_position = Vector3(-2.5, 0, -0.5)  # out of the beam
+	p.global_position = Vector3(-2.1, 0, -1.3)  # out of the beam
 	await tree.create_timer(0.4).timeout  # let the last turn finish
 	await physics_frames(3)
 	var steps := [node("MirrorA").step, node("MirrorB").step, node("MirrorC").step]
@@ -213,11 +215,11 @@ func test_body_blocks_beam() -> void:
 	node("MirrorC").step = 5
 	var beam: LightEmitter = node("Lamp/Beam")
 	player(0).global_position = Vector3(0.0, 0, 1.5)
-	player(1).global_position = Vector3(-2.5, 0, -0.5)
+	player(1).global_position = Vector3(-2.1, 0, -1.3)
 	await physics_frames(3)
 	check(beam.lit_target == null, "a player standing in the beam blocks it")
 	check_eq(beam.segments.size(), 1, "beam stops at the body")
-	player(0).global_position = Vector3(-2.5, 0, 0.5)
+	player(0).global_position = Vector3(-2.1, 0, 0.6)
 	await physics_frames(3)
 	check(GameState.get_flag(&"vault_open"), "step aside and it gets through")
 
@@ -284,7 +286,7 @@ func test_gadget_room_solo_playthrough() -> void:
 	for pair in [["MirrorA", 3], ["MirrorB", 3], ["MirrorC", 7]]:
 		for n in pair[1]:
 			(node(pair[0]) as Mirror).press(p)
-	p.global_position = Vector3(-2.5, 0, -0.5)
+	p.global_position = Vector3(-2.1, 0, -1.3)
 	await tree.create_timer(0.4).timeout
 	await physics_frames(3)
 	check(GameState.get_flag(&"eye_lit"), "eye lit solo")
@@ -292,3 +294,85 @@ func test_gadget_room_solo_playthrough() -> void:
 	p.inventory.held = _index_of(p, &"signet_ring")
 	(node("VaultDoor/Seal") as ItemSocket).press(p)
 	check(GameState.get_flag(&"vault_open"), "vault opened solo")
+
+
+func _blocked_crossing(p: Player, from_z: float, to_z: float) -> float:
+	p.global_position = Vector3(1.0, 0, from_z)
+	p.velocity = Vector3.ZERO
+	await physics_frames(2)
+	p.face_point(Vector3(1.0, 1.6, to_z * 10.0))
+	p.input.v_move = Vector2(0, 1)
+	await tree.create_timer(1.2).timeout
+	p.input.v_move = Vector2.ZERO
+	await physics_frames(2)
+	return p.global_position.z
+
+
+func test_partition_splits_the_room_until_the_safe_opens() -> void:
+	await _to_gadget()
+	var a := player(0)
+	var b := player(1)
+	check(level().get_node("Spawns/Spawn1").global_position.z > -0.3, "player 1 starts in the workshop")
+	check(level().get_node("Spawns/Spawn2").global_position.z < -0.3, "player 2 starts in the observatory")
+	b.global_position = Vector3(-2.1, 0, -1.6)
+	check(not GameState.get_flag(&"partition_open"), "the partition door starts shut")
+	var z := await _blocked_crossing(a, 0.6, -2.0)
+	check(z > -0.3, "the glass keeps the workshop side out (z %.2f)" % z)
+	GameState.set_flag(&"keypad_open")
+	await frames(2)
+	check(GameState.get_flag(&"partition_open"), "the safe opens the partition door")
+	await tree.create_timer(2.5).timeout
+	a.global_position = Vector3(0.0, 0, 0.6)
+	a.velocity = Vector3.ZERO
+	await physics_frames(2)
+	a.face_point(Vector3(0.0, 1.6, -3.0))
+	a.input.v_move = Vector2(0, 1)
+	await tree.create_timer(1.0).timeout
+	a.input.v_move = Vector2.ZERO
+	check(a.global_position.z < -0.6, "then you walk through to the observatory (z %.2f)" % a.global_position.z)
+
+
+func test_pass_hatch_hands_things_through_the_glass() -> void:
+	await _to_gadget()
+	var a := player(0)
+	var b := player(1)
+	a.inventory.add(item("brass_tube"))
+	var south: PassHatch = node("Partition/PassHatch/South")
+	var north: PassHatch = node("Partition/PassHatch/North")
+	await walk_to(a, south, 0.7, 0.17)
+	check(a.focused == south, "the hatch on your own side is in reach (focus %s)" % [a.focused])
+	await tap(a, &"interact")
+	check(not a.inventory.has(&"brass_tube"), "the tube goes into the hatch")
+	await frames(2)
+	var dropped := level().find_children("Dropped_*", "Pickup", true, false)
+	check_eq(dropped.size(), 1, "it waits on the far tray")
+	if dropped.size() == 1:
+		var pk := dropped[0] as Pickup
+		check(pk.global_position.z < -0.3, "on the observatory side (z %.2f)" % pk.global_position.z)
+		await walk_to(b, north, 0.7, 0.17)
+		b.face_point(pk.global_position)
+		await frames(2)
+		check(b.focused == pk, "the partner sees it on their tray (focus %s)" % [b.focused])
+		await tap(b, &"interact")
+		check(b.inventory.has(&"brass_tube"), "and takes it")
+
+
+func test_partition_open_from_the_start_solo() -> void:
+	InputRouter.reset()
+	main().start_game(1, true)
+	await frames(3)
+	await _to_gadget()
+	check(GameState.get_flag(&"partition_open"), "solo: the partition door is open from the start")
+
+
+func test_beam_crosses_the_glass() -> void:
+	await _to_gadget()
+	GameState.set_flag(&"lamp_fitted")
+	node("MirrorA").step = 3
+	node("MirrorB").step = 1
+	node("MirrorC").step = 1
+	player(0).global_position = Vector3(-2.1, 0, 0.6)
+	player(1).global_position = Vector3(-2.1, 0, -1.3)
+	await physics_frames(3)
+	var beam: LightEmitter = node("Lamp/Beam")
+	check(beam.lit_target != null, "the beam passes through the partition to the vault eye (%s)" % [beam.segments])

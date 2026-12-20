@@ -18,6 +18,8 @@ const GATED := {
 	"res://scenes/levels/greenhouse.tscn": ["PipePanel", "ValveStem", "GildedScarab", "PottingBench", "PlantingPlan"],
 	"res://scenes/levels/music_room.tscn": ["CabinetKey", "Needles", "BirdPrint"],
 }
+## Rooms that start split in two (a locked door between the halves): each spawn floods its own half.
+const SPLIT := ["res://scenes/levels/gadget_room.tscn"]
 const STEP := 0.1
 const SPAN := 26.0
 const CLIMB := 0.25
@@ -119,8 +121,16 @@ func _check_room(path: String, at_start: Array) -> void:
 	player(0).global_position = Vector3(0, -50, 0)
 	player(1).global_position = Vector3(2, -50, 0)
 	await physics_frames(2)
-	_flood(spawn)
-	check(_stand_on(level().get_node("Spawns/Spawn2").global_position), "%s: spawn 2 reachable" % path.get_file())
+	var spawn2: Vector3 = level().get_node("Spawns/Spawn2").global_position
+	if path in SPLIT:
+		_flood(spawn2)
+		var other := _reach.duplicate()
+		_flood(spawn)
+		check(not _stand_on(spawn2), "%s: the two halves start apart" % path.get_file())
+		_reach.merge(other)
+	else:
+		_flood(spawn)
+	check(_stand_on(spawn2), "%s: spawn 2 reachable" % path.get_file())
 	for name: String in at_start:
 		check(_stand_on(level().get_node(name).global_position), "%s: you can stand on %s" % [path.get_file(), name])
 	var blocked: Array[String] = []

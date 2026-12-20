@@ -59,6 +59,8 @@
 [ext_resource type="Resource" path="res://items/jewelled_monocle.tres" id="item_monocle"]
 [ext_resource type="Script" path="res://scripts/puzzles/sequence_game.gd" id="sequence_game"]
 [ext_resource type="Script" path="res://scripts/puzzles/sequence_button.gd" id="sequence_button"]
+[ext_resource type="Script" path="res://scripts/puzzles/pass_hatch.gd" id="pass_hatch"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="mat_glass"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -704,6 +706,157 @@ is_hemisphere = true
 radial_segments = 24
 rings = 8
 
+
+[sub_resource type="BoxMesh" id="pane_panew"]
+material = ExtResource("mat_glass")
+size = Vector3(2.2, 2.5, 0.03)
+
+[sub_resource type="BoxShape3D" id="pane_panew_shape"]
+size = Vector3(2.2, 2.5, 0.03)
+
+[sub_resource type="BoxMesh" id="pane_panee"]
+material = ExtResource("mat_glass")
+size = Vector3(2.5, 2.5, 0.03)
+
+[sub_resource type="BoxShape3D" id="pane_panee_shape"]
+size = Vector3(2.5, 2.5, 0.03)
+
+[sub_resource type="BoxMesh" id="pane_transom"]
+material = ExtResource("mat_glass")
+size = Vector3(1, 0.45, 0.03)
+
+[sub_resource type="BoxShape3D" id="pane_transom_shape"]
+size = Vector3(1, 0.45, 0.03)
+
+[sub_resource type="BoxMesh" id="partition_sill"]
+material = ExtResource("mat_brass")
+size = Vector3(2.2, 0.1, 0.08)
+
+[sub_resource type="BoxShape3D" id="partition_sill_shape"]
+size = Vector3(2.2, 0.1, 0.08)
+
+[sub_resource type="BoxMesh" id="partition_sille"]
+material = ExtResource("mat_brass")
+size = Vector3(2.5, 0.1, 0.08)
+
+[sub_resource type="BoxShape3D" id="partition_sille_shape"]
+size = Vector3(2.5, 0.1, 0.08)
+
+[sub_resource type="BoxMesh" id="partition_head"]
+material = ExtResource("mat_brass")
+size = Vector3(5.7, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="partition_doorhead"]
+material = ExtResource("mat_brass")
+size = Vector3(1, 0.05, 0.07)
+
+[sub_resource type="BoxMesh" id="partition_post0"]
+material = ExtResource("mat_brass")
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxShape3D" id="partition_post0_shape"]
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxMesh" id="partition_post1"]
+material = ExtResource("mat_brass")
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxShape3D" id="partition_post1_shape"]
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxMesh" id="partition_post2"]
+material = ExtResource("mat_brass")
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxShape3D" id="partition_post2_shape"]
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxMesh" id="partition_post3"]
+material = ExtResource("mat_brass")
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxShape3D" id="partition_post3_shape"]
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxMesh" id="partition_post4"]
+material = ExtResource("mat_brass")
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxShape3D" id="partition_post4_shape"]
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxMesh" id="partition_post5"]
+material = ExtResource("mat_brass")
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxShape3D" id="partition_post5_shape"]
+size = Vector3(0.06, 2.6, 0.07)
+
+[sub_resource type="BoxMesh" id="partition_panel"]
+material = ExtResource("mat_wood_world")
+size = Vector3(5.7, 0.32, 0.06)
+
+[sub_resource type="BoxShape3D" id="partition_panel_shape"]
+size = Vector3(5.7, 0.4, 0.06)
+
+[sub_resource type="BoxMesh" id="pdoor_glass"]
+material = ExtResource("mat_glass")
+size = Vector3(0.92, 2, 0.02)
+
+[sub_resource type="BoxMesh" id="pdoor_top"]
+material = ExtResource("mat_brass")
+size = Vector3(1, 0.05, 0.04)
+
+[sub_resource type="BoxMesh" id="pdoor_bottom"]
+material = ExtResource("mat_brass")
+size = Vector3(1, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="pdoor_left"]
+material = ExtResource("mat_brass")
+size = Vector3(0.04, 2.1, 0.04)
+
+[sub_resource type="BoxMesh" id="pdoor_right"]
+material = ExtResource("mat_brass")
+size = Vector3(0.04, 2.1, 0.04)
+
+[sub_resource type="SphereMesh" id="pdoor_handle"]
+material = ExtResource("mat_brass_dark")
+radius = 0.03
+height = 0.06
+
+[sub_resource type="BoxMesh" id="pdoor_lock"]
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.08, 0.14, 0.03)
+
+[sub_resource type="BoxShape3D" id="pdoor_shape"]
+size = Vector3(1, 2.1, 0.05)
+
+[sub_resource type="BoxMesh" id="hatch_frame"]
+material = ExtResource("mat_brass")
+size = Vector3(0.44, 0.34, 0.1)
+
+[sub_resource type="BoxMesh" id="hatch_hole"]
+material = ExtResource("mat_void")
+size = Vector3(0.36, 0.26, 0.102)
+
+[sub_resource type="BoxMesh" id="hatch_flap"]
+material = ExtResource("mat_glass")
+size = Vector3(0.36, 0.26, 0.01)
+
+[sub_resource type="BoxMesh" id="hatch_tray"]
+material = ExtResource("mat_brass")
+size = Vector3(0.44, 0.02, 0.3)
+
+[sub_resource type="BoxMesh" id="hatch_lip"]
+material = ExtResource("mat_brass")
+size = Vector3(0.44, 0.05, 0.015)
+
+[sub_resource type="BoxShape3D" id="hatch_hit"]
+size = Vector3(0.44, 0.34, 0.08)
+
+[sub_resource type="BoxShape3D" id="hatch_tray_block"]
+size = Vector3(0.44, 0.04, 0.32)
+
 [node name="GadgetRoom" type="Node3D"]
 script = ExtResource("1")
 title = "The Gadget Room"
@@ -715,18 +868,18 @@ environment = SubResource("env")
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="Room"]
-position = Vector3(0, -0.1, -0.6)
-size = Vector3(7.4, 0.2, 7.4)
+position = Vector3(0.15, -0.1, -0.6)
+size = Vector3(6.1, 0.2, 7.4)
 material = ExtResource("mat_floor_parquet")
 
 [node name="Ceiling" type="CSGBox3D" parent="Room"]
-position = Vector3(0, 3.1, -0.6)
-size = Vector3(7.4, 0.2, 7.4)
+position = Vector3(0.15, 3.1, -0.6)
+size = Vector3(6.1, 0.2, 7.4)
 material = ExtResource("mat_ceiling")
 
 [node name="WallN" type="CSGBox3D" parent="Room"]
-position = Vector3(0, 1.5, -3.1)
-size = Vector3(7.4, 3, 0.2)
+position = Vector3(0.15, 1.5, -3.1)
+size = Vector3(6.1, 3.0, 0.2)
 material = ExtResource("mat_wall_workshop")
 
 [node name="VaultOpening" type="CSGBox3D" parent="Room"]
@@ -757,54 +910,54 @@ size = Vector3(0.62, 0.4, 0.55)
 material = ExtResource("mat_stone")
 
 [node name="WallS" type="CSGBox3D" parent="Room"]
-position = Vector3(0, 1.5, 3.1)
-size = Vector3(7.4, 3, 0.2)
+position = Vector3(0.15, 1.5, 3.1)
+size = Vector3(6.1, 3.0, 0.2)
 material = ExtResource("mat_wall_workshop")
 
 [node name="WallW" type="CSGBox3D" parent="Room"]
-position = Vector3(-3.6, 1.5, 0)
+position = Vector3(-2.8, 1.5, 0.0)
 size = Vector3(0.2, 3, 6.4)
 material = ExtResource("mat_wall_workshop")
 
 [node name="Window" type="CSGBox3D" parent="Room"]
 operation = 2
-position = Vector3(-3.6, 1.6, 0.4)
+position = Vector3(-2.8, 1.6, 0.4)
 size = Vector3(0.4, 1.0, 1.0)
 material = ExtResource("mat_wainscot")
 
 [node name="WallE" type="CSGBox3D" parent="Room"]
-position = Vector3(3.6, 1.5, 0)
+position = Vector3(3.1, 1.5, 0.0)
 size = Vector3(0.2, 3, 6.4)
 material = ExtResource("mat_wall_workshop")
 
 [node name="WainscotS" type="CSGBox3D" parent="Room"]
-position = Vector3(-2.06, 0.5, 2.98)
-size = Vector3(2.88, 1, 0.05)
+position = Vector3(-1.66, 0.5, 2.98)
+size = Vector3(2.08, 1.0, 0.05)
 material = ExtResource("mat_wainscot")
 
 [node name="WainscotS2" type="CSGBox3D" parent="Room"]
-position = Vector3(2.06, 0.5, 2.98)
-size = Vector3(2.88, 1, 0.05)
+position = Vector3(1.81, 0.5, 2.98)
+size = Vector3(2.38, 1.0, 0.05)
 material = ExtResource("mat_wainscot")
 
 [node name="WainscotE" type="CSGBox3D" parent="Room"]
-position = Vector3(3.48, 0.5, 0)
+position = Vector3(2.98, 0.5, 0.0)
 size = Vector3(0.05, 1, 6)
 material = ExtResource("mat_wainscot")
 
 [node name="WainscotW" type="CSGBox3D" parent="Room"]
-position = Vector3(-3.48, 0.5, 0)
+position = Vector3(-2.68, 0.5, 0.0)
 size = Vector3(0.05, 1, 6)
 material = ExtResource("mat_wainscot")
 
 [node name="Bench" type="CSGBox3D" parent="Room"]
-position = Vector3(-2.3, 0.43, 2.62)
+position = Vector3(-1.5, 0.43, 2.62)
 size = Vector3(1.6, 0.86, 0.7)
 material = ExtResource("mat_wood_world")
 
 [node name="BenchDrawerHole" type="CSGBox3D" parent="Room"]
 operation = 2
-position = Vector3(-2.3, 0.7, 2.5)
+position = Vector3(-1.5, 0.7, 2.5)
 size = Vector3(0.52, 0.2, 0.7)
 material = ExtResource("mat_wainscot")
 
@@ -814,66 +967,67 @@ size = Vector3(1.0, 2.1, 0.04)
 material = ExtResource("mat_wood_polished")
 
 [node name="WainscotNW" type="CSGBox3D" parent="Room"]
-position = Vector3(-2.06, 0.5, -2.98)
-size = Vector3(2.88, 1, 0.05)
+position = Vector3(-1.66, 0.5, -2.98)
+size = Vector3(2.08, 1.0, 0.05)
 material = ExtResource("mat_wainscot")
 
 [node name="WainscotNE" type="CSGBox3D" parent="Room"]
-position = Vector3(2.06, 0.5, -2.98)
-size = Vector3(2.88, 1, 0.05)
+position = Vector3(1.81, 0.5, -2.98)
+size = Vector3(2.38, 1.0, 0.05)
 material = ExtResource("mat_wainscot")
 
 [node name="RailNW" type="CSGBox3D" parent="Room"]
-position = Vector3(-2.06, 1.0, -2.94)
-size = Vector3(2.88, 0.05, 0.06)
+position = Vector3(-1.66, 1.0, -2.94)
+size = Vector3(2.08, 0.05, 0.06)
 material = ExtResource("mat_wood")
 
 [node name="RailNE" type="CSGBox3D" parent="Room"]
-position = Vector3(2.06, 1.0, -2.94)
-size = Vector3(2.88, 0.05, 0.06)
+position = Vector3(1.81, 1.0, -2.94)
+size = Vector3(2.38, 0.05, 0.06)
 material = ExtResource("mat_wood")
 
 [node name="RailSW" type="CSGBox3D" parent="Room"]
-position = Vector3(-2.03, 1.0, 2.94)
-size = Vector3(2.94, 0.05, 0.06)
+position = Vector3(-1.63, 1.0, 2.94)
+size = Vector3(2.14, 0.05, 0.06)
 material = ExtResource("mat_wood")
 
 [node name="RailSE" type="CSGBox3D" parent="Room"]
-position = Vector3(2.03, 1.0, 2.94)
-size = Vector3(2.94, 0.05, 0.06)
+position = Vector3(1.78, 1.0, 2.94)
+size = Vector3(2.44, 0.05, 0.06)
 material = ExtResource("mat_wood")
 
 [node name="RailE" type="CSGBox3D" parent="Room"]
-position = Vector3(3.44, 1.0, 0)
+position = Vector3(2.94, 1.0, 0.0)
 size = Vector3(0.06, 0.05, 6.0)
 material = ExtResource("mat_wood")
 
 [node name="RailW" type="CSGBox3D" parent="Room"]
-position = Vector3(-3.44, 1.0, 0)
+position = Vector3(-2.64, 1.0, 0.0)
 size = Vector3(0.06, 0.05, 6.0)
 material = ExtResource("mat_wood")
 
 [node name="CorniceN" type="CSGBox3D" parent="Room"]
-position = Vector3(0, 2.93, -2.95)
-size = Vector3(7.2, 0.14, 0.1)
+position = Vector3(0.15, 2.93, -2.95)
+size = Vector3(5.7, 0.14, 0.1)
 material = ExtResource("mat_wood")
 
 [node name="CorniceS" type="CSGBox3D" parent="Room"]
-position = Vector3(0, 2.93, 2.95)
-size = Vector3(7.2, 0.14, 0.1)
+position = Vector3(0.15, 2.93, 2.95)
+size = Vector3(5.7, 0.14, 0.1)
 material = ExtResource("mat_wood")
 
 [node name="CorniceE" type="CSGBox3D" parent="Room"]
-position = Vector3(3.45, 2.93, 0)
+position = Vector3(2.95, 2.93, 0.0)
 size = Vector3(0.1, 0.14, 6.0)
 material = ExtResource("mat_wood")
 
 [node name="CorniceW" type="CSGBox3D" parent="Room"]
-position = Vector3(-3.45, 2.93, 0)
+position = Vector3(-2.65, 2.93, 0.0)
 size = Vector3(0.1, 0.14, 6.0)
 material = ExtResource("mat_wood")
 
 [node name="Outside" type="Node3D" parent="."]
+position = Vector3(0.8, 0, 0)
 
 [node name="Ground" type="CSGBox3D" parent="Outside"]
 position = Vector3(-14, -1.5, 0.4)
@@ -914,17 +1068,17 @@ light_color = Color(0.5, 0.6, 1, 1)
 light_energy = 0.25
 
 [node name="WindowGlass" type="MeshInstance3D" parent="."]
-position = Vector3(-3.55, 1.6, 0.4)
+position = Vector3(-2.75, 1.6, 0.4)
 mesh = SubResource("window_glass")
 
 [node name="WindowBlock" type="StaticBody3D" parent="."]
-position = Vector3(-3.6, 1.6, 0.4)
+position = Vector3(-2.8, 1.6, 0.4)
 
 [node name="Shape" type="CollisionShape3D" parent="WindowBlock"]
 shape = SubResource("window_block")
 
 [node name="PocketWatch" type="Node3D" parent="."]
-position = Vector3(-3.4, 1.115, 0.75)
+position = Vector3(-2.6, 1.115, 0.75)
 rotation_degrees = Vector3(-90, 0, 20)
 script = ExtResource("5")
 require_inspect = false
@@ -940,7 +1094,7 @@ omni_range = 9.0
 light_specular = 0.3
 
 [node name="BenchLight" type="OmniLight3D" parent="."]
-position = Vector3(-2.3, 1.6, 2.2)
+position = Vector3(-1.5, 1.6, 2.2)
 light_color = Color(1, 0.75, 0.45, 1)
 light_energy = 1.2
 shadow_enabled = true
@@ -961,8 +1115,8 @@ light_energy = 0.8
 omni_range = 2.5
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="."]
-position = Vector3(0, 1.5, 0)
-size = Vector3(7.1, 3.1, 6.1)
+position = Vector3(0.15, 1.5, 0)
+size = Vector3(5.8, 3.1, 6.1)
 box_projection = true
 interior = true
 enable_shadows = true
@@ -1403,7 +1557,7 @@ position = Vector3(0, 0, 0.02)
 shape = SubResource("board_shape")
 
 [node name="Lamp" type="Node3D" parent="."]
-position = Vector3(-3.45, 1.2, 1.5)
+position = Vector3(-2.65, 1.2, 1.5)
 
 [node name="Body" type="MeshInstance3D" parent="Lamp"]
 position = Vector3(0.1, 0, 0)
@@ -1469,7 +1623,7 @@ script = ExtResource("14")
 requires_flag = &"lamp_fitted"
 
 [node name="MirrorA" type="Node3D" parent="."]
-position = Vector3(2.0, 0, 1.5)
+position = Vector3(1.6, 0.0, 1.5)
 script = ExtResource("13")
 
 [node name="Foot" type="MeshInstance3D" parent="MirrorA"]
@@ -1516,7 +1670,7 @@ collision_mask = 0
 shape = SubResource("mirror_shape")
 
 [node name="MirrorB" type="Node3D" parent="."]
-position = Vector3(2.0, 0, -1.6)
+position = Vector3(1.6, 0.0, -1.6)
 script = ExtResource("13")
 step = 6
 
@@ -1769,7 +1923,7 @@ collision_mask = 0
 shape = SubResource("crest_shape")
 
 [node name="CallingCard" type="Node3D" parent="."]
-position = Vector3(-1.2, 0.73, 0.0)
+position = Vector3(-1.2, 0.73, 0.9)
 script = ExtResource("7")
 title = "Calling card"
 text = "Pardon the mess, partners. I've been through already — the good silver is mine.
@@ -1791,7 +1945,7 @@ position = Vector3(0, 0.07, 0)
 shape = SubResource("card_shape")
 
 [node name="TilePuzzle" type="Node3D" parent="."]
-position = Vector3(-2.55, 1.05, 2.7)
+position = Vector3(-1.75, 1.05, 2.7)
 rotation_degrees = Vector3(-15, 180, 0)
 script = ExtResource("2")
 view_offset = Vector3(0, 0, 0.42)
@@ -1822,7 +1976,7 @@ collision_mask = 0
 shape = SubResource("tile_shape")
 
 [node name="BenchDrawer" type="Node3D" parent="."]
-position = Vector3(-2.3, 0.7, 2.26)
+position = Vector3(-1.5, 0.7, 2.26)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("6")
 require_inspect = false
@@ -1867,7 +2021,7 @@ position = Vector3(0, 0, 0.01)
 shape = SubResource("drawer_shape")
 
 [node name="StarChart" type="Node3D" parent="."]
-position = Vector3(3.485, 1.65, 1.8)
+position = Vector3(2.985, 1.65, 1.8)
 rotation_degrees = Vector3(0, -90, 0)
 script = ExtResource("2")
 view_offset = Vector3(0, 0, 0.8)
@@ -1890,6 +2044,7 @@ collision_mask = 0
 shape = SubResource("chart_shape")
 
 [node name="Clutter" type="Node3D" parent="."]
+position = Vector3(0.8, 0, 0)
 
 [node name="PencilJar" type="MeshInstance3D" parent="Clutter"]
 position = Vector3(-1.75, 0.96, 2.75)
@@ -2009,40 +2164,40 @@ spot = NodePath("../../VaultDoor")
 [node name="Spawns" type="Node3D" parent="."]
 
 [node name="Spawn1" type="Marker3D" parent="Spawns"]
-position = Vector3(-0.6, 0, 2.3)
+position = Vector3(-0.2, 0, 1.9)
 
 [node name="Spawn2" type="Marker3D" parent="Spawns"]
-position = Vector3(0.6, 0, 2.3)
+position = Vector3(0.9, 0, -1.0)
 
 [node name="Decor" type="Node3D" parent="."]
 
 [node name="SideTable" parent="Decor" instance=ExtResource("decor_side_table")]
-position = Vector3(-1.2, 0, 0)
+position = Vector3(-1.2, 0.0, 0.9)
 scale = Vector3(1.29, 1.29, 1.29)
 
 [node name="Rug" parent="Decor" instance=ExtResource("decor_rug")]
-position = Vector3(-0.5, 0.002, 0.1)
+position = Vector3(0.2, 0.002, 1.35)
 
 [node name="Bookshelf" parent="Decor" instance=ExtResource("decor_bookshelf")]
-position = Vector3(3.22, 0, -1.6)
+position = Vector3(2.72, 0.0, -1.6)
 rotation_degrees = Vector3(0, -90, 0)
 
 [node name="Globe" parent="Decor" instance=ExtResource("decor_globe")]
-position = Vector3(-3.0, 0, -2.45)
+position = Vector3(-2.2, 0.0, -2.45)
 rotation_degrees = Vector3(0, 40, 0)
 
 [node name="BookPile" parent="Decor" instance=ExtResource("decor_old_books")]
-position = Vector3(-1.05, 0, 2.65)
+position = Vector3(1.35, 0, 2.7)
 rotation_degrees = Vector3(0, -20, 0)
 
 [node name="Candles" parent="Decor" instance=ExtResource("decor_candlestick")]
-position = Vector3(-1.65, 0.9, 2.85)
+position = Vector3(-0.85, 0.9, 2.85)
 
 [node name="Chandelier" parent="Decor" instance=ExtResource("decor_chandelier")]
-position = Vector3(0, 2.15, 0)
+position = Vector3(0.0, 2.15, 1.3)
 
 [node name="Portrait" parent="Decor" instance=ExtResource("decor_portrait")]
-position = Vector3(-3.48, 1.25, -1.5)
+position = Vector3(-2.68, 1.25, -1.5)
 rotation_degrees = Vector3(0, 90, 0)
 
 [node name="Dust" parent="Decor" instance=ExtResource("fx_dust")]
@@ -2083,11 +2238,11 @@ position = Vector3(0, 2.2, 2.97)
 mesh = SubResource("door_head")
 
 [node name="BenchTop" type="MeshInstance3D" parent="Decor"]
-position = Vector3(-2.3, 0.875, 2.6)
+position = Vector3(-1.5, 0.875, 2.6)
 mesh = SubResource("bench_top")
 
 [node name="WindowFrame" type="Node3D" parent="Decor"]
-position = Vector3(-3.47, 1.6, 0.4)
+position = Vector3(-2.67, 1.6, 0.4)
 
 [node name="Top" type="MeshInstance3D" parent="Decor/WindowFrame"]
 position = Vector3(0, 0.54, 0)
@@ -2274,3 +2429,343 @@ light_color = Color(0.85, 0.9, 1, 1)
 light_energy = 0.9
 omni_range = 6
 shadow_enabled = false
+
+[node name="Partition" type="Node3D" parent="."]
+position = Vector3(0, 0, -0.3)
+
+[node name="PaneW" type="Node3D" parent="Partition"]
+position = Vector3(-1.6, 1.35, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Partition/PaneW"]
+mesh = SubResource("pane_panew")
+
+[node name="Body" type="StaticBody3D" parent="Partition/PaneW"]
+collision_layer = 1
+collision_mask = 0
+metadata/clear_glass = true
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PaneW/Body"]
+shape = SubResource("pane_panew_shape")
+
+[node name="PaneE" type="Node3D" parent="Partition"]
+position = Vector3(1.75, 1.35, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Partition/PaneE"]
+mesh = SubResource("pane_panee")
+
+[node name="Body" type="StaticBody3D" parent="Partition/PaneE"]
+collision_layer = 1
+collision_mask = 0
+metadata/clear_glass = true
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PaneE/Body"]
+shape = SubResource("pane_panee_shape")
+
+[node name="Transom" type="Node3D" parent="Partition"]
+position = Vector3(0, 2.375, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Partition/Transom"]
+mesh = SubResource("pane_transom")
+
+[node name="Body" type="StaticBody3D" parent="Partition/Transom"]
+collision_layer = 1
+collision_mask = 0
+metadata/clear_glass = true
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/Transom/Body"]
+shape = SubResource("pane_transom_shape")
+
+[node name="Sill" type="MeshInstance3D" parent="Partition"]
+position = Vector3(-1.6, 0.05, 0)
+mesh = SubResource("partition_sill")
+
+[node name="SillBody" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/SillBody"]
+position = Vector3(-1.6, 0.05, 0)
+shape = SubResource("partition_sill_shape")
+
+[node name="SillE" type="MeshInstance3D" parent="Partition"]
+position = Vector3(1.75, 0.05, 0)
+mesh = SubResource("partition_sille")
+
+[node name="SillEBody" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/SillEBody"]
+position = Vector3(1.75, 0.05, 0)
+shape = SubResource("partition_sille_shape")
+
+[node name="Head" type="MeshInstance3D" parent="Partition"]
+position = Vector3(0.15, 2.64, 0)
+mesh = SubResource("partition_head")
+
+[node name="DoorHead" type="MeshInstance3D" parent="Partition"]
+position = Vector3(0, 2.125, 0)
+mesh = SubResource("partition_doorhead")
+
+[node name="Post0" type="MeshInstance3D" parent="Partition"]
+position = Vector3(-2.67, 1.3, 0)
+mesh = SubResource("partition_post0")
+
+[node name="Post0Body" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/Post0Body"]
+position = Vector3(-2.67, 1.3, 0)
+shape = SubResource("partition_post0_shape")
+
+[node name="Post1" type="MeshInstance3D" parent="Partition"]
+position = Vector3(-1.4, 1.3, 0)
+mesh = SubResource("partition_post1")
+
+[node name="Post1Body" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/Post1Body"]
+position = Vector3(-1.4, 1.3, 0)
+shape = SubResource("partition_post1_shape")
+
+[node name="Post2" type="MeshInstance3D" parent="Partition"]
+position = Vector3(-0.53, 1.3, 0)
+mesh = SubResource("partition_post2")
+
+[node name="Post2Body" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/Post2Body"]
+position = Vector3(-0.53, 1.3, 0)
+shape = SubResource("partition_post2_shape")
+
+[node name="Post3" type="MeshInstance3D" parent="Partition"]
+position = Vector3(0.53, 1.3, 0)
+mesh = SubResource("partition_post3")
+
+[node name="Post3Body" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/Post3Body"]
+position = Vector3(0.53, 1.3, 0)
+shape = SubResource("partition_post3_shape")
+
+[node name="Post4" type="MeshInstance3D" parent="Partition"]
+position = Vector3(1.9, 1.3, 0)
+mesh = SubResource("partition_post4")
+
+[node name="Post4Body" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/Post4Body"]
+position = Vector3(1.9, 1.3, 0)
+shape = SubResource("partition_post4_shape")
+
+[node name="Post5" type="MeshInstance3D" parent="Partition"]
+position = Vector3(2.97, 1.3, 0)
+mesh = SubResource("partition_post5")
+
+[node name="Post5Body" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/Post5Body"]
+position = Vector3(2.97, 1.3, 0)
+shape = SubResource("partition_post5_shape")
+
+[node name="Panel" type="MeshInstance3D" parent="Partition"]
+position = Vector3(0.15, 2.84, 0)
+mesh = SubResource("partition_panel")
+
+[node name="PanelBody" type="StaticBody3D" parent="Partition"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PanelBody"]
+position = Vector3(0.15, 2.8, 0)
+shape = SubResource("partition_panel_shape")
+
+[node name="Sign" type="Label3D" parent="Partition"]
+font = ExtResource("font_serif")
+position = Vector3(0, 2.35, 0.04)
+pixel_size = 0.0006
+text = "OBSERVATORY"
+font_size = 40
+outline_size = 0
+modulate = Color(0.95, 0.82, 0.5, 1)
+
+[node name="SignBack" type="Label3D" parent="Partition"]
+font = ExtResource("font_serif")
+position = Vector3(0, 2.35, -0.04)
+rotation_degrees = Vector3(0, 180, 0)
+pixel_size = 0.0006
+text = "WORKSHOP"
+font_size = 40
+outline_size = 0
+modulate = Color(0.95, 0.82, 0.5, 1)
+
+[node name="PartitionDoor" type="Node3D" parent="Partition"]
+position = Vector3(-0.5, 0, 0)
+script = ExtResource("4")
+flag = &"partition_open"
+rotate_by_degrees = Vector3(0, 100, 0)
+duration = 1.4
+delay = 0.8
+sfx = &"door"
+
+[node name="Glass" type="MeshInstance3D" parent="Partition/PartitionDoor"]
+position = Vector3(0.5, 1.05, 0)
+mesh = SubResource("pdoor_glass")
+
+[node name="Top" type="MeshInstance3D" parent="Partition/PartitionDoor"]
+position = Vector3(0.5, 2.075, 0)
+mesh = SubResource("pdoor_top")
+
+[node name="Bottom" type="MeshInstance3D" parent="Partition/PartitionDoor"]
+position = Vector3(0.5, 0.04, 0)
+mesh = SubResource("pdoor_bottom")
+
+[node name="Left" type="MeshInstance3D" parent="Partition/PartitionDoor"]
+position = Vector3(0.02, 1.05, 0)
+mesh = SubResource("pdoor_left")
+
+[node name="Right" type="MeshInstance3D" parent="Partition/PartitionDoor"]
+position = Vector3(0.98, 1.05, 0)
+mesh = SubResource("pdoor_right")
+
+[node name="Handle" type="MeshInstance3D" parent="Partition/PartitionDoor"]
+position = Vector3(0.91, 1, 0.04)
+mesh = SubResource("pdoor_handle")
+
+[node name="Lock" type="MeshInstance3D" parent="Partition/PartitionDoor"]
+position = Vector3(0.91, 1, -0.03)
+mesh = SubResource("pdoor_lock")
+
+[node name="Body" type="StaticBody3D" parent="Partition/PartitionDoor"]
+collision_layer = 1
+collision_mask = 0
+metadata/clear_glass = true
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PartitionDoor/Body"]
+position = Vector3(0.5, 1.05, 0)
+shape = SubResource("pdoor_shape")
+
+[node name="PartitionGate" type="Node3D" parent="Partition"]
+position = Vector3(0, 1, 0)
+script = ExtResource("flag_gate")
+flags = Array[StringName]([&"keypad_open"])
+result_flag = &"partition_open"
+open_in_solo = true
+
+[node name="PassHatch" type="Node3D" parent="Partition"]
+position = Vector3(-1.75, 1, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Partition/PassHatch"]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("hatch_frame")
+
+[node name="Hole" type="MeshInstance3D" parent="Partition/PassHatch"]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("hatch_hole")
+
+[node name="Flap" type="MeshInstance3D" parent="Partition/PassHatch"]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("hatch_flap")
+
+[node name="Plate" type="Label3D" parent="Partition/PassHatch"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.37, 0.051)
+pixel_size = 0.0004
+text = "PASS"
+font_size = 40
+outline_size = 0
+modulate = Color(0.25, 0.18, 0.08, 1)
+
+[node name="PlateBack" type="Label3D" parent="Partition/PassHatch"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.37, -0.051)
+rotation_degrees = Vector3(0, 180, 0)
+pixel_size = 0.0004
+text = "PASS"
+font_size = 40
+outline_size = 0
+modulate = Color(0.25, 0.18, 0.08, 1)
+
+[node name="South" type="Node3D" parent="Partition/PassHatch"]
+position = Vector3(0, 0, 0.2)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("pass_hatch")
+other = NodePath("../North")
+
+[node name="Tray" type="MeshInstance3D" parent="Partition/PassHatch/South"]
+position = Vector3(0, -0.01, -0.05)
+mesh = SubResource("hatch_tray")
+
+[node name="Lip" type="MeshInstance3D" parent="Partition/PassHatch/South"]
+position = Vector3(0, 0.015, 0.095)
+mesh = SubResource("hatch_lip")
+
+[node name="Anchor" type="Node3D" parent="Partition/PassHatch/South"]
+position = Vector3(0, 0.01, -0.03)
+
+[node name="Hitbox" type="StaticBody3D" parent="Partition/PassHatch/South"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PassHatch/South/Hitbox"]
+position = Vector3(0, 0.17, -0.16)
+shape = SubResource("hatch_hit")
+
+[node name="North" type="Node3D" parent="Partition/PassHatch"]
+position = Vector3(0, 0, -0.2)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("pass_hatch")
+other = NodePath("../South")
+
+[node name="Tray" type="MeshInstance3D" parent="Partition/PassHatch/North"]
+position = Vector3(0, -0.01, -0.05)
+mesh = SubResource("hatch_tray")
+
+[node name="Lip" type="MeshInstance3D" parent="Partition/PassHatch/North"]
+position = Vector3(0, 0.015, 0.095)
+mesh = SubResource("hatch_lip")
+
+[node name="Anchor" type="Node3D" parent="Partition/PassHatch/North"]
+position = Vector3(0, 0.01, -0.03)
+
+[node name="Hitbox" type="StaticBody3D" parent="Partition/PassHatch/North"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PassHatch/North/Hitbox"]
+position = Vector3(0, 0.17, -0.16)
+shape = SubResource("hatch_hit")
+
+[node name="TrayBody0" type="StaticBody3D" parent="Partition/PassHatch"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PassHatch/TrayBody0"]
+position = Vector3(0, -0.01, 0.15)
+shape = SubResource("hatch_tray_block")
+
+[node name="TrayBody1" type="StaticBody3D" parent="Partition/PassHatch"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Partition/PassHatch/TrayBody1"]
+position = Vector3(0, -0.01, -0.15)
+shape = SubResource("hatch_tray_block")
+
+[node name="Partition" type="Node" parent="Hints"]
+script = ExtResource("8")
+title = "The glass partition"
+done_flag = &"partition_open"
+tiers = PackedStringArray("A glass wall splits the room in two and its door is locked: for now you work through the glass, calling to each other.", "The brass hatch in the glass passes things across: hold an item and use the hatch, and it waits on the tray on the other side.", "The partition door opens with the wall safe on the observatory side: the code comes from the telescope and the star chart on the workshop side.")
+spot = NodePath("../../Partition/PassHatch")

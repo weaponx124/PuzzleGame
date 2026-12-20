@@ -22,8 +22,8 @@ func _index() -> void:
 
 
 func _on_flag(flag: StringName, value: Variant) -> void:
-	if not value or not _hints.has(flag):
-		return
+	if not value or not _hints.has(flag) or not is_inside_tree():
+		return  # (a level on its way out still hears flags)
 	var hint: Hint = _hints[flag]
 	_hints.erase(flag)  # once per puzzle
 	celebrate(hint.title, hint.get_node_or_null(hint.spot) as Node3D)

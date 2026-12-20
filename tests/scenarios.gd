@@ -275,7 +275,28 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await frames(2)
 		"gadget":
 			player(0).face_point(Vector3(0, 1.3, -3))
-			player(1).face_point(Vector3(-3.6, 1.6, 0.4))
+			player(1).face_point(Vector3(-2.8, 1.6, 0.4))
+		"gadget_split":  # P1 in the workshop looking through the glass; P2 in the observatory looking back
+			player(0).global_position = Vector3(-0.8, 0, 1.6)
+			player(0).face_point(Vector3(-0.6, 1.2, -3.0))
+			player(1).global_position = Vector3(0.9, 0, -2.2)
+			player(1).face_point(Vector3(-1.5, 1.2, 2.5))
+			GameState.set_flag(&"lamp_fitted")
+			L.get_node("MirrorA").step = 3
+			L.get_node("MirrorB").step = 1
+			await physics_frames(2)
+			await frames(4)
+		"gadget_hatch":  # the pass-through hatch from the workshop side, the tube waiting on the far tray
+			var hatch: PassHatch = L.get_node("Partition/PassHatch/South")
+			player(0).inventory.add(item("brass_tube"))
+			player(0).inventory.held = 0
+			hatch.press(player(0))
+			player(0).global_position = Vector3(-1.75, 0, 0.6)
+			player(0).face_point(Vector3(-1.75, 1.1, -0.3))
+			player(1).global_position = Vector3(-1.75, 0, -1.3)
+			player(1).face_point(Vector3(-1.75, 1.05, -0.5))
+			await physics_frames(2)
+			await frames(4)
 		"gadget_back":
 			await walk_to(player(0), L.get_node("MirrorC"), 0.0, 1.4)
 			player(0).face_point(Vector3(-2.0, 1.0, 2.8))
@@ -285,7 +306,7 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await inspect(player(0), L.get_node("RingCabinet"))
 			var sig: SequenceGame = L.get_node("RingCabinet/Signal")
 			sig.pressed(0)
-			player(1).global_position = Vector3(-1.4, 0, 0.6)
+			player(1).global_position = Vector3(-1.4, 0, -1.0)
 			player(1).face_point(Vector3(-1.7, 2.1, 2.95))
 			await tree.create_timer(0.5).timeout
 			await aim_cursor_at(player(0), L.get_node("RingCabinet/Signal/Button1"))
@@ -302,10 +323,10 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await tree.create_timer(4.0).timeout
 			await frames(2)
 		"gadget_bench":
-			player(0).global_position = Vector3(-2.0, 0, 1.4)
-			player(0).face_point(Vector3(-2.3, 0.9, 2.6))
-			player(1).global_position = Vector3(-1.2, 0, 1.6)
-			player(1).face_point(Vector3(-2.6, 0.9, 2.6))
+			player(0).global_position = Vector3(-1.2, 0, 1.4)
+			player(0).face_point(Vector3(-1.5, 0.9, 2.6))
+			player(1).global_position = Vector3(-0.4, 0, 1.6)
+			player(1).face_point(Vector3(-1.8, 0.9, 2.6))
 			await physics_frames(2)
 			await frames(4)
 		"crew", "crew_walk", "crew_look":
@@ -339,8 +360,8 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			GameState.set_flag(&"keypad_open")
 			await tree.create_timer(2.0).timeout
 			await inspect(player(0), L.get_node("SafePanel"))
-			player(1).global_position = Vector3(-2.3, 0, 1.55)
-			player(1).face_point(Vector3(-3.3, 1.25, 1.5))
+			player(1).global_position = Vector3(-1.5, 0, 1.55)
+			player(1).face_point(Vector3(-2.5, 1.25, 1.5))
 			L.get_node("Lamp/LampSocket").place(item("arc_lamp"))
 			await physics_frames(2)
 			await frames(2)
