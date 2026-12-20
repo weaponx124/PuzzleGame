@@ -275,7 +275,15 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await frames(2)
 		"gadget":
 			player(0).face_point(Vector3(0, 1.3, -3))
-			player(1).face_point(Vector3(-2.8, 1.6, 0.4))
+			player(1).face_point(Vector3(-3.2, 1.6, 0.4))
+		"gadget_obs":  # P1 in the observatory looking west over the open partition door (the playtest view)
+			GameState.set_flag(&"partition_open")
+			player(0).global_position = Vector3(0.6, 0, -1.6)
+			player(0).face_point(Vector3(-2.5, 0.9, -0.6))
+			player(1).global_position = Vector3(1.8, 0, 1.6)
+			player(1).face_point(Vector3(-1.5, 1.4, -2.8))
+			await tree.create_timer(2.5).timeout
+			await frames(2)
 		"gadget_split":  # P1 in the workshop looking through the glass; P2 in the observatory looking back
 			player(0).global_position = Vector3(-0.8, 0, 1.6)
 			player(0).face_point(Vector3(-0.6, 1.2, -3.0))
@@ -323,10 +331,10 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await tree.create_timer(4.0).timeout
 			await frames(2)
 		"gadget_bench":
-			player(0).global_position = Vector3(-1.2, 0, 1.4)
-			player(0).face_point(Vector3(-1.5, 0.9, 2.6))
-			player(1).global_position = Vector3(-0.4, 0, 1.6)
-			player(1).face_point(Vector3(-1.8, 0.9, 2.6))
+			player(0).global_position = Vector3(-1.6, 0, 1.4)
+			player(0).face_point(Vector3(-1.9, 0.9, 2.6))
+			player(1).global_position = Vector3(-0.8, 0, 1.6)
+			player(1).face_point(Vector3(-2.2, 0.9, 2.6))
 			await physics_frames(2)
 			await frames(4)
 		"crew", "crew_walk", "crew_look":
@@ -360,8 +368,8 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			GameState.set_flag(&"keypad_open")
 			await tree.create_timer(2.0).timeout
 			await inspect(player(0), L.get_node("SafePanel"))
-			player(1).global_position = Vector3(-1.5, 0, 1.55)
-			player(1).face_point(Vector3(-2.5, 1.25, 1.5))
+			player(1).global_position = Vector3(-1.9, 0, 1.55)
+			player(1).face_point(Vector3(-2.9, 1.25, 1.5))
 			L.get_node("Lamp/LampSocket").place(item("arc_lamp"))
 			await physics_frames(2)
 			await frames(2)

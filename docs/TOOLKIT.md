@@ -186,7 +186,7 @@ parlour, its cards and glasses from the one-off `tools/convert_music_wing.py`.
 
 ## Example chain (gadget room)
 
-A cramped room (5.7 × 6 m) split in two by a glass partition with a brass frame: the workshop
+A compact room (6.4 × 6 m) split in two by a clear glass partition, 2.3 m high, with a brass frame: the workshop
 (south, where you climb in: workbench, tiles, signal lamp, telescope, star chart, arc lamp, first
 mirror) and the observatory (north: signal buttons, wall safe, vault, the other two mirrors).
 Player 2 starts on the observatory side; the partition door opens with the safe (`keypad_open` →

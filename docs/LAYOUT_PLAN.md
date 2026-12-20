@@ -9,7 +9,7 @@ ones make you cross from one area to another.
 | # | Area | Shape | Size | Puzzles | Feel |
 |---|---|---|---|---|---|
 | 1 | The Study | One cozy room | 7 × 6 m | 8 | The opener: learn the controls, everything within a few steps |
-| 2 | The Gadget Room | Small, split by a glass partition with a pass-through hatch | 5.7 × 6 m | 6, dense | Cramped and busy; split up for the first half, talking through the glass |
+| 2 | The Gadget Room | Small, split by a glass partition with a pass-through hatch | 6.4 × 6 m | 6, dense | Cramped and busy; split up for the first half, talking through the glass |
 | 3 | The Music Wing | Open floor plan: music room + parlour through a wide archway, vestibule beyond | 8.4 × 8.8 m + 5 × 7 m | 10 | Roaming: clues and objects in one room solve things in the other |
 | 4 | The Courtyard | Outdoors: a walled garden around the glasshouse | 22 × 17 m garden + glasshouse | 13 | Big and airy, open sky, long walks, calling across the garden |
 
@@ -26,7 +26,8 @@ Already the right size for an opener. No change.
 
 ## 2. The Gadget Room: smaller, and split in two (built)
 
-As built: 5.7 × 6 m (the side walls came in; the vault wall stayed put so the vault and its
+As built: 6.4 × 6 m (the side walls came in a little; after a playtest felt claustrophobic, the
+glass was made clearer and the partition stops at 2.3 m, open above; the vault wall stayed put so the vault and its
 ladder didn't move), split at z = -0.3. The telescope stays on the workshop side, so the spyglass
 is put together there: the tube comes through the hatch from the observatory.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-off: the Gadget Room becomes a cramped room split in two (docs/LAYOUT_PLAN.md). Its west wall
-comes in 0.8 m and its east wall 0.5 m (7.0 -> 5.7 m wide), and a glass partition with a brass frame
-runs across it east to west at z = -0.3:
+comes in 0.4 m and its east wall 0.2 m (7.0 -> 6.4 m wide), and a glass partition with a brass frame
+runs across it east to west at z = -0.3, 2.3 m high:
 
 - Workshop (south, where you climb in): the workbench, tiles, signal lamp, telescope, star chart,
   the arc lamp and the first mirror.
@@ -28,7 +28,7 @@ t = open(PATH).read()
 assert "pass_hatch" not in t, "already converted"
 b = Builder()
 
-WEST, EAST = 0.8, -0.5          # how far the west and east sides move along x
+WEST, EAST = 0.4, -0.2          # how far the west and east sides move along x
 X0, X1 = -3.5 + WEST, 3.5 + EAST  # inner walls: -2.7 .. 3.0
 PZ = -0.3                       # the partition
 DOOR = (-0.5, 0.5)              # the partition door's opening (x)
@@ -113,9 +113,7 @@ for nm in ("Clutter", "Outside"):  # whole groups: give the group an offset
 for nm in ("StarChart",):
     shift(nm, EAST)
 shift("Bookshelf", EAST, "Decor")
-# The beam's first two mirrors come in from the east wall (its path keeps the same turns).
-shift("MirrorA", -0.4)
-shift("MirrorB", -0.4)
+
 # Off the partition's line: the side table with the calling card, the rug; the books off the bench.
 shift("CallingCard", 0.0, dz=0.9)
 shift("SideTable", 0.0, "Decor", dz=0.9)
@@ -133,12 +131,14 @@ setv('[node name="Spawn2" type="Marker3D" parent="Spawns"]', "position", (0.9, 0
 # ---------------------------------------------------------------- the glass partition
 b.ext("Script", "res://scripts/puzzles/pass_hatch.gd", "pass_hatch")
 b.ext("Material", "res://materials/glass.tres", "mat_glass")
-glass = E("mat_glass")
+# Partition glass: much clearer than the cabinet glass, so the two halves still read as one room.
+glass = S(b.sub("partition_glass", "StandardMaterial3D", albedo_color=(0.88, 0.96, 1.0, 0.06), roughness=0.02,
+                metallic_specular=0.3, transparency=1))
 brass = E("mat_brass")
 P = b.N("Partition", "Node3D", position=(0, 0, PZ))
 GLASS_T = 0.03
 DOOR_H = 2.1
-HEAD_Y = 2.6
+HEAD_Y = 2.3  # open above: the ceiling runs on over both halves
 
 
 def pane(name, x0, x1, y0, y1):
@@ -153,23 +153,19 @@ def pane(name, x0, x1, y0, y1):
 pane("PaneW", X0, DOOR[0], 0.1, HEAD_Y)
 pane("PaneE", DOOR[1], X1, 0.1, HEAD_Y)
 pane("Transom", DOOR[0], DOOR[1], DOOR_H + 0.05, HEAD_Y)
-# The brass frame: a sill, a head, a wooden panel up to the ceiling, posts (clear of the beam at x 1.6).
+# The brass frame: a sill, a head rail, posts (clear of the beam, which crosses at x 2.0).
 frame = [("Sill", (DOOR[0] - X0, 0.1, 0.08), ((X0 + DOOR[0]) / 2, 0.05, 0)),
          ("SillE", (X1 - DOOR[1], 0.1, 0.08), ((DOOR[1] + X1) / 2, 0.05, 0)), ("Head", (w, 0.08, 0.08), (cx, HEAD_Y + 0.04, 0)),
          ("DoorHead", (DOOR[1] - DOOR[0], 0.05, 0.07), ((DOOR[0] + DOOR[1]) / 2, DOOR_H + 0.025, 0))]
-for i, x in enumerate([X0 + 0.03, -1.4, DOOR[0] - 0.03, DOOR[1] + 0.03, 1.9, X1 - 0.03]):
+for i, x in enumerate([X0 + 0.03, -1.4, DOOR[0] - 0.03, DOOR[1] + 0.03, 1.5, 2.6, X1 - 0.03]):
     frame.append((f"Post{i}", (0.06, HEAD_Y, 0.07), (x, HEAD_Y / 2, 0)))
 for nm, size, pos in frame:
     b.mesh(nm, P, b.box(f"partition_{nm.lower()}", brass, size), pos=pos)
     if nm.startswith("Post") or nm.startswith("Sill"):
         b.hitbox(P, b.boxshape(f"partition_{nm.lower()}_shape", size), pos=pos, layer=1, name=f"{nm}Body")
-b.mesh("Panel", P, b.box("partition_panel", E("mat_wood_world"), (w, H - HEAD_Y - 0.08, 0.06)),
-       pos=(cx, (HEAD_Y + 0.08 + H) / 2, 0))
-b.hitbox(P, b.boxshape("partition_panel_shape", (w, H - HEAD_Y, 0.06)), pos=(cx, (HEAD_Y + H) / 2, 0), layer=1,
-         name="PanelBody")
-b.label("Sign", P, "OBSERVATORY", ((DOOR[0] + DOOR[1]) / 2, DOOR_H + 0.25, 0.04), px=0.0006, fs=40,
+b.label("Sign", P, "OBSERVATORY", ((DOOR[0] + DOOR[1]) / 2, DOOR_H + 0.11, 0.025), px=0.0006, fs=40,
         color=(0.95, 0.82, 0.5, 1))
-b.label("SignBack", P, "WORKSHOP", ((DOOR[0] + DOOR[1]) / 2, DOOR_H + 0.25, -0.04), px=0.0006, fs=40,
+b.label("SignBack", P, "WORKSHOP", ((DOOR[0] + DOOR[1]) / 2, DOOR_H + 0.11, -0.025), px=0.0006, fs=40,
         color=(0.95, 0.82, 0.5, 1), rot=(0, 180, 0))
 # The door: glass in a brass frame, hinged on its west jamb, swings north once the safe is open.
 dw = DOOR[1] - DOOR[0]

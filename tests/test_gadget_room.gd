@@ -144,7 +144,7 @@ func test_workbench_parts_make_arc_lamp() -> void:
 	var beam: LightEmitter = node("Lamp/Beam")
 	check(not beam.is_on(), "lamp starts empty and dark")
 	# Each part can be spotted and taken while walking round the bench.
-	for pair in [["Clutter/CarbonRods", Vector3(-0.95, 0, 1.95)], ["Clutter/Reflector", Vector3(-1.2, 0, 1.7)], ["Clutter/BatteryCell", Vector3(-0.52, 0, 2.1)]]:
+	for pair in [["Clutter/CarbonRods", Vector3(-1.35, 0, 1.95)], ["Clutter/Reflector", Vector3(-1.6, 0, 1.7)], ["Clutter/BatteryCell", Vector3(-0.92, 0, 2.1)]]:
 		var part: Pickup = node(pair[0])
 		await _look_from(p, pair[1], part)
 		check(p.focused == part, "%s in sight (focus %s)" % [part.name, p.focused])
