@@ -1,0 +1,3476 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/interaction/inspectable.gd" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/interaction/item_socket.gd" id="socket"]
+[ext_resource type="Script" path="res://scripts/interaction/flag_mover.gd" id="mover"]
+[ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
+[ext_resource type="Script" path="res://scripts/interaction/readable.gd" id="readable"]
+[ext_resource type="Script" path="res://scripts/interaction/hint.gd" id="hint"]
+[ext_resource type="Script" path="res://scripts/puzzles/code_lock.gd" id="code_lock"]
+[ext_resource type="Script" path="res://scripts/puzzles/keypad.gd" id="keypad"]
+[ext_resource type="Script" path="res://scripts/puzzles/swivel.gd" id="swivel"]
+[ext_resource type="Script" path="res://scripts/puzzles/swivel_set.gd" id="swivel_set"]
+[ext_resource type="Script" path="res://scripts/puzzles/gear_board.gd" id="gear_board"]
+[ext_resource type="Script" path="res://scripts/puzzles/gear_peg.gd" id="gear_peg"]
+[ext_resource type="Script" path="res://scripts/puzzles/gear_crank.gd" id="gear_crank"]
+[ext_resource type="Script" path="res://scripts/puzzles/seating_plan.gd" id="seating_plan"]
+[ext_resource type="Script" path="res://scripts/puzzles/place_card.gd" id="place_card"]
+[ext_resource type="Script" path="res://scripts/puzzles/moved_set.gd" id="moved_set"]
+[ext_resource type="Script" path="res://scripts/puzzles/moved_object.gd" id="moved_object"]
+[ext_resource type="Script" path="res://scripts/puzzles/telegraph.gd" id="telegraph"]
+[ext_resource type="Script" path="res://scripts/puzzles/bell_engine.gd" id="bell_engine"]
+[ext_resource type="Script" path="res://scripts/puzzles/bell_gate.gd" id="bell_gate"]
+[ext_resource type="Script" path="res://scripts/puzzles/engine_start.gd" id="engine_start"]
+[ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
+[ext_resource type="Script" path="res://scripts/art/panel_frame.gd" id="panel_frame"]
+[ext_resource type="Script" path="res://scripts/art/gear_visual.gd" id="gear_visual"]
+[ext_resource type="PackedScene" path="res://scenes/props/dial.tscn" id="dial"]
+[ext_resource type="Resource" path="res://items/gear_small.tres" id="it_gear_s"]
+[ext_resource type="Resource" path="res://items/gear_medium.tres" id="it_gear_m"]
+[ext_resource type="Resource" path="res://items/gear_large.tres" id="it_gear_l"]
+[ext_resource type="Resource" path="res://items/starting_handle.tres" id="it_handle"]
+[ext_resource type="Resource" path="res://items/marbles.tres" id="it_marbles"]
+[ext_resource type="Resource" path="res://items/ticker_tape.tres" id="it_tape"]
+[ext_resource type="Resource" path="res://items/sugar_tongs.tres" id="it_tongs"]
+[ext_resource type="Resource" path="res://items/gilt_corkscrew.tres" id="it_corkscrew"]
+[ext_resource type="Resource" path="res://items/napkin_ring.tres" id="it_napkin"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/morse_chart.png" id="tex_morse"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/bell_plaques.png" id="tex_plaques"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/photograph.png" id="tex_photo"]
+[ext_resource type="Material" path="res://materials/ceiling.tres" id="mat_ceiling"]
+[ext_resource type="Material" path="res://materials/floor_parquet.tres" id="mat_floor"]
+[ext_resource type="Material" path="res://materials/floor_tiles.tres" id="mat_tiles"]
+[ext_resource type="Material" path="res://materials/wallpaper_dining.tres" id="mat_wall"]
+[ext_resource type="Material" path="res://materials/wall_workshop.tres" id="mat_plaster"]
+[ext_resource type="Material" path="res://materials/wainscot.tres" id="mat_wainscot"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://materials/wood_polished.tres" id="mat_wood_polished"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="mat_brass"]
+[ext_resource type="Material" path="res://materials/brass_dark.tres" id="mat_brass_dark"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://materials/silver.tres" id="mat_silver"]
+[ext_resource type="Material" path="res://materials/stone.tres" id="mat_stone"]
+[ext_resource type="Material" path="res://materials/void.tres" id="mat_void"]
+[ext_resource type="Material" path="res://materials/paper.tres" id="mat_paper"]
+[ext_resource type="Material" path="res://materials/velvet.tres" id="mat_velvet"]
+[ext_resource type="Material" path="res://materials/leather.tres" id="mat_leather"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="mat_glass"]
+[ext_resource type="Material" path="res://materials/hedge.tres" id="mat_hedge"]
+[ext_resource type="Material" path="res://materials/clock_dial.tres" id="mat_clock_dial"]
+[ext_resource type="FontFile" path="res://assets/fonts/NothingYouCouldDo-Regular.ttf" id="font_hand"]
+[ext_resource type="FontFile" path="res://assets/fonts/LibreBaskerville-Regular.ttf" id="font_serif"]
+[ext_resource type="PackedScene" path="res://scenes/decor/fireplace.tscn" id="decor_fireplace"]
+[ext_resource type="PackedScene" path="res://scenes/decor/chandelier.tscn" id="decor_chandelier"]
+[ext_resource type="PackedScene" path="res://scenes/decor/rug.tscn" id="decor_rug"]
+[ext_resource type="PackedScene" path="res://scenes/decor/candlestick.tscn" id="decor_candlestick"]
+[ext_resource type="PackedScene" path="res://scenes/decor/teacup.tscn" id="decor_teacup"]
+[ext_resource type="PackedScene" path="res://scenes/decor/potted_plant.tscn" id="decor_plant"]
+[ext_resource type="PackedScene" path="res://scenes/decor/portrait.tscn" id="decor_portrait"]
+[ext_resource type="PackedScene" path="res://scenes/fx/dust.tscn" id="fx_dust"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.02, 0.03, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.4, 0.48, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 4
+tonemap_exposure = 1.1
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 2.2
+ssil_enabled = true
+ssil_radius = 3
+ssil_intensity = 1
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.05
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.9, 0.85, 0.75, 1)
+adjustment_enabled = true
+adjustment_saturation = 1.05
+
+[sub_resource type="ArrayMesh" id="sill"]
+script = ExtResource("bevel")
+material = ExtResource("mat_stone")
+size = Vector3(1.3, 0.05, 0.32)
+bevel = 0.01
+
+[sub_resource type="BoxMesh" id="mullion_v"]
+material = ExtResource("mat_wood")
+size = Vector3(0.05, 1.6, 0.05)
+
+[sub_resource type="BoxMesh" id="mullion_h"]
+material = ExtResource("mat_wood")
+size = Vector3(1.1, 0.05, 0.05)
+
+[sub_resource type="QuadMesh" id="pane"]
+material = ExtResource("mat_glass")
+size = Vector2(1.1, 1.6)
+
+[sub_resource type="BoxShape3D" id="sill_shape"]
+size = Vector3(1.3, 0.05, 0.32)
+
+[sub_resource type="BoxMesh" id="hedge_back"]
+material = ExtResource("mat_hedge")
+size = Vector3(12, 1.8, 0.8)
+
+[sub_resource type="ArrayMesh" id="entry_door"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(1, 2.2, 0.06)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="entry_jamb"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 2.3, 0.1)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="entry_head"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(1.2, 0.12, 0.1)
+bevel = 0.01
+
+[sub_resource type="SphereMesh" id="knob"]
+material = ExtResource("mat_brass")
+radius = 0.03
+height = 0.06
+
+[sub_resource type="ArrayMesh" id="table_top"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(3.4, 0.06, 1.2)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="table_apron"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(3.2, 0.1, 1)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="table_leg"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.08, 0.68, 0.08)
+bevel = 0.01
+
+[sub_resource type="BoxMesh" id="runner"]
+material = ExtResource("mat_velvet")
+size = Vector3(2.6, 0.004, 0.36)
+
+[sub_resource type="BoxShape3D" id="table_shape"]
+size = Vector3(3.4, 0.76, 1.2)
+
+[sub_resource type="ArrayMesh" id="card_face"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.13, 0.06, 0.003)
+bevel = 0.0005
+
+[sub_resource type="BoxShape3D" id="card_shape"]
+size = Vector3(0.2, 0.12, 0.12)
+
+[sub_resource type="ArrayMesh" id="chair_seat"]
+script = ExtResource("bevel")
+material = ExtResource("mat_velvet")
+size = Vector3(0.46, 0.06, 0.46)
+bevel = 0.015
+
+[sub_resource type="ArrayMesh" id="chair_back"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.46, 0.55, 0.05)
+bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="chair_leg"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.04, 0.45, 0.04)
+bevel = 0.006
+
+[sub_resource type="BoxShape3D" id="chair_shape"]
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="candle_shape"]
+size = Vector3(0.16, 0.45, 0.16)
+
+[sub_resource type="ArrayMesh" id="clock_case"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.24, 0.3, 0.12)
+bevel = 0.02
+
+[sub_resource type="CylinderMesh" id="clock_face"]
+material = ExtResource("mat_clock_dial")
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.01
+radial_segments = 32
+
+[sub_resource type="ArrayMesh" id="clock_base"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.28, 0.03, 0.14)
+bevel = 0.006
+
+[sub_resource type="BoxShape3D" id="clock_shape"]
+size = Vector3(0.3, 0.38, 0.2)
+
+[sub_resource type="ArrayMesh" id="note_mesh"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.16, 0.002, 0.11)
+bevel = 0.0003
+
+[sub_resource type="BoxShape3D" id="note_mesh_shape"]
+size = Vector3(0.24, 0.08, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="morse_mat"]
+albedo_texture = ExtResource("tex_morse")
+roughness = 0.85
+
+[sub_resource type="QuadMesh" id="morse_face"]
+material = SubResource("morse_mat")
+size = Vector2(0.6, 0.82)
+
+[sub_resource type="ArrayMesh" id="morse_frame"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.68, 0.9, 0.03)
+bevel = 0.01
+
+[sub_resource type="BoxShape3D" id="morse_shape"]
+size = Vector3(0.68, 0.9, 0.06)
+
+[sub_resource type="ArrayMesh" id="sb_body"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(2, 0.84, 0.5)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="sb_top"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(2.1, 0.05, 0.56)
+bevel = 0.012
+
+[sub_resource type="ArrayMesh" id="sb_door"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.6, 0.5, 0.02)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="sb_drawer"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.8, 0.16, 0.02)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="sb_pull"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.12, 0.016, 0.02)
+bevel = 0.003
+
+[sub_resource type="BoxMesh" id="sb_tray"]
+material = ExtResource("mat_velvet")
+size = Vector3(0.76, 0.02, 0.4)
+
+[sub_resource type="BoxShape3D" id="sb_shape"]
+size = Vector3(2.1, 0.9, 0.56)
+
+[sub_resource type="CylinderMesh" id="vase_body"]
+material = ExtResource("mat_glass")
+top_radius = 0.07
+bottom_radius = 0.05
+height = 0.24
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="vase_neck"]
+material = ExtResource("mat_glass")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.08
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="vase_shape"]
+size = Vector3(0.2, 0.36, 0.2)
+
+[sub_resource type="BoxShape3D" id="teacup_shape"]
+size = Vector3(0.16, 0.12, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="photo_mat"]
+albedo_texture = ExtResource("tex_photo")
+roughness = 0.7
+
+[sub_resource type="QuadMesh" id="photo_face"]
+material = SubResource("photo_mat")
+size = Vector2(0.8, 0.5)
+
+[sub_resource type="ArrayMesh" id="photo_frame"]
+script = ExtResource("bevel")
+material = ExtResource("mat_silver")
+size = Vector3(0.9, 0.6, 0.03)
+bevel = 0.01
+
+[sub_resource type="BoxShape3D" id="photo_shape"]
+size = Vector3(0.9, 0.6, 0.06)
+
+[sub_resource type="ArrayMesh" id="bureau_body"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(1, 0.8, 0.5)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="bureau_top"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(1, 0.25, 0.22)
+bevel = 0.015
+
+[sub_resource type="ArrayMesh" id="bureau_flap"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.96, 0.42, 0.03)
+bevel = 0.008
+
+[sub_resource type="ArrayMesh" id="bureau_bed"]
+script = ExtResource("bevel")
+material = ExtResource("mat_leather")
+size = Vector3(0.9, 0.02, 0.34)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="lock_plate"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.62, 0.16, 0.012)
+bevel = 0.004
+
+[sub_resource type="BoxShape3D" id="bureau_shape"]
+size = Vector3(1, 0.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="bureau_top_shape"]
+size = Vector3(1, 0.25, 0.22)
+
+[sub_resource type="BoxShape3D" id="bureau_lock_shell"]
+size = Vector3(0.62, 0.18, 0.04)
+
+[sub_resource type="ArrayMesh" id="letter_mesh"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.18, 0.002, 0.13)
+bevel = 0.0003
+
+[sub_resource type="BoxShape3D" id="letter_mesh_shape"]
+size = Vector3(0.26, 0.08, 0.21)
+
+[sub_resource type="ArrayMesh" id="engine_back"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(3.1, 2.5, 0.06)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="engine_base"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(3.1, 0.5, 0.4)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="engine_door"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.5, 0.32, 0.02)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="hopper"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.26, 0.16, 0.16)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="flap"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.26, 0.03, 0.09)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="gate_hub"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.06, 0.06, 0.05)
+bevel = 0.01
+
+[sub_resource type="CylinderMesh" id="bell_mesh"]
+material = ExtResource("mat_brass")
+top_radius = 0.05
+bottom_radius = 0.13
+height = 0.2
+radial_segments = 24
+
+[sub_resource type="SphereMesh" id="bell_clapper"]
+material = ExtResource("mat_iron")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="BoxMesh" id="chute"]
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.03, 1, 0.03)
+
+[sub_resource type="BoxShape3D" id="engine_shape"]
+size = Vector3(1.3, 0.55, 0.42)
+
+[sub_resource type="BoxShape3D" id="engine_nook_shape"]
+size = Vector3(0.5, 0.55, 0.12)
+
+[sub_resource type="BoxShape3D" id="engine_back_shape"]
+size = Vector3(3.1, 2.5, 0.08)
+
+[sub_resource type="BoxShape3D" id="gate_shape"]
+size = Vector3(0.34, 0.3, 0.24)
+
+[sub_resource type="BoxShape3D" id="start_shape"]
+size = Vector3(0.26, 0.26, 0.22)
+
+[sub_resource type="BoxShape3D" id="hopper_shape"]
+size = Vector3(0.32, 0.26, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="plaque_mat_base"]
+albedo_texture = ExtResource("tex_plaques")
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="plaque_mat_0"]
+albedo_texture = ExtResource("tex_plaques")
+roughness = 0.4
+uv1_scale = Vector3(0.25, 1, 1)
+uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="QuadMesh" id="plaque_0"]
+material = SubResource("plaque_mat_0")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="plaque_mat_1"]
+albedo_texture = ExtResource("tex_plaques")
+roughness = 0.4
+uv1_scale = Vector3(0.25, 1, 1)
+uv1_offset = Vector3(0.25, 0, 0)
+
+[sub_resource type="QuadMesh" id="plaque_1"]
+material = SubResource("plaque_mat_1")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="plaque_mat_2"]
+albedo_texture = ExtResource("tex_plaques")
+roughness = 0.4
+uv1_scale = Vector3(0.25, 1, 1)
+uv1_offset = Vector3(0.5, 0, 0)
+
+[sub_resource type="QuadMesh" id="plaque_2"]
+material = SubResource("plaque_mat_2")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="plaque_mat_3"]
+albedo_texture = ExtResource("tex_plaques")
+roughness = 0.4
+uv1_scale = Vector3(0.25, 1, 1)
+uv1_offset = Vector3(0.75, 0, 0)
+
+[sub_resource type="QuadMesh" id="plaque_3"]
+material = SubResource("plaque_mat_3")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="prog_mat_0"]
+albedo_color = Color(1, 0.7, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 0.05
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="prog_bulb_0"]
+material = SubResource("prog_mat_0")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="prog_mat_1"]
+albedo_color = Color(1, 0.7, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 0.05
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="prog_bulb_1"]
+material = SubResource("prog_mat_1")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="prog_mat_2"]
+albedo_color = Color(1, 0.7, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 0.05
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="prog_bulb_2"]
+material = SubResource("prog_mat_2")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="prog_mat_3"]
+albedo_color = Color(1, 0.7, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 0.05
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="prog_bulb_3"]
+material = SubResource("prog_mat_3")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="prog_mat_4"]
+albedo_color = Color(1, 0.7, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 0.05
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="prog_bulb_4"]
+material = SubResource("prog_mat_4")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="ArrayMesh" id="handle_boss"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.14, 0.14, 0.06)
+bevel = 0.015
+
+[sub_resource type="ArrayMesh" id="final_card_mesh"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.12, 0.002, 0.08)
+bevel = 0.0003
+
+[sub_resource type="BoxShape3D" id="final_card_mesh_shape"]
+size = Vector3(0.2, 0.08, 0.16)
+
+[sub_resource type="CylinderMesh" id="ep_base"]
+material = ExtResource("mat_silver")
+top_radius = 0.09
+bottom_radius = 0.12
+height = 0.03
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="ep_stem"]
+material = ExtResource("mat_silver")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.16
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="ep_bowl"]
+material = ExtResource("mat_silver")
+top_radius = 0.17
+bottom_radius = 0.1
+height = 0.08
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="ep_lid"]
+material = ExtResource("mat_silver")
+top_radius = 0.15
+bottom_radius = 0.17
+height = 0.05
+radial_segments = 32
+
+[sub_resource type="SphereMesh" id="ep_knob"]
+material = ExtResource("mat_silver")
+radius = 0.03
+height = 0.06
+
+[sub_resource type="BoxShape3D" id="ep_shape"]
+size = Vector3(0.36, 0.4, 0.36)
+
+[sub_resource type="ArrayMesh" id="counter"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(1.4, 0.9, 0.55)
+bevel = 0.015
+
+[sub_resource type="ArrayMesh" id="counter_top"]
+script = ExtResource("bevel")
+material = ExtResource("mat_stone")
+size = Vector3(1.45, 0.05, 0.6)
+bevel = 0.01
+
+[sub_resource type="BoxShape3D" id="counter_shape"]
+size = Vector3(1.45, 0.95, 0.6)
+
+[sub_resource type="ArrayMesh" id="gear_board"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.82, 0.36, 0.03)
+bevel = 0.01
+
+[sub_resource type="CylinderMesh" id="peg"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="peg_shape"]
+size = Vector3(0.1, 0.1, 0.06)
+
+[sub_resource type="BoxShape3D" id="gear_case_shell"]
+size = Vector3(0.82, 0.36, 0.04)
+
+[sub_resource type="BoxShape3D" id="crank_shape"]
+size = Vector3(0.12, 0.12, 0.08)
+
+[sub_resource type="ArrayMesh" id="crank_arm"]
+script = ExtResource("bevel")
+material = ExtResource("mat_iron")
+size = Vector3(0.1, 0.016, 0.014)
+bevel = 0.003
+
+[sub_resource type="CylinderMesh" id="crank_knob"]
+material = ExtResource("mat_wood")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="ArrayMesh" id="dw_frame"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.7, 0.75, 0.06)
+bevel = 0.01
+
+[sub_resource type="BoxMesh" id="dw_shaft"]
+material = ExtResource("mat_void")
+size = Vector3(0.6, 0.62, 0.02)
+
+[sub_resource type="ArrayMesh" id="dw_shelf"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.56, 0.03, 0.4)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="dw_car_back"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.56, 0.5, 0.02)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="butler_mesh"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.16, 0.002, 0.11)
+bevel = 0.0003
+
+[sub_resource type="BoxShape3D" id="butler_mesh_shape"]
+size = Vector3(0.24, 0.08, 0.19)
+
+[sub_resource type="ArrayMesh" id="dw_cupboard"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.74, 0.86, 0.56)
+bevel = 0.012
+
+[sub_resource type="BoxShape3D" id="dw_cupboard_shape"]
+size = Vector3(0.74, 0.86, 0.56)
+
+[sub_resource type="ArrayMesh" id="desk"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(1.1, 0.06, 0.55)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="desk_leg"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.05, 0.74, 0.05)
+bevel = 0.006
+
+[sub_resource type="BoxShape3D" id="desk_shape"]
+size = Vector3(1.1, 0.78, 0.55)
+
+[sub_resource type="ArrayMesh" id="tg_base"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.3, 0.04, 0.18)
+bevel = 0.006
+
+[sub_resource type="ArrayMesh" id="tg_coil"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.05, 0.07, 0.05)
+bevel = 0.01
+
+[sub_resource type="ArrayMesh" id="tg_arm"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass")
+size = Vector3(0.18, 0.015, 0.02)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="tg_lever"]
+script = ExtResource("bevel")
+material = ExtResource("mat_iron")
+size = Vector3(0.02, 0.12, 0.02)
+bevel = 0.004
+
+[sub_resource type="SphereMesh" id="tg_knob"]
+material = ExtResource("mat_velvet")
+radius = 0.018
+height = 0.036
+
+[sub_resource type="StandardMaterial3D" id="tg_lamp_mat"]
+albedo_color = Color(1, 0.85, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.5, 1)
+emission_energy_multiplier = 0.1
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="tg_lamp"]
+material = SubResource("tg_lamp_mat")
+radius = 0.03
+height = 0.06
+
+[sub_resource type="BoxShape3D" id="tg_shape"]
+size = Vector3(0.4, 0.25, 0.3)
+
+[sub_resource type="CylinderMesh" id="pedestal"]
+material = ExtResource("mat_stone")
+top_radius = 0.16
+bottom_radius = 0.2
+height = 0.96
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="turntable"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.37
+bottom_radius = 0.37
+height = 0.04
+radial_segments = 40
+
+[sub_resource type="CylinderMesh" id="sculpt_post"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 8
+
+[sub_resource type="BoxShape3D" id="pedestal_shape"]
+size = Vector3(0.42, 1, 0.42)
+
+[sub_resource type="BoxShape3D" id="turn_shape"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="ArrayMesh" id="bar_0"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.03, 0.1285)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_0"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.6149
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_1"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.1169, 0.0315)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_1"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.5191
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_2"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.1359, 0.0366)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_2"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.3846
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_3"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.1121, 0.0302)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_3"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.5185
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_4"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.0308, 0.1318)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_4"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.5034
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_5"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.1184, 0.0319)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_5"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.5191
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_6"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.0974, 0.0262)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_6"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.4201
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_7"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.0308, 0.1321)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_7"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.6179
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_8"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.1206, 0.0325)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_8"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.5193
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_9"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.0348, 0.1489)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_9"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.5025
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_10"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.0927, 0.025)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_10"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.4245
+radial_segments = 6
+
+[sub_resource type="ArrayMesh" id="bar_11"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.02, 0.0279, 0.1196)
+bevel = 0.002
+
+[sub_resource type="CylinderMesh" id="rod_11"]
+material = ExtResource("mat_brass_dark")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.4005
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="lamp_shade"]
+material = ExtResource("mat_brass")
+top_radius = 0.05
+bottom_radius = 0.09
+height = 0.14
+radial_segments = 20
+
+[sub_resource type="ArrayMesh" id="lamp_bracket"]
+script = ExtResource("bevel")
+material = ExtResource("mat_iron")
+size = Vector3(0.2, 0.03, 0.03)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="wc_body"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.9, 1.7, 0.42)
+bevel = 0.02
+
+[sub_resource type="ArrayMesh" id="wc_door"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.82, 1.2, 0.03)
+bevel = 0.008
+
+[sub_resource type="ArrayMesh" id="wc_panel"]
+script = ExtResource("bevel")
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.16, 0.2, 0.012)
+bevel = 0.004
+
+[sub_resource type="ArrayMesh" id="wc_shelf"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.8, 0.02, 0.36)
+bevel = 0.004
+
+[sub_resource type="BoxShape3D" id="wc_shape"]
+size = Vector3(0.9, 1.7, 0.06)
+
+[sub_resource type="BoxShape3D" id="wc_side_shape"]
+size = Vector3(0.05, 1.7, 0.42)
+
+[sub_resource type="BoxShape3D" id="wc_panel_shell"]
+size = Vector3(0.16, 0.2, 0.03)
+
+[node name="DiningHall" type="Node3D"]
+script = ExtResource("level")
+title = "The Dining Hall"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Room" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Room"]
+position = Vector3(0, -0.1, 0)
+size = Vector3(10.4, 0.2, 7.4)
+material = ExtResource("mat_floor")
+
+[node name="PantryFloor" type="CSGBox3D" parent="Room"]
+position = Vector3(7.15, -0.1, -1.3)
+size = Vector3(4.1, 0.2, 5)
+material = ExtResource("mat_tiles")
+
+[node name="Ceiling" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 3.7, 0)
+size = Vector3(10.4, 0.2, 7.4)
+material = ExtResource("mat_ceiling")
+
+[node name="PantryCeiling" type="CSGBox3D" parent="Room"]
+position = Vector3(7.15, 2.9, -1.3)
+size = Vector3(4.1, 0.2, 5)
+material = ExtResource("mat_ceiling")
+
+[node name="WallN" type="CSGBox3D" parent="Room"]
+position = Vector3(2, 1.8, -3.6)
+size = Vector3(14.4, 3.6, 0.2)
+material = ExtResource("mat_wall")
+
+[node name="WallS" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 1.8, 3.6)
+size = Vector3(10.4, 3.6, 0.2)
+material = ExtResource("mat_wall")
+
+[node name="WallW" type="CSGBox3D" parent="Room"]
+position = Vector3(-5.1, 1.8, 0)
+size = Vector3(0.2, 3.6, 7)
+material = ExtResource("mat_wall")
+
+[node name="WallE" type="CSGBox3D" parent="Room"]
+position = Vector3(5.1, 1.8, 0)
+size = Vector3(0.2, 3.6, 7)
+material = ExtResource("mat_wall")
+
+[node name="PantryDoorway" type="CSGBox3D" parent="Room"]
+operation = 2
+position = Vector3(5.1, 1.1, 0.2)
+size = Vector3(0.4, 2.2, 1.1)
+material = ExtResource("mat_wood")
+
+[node name="PantryS" type="CSGBox3D" parent="Room"]
+position = Vector3(7.15, 1.4, 1.1)
+size = Vector3(4.1, 2.8, 0.2)
+material = ExtResource("mat_plaster")
+
+[node name="PantryE" type="CSGBox3D" parent="Room"]
+position = Vector3(9.1, 1.4, -1.3)
+size = Vector3(0.2, 2.8, 5)
+material = ExtResource("mat_plaster")
+
+[node name="PantryNSkin" type="CSGBox3D" parent="Room"]
+position = Vector3(7.1, 1.4, -3.49)
+size = Vector3(3.8, 2.8, 0.02)
+material = ExtResource("mat_plaster")
+
+[node name="PantryWSkin" type="CSGBox3D" parent="Room"]
+position = Vector3(5.21, 1.4, -2)
+size = Vector3(0.02, 2.8, 3)
+material = ExtResource("mat_plaster")
+
+[node name="PantryWSkin2" type="CSGBox3D" parent="Room"]
+position = Vector3(5.21, 2.5, 0.2)
+size = Vector3(0.02, 0.6, 1.1)
+material = ExtResource("mat_plaster")
+
+[node name="PantryWSkin3" type="CSGBox3D" parent="Room"]
+position = Vector3(5.21, 1.4, 0.87)
+size = Vector3(0.02, 2.8, 0.24)
+material = ExtResource("mat_plaster")
+
+[node name="Window0" type="CSGBox3D" parent="Room"]
+operation = 2
+position = Vector3(-0.6, 1.55, 3.6)
+size = Vector3(1.1, 1.6, 0.4)
+material = ExtResource("mat_wood")
+
+[node name="Window1" type="CSGBox3D" parent="Room"]
+operation = 2
+position = Vector3(2.4, 1.55, 3.6)
+size = Vector3(1.1, 1.6, 0.4)
+material = ExtResource("mat_wood")
+
+[node name="WainscotN" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 0.35, -3.475)
+size = Vector3(10, 0.7, 0.05)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotS" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 0.35, 3.475)
+size = Vector3(10, 0.7, 0.05)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotW" type="CSGBox3D" parent="Room"]
+position = Vector3(-4.975, 0.35, 0)
+size = Vector3(0.05, 0.7, 7)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotE1" type="CSGBox3D" parent="Room"]
+position = Vector3(4.975, 0.35, -1.95)
+size = Vector3(0.05, 0.7, 3.1)
+material = ExtResource("mat_wainscot")
+
+[node name="WainscotE2" type="CSGBox3D" parent="Room"]
+position = Vector3(4.975, 0.35, 2.15)
+size = Vector3(0.05, 0.7, 2.7)
+material = ExtResource("mat_wainscot")
+
+[node name="RailN" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 0.72, -3.44)
+size = Vector3(10, 0.05, 0.06)
+material = ExtResource("mat_wood")
+
+[node name="RailS" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 0.72, 3.44)
+size = Vector3(10, 0.05, 0.06)
+material = ExtResource("mat_wood")
+
+[node name="RailW" type="CSGBox3D" parent="Room"]
+position = Vector3(-4.94, 0.72, 0)
+size = Vector3(0.06, 0.05, 7)
+material = ExtResource("mat_wood")
+
+[node name="RailE1" type="CSGBox3D" parent="Room"]
+position = Vector3(4.94, 0.72, -1.95)
+size = Vector3(0.06, 0.05, 3.1)
+material = ExtResource("mat_wood")
+
+[node name="RailE2" type="CSGBox3D" parent="Room"]
+position = Vector3(4.94, 0.72, 2.15)
+size = Vector3(0.06, 0.05, 2.7)
+material = ExtResource("mat_wood")
+
+[node name="CorniceN" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 3.52, -3.44)
+size = Vector3(10, 0.16, 0.12)
+material = ExtResource("mat_wood")
+
+[node name="CorniceS" type="CSGBox3D" parent="Room"]
+position = Vector3(0, 3.52, 3.44)
+size = Vector3(10, 0.16, 0.12)
+material = ExtResource("mat_wood")
+
+[node name="CorniceW" type="CSGBox3D" parent="Room"]
+position = Vector3(-4.94, 3.52, 0)
+size = Vector3(0.12, 0.16, 7)
+material = ExtResource("mat_wood")
+
+[node name="CorniceE" type="CSGBox3D" parent="Room"]
+position = Vector3(4.94, 3.52, 0)
+size = Vector3(0.12, 0.16, 7)
+material = ExtResource("mat_wood")
+
+[node name="PantryShelfN" type="CSGBox3D" parent="Room"]
+position = Vector3(7.1, 2.1, -3.35)
+size = Vector3(3.6, 0.04, 0.3)
+material = ExtResource("mat_wood")
+
+[node name="WindowFrame0" type="Node3D" parent="."]
+position = Vector3(-0.6, 0, 3.6)
+
+[node name="Sill" type="MeshInstance3D" parent="WindowFrame0"]
+position = Vector3(0, 0.73, -0.16)
+mesh = SubResource("sill")
+
+[node name="BarV" type="MeshInstance3D" parent="WindowFrame0"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("mullion_v")
+
+[node name="BarH" type="MeshInstance3D" parent="WindowFrame0"]
+position = Vector3(0, 1.75, 0)
+mesh = SubResource("mullion_h")
+
+[node name="Glass" type="MeshInstance3D" parent="WindowFrame0"]
+position = Vector3(0, 1.55, 0.02)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("pane")
+
+[node name="SillBody" type="StaticBody3D" parent="WindowFrame0"]
+
+[node name="Shape" type="CollisionShape3D" parent="WindowFrame0/SillBody"]
+position = Vector3(0, 0.73, -0.16)
+shape = SubResource("sill_shape")
+
+[node name="WindowFrame1" type="Node3D" parent="."]
+position = Vector3(2.4, 0, 3.6)
+
+[node name="Sill" type="MeshInstance3D" parent="WindowFrame1"]
+position = Vector3(0, 0.73, -0.16)
+mesh = SubResource("sill")
+
+[node name="BarV" type="MeshInstance3D" parent="WindowFrame1"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("mullion_v")
+
+[node name="BarH" type="MeshInstance3D" parent="WindowFrame1"]
+position = Vector3(0, 1.75, 0)
+mesh = SubResource("mullion_h")
+
+[node name="Glass" type="MeshInstance3D" parent="WindowFrame1"]
+position = Vector3(0, 1.55, 0.02)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("pane")
+
+[node name="SillBody" type="StaticBody3D" parent="WindowFrame1"]
+
+[node name="Shape" type="CollisionShape3D" parent="WindowFrame1/SillBody"]
+position = Vector3(0, 0.73, -0.16)
+shape = SubResource("sill_shape")
+
+[node name="GardenHedge" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.9, 6)
+mesh = SubResource("hedge_back")
+
+[node name="EntryDoor" type="Node3D" parent="."]
+position = Vector3(-3.7, 0, 3.47)
+
+[node name="Leaf" type="MeshInstance3D" parent="EntryDoor"]
+position = Vector3(0, 1.1, 0)
+mesh = SubResource("entry_door")
+
+[node name="JambL" type="MeshInstance3D" parent="EntryDoor"]
+position = Vector3(-0.55, 1.15, -0.02)
+mesh = SubResource("entry_jamb")
+
+[node name="JambR" type="MeshInstance3D" parent="EntryDoor"]
+position = Vector3(0.55, 1.15, -0.02)
+mesh = SubResource("entry_jamb")
+
+[node name="Head" type="MeshInstance3D" parent="EntryDoor"]
+position = Vector3(0, 2.33, -0.02)
+mesh = SubResource("entry_head")
+
+[node name="Knob" type="MeshInstance3D" parent="EntryDoor"]
+position = Vector3(0.38, 1, -0.05)
+mesh = SubResource("knob")
+
+[node name="PantryDoorTrim" type="Node3D" parent="."]
+position = Vector3(4.98, 0, 0.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="JambL" type="MeshInstance3D" parent="PantryDoorTrim"]
+position = Vector3(-0.6, 1.15, 0)
+mesh = SubResource("entry_jamb")
+
+[node name="JambR" type="MeshInstance3D" parent="PantryDoorTrim"]
+position = Vector3(0.6, 1.15, 0)
+mesh = SubResource("entry_jamb")
+
+[node name="Head" type="MeshInstance3D" parent="PantryDoorTrim"]
+position = Vector3(0, 2.26, 0)
+mesh = SubResource("entry_head")
+
+[node name="ChandelierLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.4, 2.6, 0)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.1, 0.5, 0)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 1.3
+omni_range = 3.5
+
+[node name="SideboardLight" type="OmniLight3D" parent="."]
+position = Vector3(-3, 1.9, -2.6)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 0.7
+shadow_enabled = true
+omni_range = 3
+
+[node name="EngineLight" type="OmniLight3D" parent="."]
+position = Vector3(1.6, 2.4, -2.2)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 3.4
+
+[node name="BureauLight" type="OmniLight3D" parent="."]
+position = Vector3(3.9, 1.9, -1.4)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 0.6
+omni_range = 2.8
+
+[node name="PhotoLight" type="OmniLight3D" parent="."]
+position = Vector3(4.2, 2.2, 2.2)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 0.6
+omni_range = 2.6
+
+[node name="PantryLight" type="OmniLight3D" parent="."]
+position = Vector3(6.6, 2.4, -2.9)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 0.55
+shadow_enabled = true
+omni_range = 2.6
+
+[node name="PantryLight2" type="OmniLight3D" parent="."]
+position = Vector3(7.6, 2.4, 0.3)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 0.45
+omni_range = 2.2
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, 20, 0)
+light_color = Color(0.5, 0.6, 1, 1)
+light_energy = 0.22
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="."]
+position = Vector3(0, 1.8, 0)
+size = Vector3(9.9, 3.5, 6.9)
+box_projection = true
+interior = true
+cull_mask = 1023
+
+[node name="Table" type="Node3D" parent="."]
+position = Vector3(-0.4, 0, 0)
+
+[node name="Top" type="MeshInstance3D" parent="Table"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("table_top")
+
+[node name="Apron" type="MeshInstance3D" parent="Table"]
+position = Vector3(0, 0.65, 0)
+mesh = SubResource("table_apron")
+
+[node name="Leg0" type="MeshInstance3D" parent="Table"]
+position = Vector3(-1.6, 0.34, -0.5)
+mesh = SubResource("table_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Table"]
+position = Vector3(1.6, 0.34, -0.5)
+mesh = SubResource("table_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Table"]
+position = Vector3(-1.6, 0.34, 0.5)
+mesh = SubResource("table_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Table"]
+position = Vector3(1.6, 0.34, 0.5)
+mesh = SubResource("table_leg")
+
+[node name="Runner" type="MeshInstance3D" parent="Table"]
+position = Vector3(0, 0.762, 0)
+mesh = SubResource("runner")
+
+[node name="Body" type="StaticBody3D" parent="Table"]
+
+[node name="Shape" type="CollisionShape3D" parent="Table/Body"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("table_shape")
+
+[node name="Seating" type="Node3D" parent="."]
+position = Vector3(-0.4, 0.76, 0)
+script = ExtResource("seating_plan")
+solved_flag = &"seating_done"
+solution = PackedStringArray("Lord Whitlock", "Countess Vane", "the Vicar", "Mr. Rook", "Lady Whitlock", "Colonel Bly", "Miss Finch", "Professor Hale")
+
+[node name="Seat0" type="Marker3D" parent="Seating"]
+position = Vector3(-1.5, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Seat4" type="Marker3D" parent="Seating"]
+position = Vector3(1.5, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Seat1" type="Marker3D" parent="Seating"]
+position = Vector3(-0.8, 0, -0.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Seat7" type="Marker3D" parent="Seating"]
+position = Vector3(-0.8, 0, 0.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Seat2" type="Marker3D" parent="Seating"]
+position = Vector3(0, 0, -0.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Seat6" type="Marker3D" parent="Seating"]
+position = Vector3(0, 0, 0.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Seat3" type="Marker3D" parent="Seating"]
+position = Vector3(0.8, 0, -0.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Seat5" type="Marker3D" parent="Seating"]
+position = Vector3(0.8, 0, 0.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Card_MissFinch" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "Miss Finch"
+seat = 0
+
+[node name="Card" type="Node3D" parent="Seating/Card_MissFinch"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_MissFinch/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_MissFinch/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_MissFinch/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "Miss Finch"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_MissFinch/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "Miss Finch"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_MissFinch"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_MissFinch/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Card_LordWhitlock" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "Lord Whitlock"
+seat = 1
+
+[node name="Card" type="Node3D" parent="Seating/Card_LordWhitlock"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_LordWhitlock/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_LordWhitlock/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_LordWhitlock/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "Lord Whitlock"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_LordWhitlock/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "Lord Whitlock"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_LordWhitlock"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_LordWhitlock/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Card_MrRook" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "Mr. Rook"
+seat = 2
+
+[node name="Card" type="Node3D" parent="Seating/Card_MrRook"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_MrRook/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_MrRook/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_MrRook/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "Mr. Rook"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_MrRook/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "Mr. Rook"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_MrRook"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_MrRook/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Card_ColonelBly" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "Colonel Bly"
+seat = 3
+
+[node name="Card" type="Node3D" parent="Seating/Card_ColonelBly"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_ColonelBly/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_ColonelBly/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_ColonelBly/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "Colonel Bly"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_ColonelBly/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "Colonel Bly"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_ColonelBly"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_ColonelBly/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Card_ProfessorHale" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "Professor Hale"
+seat = 4
+
+[node name="Card" type="Node3D" parent="Seating/Card_ProfessorHale"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_ProfessorHale/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_ProfessorHale/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_ProfessorHale/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "Professor Hale"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_ProfessorHale/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "Professor Hale"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_ProfessorHale"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_ProfessorHale/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Card_LadyWhitlock" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "Lady Whitlock"
+seat = 5
+
+[node name="Card" type="Node3D" parent="Seating/Card_LadyWhitlock"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_LadyWhitlock/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_LadyWhitlock/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_LadyWhitlock/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "Lady Whitlock"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_LadyWhitlock/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "Lady Whitlock"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_LadyWhitlock"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_LadyWhitlock/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Card_theVicar" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "the Vicar"
+seat = 6
+
+[node name="Card" type="Node3D" parent="Seating/Card_theVicar"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_theVicar/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_theVicar/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_theVicar/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "The Vicar"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_theVicar/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "The Vicar"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_theVicar"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_theVicar/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Card_CountessVane" type="Node3D" parent="Seating"]
+script = ExtResource("place_card")
+guest = "Countess Vane"
+seat = 7
+
+[node name="Card" type="Node3D" parent="Seating/Card_CountessVane"]
+
+[node name="Front" type="MeshInstance3D" parent="Seating/Card_CountessVane/Card"]
+position = Vector3(0, 0.028, 0.017)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Back" type="MeshInstance3D" parent="Seating/Card_CountessVane/Card"]
+position = Vector3(0, 0.028, -0.017)
+rotation_degrees = Vector3(20, 0, 0)
+mesh = SubResource("card_face")
+
+[node name="Name" type="Label3D" parent="Seating/Card_CountessVane/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, 0.0195)
+rotation_degrees = Vector3(-20, 0, 0)
+pixel_size = 0.0002
+text = "Countess Vane"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="NameBack" type="Label3D" parent="Seating/Card_CountessVane/Card"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0.03, -0.0195)
+rotation_degrees = Vector3(20, 180, 0)
+pixel_size = 0.0002
+text = "Countess Vane"
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="Seating/Card_CountessVane"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Seating/Card_CountessVane/Hitbox"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("card_shape")
+
+[node name="Moved" type="Node3D" parent="."]
+script = ExtResource("moved_set")
+solved_flag = &"photo_matched"
+
+[node name="Chair0" type="Node3D" parent="Moved"]
+position = Vector3(-2.45, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("moved_object")
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair0"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair0"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair0"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair0"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair0"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair0"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair0"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair0/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Chair4" type="Node3D" parent="Moved"]
+position = Vector3(1.65, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("moved_object")
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair4"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair4"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair4"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair4"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair4"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair4"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair4"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair4/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Chair1" type="Node3D" parent="Moved"]
+position = Vector3(-1.2, 0, -0.95)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("moved_object")
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair1"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair1"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair1"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair1"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair1"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair1"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair1"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair1/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Chair7" type="Node3D" parent="Moved"]
+position = Vector3(-1.2, 0, 0.95)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("moved_object")
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair7"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair7"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair7"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair7"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair7"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair7"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair7"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair7/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Chair2" type="Node3D" parent="Moved"]
+position = Vector3(-0.4, 0, -0.95)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("moved_object")
+moved = true
+home_position = Vector3(-0.4, 0, -0.95)
+home_rotation = Vector3(0, 0, 0)
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair2"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair2"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair2"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair2"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair2"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair2"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair2"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair2/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Chair6" type="Node3D" parent="Moved"]
+position = Vector3(-0.4, 0, 0.95)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("moved_object")
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair6"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair6"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair6"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair6"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair6"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair6"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair6"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair6/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Chair3" type="Node3D" parent="Moved"]
+position = Vector3(0.4, 0, -0.95)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("moved_object")
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair3"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair3"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair3"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair3"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair3"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair3"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair3"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair3/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Chair5" type="Node3D" parent="Moved"]
+position = Vector3(0.4, 0, 0.95)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("moved_object")
+
+[node name="Seat" type="MeshInstance3D" parent="Moved/Chair5"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("chair_seat")
+
+[node name="Back" type="MeshInstance3D" parent="Moved/Chair5"]
+position = Vector3(0, 0.76, -0.21)
+mesh = SubResource("chair_back")
+
+[node name="Leg0" type="MeshInstance3D" parent="Moved/Chair5"]
+position = Vector3(-0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="Moved/Chair5"]
+position = Vector3(0.19, 0.22, -0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Moved/Chair5"]
+position = Vector3(-0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Moved/Chair5"]
+position = Vector3(0.19, 0.22, 0.19)
+mesh = SubResource("chair_leg")
+
+[node name="Body" type="StaticBody3D" parent="Moved/Chair5"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Chair5/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("chair_shape")
+
+[node name="Candlestick" type="Node3D" parent="Moved"]
+position = Vector3(-0.3, 0.755, 3.42)
+script = ExtResource("moved_object")
+moved = true
+home_position = Vector3(-1.35, 0.76, 0)
+
+[node name="Model" parent="Moved/Candlestick" instance=ExtResource("decor_candlestick")]
+
+[node name="Hitbox" type="StaticBody3D" parent="Moved/Candlestick"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Candlestick/Hitbox"]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("candle_shape")
+
+[node name="CandlestickTwin" type="Node3D" parent="Moved"]
+position = Vector3(0.55, 0.76, 0)
+script = ExtResource("moved_object")
+
+[node name="Model" parent="Moved/CandlestickTwin" instance=ExtResource("decor_candlestick")]
+
+[node name="Hitbox" type="StaticBody3D" parent="Moved/CandlestickTwin"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/CandlestickTwin/Hitbox"]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("candle_shape")
+
+[node name="Fireplace" parent="." instance=ExtResource("decor_fireplace")]
+position = Vector3(-4.62, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="MantelClock" type="Node3D" parent="Moved"]
+position = Vector3(-3.55, 0.92, -3.22)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("moved_object")
+moved = true
+home_position = Vector3(-4.55, 1.3, 0.42)
+home_rotation = Vector3(0, 90, 0)
+
+[node name="Base" type="MeshInstance3D" parent="Moved/MantelClock"]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("clock_base")
+
+[node name="Case" type="MeshInstance3D" parent="Moved/MantelClock"]
+position = Vector3(0, 0.18, 0)
+mesh = SubResource("clock_case")
+
+[node name="Face" type="MeshInstance3D" parent="Moved/MantelClock"]
+position = Vector3(0, 0.2, 0.062)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("clock_face")
+
+[node name="Hitbox" type="StaticBody3D" parent="Moved/MantelClock"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/MantelClock/Hitbox"]
+position = Vector3(0, 0.18, 0)
+shape = SubResource("clock_shape")
+
+[node name="SeatingLetter" type="Node3D" parent="."]
+position = Vector3(-4.55, 1.305, -0.45)
+rotation_degrees = Vector3(0, 80, 0)
+script = ExtResource("readable")
+title = "Her Ladyship's seating"
+text = "Mrs. Pell, for Saturday's dinner:
+
+His Lordship at the head of the table, nearest the fire, and I at the foot, facing him.
+
+Professor Hale beside his Lordship, on the window side.
+
+The Vicar directly across the table from Miss Finch, so he may admire her and do nothing about it.
+
+And keep Colonel Bly and the Countess apart: never side by side.
+
+The rest I have left with Hobbs.  — A.W."
+read_flag = &"seating_note_a"
+
+[node name="Paper" type="MeshInstance3D" parent="SeatingLetter"]
+mesh = SubResource("note_mesh")
+
+[node name="Hitbox" type="StaticBody3D" parent="SeatingLetter"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="SeatingLetter/Hitbox"]
+position = Vector3(0, 0.03, 0)
+shape = SubResource("note_mesh_shape")
+
+[node name="MediumGear" type="Node3D" parent="."]
+position = Vector3(-4.5, 1.31, -0.05)
+rotation_degrees = Vector3(-90, 0, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_gear_m")
+pick_radius = 0.07
+
+[node name="MorseChart" type="Node3D" parent="."]
+position = Vector3(-4.98, 1.65, 2.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.85)
+prompt = "Read the chart"
+clue_title = "The Morse code"
+clue_text = "A framed chart of the Morse code: every letter as a pattern of short and long taps."
+
+[node name="Frame" type="MeshInstance3D" parent="MorseChart"]
+mesh = SubResource("morse_frame")
+
+[node name="Face" type="MeshInstance3D" parent="MorseChart"]
+position = Vector3(0, 0, 0.0155)
+mesh = SubResource("morse_face")
+
+[node name="Shell" type="StaticBody3D" parent="MorseChart"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MorseChart/Shell"]
+shape = SubResource("morse_shape")
+
+[node name="Sideboard" type="Node3D" parent="."]
+position = Vector3(-3, 0, -3.2)
+
+[node name="Carcass" type="MeshInstance3D" parent="Sideboard"]
+position = Vector3(0, 0.42, 0)
+mesh = SubResource("sb_body")
+
+[node name="Top" type="MeshInstance3D" parent="Sideboard"]
+position = Vector3(0, 0.865, 0)
+mesh = SubResource("sb_top")
+
+[node name="Door0" type="MeshInstance3D" parent="Sideboard"]
+position = Vector3(-0.65, 0.3, 0.255)
+mesh = SubResource("sb_door")
+
+[node name="Door1" type="MeshInstance3D" parent="Sideboard"]
+position = Vector3(0.65, 0.3, 0.255)
+mesh = SubResource("sb_door")
+
+[node name="Body" type="StaticBody3D" parent="Sideboard"]
+
+[node name="Shape" type="CollisionShape3D" parent="Sideboard/Body"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("sb_shape")
+
+[node name="Drawer" type="Node3D" parent="Sideboard"]
+position = Vector3(0, 0.72, 0.25)
+script = ExtResource("mover")
+flag = &"photo_matched"
+move_by = Vector3(0, 0, 0.32)
+duration = 0.8
+delay = 0.4
+sfx = &"slide"
+
+[node name="Front" type="MeshInstance3D" parent="Sideboard/Drawer"]
+position = Vector3(0, 0, 0.01)
+mesh = SubResource("sb_drawer")
+
+[node name="Pull" type="MeshInstance3D" parent="Sideboard/Drawer"]
+position = Vector3(0, 0, 0.03)
+mesh = SubResource("sb_pull")
+
+[node name="Tray" type="MeshInstance3D" parent="Sideboard/Drawer"]
+position = Vector3(0, -0.06, -0.2)
+mesh = SubResource("sb_tray")
+
+[node name="LargeGear" type="Node3D" parent="Sideboard/Drawer"]
+position = Vector3(-0.18, -0.045, -0.2)
+rotation_degrees = Vector3(-90, 0, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_gear_l")
+pick_radius = 0.09
+requires_flag = &"photo_matched"
+
+[node name="SugarTongs" type="Node3D" parent="Sideboard/Drawer"]
+position = Vector3(0.2, -0.045, -0.2)
+rotation_degrees = Vector3(-90, 30, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_tongs")
+pick_radius = 0.07
+requires_flag = &"photo_matched"
+
+[node name="Vase" type="Node3D" parent="Moved"]
+position = Vector3(-1.65, 0, -3.15)
+script = ExtResource("moved_object")
+moved = true
+home_position = Vector3(-2.4, 0.89, -3.2)
+
+[node name="Body" type="MeshInstance3D" parent="Moved/Vase"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("vase_body")
+
+[node name="Neck" type="MeshInstance3D" parent="Moved/Vase"]
+position = Vector3(0, 0.28, 0)
+mesh = SubResource("vase_neck")
+
+[node name="Hitbox" type="StaticBody3D" parent="Moved/Vase"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Vase/Hitbox"]
+position = Vector3(0, 0.16, 0)
+shape = SubResource("vase_shape")
+
+[node name="Teacup" type="Node3D" parent="Moved"]
+position = Vector3(-3.2, 0.89, -3.15)
+script = ExtResource("moved_object")
+
+[node name="Model" parent="Moved/Teacup" instance=ExtResource("decor_teacup")]
+
+[node name="Hitbox" type="StaticBody3D" parent="Moved/Teacup"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Moved/Teacup/Hitbox"]
+position = Vector3(0, 0.05, 0)
+shape = SubResource("teacup_shape")
+
+[node name="SideboardPortrait" parent="." instance=ExtResource("decor_portrait")]
+position = Vector3(-3, 1.95, -3.44)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Plant" parent="." instance=ExtResource("decor_plant")]
+position = Vector3(-4.5, 0, -3)
+
+[node name="Photograph" type="Node3D" parent="."]
+position = Vector3(4.98, 1.6, 2.1)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.75)
+prompt = "Look at the photograph"
+clue_title = "The photograph"
+clue_text = "An old photograph of this very room, taken from about where you stand, dated on the back: \"The dining hall, as it should be. Hobbs, keep it so.\""
+
+[node name="Frame" type="MeshInstance3D" parent="Photograph"]
+mesh = SubResource("photo_frame")
+
+[node name="Face" type="MeshInstance3D" parent="Photograph"]
+position = Vector3(0, 0, 0.0155)
+mesh = SubResource("photo_face")
+
+[node name="Shell" type="StaticBody3D" parent="Photograph"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Photograph/Shell"]
+shape = SubResource("photo_shape")
+
+[node name="Bureau" type="Node3D" parent="."]
+position = Vector3(4.7, 0, -2.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Carcass" type="MeshInstance3D" parent="Bureau"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("bureau_body")
+
+[node name="Cabinet" type="MeshInstance3D" parent="Bureau"]
+position = Vector3(0, 0.93, -0.14)
+mesh = SubResource("bureau_top")
+
+[node name="Bed" type="MeshInstance3D" parent="Bureau"]
+position = Vector3(0, 0.81, 0.02)
+mesh = SubResource("bureau_bed")
+
+[node name="Body" type="StaticBody3D" parent="Bureau"]
+
+[node name="Shape" type="CollisionShape3D" parent="Bureau/Body"]
+position = Vector3(0, 0.4, 0)
+shape = SubResource("bureau_shape")
+
+[node name="TopBody" type="StaticBody3D" parent="Bureau"]
+
+[node name="Shape" type="CollisionShape3D" parent="Bureau/TopBody"]
+position = Vector3(0, 0.93, -0.14)
+shape = SubResource("bureau_top_shape")
+
+[node name="Flap" type="Node3D" parent="Bureau"]
+position = Vector3(0, 0.8, 0.25)
+rotation_degrees = Vector3(-40, 0, 0)
+script = ExtResource("mover")
+flag = &"bureau_open"
+rotate_by_degrees = Vector3(-50, 0, 0)
+duration = 0.9
+delay = 0.5
+sfx = &"slide"
+
+[node name="Board" type="MeshInstance3D" parent="Bureau/Flap"]
+position = Vector3(0, 0.21, 0)
+mesh = SubResource("bureau_flap")
+
+[node name="RLetter" type="Node3D" parent="Bureau"]
+position = Vector3(0.05, 0.825, 0.09)
+rotation_degrees = Vector3(0, 8, 0)
+script = ExtResource("readable")
+title = "A letter in R.'s hand"
+text = "Whitlock,
+
+I dined at your table on Saturday and you passed me the salt. You never knew me.
+
+Your bell engine guards the last of your plans. Ring my bells in the order I robbed you, and finish where we began.
+
+— R."
+read_flag = &"r_letter_read"
+requires_flag = &"bureau_open"
+
+[node name="Paper" type="MeshInstance3D" parent="Bureau/RLetter"]
+mesh = SubResource("letter_mesh")
+
+[node name="Hitbox" type="StaticBody3D" parent="Bureau/RLetter"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bureau/RLetter/Hitbox"]
+position = Vector3(0, 0.03, 0)
+shape = SubResource("letter_mesh_shape")
+
+[node name="BureauLock" type="Node3D" parent="Bureau"]
+position = Vector3(0, 0.62, 0.262)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.5)
+prompt = "Inspect the lock"
+clue_title = "The bureau lock"
+clue_text = "Four letter wheels under a brass plate engraved \"The wired word\"."
+
+[node name="Plate" type="MeshInstance3D" parent="Bureau/BureauLock"]
+position = Vector3(0, 0, -0.004)
+mesh = SubResource("lock_plate")
+
+[node name="Engraving" type="Label3D" parent="Bureau/BureauLock"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.065, 0.003)
+pixel_size = 0.0002
+text = "THE WIRED WORD"
+font_size = 48
+modulate = Color(0.98, 0.9, 0.7, 1)
+outline_size = 0
+
+[node name="Dial1" parent="Bureau/BureauLock" instance=ExtResource("dial")]
+position = Vector3(-0.225, -0.01, 0.004)
+symbols = PackedStringArray("A", "B", "D", "E", "G", "I", "L", "N", "O", "R", "S", "T")
+label_size = 40
+
+[node name="Dial2" parent="Bureau/BureauLock" instance=ExtResource("dial")]
+position = Vector3(-0.075, -0.01, 0.004)
+symbols = PackedStringArray("A", "B", "D", "E", "G", "I", "L", "N", "O", "R", "S", "T")
+label_size = 40
+
+[node name="Dial3" parent="Bureau/BureauLock" instance=ExtResource("dial")]
+position = Vector3(0.075, -0.01, 0.004)
+symbols = PackedStringArray("A", "B", "D", "E", "G", "I", "L", "N", "O", "R", "S", "T")
+label_size = 40
+
+[node name="Dial4" parent="Bureau/BureauLock" instance=ExtResource("dial")]
+position = Vector3(0.225, -0.01, 0.004)
+symbols = PackedStringArray("A", "B", "D", "E", "G", "I", "L", "N", "O", "R", "S", "T")
+label_size = 40
+
+[node name="Lock" type="Node" parent="Bureau/BureauLock"]
+script = ExtResource("code_lock")
+code = PackedInt32Array(1, 3, 6, 6)
+solved_flag = &"bureau_open"
+
+[node name="Shell" type="StaticBody3D" parent="Bureau/BureauLock"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bureau/BureauLock/Shell"]
+position = Vector3(0, 0, -0.01)
+shape = SubResource("bureau_lock_shell")
+
+[node name="BellEngine" type="Node3D" parent="."]
+position = Vector3(1.6, 0, -3.26)
+script = ExtResource("bell_engine")
+tune = PackedInt32Array(2, 0, 3, 1, 2)
+ready_flags = Array[StringName]([&"handle_fitted", &"marbles_loaded"])
+solved_flag = &"bells_rung"
+
+[node name="Back" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0, 1.55, -0.12)
+mesh = SubResource("engine_back")
+
+[node name="Base" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("engine_base")
+
+[node name="Body" type="StaticBody3D" parent="BellEngine"]
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/Body"]
+position = Vector3(-0.9, 0.27, 0)
+shape = SubResource("engine_shape")
+
+[node name="BodyR" type="StaticBody3D" parent="BellEngine"]
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/BodyR"]
+position = Vector3(0.9, 0.27, 0)
+shape = SubResource("engine_shape")
+
+[node name="NookBack" type="StaticBody3D" parent="BellEngine"]
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/NookBack"]
+position = Vector3(0, 0.27, -0.15)
+shape = SubResource("engine_nook_shape")
+
+[node name="BackBody" type="StaticBody3D" parent="BellEngine"]
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/BackBody"]
+position = Vector3(0, 1.55, -0.12)
+shape = SubResource("engine_back_shape")
+
+[node name="Title" type="Label3D" parent="BellEngine"]
+font = ExtResource("font_serif")
+position = Vector3(0, 2.68, -0.085)
+pixel_size = 0.0009
+text = "WHITLOCK'S BELL ENGINE"
+font_size = 64
+modulate = Color(0.98, 0.9, 0.7, 1)
+outline_size = 0
+
+[node name="ChuteA" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0, 2.09, -0.02)
+rotation_degrees = Vector3(0, 0, -180)
+scale = Vector3(1, 0.42, 1)
+mesh = SubResource("chute")
+
+[node name="ChuteAB" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(-0.375, 1.62, -0.02)
+rotation_degrees = Vector3(0, 0, 124.735)
+scale = Vector3(1, 0.9126, 1)
+mesh = SubResource("chute")
+
+[node name="ChuteAC" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0.375, 1.62, -0.02)
+rotation_degrees = Vector3(0, 0, -124.735)
+scale = Vector3(1, 0.9126, 1)
+mesh = SubResource("chute")
+
+[node name="ChuteBell0" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(-0.95, 1.23, -0.02)
+rotation_degrees = Vector3(0, 0, 123.024)
+scale = Vector3(1, 0.4771, 1)
+mesh = SubResource("chute")
+
+[node name="ChuteBell1" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(-0.565, 1.23, -0.02)
+rotation_degrees = Vector3(0, 0, -125.096)
+scale = Vector3(1, 0.4522, 1)
+mesh = SubResource("chute")
+
+[node name="ChuteBell2" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0.565, 1.23, -0.02)
+rotation_degrees = Vector3(0, 0, 125.096)
+scale = Vector3(1, 0.4522, 1)
+mesh = SubResource("chute")
+
+[node name="ChuteBell3" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0.95, 1.23, -0.02)
+rotation_degrees = Vector3(0, 0, -123.024)
+scale = Vector3(1, 0.4771, 1)
+mesh = SubResource("chute")
+
+[node name="Hopper" type="Marker3D" parent="BellEngine"]
+position = Vector3(0, 2.3, 0.1)
+
+[node name="HopperBox" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0, 2.37, 0.1)
+mesh = SubResource("hopper")
+
+[node name="MarbleSocket" type="Node3D" parent="BellEngine"]
+position = Vector3(0, 2.46, 0.1)
+script = ExtResource("socket")
+require_inspect = false
+accepts = &"marbles"
+filled_flag = &"marbles_loaded"
+empty_hint = "The engine's hopper is empty"
+
+[node name="Anchor" type="Node3D" parent="BellEngine/MarbleSocket"]
+position = Vector3(0, 0, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="BellEngine/MarbleSocket"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/MarbleSocket/Hitbox"]
+position = Vector3(0, -0.06, 0)
+shape = SubResource("hopper_shape")
+
+[node name="GateA" type="Node3D" parent="BellEngine"]
+position = Vector3(0, 1.88, 0.1)
+script = ExtResource("bell_gate")
+
+[node name="Flap" type="Node3D" parent="BellEngine/GateA"]
+
+[node name="Blade" type="MeshInstance3D" parent="BellEngine/GateA/Flap"]
+mesh = SubResource("flap")
+
+[node name="Hub" type="MeshInstance3D" parent="BellEngine/GateA"]
+mesh = SubResource("gate_hub")
+
+[node name="Tag" type="Label3D" parent="BellEngine/GateA"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.11, 0)
+pixel_size = 0.0005
+text = "A"
+font_size = 64
+modulate = Color(0.98, 0.9, 0.7, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="BellEngine/GateA"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/GateA/Hitbox"]
+shape = SubResource("gate_shape")
+
+[node name="GateB" type="Node3D" parent="BellEngine"]
+position = Vector3(-0.75, 1.36, 0.1)
+script = ExtResource("bell_gate")
+
+[node name="Flap" type="Node3D" parent="BellEngine/GateB"]
+
+[node name="Blade" type="MeshInstance3D" parent="BellEngine/GateB/Flap"]
+mesh = SubResource("flap")
+
+[node name="Hub" type="MeshInstance3D" parent="BellEngine/GateB"]
+mesh = SubResource("gate_hub")
+
+[node name="Tag" type="Label3D" parent="BellEngine/GateB"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.11, 0)
+pixel_size = 0.0005
+text = "B"
+font_size = 64
+modulate = Color(0.98, 0.9, 0.7, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="BellEngine/GateB"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/GateB/Hitbox"]
+shape = SubResource("gate_shape")
+
+[node name="GateC" type="Node3D" parent="BellEngine"]
+position = Vector3(0.75, 1.36, 0.1)
+script = ExtResource("bell_gate")
+
+[node name="Flap" type="Node3D" parent="BellEngine/GateC"]
+
+[node name="Blade" type="MeshInstance3D" parent="BellEngine/GateC/Flap"]
+mesh = SubResource("flap")
+
+[node name="Hub" type="MeshInstance3D" parent="BellEngine/GateC"]
+mesh = SubResource("gate_hub")
+
+[node name="Tag" type="Label3D" parent="BellEngine/GateC"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.11, 0)
+pixel_size = 0.0005
+text = "C"
+font_size = 64
+modulate = Color(0.98, 0.9, 0.7, 1)
+outline_size = 0
+
+[node name="Hitbox" type="StaticBody3D" parent="BellEngine/GateC"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/GateC/Hitbox"]
+shape = SubResource("gate_shape")
+
+[node name="Bell0" type="Node3D" parent="BellEngine"]
+position = Vector3(-1.15, 1.08, 0.12)
+
+[node name="Cup" type="MeshInstance3D" parent="BellEngine/Bell0"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("bell_mesh")
+
+[node name="Clapper" type="MeshInstance3D" parent="BellEngine/Bell0"]
+position = Vector3(0, -0.21, 0)
+mesh = SubResource("bell_clapper")
+
+[node name="Plaque0" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(-1.15, 0.65, -0.085)
+mesh = SubResource("plaque_0")
+
+[node name="Bell1" type="Node3D" parent="BellEngine"]
+position = Vector3(-0.38, 1.08, 0.12)
+
+[node name="Cup" type="MeshInstance3D" parent="BellEngine/Bell1"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("bell_mesh")
+
+[node name="Clapper" type="MeshInstance3D" parent="BellEngine/Bell1"]
+position = Vector3(0, -0.21, 0)
+mesh = SubResource("bell_clapper")
+
+[node name="Plaque1" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(-0.38, 0.65, -0.085)
+mesh = SubResource("plaque_1")
+
+[node name="Bell2" type="Node3D" parent="BellEngine"]
+position = Vector3(0.38, 1.08, 0.12)
+
+[node name="Cup" type="MeshInstance3D" parent="BellEngine/Bell2"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("bell_mesh")
+
+[node name="Clapper" type="MeshInstance3D" parent="BellEngine/Bell2"]
+position = Vector3(0, -0.21, 0)
+mesh = SubResource("bell_clapper")
+
+[node name="Plaque2" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(0.38, 0.65, -0.085)
+mesh = SubResource("plaque_2")
+
+[node name="Bell3" type="Node3D" parent="BellEngine"]
+position = Vector3(1.15, 1.08, 0.12)
+
+[node name="Cup" type="MeshInstance3D" parent="BellEngine/Bell3"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("bell_mesh")
+
+[node name="Clapper" type="MeshInstance3D" parent="BellEngine/Bell3"]
+position = Vector3(0, -0.21, 0)
+mesh = SubResource("bell_clapper")
+
+[node name="Plaque3" type="MeshInstance3D" parent="BellEngine"]
+position = Vector3(1.15, 0.65, -0.085)
+mesh = SubResource("plaque_3")
+
+[node name="Progress" type="Node3D" parent="BellEngine"]
+position = Vector3(0, 0.53, 0.16)
+
+[node name="Lamp0" type="MeshInstance3D" parent="BellEngine/Progress"]
+position = Vector3(-1, 0, 0)
+mesh = SubResource("prog_bulb_0")
+
+[node name="Lamp1" type="MeshInstance3D" parent="BellEngine/Progress"]
+position = Vector3(-0.5, 0, 0)
+mesh = SubResource("prog_bulb_1")
+
+[node name="Lamp2" type="MeshInstance3D" parent="BellEngine/Progress"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("prog_bulb_2")
+
+[node name="Lamp3" type="MeshInstance3D" parent="BellEngine/Progress"]
+position = Vector3(0.5, 0, 0)
+mesh = SubResource("prog_bulb_3")
+
+[node name="Lamp4" type="MeshInstance3D" parent="BellEngine/Progress"]
+position = Vector3(1, 0, 0)
+mesh = SubResource("prog_bulb_4")
+
+[node name="Start" type="Node3D" parent="BellEngine"]
+position = Vector3(1.3, 0.78, 0.2)
+script = ExtResource("engine_start")
+
+[node name="Boss" type="MeshInstance3D" parent="BellEngine/Start"]
+position = Vector3(0, 0, -0.03)
+mesh = SubResource("handle_boss")
+
+[node name="Handle" type="Node3D" parent="BellEngine/Start"]
+
+[node name="HandleSocket" type="Node3D" parent="BellEngine/Start/Handle"]
+position = Vector3(0, 0, 0.02)
+script = ExtResource("socket")
+require_inspect = false
+accepts = &"starting_handle"
+filled_flag = &"handle_fitted"
+empty_hint = "A square socket: the engine's starting handle goes here"
+
+[node name="Anchor" type="Node3D" parent="BellEngine/Start/Handle/HandleSocket"]
+position = Vector3(0, 0.04, 0.03)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="BellEngine/Start/Handle/HandleSocket"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/Start/Handle/HandleSocket/Hitbox"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("start_shape")
+
+[node name="Hitbox" type="StaticBody3D" parent="BellEngine/Start"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/Start/Hitbox"]
+position = Vector3(0, 0, 0)
+shape = SubResource("start_shape")
+
+[node name="PrizeDoor" type="Node3D" parent="BellEngine"]
+position = Vector3(-0.25, 0.42, 0.2)
+script = ExtResource("mover")
+flag = &"bells_rung"
+rotate_by_degrees = Vector3(0, -100, 0)
+duration = 1
+delay = 1.2
+sfx = &"reveal"
+
+[node name="Door" type="MeshInstance3D" parent="BellEngine/PrizeDoor"]
+position = Vector3(0.25, -0.16, 0)
+mesh = SubResource("engine_door")
+
+[node name="FinalCard" type="Node3D" parent="BellEngine"]
+position = Vector3(0, 0.12, 0.08)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("readable")
+title = "Calling card"
+text = "Bravo. You played my tune on his own engine.
+
+The plans are gone, of course: I took them while you were laying the table. But I left you the next riddle. You'll find me where the river bends.
+
+— R.
+
+(To be continued: this is the end of the current build.)"
+read_flag = &"dining_card_read"
+requires_flag = &"bells_rung"
+
+[node name="Paper" type="MeshInstance3D" parent="BellEngine/FinalCard"]
+mesh = SubResource("final_card_mesh")
+
+[node name="Hitbox" type="StaticBody3D" parent="BellEngine/FinalCard"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BellEngine/FinalCard/Hitbox"]
+position = Vector3(0, 0.03, 0)
+shape = SubResource("final_card_mesh_shape")
+
+[node name="Epergne" type="Node3D" parent="."]
+position = Vector3(-0.4, 0.76, 0)
+
+[node name="Base" type="MeshInstance3D" parent="Epergne"]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("ep_base")
+
+[node name="Stem" type="MeshInstance3D" parent="Epergne"]
+position = Vector3(0, 0.11, 0)
+mesh = SubResource("ep_stem")
+
+[node name="Bowl" type="MeshInstance3D" parent="Epergne"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("ep_bowl")
+
+[node name="Lid" type="Node3D" parent="Epergne"]
+position = Vector3(0, 0.285, 0)
+script = ExtResource("mover")
+flag = &"seating_done"
+move_by = Vector3(0, 0.28, 0)
+rotate_by_degrees = Vector3(0, 180, 0)
+duration = 1.2
+delay = 0.4
+sfx = &"reveal"
+
+[node name="Dome" type="MeshInstance3D" parent="Epergne/Lid"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("ep_lid")
+
+[node name="Knob" type="MeshInstance3D" parent="Epergne/Lid"]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("ep_knob")
+
+[node name="StartingHandle" type="Node3D" parent="Epergne"]
+position = Vector3(0, 0.275, 0)
+rotation_degrees = Vector3(0, 30, 90)
+script = ExtResource("pickup")
+item = ExtResource("it_handle")
+pick_radius = 0.09
+requires_flag = &"seating_done"
+
+[node name="Chandelier" parent="." instance=ExtResource("decor_chandelier")]
+position = Vector3(-0.4, 2.5, 0)
+
+[node name="Rug" parent="." instance=ExtResource("decor_rug")]
+position = Vector3(-0.4, 0.002, 0)
+scale = Vector3(1.4, 1, 1.3)
+
+[node name="Dust" parent="." instance=ExtResource("fx_dust")]
+position = Vector3(0, 1.5, 0)
+
+[node name="GearCounter" type="Node3D" parent="."]
+position = Vector3(6.15, 0, -3.2)
+
+[node name="Cupboard" type="MeshInstance3D" parent="GearCounter"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("counter")
+
+[node name="Top" type="MeshInstance3D" parent="GearCounter"]
+position = Vector3(0, 0.925, 0)
+mesh = SubResource("counter_top")
+
+[node name="Body" type="StaticBody3D" parent="GearCounter"]
+
+[node name="Shape" type="CollisionShape3D" parent="GearCounter/Body"]
+position = Vector3(0, 0.47, 0)
+shape = SubResource("counter_shape")
+
+[node name="SmallGear" type="Node3D" parent="."]
+position = Vector3(6.6, 0.955, -3.1)
+rotation_degrees = Vector3(-90, 0, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_gear_s")
+pick_radius = 0.06
+
+[node name="GearCase" type="Node3D" parent="."]
+position = Vector3(6.15, 1.45, -3.47)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.55)
+prompt = "Inspect the dumbwaiter gears"
+clue_title = "The dumbwaiter gears"
+clue_text = "A brass plate: \"DUMBWAITER. Teeth must just meet.\" Three of the five pegs are bare."
+
+[node name="Backboard" type="MeshInstance3D" parent="GearCase"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("gear_board")
+
+[node name="Plate" type="Label3D" parent="GearCase"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.15, 0.017)
+pixel_size = 0.0002
+text = "DUMBWAITER  ·  TEETH MUST JUST MEET"
+font_size = 48
+modulate = Color(0.98, 0.9, 0.7, 1)
+outline_size = 0
+
+[node name="Shell" type="StaticBody3D" parent="GearCase"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="GearCase/Shell"]
+position = Vector3(0, 0, -0.005)
+shape = SubResource("gear_case_shell")
+
+[node name="Board" type="Node3D" parent="GearCase"]
+position = Vector3(-0.23, -0.02, 0.016)
+script = ExtResource("gear_board")
+solved_flag = &"gears_turned"
+
+[node name="Peg0" type="Node3D" parent="GearCase/Board"]
+position = Vector3(0, 0, 0)
+script = ExtResource("gear_peg")
+index = 0
+fixed_radius = 0.06
+
+[node name="Axle" type="MeshInstance3D" parent="GearCase/Board/Peg0"]
+position = Vector3(0, 0, 0.012)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("peg")
+
+[node name="Peg1" type="Node3D" parent="GearCase/Board"]
+position = Vector3(0.14, 0, 0)
+script = ExtResource("gear_peg")
+index = 1
+
+[node name="Axle" type="MeshInstance3D" parent="GearCase/Board/Peg1"]
+position = Vector3(0, 0, 0.012)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("peg")
+
+[node name="Hitbox" type="StaticBody3D" parent="GearCase/Board/Peg1"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="GearCase/Board/Peg1/Hitbox"]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("peg_shape")
+
+[node name="Peg2" type="Node3D" parent="GearCase/Board"]
+position = Vector3(0.26, 0, 0)
+script = ExtResource("gear_peg")
+index = 2
+
+[node name="Axle" type="MeshInstance3D" parent="GearCase/Board/Peg2"]
+position = Vector3(0, 0, 0.012)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("peg")
+
+[node name="Hitbox" type="StaticBody3D" parent="GearCase/Board/Peg2"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="GearCase/Board/Peg2/Hitbox"]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("peg_shape")
+
+[node name="Peg3" type="Node3D" parent="GearCase/Board"]
+position = Vector3(0.36, 0, 0)
+script = ExtResource("gear_peg")
+index = 3
+
+[node name="Axle" type="MeshInstance3D" parent="GearCase/Board/Peg3"]
+position = Vector3(0, 0, 0.012)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("peg")
+
+[node name="Hitbox" type="StaticBody3D" parent="GearCase/Board/Peg3"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="GearCase/Board/Peg3/Hitbox"]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("peg_shape")
+
+[node name="Peg4" type="Node3D" parent="GearCase/Board"]
+position = Vector3(0.46, 0, 0)
+script = ExtResource("gear_peg")
+index = 4
+fixed_radius = 0.04
+
+[node name="Axle" type="MeshInstance3D" parent="GearCase/Board/Peg4"]
+position = Vector3(0, 0, 0.012)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("peg")
+
+[node name="Crank" type="Node3D" parent="GearCase/Board"]
+position = Vector3(0, 0, 0.05)
+script = ExtResource("gear_crank")
+board = NodePath("..")
+
+[node name="Handle" type="Node3D" parent="GearCase/Board/Crank"]
+
+[node name="Arm" type="MeshInstance3D" parent="GearCase/Board/Crank/Handle"]
+position = Vector3(0.05, 0, 0)
+mesh = SubResource("crank_arm")
+
+[node name="Knob" type="MeshInstance3D" parent="GearCase/Board/Crank/Handle"]
+position = Vector3(0.095, 0, 0.02)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("crank_knob")
+
+[node name="Hitbox" type="StaticBody3D" parent="GearCase/Board/Crank"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="GearCase/Board/Crank/Hitbox"]
+shape = SubResource("crank_shape")
+
+[node name="Dumbwaiter" type="Node3D" parent="."]
+position = Vector3(8.2, 0, 1)
+
+[node name="Frame" type="MeshInstance3D" parent="Dumbwaiter"]
+position = Vector3(0, 1.25, -0.02)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("dw_frame")
+
+[node name="Shaft" type="MeshInstance3D" parent="Dumbwaiter"]
+position = Vector3(0, 1.25, -0.05)
+mesh = SubResource("dw_shaft")
+
+[node name="Car" type="Node3D" parent="Dumbwaiter"]
+position = Vector3(0, 0.3, -0.27)
+script = ExtResource("mover")
+flag = &"gears_turned"
+move_by = Vector3(0, 0.66, 0)
+duration = 2
+delay = 0.3
+sfx = &"reveal"
+
+[node name="Shelf" type="MeshInstance3D" parent="Dumbwaiter/Car"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("dw_shelf")
+
+[node name="NapkinRing" type="Node3D" parent="Dumbwaiter/Car"]
+position = Vector3(0.15, 0.04, 0)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_napkin")
+pick_radius = 0.06
+requires_flag = &"gears_turned"
+
+[node name="ButlerNotes" type="Node3D" parent="Dumbwaiter/Car"]
+position = Vector3(-0.1, 0.017, 0)
+rotation_degrees = Vector3(0, 10, 0)
+script = ExtResource("readable")
+title = "Hobbs's notes on the table"
+text = "Saturday. Her Ladyship's seating, and the rest:
+
+Mr. Rook asked particularly to sit beside her Ladyship, on the sideboard side.
+
+Miss Finch is to sit next to the Professor. She insists.
+
+The Colonel wants to watch the garden: put him on the window side.
+
+— Hobbs"
+read_flag = &"seating_note_b"
+requires_flag = &"gears_turned"
+
+[node name="Paper" type="MeshInstance3D" parent="Dumbwaiter/Car/ButlerNotes"]
+mesh = SubResource("butler_mesh")
+
+[node name="Hitbox" type="StaticBody3D" parent="Dumbwaiter/Car/ButlerNotes"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Dumbwaiter/Car/ButlerNotes/Hitbox"]
+position = Vector3(0, 0.03, 0)
+shape = SubResource("butler_mesh_shape")
+
+[node name="Cupboard" type="MeshInstance3D" parent="Dumbwaiter"]
+position = Vector3(0, 0.43, -0.28)
+mesh = SubResource("dw_cupboard")
+
+[node name="Body" type="StaticBody3D" parent="Dumbwaiter"]
+
+[node name="Shape" type="CollisionShape3D" parent="Dumbwaiter/Body"]
+position = Vector3(0, 0.43, -0.28)
+shape = SubResource("dw_cupboard_shape")
+
+[node name="CarBack" type="MeshInstance3D" parent="Dumbwaiter/Car"]
+position = Vector3(0, 0.25, 0.2)
+mesh = SubResource("dw_car_back")
+
+[node name="TelegraphDesk" type="Node3D" parent="."]
+position = Vector3(8.3, 0, -3.2)
+
+[node name="Top" type="MeshInstance3D" parent="TelegraphDesk"]
+position = Vector3(0, 0.75, 0)
+mesh = SubResource("desk")
+
+[node name="Leg0" type="MeshInstance3D" parent="TelegraphDesk"]
+position = Vector3(-0.5, 0.37, -0.22)
+mesh = SubResource("desk_leg")
+
+[node name="Leg1" type="MeshInstance3D" parent="TelegraphDesk"]
+position = Vector3(0.5, 0.37, -0.22)
+mesh = SubResource("desk_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="TelegraphDesk"]
+position = Vector3(-0.5, 0.37, 0.22)
+mesh = SubResource("desk_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="TelegraphDesk"]
+position = Vector3(0.5, 0.37, 0.22)
+mesh = SubResource("desk_leg")
+
+[node name="Body" type="StaticBody3D" parent="TelegraphDesk"]
+
+[node name="Shape" type="CollisionShape3D" parent="TelegraphDesk/Body"]
+position = Vector3(0, 0.39, 0)
+shape = SubResource("desk_shape")
+
+[node name="Telegraph" type="Node3D" parent="."]
+position = Vector3(8.2, 0.78, -3.15)
+script = ExtResource("telegraph")
+message = "BELL"
+lamp_path = NodePath("Lamp")
+heard_flag = &"telegraph_heard"
+tape_item = ExtResource("it_tape")
+tape_anchor = NodePath("TapeAnchor")
+
+[node name="Base" type="MeshInstance3D" parent="Telegraph"]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("tg_base")
+
+[node name="CoilL" type="MeshInstance3D" parent="Telegraph"]
+position = Vector3(-0.04, 0.075, 0)
+mesh = SubResource("tg_coil")
+
+[node name="CoilR" type="MeshInstance3D" parent="Telegraph"]
+position = Vector3(0.04, 0.075, 0)
+mesh = SubResource("tg_coil")
+
+[node name="Arm" type="MeshInstance3D" parent="Telegraph"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("tg_arm")
+
+[node name="Lamp" type="MeshInstance3D" parent="Telegraph"]
+position = Vector3(0.12, 0.07, -0.04)
+mesh = SubResource("tg_lamp")
+
+[node name="Lever" type="Node3D" parent="Telegraph"]
+position = Vector3(-0.12, 0.04, 0.05)
+
+[node name="Stick" type="MeshInstance3D" parent="Telegraph/Lever"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("tg_lever")
+
+[node name="Knob" type="MeshInstance3D" parent="Telegraph/Lever"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("tg_knob")
+
+[node name="TapeAnchor" type="Marker3D" parent="Telegraph"]
+position = Vector3(0.3, 0, 0.08)
+
+[node name="Hitbox" type="StaticBody3D" parent="Telegraph"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Telegraph/Hitbox"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("tg_shape")
+
+[node name="Card" type="Label3D" parent="TelegraphDesk"]
+font = ExtResource("font_hand")
+position = Vector3(0.35, 0.785, 0.1)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0003
+text = "WIRE FROM R."
+font_size = 64
+modulate = Color(0.15, 0.1, 0.08, 1)
+outline_size = 0
+
+[node name="Pedestal" type="Node3D" parent="."]
+position = Vector3(7, 0, -1.7)
+
+[node name="Column" type="MeshInstance3D" parent="Pedestal"]
+position = Vector3(0, 0.48, 0)
+mesh = SubResource("pedestal")
+
+[node name="Body" type="StaticBody3D" parent="Pedestal"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pedestal/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("pedestal_shape")
+
+[node name="ShadowSet" type="Node3D" parent="."]
+position = Vector3(7, 1, -1.7)
+script = ExtResource("swivel_set")
+solved_flag = &"shadow_aligned"
+
+[node name="Sculpture" type="Node3D" parent="ShadowSet"]
+script = ExtResource("swivel")
+steps = 24
+target = 9
+step = 0
+prompt = "Turn the sculpture"
+
+[node name="Turn" type="Node3D" parent="ShadowSet/Sculpture"]
+
+[node name="Plate" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("turntable")
+
+[node name="Post" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0, 0.18, 0)
+cast_shadow = 0
+mesh = SubResource("sculpt_post")
+
+[node name="Bar0" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.1632, 0.6699, 0.1155)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_0")
+
+[node name="Rod0" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.1632, 0.3474, 0.1155)
+cast_shadow = 0
+mesh = SubResource("rod_0")
+
+[node name="Bar1" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.0687, 0.6175, 0.1285)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_1")
+
+[node name="Rod1" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.0687, 0.2995, 0.1285)
+cast_shadow = 0
+mesh = SubResource("rod_1")
+
+[node name="Bar2" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.0978, 0.4925, 0.3269)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_2")
+
+[node name="Rod2" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.0978, 0.2323, 0.3269)
+cast_shadow = 0
+mesh = SubResource("rod_2")
+
+[node name="Bar3" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.0629, 0.6146, 0.0285)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_3")
+
+[node name="Rod3" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.0629, 0.2992, 0.0285)
+cast_shadow = 0
+mesh = SubResource("rod_3")
+
+[node name="Bar4" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.0039, 0.5588, 0.0039)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_4")
+
+[node name="Rod4" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.0039, 0.2917, 0.0039)
+cast_shadow = 0
+mesh = SubResource("rod_4")
+
+[node name="Bar5" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.092, 0.6183, -0.0045)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_5")
+
+[node name="Rod5" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.092, 0.2995, -0.0045)
+cast_shadow = 0
+mesh = SubResource("rod_5")
+
+[node name="Bar6" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.1181, 0.5088, -0.1976)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_6")
+
+[node name="Rod6" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.1181, 0.25, -0.1976)
+cast_shadow = 0
+mesh = SubResource("rod_6")
+
+[node name="Bar7" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.1492, 0.6733, -0.1372)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_7")
+
+[node name="Rod7" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.1492, 0.3489, -0.1372)
+cast_shadow = 0
+mesh = SubResource("rod_7")
+
+[node name="Bar8" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.2651, 0.6196, -0.135)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_8")
+
+[node name="Rod8" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.2651, 0.2996, -0.135)
+cast_shadow = 0
+mesh = SubResource("rod_8")
+
+[node name="Bar9" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.3082, 0.5599, -0.0148)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_9")
+
+[node name="Rod9" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.3082, 0.2912, -0.0148)
+cast_shadow = 0
+mesh = SubResource("rod_9")
+
+[node name="Bar10" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.125, 0.5108, -0.2814)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_10")
+
+[node name="Rod10" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(0.125, 0.2522, -0.2814)
+cast_shadow = 0
+mesh = SubResource("rod_10")
+
+[node name="Bar11" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.0312, 0.4544, -0.2281)
+rotation_degrees = Vector3(0, -135, 0)
+mesh = SubResource("bar_11")
+
+[node name="Rod11" type="MeshInstance3D" parent="ShadowSet/Sculpture/Turn"]
+position = Vector3(-0.0312, 0.2403, -0.2281)
+cast_shadow = 0
+mesh = SubResource("rod_11")
+
+[node name="Hitbox" type="StaticBody3D" parent="ShadowSet/Sculpture"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="ShadowSet/Sculpture/Hitbox"]
+position = Vector3(0, 0.4, 0)
+shape = SubResource("turn_shape")
+
+[node name="ShadowLamp" type="Node3D" parent="."]
+position = Vector3(5.45, 1.55, -1.7)
+
+[node name="Bracket" type="MeshInstance3D" parent="ShadowLamp"]
+position = Vector3(-0.1, 0, 0)
+mesh = SubResource("lamp_bracket")
+
+[node name="Shade" type="MeshInstance3D" parent="ShadowLamp"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, -90)
+mesh = SubResource("lamp_shade")
+
+[node name="Spot" type="SpotLight3D" parent="ShadowLamp"]
+position = Vector3(0.08, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 4.5
+shadow_enabled = true
+spot_range = 5
+spot_angle = 24
+spot_attenuation = 0.6
+
+[node name="WineCabinet" type="Node3D" parent="."]
+position = Vector3(6.55, 0, 0.77)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Carcass" type="MeshInstance3D" parent="WineCabinet"]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("wc_body")
+
+[node name="Body" type="StaticBody3D" parent="WineCabinet"]
+
+[node name="Shape" type="CollisionShape3D" parent="WineCabinet/Body"]
+position = Vector3(0, 0.85, -0.18)
+shape = SubResource("wc_shape")
+
+[node name="SideL" type="StaticBody3D" parent="WineCabinet"]
+
+[node name="Shape" type="CollisionShape3D" parent="WineCabinet/SideL"]
+position = Vector3(-0.43, 0.85, 0)
+shape = SubResource("wc_side_shape")
+
+[node name="SideR" type="StaticBody3D" parent="WineCabinet"]
+
+[node name="Shape" type="CollisionShape3D" parent="WineCabinet/SideR"]
+position = Vector3(0.43, 0.85, 0)
+shape = SubResource("wc_side_shape")
+
+[node name="ShelfLow" type="MeshInstance3D" parent="WineCabinet"]
+position = Vector3(0, 0.62, 0.02)
+mesh = SubResource("wc_shelf")
+
+[node name="ShelfHigh" type="MeshInstance3D" parent="WineCabinet"]
+position = Vector3(0, 1.12, 0.02)
+mesh = SubResource("wc_shelf")
+
+[node name="Door" type="Node3D" parent="WineCabinet"]
+position = Vector3(-0.41, 0.95, 0.225)
+script = ExtResource("mover")
+flag = &"wine_open"
+rotate_by_degrees = Vector3(0, -105, 0)
+duration = 0.9
+delay = 0.5
+sfx = &"slide"
+
+[node name="Leaf" type="MeshInstance3D" parent="WineCabinet/Door"]
+position = Vector3(0.41, 0, 0)
+mesh = SubResource("wc_door")
+
+[node name="WineLock" type="Node3D" parent="WineCabinet"]
+position = Vector3(0, 1, 0.252)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.3)
+prompt = "Inspect the keypad"
+clue_title = "The wine cabinet"
+clue_text = "A brass keypad on the cabinet door, and a label: \"Three figures. Ask the lamp.\""
+
+[node name="Panel" type="MeshInstance3D" parent="WineCabinet/WineLock"]
+mesh = SubResource("wc_panel")
+
+[node name="Keypad" type="Node3D" parent="WineCabinet/WineLock"]
+position = Vector3(0, -0.01, 0.008)
+script = ExtResource("keypad")
+code = "742"
+solved_flag = &"wine_open"
+key_spacing = 0.03
+
+[node name="Shell" type="StaticBody3D" parent="WineCabinet/WineLock"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="WineCabinet/WineLock/Shell"]
+position = Vector3(0, 0, -0.01)
+shape = SubResource("wc_panel_shell")
+
+[node name="Marbles" type="Node3D" parent="WineCabinet"]
+position = Vector3(-0.15, 0.665, 0.02)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_marbles")
+pick_radius = 0.07
+requires_flag = &"wine_open"
+
+[node name="GiltCorkscrew" type="Node3D" parent="WineCabinet"]
+position = Vector3(0.17, 1.15, 0.02)
+rotation_degrees = Vector3(-90, 20, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_corkscrew")
+pick_radius = 0.07
+requires_flag = &"wine_open"
+
+[node name="Hints" type="Node" parent="."]
+
+[node name="Photograph" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The photograph"
+done_flag = &"photo_matched"
+tiers = PackedStringArray("An old photograph of this room hangs on the east wall, by the pantry door.", "Stand by it and compare the room with the picture: four things are not where they were.", "Look at the table's candlesticks, the chairs, the mantelpiece and the sideboard.", "The candlestick on the windowsill, the chair turned to the wall, the clock on the sideboard and the vase on the floor. Click each one to put it back.")
+spot = NodePath("../../Photograph")
+
+[node name="Gears" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The dumbwaiter gears"
+done_flag = &"gears_turned"
+tiers = PackedStringArray("The dumbwaiter in the pantry is worked by a gear train with three bare pegs.", "Gears turn each other only when their teeth just meet: too big and they jam, too small and they spin free. There are three sizes of gear about the house.", "Small gear: the pantry counter. Medium: the mantelpiece. Large: the sideboard drawer (match the room to the photograph first).", "Large, small, medium, from the crank's end. Then turn the crank.")
+spot = NodePath("../../GearCase")
+
+[node name="Seating" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The place cards"
+done_flag = &"seating_done"
+tiers = PackedStringArray("Eight place cards on the table, every one in the wrong place.", "Her Ladyship's seating note is on the mantelpiece. The butler's notes went down in the dumbwaiter.", "The fire is at the west end, the windows on the south side, the sideboard on the north.", "Head (fire end): Lord Whitlock. Sideboard side, from the fire: Countess Vane, the Vicar, Mr. Rook. Foot: Lady Whitlock. Window side, from her Ladyship: Colonel Bly, Miss Finch, Professor Hale.")
+spot = NodePath("../../Epergne")
+
+[node name="Bureau" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The bureau lock"
+done_flag = &"bureau_open"
+tiers = PackedStringArray("The bureau by the pantry door has four letter wheels: \"The wired word\".", "Pull the lever on the telegraph in the pantry. The Morse chart hangs by the fireplace.", "One of you watches the telegraph's lamp and calls out short and long; the other reads the chart. Playing alone? The telegraph prints a ticker tape you can carry to the chart.", "The word is BELL.")
+spot = NodePath("../../Bureau")
+
+[node name="Shadow" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The wine cabinet"
+done_flag = &"wine_open"
+tiers = PackedStringArray("The wine cabinet in the pantry wants three figures. \"Ask the lamp.\"", "The lamp on the pantry's west wall throws the brass sculpture's shadow on the east wall.", "Turn the sculpture on its stand until the shadow makes three digits.", "The shadow reads 742.")
+spot = NodePath("../../WineCabinet")
+
+[node name="Engine" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The bell engine"
+done_flag = &"bells_rung"
+tiers = PackedStringArray("The bell engine on the north wall needs its starting handle and its marbles.", "The handle is under the lid of the silver centrepiece (seat the guests); the marbles are in the wine cabinet.", "R.'s letter, in the bureau, gives the tune: his bells in the order he robbed the house, then back to the start. Each bell's plaque shows a room: owl the Study, cog the Gadget Room, lyre the Music Wing, orchid the Greenhouse.", "Owl, cog, lyre, orchid, owl. Gate A sends marbles left to gate B (cog, orchid) or right to gate C (owl, lyre). Flip the gates before each marble reaches them. Alone, the marbles fall more slowly.")
+spot = NodePath("../../BellEngine")
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Marker3D" parent="Spawns"]
+position = Vector3(-4.1, 0, 2.6)
+rotation_degrees = Vector3(0, -25, 0)
+
+[node name="Spawn2" type="Marker3D" parent="Spawns"]
+position = Vector3(-3.3, 0, 2.6)
+rotation_degrees = Vector3(0, -10, 0)

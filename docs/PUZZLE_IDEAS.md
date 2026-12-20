@@ -174,6 +174,10 @@ Each one: how it plays, the aha, co-op, solo, and the effort (S, M, L), with ★
 
 ## Suggested first picks
 
+Built (December 2026) in the Dining Hall: see `docs/DINING_HALL_REVIEW.md` for how each turned out
+and what to tweak. The running case file is only partly there: the finale's tune comes from the
+rooms you played through, not from evidence collected in each.
+
 For the next room (or to refresh weaker puzzles in existing ones):
 1. **Gear train** (inventor's workshop: it fits the Gadget Room or a new cellar workshop).
 2. **Dinner-party seating plan** (a dining room: our first real logic puzzle).

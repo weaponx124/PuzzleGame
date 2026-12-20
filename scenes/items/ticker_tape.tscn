@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.93, 0.89, 0.76, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.08, 0.07, 0.07, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="m0"]
+material = SubResource("paper")
+size = Vector3(0.16, 0.022, 0.002)
+
+[sub_resource type="BoxMesh" id="m1"]
+material = SubResource("ink")
+size = Vector3(0.005, 0.005, 0.003)
+
+[sub_resource type="BoxMesh" id="m2"]
+material = SubResource("ink")
+size = Vector3(0.014, 0.005, 0.003)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = SubResource("ink")
+size = Vector3(0.005, 0.005, 0.003)
+
+[sub_resource type="BoxMesh" id="m4"]
+material = SubResource("ink")
+size = Vector3(0.014, 0.005, 0.003)
+
+[sub_resource type="BoxMesh" id="m5"]
+material = SubResource("ink")
+size = Vector3(0.005, 0.005, 0.003)
+
+[sub_resource type="BoxMesh" id="m6"]
+material = SubResource("ink")
+size = Vector3(0.014, 0.005, 0.003)
+
+[node name="TickerTape" type="Node3D"]
+
+[node name="Strip" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0000, 0.0000)
+mesh = SubResource("m0")
+
+[node name="Mark0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0600, 0.0000, 0.0000)
+mesh = SubResource("m1")
+
+[node name="Mark1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0450, 0.0000, 0.0000)
+mesh = SubResource("m2")
+
+[node name="Mark2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0200, 0.0000, 0.0000)
+mesh = SubResource("m3")
+
+[node name="Mark3" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0000, 0.0000)
+mesh = SubResource("m4")
+
+[node name="Mark4" type="MeshInstance3D" parent="."]
+position = Vector3(0.0300, 0.0000, 0.0000)
+mesh = SubResource("m5")
+
+[node name="Mark5" type="MeshInstance3D" parent="."]
+position = Vector3(0.0500, 0.0000, 0.0000)
+mesh = SubResource("m6")

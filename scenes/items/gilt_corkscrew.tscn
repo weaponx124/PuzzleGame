@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1.0, 0.78, 0.3, 1)
+metallic = 0.95
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.86, 0.87, 0.9, 1)
+metallic = 0.95
+roughness = 0.18
+
+[sub_resource type="CylinderMesh" id="m0"]
+material = SubResource("gold")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.09
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="m1"]
+material = SubResource("gold")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.02
+radial_segments = 16
+
+[sub_resource type="TorusMesh" id="m2"]
+material = SubResource("silver")
+inner_radius = 0.004
+outer_radius = 0.0065
+
+[sub_resource type="TorusMesh" id="m3"]
+material = SubResource("silver")
+inner_radius = 0.004
+outer_radius = 0.0065
+
+[sub_resource type="TorusMesh" id="m4"]
+material = SubResource("silver")
+inner_radius = 0.004
+outer_radius = 0.0065
+
+[sub_resource type="TorusMesh" id="m5"]
+material = SubResource("silver")
+inner_radius = 0.004
+outer_radius = 0.0065
+
+[sub_resource type="TorusMesh" id="m6"]
+material = SubResource("silver")
+inner_radius = 0.004
+outer_radius = 0.0065
+
+[sub_resource type="BoxMesh" id="m7"]
+material = SubResource("gold")
+size = Vector3(0.004, 0.02, 0.004)
+
+[node name="GiltCorkscrew" type="Node3D"]
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0300, 0.0000)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("m0")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0180, 0.0000)
+mesh = SubResource("m1")
+
+[node name="Coil0" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0040, 0.0000)
+rotation_degrees = Vector3(12, 0, 0)
+mesh = SubResource("m2")
+
+[node name="Coil1" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, -0.0070, 0.0000)
+rotation_degrees = Vector3(12, 0, 0)
+mesh = SubResource("m3")
+
+[node name="Coil2" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, -0.0180, 0.0000)
+rotation_degrees = Vector3(12, 0, 0)
+mesh = SubResource("m4")
+
+[node name="Coil3" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, -0.0290, 0.0000)
+rotation_degrees = Vector3(12, 0, 0)
+mesh = SubResource("m5")
+
+[node name="Coil4" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, -0.0400, 0.0000)
+rotation_degrees = Vector3(12, 0, 0)
+mesh = SubResource("m6")
+
+[node name="TineL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0350, 0.0420, 0.0000)
+rotation_degrees = Vector3(0, 0, 25)
+mesh = SubResource("m7")
+
+[node name="TineR" type="MeshInstance3D" parent="."]
+position = Vector3(0.0350, 0.0420, 0.0000)
+rotation_degrees = Vector3(0, 0, -25)
+mesh = SubResource("m7")

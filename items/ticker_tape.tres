@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/ticker_tape.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ticker_tape"
+display_name = "Ticker tape"
+description = "A strip of paper tape from the telegraph, punched with dots and dashes."
+model = ExtResource("2")

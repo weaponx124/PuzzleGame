@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/starting_handle.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"starting_handle"
+display_name = "Starting handle"
+description = "A cranked iron handle with a square socket at one end. It starts some machine."
+model = ExtResource("2")

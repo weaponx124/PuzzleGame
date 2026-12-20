@@ -204,6 +204,14 @@ def main():
     save("pour", [0.45 * trickle[i] * math.sin(math.pi * i / len(trickle)) * (0.55 + 0.45 * abs(tone(14, i / RATE)))
                   for i in range(len(trickle))])
 
+    # The dining hall: a telegraph sounder (a short and a long clack) and the bell engine's four
+    # bells (hand bells a fifth apart, bright strike and a long ring).
+    save("telegraph_dot", seq(click(1800, 0.003, 700, 0.7), render(0.1, lambda t: 0.25 * env(t, 0.002, 0.03) * tone(900, t))))
+    save("telegraph_dash", seq(click(1800, 0.003, 700, 0.7), render(0.34, lambda t: 0.22 * env(t, 0.002, 0.25) * tone(900, t))))
+    for i, f in enumerate([659.26, 783.99, 987.77, 1318.5]):
+        save("bell_%d" % i, render(2.4, lambda t, f=f: 0.32 * env(t, 0.002, 0.8)
+                                    * (tone(f, t) + 0.5 * tone(f * 2.4, t) * math.exp(-t * 3) + 0.3 * tone(f * 3.9, t) * math.exp(-t * 6))))
+
 
 def babble():
     """Voice syllables for the telephone: a soft, rounded murmur (a few harmonics through two

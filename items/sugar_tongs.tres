@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/sugar_tongs.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sugar_tongs"
+display_name = "Silver sugar tongs"
+description = "Georgian silver, claw-footed. Hallmarked 1791."
+model = ExtResource("2")
+loot_value = 210

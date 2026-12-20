@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/napkin_ring.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"napkin_ring"
+display_name = "Jewelled napkin ring"
+description = "A gold napkin ring set with a band of sapphires."
+model = ExtResource("2")
+loot_value = 240

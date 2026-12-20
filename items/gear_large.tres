@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/gear_large.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"gear_large"
+display_name = "Large gear"
+description = "A broad brass gear, heavy in the hand."
+model = ExtResource("2")

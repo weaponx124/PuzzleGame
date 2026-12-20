@@ -17,6 +17,9 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 	elif scenario.begins_with("greenhouse"):
 		main().change_level("res://scenes/levels/greenhouse.tscn")
 		await frames(3)
+	elif scenario.begins_with("dining"):
+		main().change_level("res://scenes/levels/dining_hall.tscn")
+		await frames(3)
 	if scenario.begins_with("closeups_"):
 		await _closeups(scenario.trim_prefix("closeups_"))
 		return
@@ -164,6 +167,60 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(-4.2, 1.3, -1.6))
 			await physics_frames(2)
 			await frames(4)
+		"dining":  # from the door: the table and the bell engine; P2 looks at the fireplace and the chart
+			player(0).global_position = Vector3(-3.7, 0, 2.6)
+			player(0).face_point(Vector3(1.0, 1.0, -2.6))
+			player(1).global_position = Vector3(0.6, 0, 2.6)
+			player(1).face_point(Vector3(-4.8, 1.2, 0.6))
+			await physics_frames(2)
+			await frames(4)
+		"dining_photo":  # the old photograph: everything in its place, seen from beside the frame
+			for o in (L.get_node("Moved") as MovedSet).objects():
+				if o.moved:
+					o.position = o.home_position
+					o.rotation_degrees = o.home_rotation
+			player(1).global_position = Vector3(7.5, 0, -0.5)
+			player(0).global_position = Vector3(4.4, 0, 2.3)
+			player(0).face_point(Vector3(-2.2, 0.75, -0.6))
+			await physics_frames(2)
+			await frames(8)
+			main().views[0].snap_camera()
+			for i in 6:
+				await tree.process_frame
+			await RenderingServer.frame_post_draw
+			main().views[0].viewport.get_texture().get_image().save_png("res://captures/dining_photo_raw.png")
+		"dining_east":  # P1 at the engine and bureau; P2 at the photograph by the pantry door
+			player(0).global_position = Vector3(1.4, 0, 0.6)
+			player(0).face_point(Vector3(2.6, 1.3, -3.3))
+			player(1).global_position = Vector3(2.6, 0, 1.4)
+			player(1).face_point(Vector3(5.0, 1.5, 1.6))
+			await physics_frames(2)
+			await frames(4)
+		"dining_pantry":  # P1 in the pantry doorway (gears, telegraph); P2 at the sculpture and its shadow
+			player(0).global_position = Vector3(5.6, 0, 0.2)
+			player(0).face_point(Vector3(7.4, 1.2, -3.3))
+			player(1).global_position = Vector3(6.0, 0, -0.2)
+			player(1).face_point(Vector3(9.0, 1.5, -1.7))
+			await physics_frames(2)
+			await frames(4)
+		"dining_shadow":  # the sculpture turned to its mark: the digits on the east wall
+			var sc := L.get_node("ShadowSet/Sculpture") as Swivel
+			sc.step = sc.target
+			player(0).global_position = Vector3(6.2, 0, 0.3)
+			player(0).face_point(Vector3(9.0, 1.5, -1.7))
+			player(1).global_position = Vector3(7.8, 0, 0.4)
+			player(1).face_point(Vector3(9.0, 1.5, -1.9))
+			await physics_frames(2)
+			await frames(6)
+		"dining_solved":  # cards seated, the epergne open, the engine's prize door open
+			for f in [&"photo_matched", &"seating_done", &"gears_turned", &"bureau_open", &"wine_open", &"bells_rung"]:
+				GameState.set_flag(f)
+			player(0).global_position = Vector3(-1.6, 0, 1.9)
+			player(0).face_point(Vector3(-0.4, 0.8, 0.0))
+			player(1).global_position = Vector3(1.8, 0, -1.6)
+			player(1).face_point(Vector3(1.6, 0.6, -3.2))
+			await tree.create_timer(3.0).timeout
+			await frames(2)
 		"music_portrait":  # P1 at the portrait, shut; P2 at the same spot after it swings open
 			player(0).global_position = Vector3(-5.4, 0, -0.3)
 			player(0).face_point(Vector3(-4.2, 1.45, -1.0))
@@ -517,9 +574,9 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 
 
 ## Every close-up in a room, one screenshot each (P1's half of the screen), to
-## captures/closeups/<room>_<node>.png. Rooms: study, gadget, music, greenhouse.
+## captures/closeups/<room>_<node>.png. Rooms: study, gadget, music, greenhouse, dining.
 func _closeups(room: String) -> void:
-	var scenes := {"study": "study", "gadget": "gadget_room", "music": "music_room", "greenhouse": "greenhouse"}
+	var scenes := {"study": "study", "gadget": "gadget_room", "music": "music_room", "greenhouse": "greenhouse", "dining": "dining_hall"}
 	main().change_level("res://scenes/levels/%s.tscn" % scenes[room])
 	await frames(4)
 	var phone := level().get_node_or_null("PhoneStand/Telephone") as Telephone

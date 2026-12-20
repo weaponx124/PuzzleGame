@@ -4,7 +4,8 @@
 
   study     soft olive stripes with a small gold diamond motif
   workshop  deep teal with a thin brass lattice and rivets (the optics workshop)
-  music     burgundy stripes with gold notes and a lyre-ish scroll (the music room)"""
+  music     burgundy stripes with gold notes and a lyre-ish scroll (the music room)
+  dining    deep blue with a gold trellis and a little four-petal flower in each diamond"""
 import math
 import os
 
@@ -93,7 +94,29 @@ def music():
     return img
 
 
-for name, fn in (("study", study), ("workshop", workshop), ("music", music)):
+def dining():
+    BASE, DARK, GOLD = (46, 66, 108), (38, 56, 94), (200, 168, 96)
+    img = Image.new("RGB", (S, S), BASE)
+    d = ImageDraw.Draw(img)
+    step = 128
+    for cx in range(0, S + step, step):
+        for cy in range(0, S + step, step):
+            d.polygon([(cx, cy - 52), (cx + 52, cy), (cx, cy + 52), (cx - 52, cy)], fill=DARK)
+    for k in range(-S, 2 * S, step):  # the trellis: thin gold diagonals
+        d.line([(k, 0), (k + S, S)], fill=GOLD, width=2)
+        d.line([(k, S), (k + S, 0)], fill=GOLD, width=2)
+    for cx in range(0, S + step, step):
+        for cy in range(0, S + step, step):
+            for ox, oy in ((cx, cy), (cx + 64, cy + 64)):
+                for a in range(4):
+                    ang = math.pi / 2 * a
+                    px, py = ox + math.cos(ang) * 9, oy + math.sin(ang) * 9
+                    d.ellipse([px - 6, py - 6, px + 6, py + 6], fill=GOLD)
+                d.ellipse([ox - 4, oy - 4, ox + 4, oy + 4], fill=BASE)
+    return img
+
+
+for name, fn in (("study", study), ("workshop", workshop), ("music", music), ("dining", dining)):
     out = os.path.join(DIR, f"wallpaper_{name}.png")
     fn().filter(ImageFilter.GaussianBlur(0.6)).save(out)
     print("wrote", out)

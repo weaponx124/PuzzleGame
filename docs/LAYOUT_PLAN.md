@@ -102,6 +102,22 @@ New: `Swivel` + `SwivelSet` (turn in steps; all on target sets a flag), the hedg
 the generator, deterministic), the gazebo, the shed, outdoor ground, garden walls, a gate. The
 walkability test learns each room's size (the courtyard is too big for its fixed 9 m span).
 
+## 5. The Dining Hall: a dining room and the butler's pantry (built)
+
+Through the garden door in the courtyard's east wall, back into the house. A formal dining room
+(10 × 7 m, tall ceiling, the long table in the middle) and through a doorway the low, tiled
+butler's pantry (4 × 4.5 m). Built from the six top picks in `docs/PUZZLE_IDEAS.md`: the
+photograph, the gear train, the seating plan, the telegraph, shadow play and a marble-run bell
+engine as the finale. Answers, co-op/solo notes and knobs: `docs/DINING_HALL_REVIEW.md`.
+
+| Area | Puzzles |
+|---|---|
+| Dining room, west | Fireplace: her Ladyship's seating note, the medium gear, the Morse chart |
+| Dining room, middle | The table: eight place cards, the épergne |
+| Dining room, north | The sideboard (photo reward), the bell engine (finale) |
+| Dining room, east | The photograph, the bureau (letter lock) |
+| Pantry | Gear train + dumbwaiter, telegraph, shadow sculpture, wine cabinet |
+
 ---
 
 ## Order of work

@@ -55,6 +55,11 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `WhackGame` (targets: `WhackTarget`; starter: `WhackStart`) | Whack-a-mole, on foot. `WhackStart` (hold its `tool`) starts a round: targets pop up one by one (their `Visual` child grows in) and anyone swats them; `need` hits within `time_limit` sets `solved_flag`, else "grows back" and the starter works again. Solo, targets stay up longer (`solo_pop_time`). A counter floats above. The starter takes the tool on a win | `need`, `time_limit`, `pop_time`, `solo_pop_time`, `interval`, `solved_flag`; start: `game_path`, `tool`, `start_text` | `solved`, `lost`, flag |
 | `Swivel` (a set: `SwivelSet`, a Node3D) | Something that turns on the spot in `steps` (a garden gnome on its plinth): click turns it one step, nudge either way, even while walking. Its `Turn` child rotates; step 0 faces local +Z, steps go anticlockwise seen from above. `SwivelSet` watches every Swivel under it: all on `target` → they lock and `solved_flag` is set | `steps`, `step`, `target`; set: `solved_flag` | `turned`; set: `solved`, flag |
 | `TuneGlass` (a set: `GlassSet`, a Node3D) | A musical glass. Click taps it (rings `sound_prefix` + note); scroll / LB-RB or drag up and down pours water in or out. More water, lower note: `water` 0..`max_water` rings note `max_water - water`. Needs a `Water` child (a 1 m tall mesh it scales). `GlassSet` watches the glasses under it: every glass with a `target_water` (>= 0) holding it → `solved_flag`, and they can't be poured any more | `water`, `target_water`, `max_water`, `water_height`; set: `solved_flag` | `poured`; set: `solved`, flag |
+| `GearBoard` (pegs: `GearPeg`; handle: `GearCrank`) | A pegboard gear train. The first and last pegs carry fixed gears (`fixed_radius`); the rest take gear items (`gear_small` / `gear_medium` / `gear_large`: click to put one on or swap, with empty hands to take it back). Turning the crank (click a half turn, drag, nudge a quarter) turns each gear whose teeth just meet the last (distance = sum of radii, `MESH_SLACK`); too big jams with a shudder, too small spins free. The last gear turning sets `solved_flag` | board: `solved_flag`; peg: `index`, `fixed_radius`; crank: `board` | `cranked`, flag |
+| `SeatingPlan` (cards: `PlaceCard`) | Place cards round a table: `Seat0..N` Marker3D children are the places. Click a card to lift it, click another to swap them; nudge shifts a card one seat round. Works while walking. Every guest where `solution` says → `solved_flag`, and the cards freeze. Seats are saved | `solution` (guest per seat), `solved_flag`; card: `guest`, `seat` | `swapped`, `solved`, flag |
+| `MovedSet` (objects: `MovedObject`) | "What's been moved?" against a photograph. Every `MovedObject` says "Compare with the photograph"; one that really `moved` glides back to `home_position` / `home_rotation` when clicked (and counts), a decoy says it looks just as in the photo. All found → `solved_flag` | object: `moved`, `home_position`, `home_rotation`; set: `solved_flag` | `solved`, flag |
+| `Telegraph` | Pull the lever: it taps `message` in Morse, clicking short and long and flashing the lamp at `lamp_path`. Solo (or `always_print`) it also drops one ticker-tape `Pickup` at `tape_anchor` (never two at once) | `message`, `lamp_path`, `repeats`, `dot`, `tape_item`, `tape_anchor`, `always_print`, `heard_flag` | `finished`, flag |
+| `BellEngine` (gates: `BellGate`; starter: `EngineStart`) | A marble-run music machine. Once every `ready_flags` flag is on, cranking `EngineStart` drops marbles one per `interval` (`solo_interval` solo); each falls through `GateA` then `GateB` (left) or `GateC` (right) and rings `Bell0..3`. Gates are read as a marble reaches them, so you flip them between drops. The right `tune` → `solved_flag`; a wrong bell buzzes and stops the run. `Progress/Lamp*` light as notes come right | `tune`, `ready_flags`, `interval`, `solo_interval`, `fall_time`, `solved_flag`; gate: `right` | `rang`, `failed`, `solved`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -128,6 +133,27 @@ players first entered each room (`room_starts`, saved with the heist): pause →
 room from that snapshot (later progress is undone) or starts a new heist. Give every Level a
 `title` for that list. Taken pickups are removed by path; dropped items are
 saved with their position. FlagMovers and locks restore themselves from flags in `_ready`.
+
+## Example chain (the Dining Hall)
+
+The Dining Hall (10 × 7 m) and the butler's pantry through a doorway in its east wall, reached
+from the courtyard's garden door once R.'s card in the orchid house is read
+(`greenhouse_card_read`). Open from the start: the photograph, the seating plan, the telegraph,
+the shadow sculpture, the gear train. The old photograph on the east wall (rendered from the room
+itself) shows four things since moved (`MovedSet`, `photo_matched`) → sideboard drawer: the large
+gear → the pantry's gear train, with the small gear from the pantry counter and the medium from
+the mantel (`GearBoard`, `gears_turned`) → the dumbwaiter rises with the butler's notes. Her
+Ladyship's seating note (mantel) + the butler's notes → the place cards (`SeatingPlan`,
+`seating_done`) → the épergne's lid lifts on the starting handle. The telegraph in the pantry taps
+BELL (`Telegraph`; solo it prints a tape) and the Morse chart hangs by the fire → the bureau's
+letter lock (`Dial`s with `symbols` + `CodeLock`, `bureau_open`) → R.'s letter with the tune.
+Huddle: the shadow of the brass sculpture under the pantry lamp reads 742 at one angle of its
+turntable (`Swivel` in a `SwivelSet`, `shadow_aligned`) → the wine cabinet's keypad (`wine_open`)
+→ the marbles. Finale: the bell engine (`BellEngine`) wants the handle and the marbles
+(`ItemSocket`s, `handle_fitted`, `marbles_loaded`) and R.'s tune, owl cog lyre orchid owl (the
+rooms in the order he robbed them) → `bells_rung` → the prize door on R.'s card
+(`dining_card_read`). Valuables: sugar tongs, napkin ring, gilt corkscrew. Generator:
+`tools/gen_dining_hall.py`; answers and knobs: `docs/DINING_HALL_REVIEW.md`.
 
 ## Example chain (greenhouse and courtyard)
 

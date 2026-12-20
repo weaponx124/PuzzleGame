@@ -138,5 +138,9 @@ The room as built (a puzzle web; see ROOM_REDESIGN.md):
       briars, plant labels; marble maze → sprinkler rose; pipework routed by call-outs → marigold
       bed sprinkler; planting plan → flower clock → valve wheel → full pressure to the fountain →
       the iron flower → orchid house
+- [x] Fifth area (dining hall and butler's pantry), a puzzle web: the old photograph → large gear
+      → gear train → dumbwaiter → butler's notes + her Ladyship's note → seating plan → starting
+      handle; telegraph + Morse chart → bureau → R.'s letter; shadow sculpture → wine cabinet →
+      marbles; handle + marbles + the tune → bell engine
 - [ ] Slice room layout and art pass (Poly Haven / Sketchfab / generated props)
 - [ ] Steam export preset

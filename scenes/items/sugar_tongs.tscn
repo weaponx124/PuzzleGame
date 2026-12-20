@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.86, 0.87, 0.9, 1)
+metallic = 0.95
+roughness = 0.18
+
+[sub_resource type="BoxMesh" id="m0"]
+material = SubResource("silver")
+size = Vector3(0.007, 0.11, 0.003)
+
+[sub_resource type="TorusMesh" id="m1"]
+material = SubResource("silver")
+inner_radius = 0.006
+outer_radius = 0.01
+
+[sub_resource type="SphereMesh" id="m2"]
+material = SubResource("silver")
+radius = 0.007
+height = 0.012
+
+[node name="SugarTongs" type="Node3D"]
+
+[node name="ArmA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0080, 0.0000, 0.0000)
+rotation_degrees = Vector3(0, 0, 5)
+mesh = SubResource("m0")
+
+[node name="ArmB" type="MeshInstance3D" parent="."]
+position = Vector3(0.0080, 0.0000, 0.0000)
+rotation_degrees = Vector3(0, 0, -5)
+mesh = SubResource("m0")
+
+[node name="Bow" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0550, 0.0000)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("m1")
+
+[node name="ClawA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0130, -0.0550, 0.0000)
+mesh = SubResource("m2")
+
+[node name="ClawB" type="MeshInstance3D" parent="."]
+position = Vector3(0.0130, -0.0550, 0.0000)
+mesh = SubResource("m2")

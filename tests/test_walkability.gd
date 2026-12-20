@@ -13,6 +13,7 @@ const ROOMS := {
 	"res://scenes/levels/gadget_room.tscn": [],
 	"res://scenes/levels/music_room.tscn": [],
 	"res://scenes/levels/greenhouse.tscn": ["StoneSouth", "StoneNorth"],
+	"res://scenes/levels/dining_hall.tscn": [],
 }
 const GATED := {
 	"res://scenes/levels/greenhouse.tscn": ["PipePanel", "ValveStem", "GildedScarab", "PottingBench", "PlantingPlan"],

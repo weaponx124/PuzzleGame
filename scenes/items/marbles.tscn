@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="cloth"]
+albedo_color = Color(0.55, 0.12, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.4, 0.75, 0.95, 1)
+metallic = 0.2
+roughness = 0.05
+
+[sub_resource type="SphereMesh" id="m0"]
+material = SubResource("cloth")
+radius = 0.035
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="m1"]
+material = SubResource("cloth")
+top_radius = 0.008
+bottom_radius = 0.018
+height = 0.02
+
+[sub_resource type="SphereMesh" id="m2"]
+material = SubResource("glass")
+radius = 0.009
+height = 0.018
+
+[node name="Marbles" type="Node3D"]
+
+[node name="Bag" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(1, 0.8, 1)
+mesh = SubResource("m0")
+
+[node name="Neck" type="MeshInstance3D" parent="."]
+position = Vector3(0.0000, 0.0300, 0.0000)
+mesh = SubResource("m1")
+
+[node name="Marble" type="MeshInstance3D" parent="."]
+position = Vector3(0.0300, -0.0120, 0.0180)
+mesh = SubResource("m2")
