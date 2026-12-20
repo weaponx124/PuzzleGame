@@ -265,7 +265,7 @@ H, HP = 3.6, 2.8
 PX0, PX1, PZ1 = 5.2, 9.0, 1.0
 DOOR_Z = 0.2  # pantry doorway centre, in the wall at x 5.1
 ROOT = "DiningHall"
-N(ROOT, "Node3D", None, script=E("level"), title=q("The Dining Hall"))
+N(ROOT, "Node3D", None, script=E("level"), title=q("The Dining Hall"), tier=5)
 
 sub("env", "Environment", background_mode=1, background_color=(0.02, 0.03, 0.08, 1), ambient_light_source=2,
     ambient_light_color=(0.42, 0.4, 0.48, 1), ambient_light_energy=0.35, tonemap_mode=4, tonemap_exposure=1.1,

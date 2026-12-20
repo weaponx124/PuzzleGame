@@ -149,10 +149,19 @@ func _apply() -> void:
 		spin.rotation.y = _angle
 
 
+var guard: GuessGuard
+
+
 func try_open(player: Node) -> void:
 	if is_open:
 		return
+	if guard == null:
+		guard = GuessGuard.for_node(self)
+	if not guard.allow(player, knob):
+		return
 	if value != target_step:
+		if guard.wrong(player, knob):
+			return
 		Sfx.play_at(&"locked", knob)
 		if player:
 			player.notify(wrong_hint)

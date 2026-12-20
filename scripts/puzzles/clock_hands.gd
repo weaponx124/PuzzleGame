@@ -3,6 +3,9 @@ extends PuzzlePart
 ## The hands of a clock face that can be set, built in code. Turn the minute hand (drag sideways,
 ## or nudge five minutes at a time) and the hour hand follows, as on a real clock. Set it to
 ## `target` (minutes after twelve, 0-719) and `solved_flag` is set. Faces +Z.
+## With `confirm` (the default), turning the hands past the right time does nothing by itself:
+## press the brass crown on top to set the time, and wrong settings count against a GuessGuard,
+## so the clock can't be solved by spinning the hands round the dial.
 
 signal solved
 
@@ -13,12 +16,33 @@ signal solved
 @export var step_minutes := 5
 @export var solved_flag: StringName
 @export var hand_material: Material
+@export var confirm := true
+@export var wrong_text := "The clock ticks once and stops."
 
 var minutes := 0
 var is_solved := false
 var _minute_hand: Node3D
 var _hour_hand: Node3D
 var _drag := 0.0
+var crown: Crown
+var guard: GuessGuard
+
+
+class Crown extends PuzzlePart:
+	var clock: ClockHands
+
+	func is_pickable() -> bool:
+		return enabled and not clock.is_solved
+
+	func get_hint(player: Node) -> String:
+		return glyph(player) + "Press the crown to set the time"
+
+	func press(player: Node) -> void:
+		if is_pickable():
+			clock.try_set(player)
+
+	func nudge(player: Node, _s: int) -> void:
+		press(player)
 
 const PIXELS_PER_STEP := 14.0
 
@@ -90,12 +114,35 @@ func set_minutes(m: int) -> void:
 	minutes = posmod(m, 720)
 	_apply()
 	Sfx.play_at(&"tick", self, -6.0)
+	if not confirm and minutes == target:
+		_solve()
+
+
+## Press the crown: set the clock to the time on its hands.
+func try_set(player: Node) -> void:
+	if is_solved:
+		return
+	if guard == null:
+		guard = GuessGuard.for_node(self)
+	if not guard.allow(player, self):
+		return
 	if minutes == target:
-		is_solved = true
-		Sfx.play_at(&"clock_chime", self)
-		if solved_flag != &"":
-			GameState.set_flag(solved_flag, true)
-		solved.emit()
+		guard.right()
+		_solve()
+		return
+	if guard.wrong(player, self):
+		return
+	Sfx.play_at(&"locked", self, -4.0)
+	if player:
+		player.notify(wrong_text)
+
+
+func _solve() -> void:
+	is_solved = true
+	Sfx.play_at(&"clock_chime", self)
+	if solved_flag != &"":
+		GameState.set_flag(solved_flag, true)
+	solved.emit()
 
 
 func _apply() -> void:
@@ -151,6 +198,44 @@ func _build() -> void:
 	cs.position.z = 0.01
 	hb.add_child(cs)
 	add_child(hb)
+	if confirm:
+		_build_crown(brass)
+
+
+func _build_crown(brass: Material) -> void:
+	crown = Crown.new()
+	crown.name = "Crown"
+	crown.clock = self
+	crown.require_inspect = require_inspect
+	crown.position = Vector3(0, radius + 0.03, 0.005)
+	add_child(crown)
+	var stem := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.006
+	c.bottom_radius = 0.006
+	c.height = 0.02
+	c.material = brass
+	stem.mesh = c
+	stem.position.y = -0.012
+	crown.add_child(stem)
+	var knob := MeshInstance3D.new()
+	var k := CylinderMesh.new()
+	k.top_radius = 0.016
+	k.bottom_radius = 0.016
+	k.height = 0.014
+	k.material = brass
+	knob.mesh = k
+	crown.add_child(knob)
+	var hb := StaticBody3D.new()
+	hb.name = "Hitbox"
+	hb.collision_layer = 2
+	hb.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.06, 0.05, 0.05)
+	cs.shape = box
+	hb.add_child(cs)
+	crown.add_child(hb)
 
 
 func _hand(length: float, width: float, z: float) -> Node3D:

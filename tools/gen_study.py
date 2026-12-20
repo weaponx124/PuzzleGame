@@ -181,6 +181,7 @@ for b in blocks(src):
     kept.append(b)
 scene = "".join(kept)
 scene = scene.replace('[node name="TestRoom" type="Node3D"]', '[node name="Study" type="Node3D"]', 1)
+scene = set_block(scene, '[node name="Study" type="Node3D"]', "tier", "1")  # the start of the difficulty curve
 
 
 def set_block(text, header_prefix, prop, value):
@@ -622,7 +623,7 @@ HINTS = [
         "The exit door has a clock on it: “At the hour of invention I open.”",
         "The hour of Whitlock's great idea is on the other end of a telephone line. Piece together the "
         "torn note to find the number.",
-        "The cuckoo calls six times, but Mrs. Pell says it runs an hour fast: set the door clock to five o'clock."]),
+        "The cuckoo calls six times, but Mrs. Pell says it runs an hour fast: set the door clock to five o'clock and press the crown on top."]),
 ]
 N("Hints", "Node")
 for nm, title, req, done, spot, tiers in HINTS:

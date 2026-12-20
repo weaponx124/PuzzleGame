@@ -33,3 +33,6 @@
   toolkit sandbox test_room.tscn (main.gd SANDBOX_LEVEL) and `change_level` to a room. Every Hint
   needs a `spot` (the solve confetti). Meshes get ink outlines via material_overlay
   (Level.outline); don't give props their own overlay.
+- Difficulty rises room by room (`Level.tier`, docs/DIFFICULTY_AUDIT.md). No puzzle may be solvable
+  by guessing or spamming: small answer spaces need a deliberate commit and a `GuessGuard`
+  (scripts/core/guess_guard.gd). Never auto-solve the moment a dial or hand passes the answer.

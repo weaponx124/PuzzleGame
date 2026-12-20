@@ -1183,6 +1183,7 @@ size = Vector3(0.11, 0.11, 0.04)
 [node name="MusicRoom" type="Node3D"]
 script = ExtResource("level")
 title = "The Music Room"
+tier = 3
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -2479,7 +2480,7 @@ position = Vector3(0, 1.4, 0)
 script = ExtResource("hint")
 title = "The parlour clock"
 done_flag = &"cabinet_unlocked"
-tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key is in the parlour, through the arch.", "Each card on the parlour's card table has one clock hand pencilled on it. Lady Whitlock's note says whose card sets the hours and whose the minutes, but not who held which card: work it out from her two other remarks.", "Mrs. Pell held the highest card: the Queen. If Lady Whitlock and Hobbs shared black she'd hold the Queen herself, so they held the reds: her 7 of hearts, his 3 of diamonds. That leaves His Lordship the 10 of clubs.", "The 10 of clubs points to 4 (the hour), the 3 of diamonds to 9 (45 minutes). Set the mantel clock to 4:45: its base opens on the cabinet key.")
+tiers = PackedStringArray("The cabinet by the piano has a locked drawer. Its key is in the parlour, through the arch.", "Each card on the parlour's card table has one clock hand pencilled on it. Lady Whitlock's note says whose card sets the hours and whose the minutes, but not who held which card: work it out from her two other remarks.", "Mrs. Pell held the highest card: the Queen. If Lady Whitlock and Hobbs shared black she'd hold the Queen herself, so they held the reds: her 7 of hearts, his 3 of diamonds. That leaves His Lordship the 10 of clubs.", "The 10 of clubs points to 4 (the hour), the 3 of diamonds to 9 (45 minutes). Set the mantel clock to 4:45 and press the crown on top: its base opens on the cabinet key.")
 spot = NodePath("../../MantelClock")
 
 [node name="Bench" type="Node" parent="Hints"]

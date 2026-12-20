@@ -3,6 +3,9 @@ extends Node3D
 ## Base for playable rooms. Provides spawn points: Spawns/Spawn1, Spawns/Spawn2.
 
 @export var title := ""  ## Shown in the pause menu's Restart page.
+## Where the room sits on the difficulty curve (1 = the Study, rising through the heist). Later
+## rooms allow fewer free wrong tries before a mechanism jams (GuessGuard).
+@export var tier := 1
 
 
 ## The cartoon grade applied to every room's WorldEnvironment: brighter, warmer, more colour.

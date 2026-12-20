@@ -1869,6 +1869,7 @@ size = Vector2(0.4, 0.4)
 [node name="Greenhouse" type="Node3D"]
 script = ExtResource("level")
 title = "The Greenhouse"
+tier = 4
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -8312,6 +8313,7 @@ script = ExtResource("plate")
 pressed_flag = &"plate_west"
 latch_in_solo = false
 resets = Array[NodePath]([NodePath("../StoneSouth"), NodePath("../StoneNorth")])
+wrong_gate = NodePath("../Sluice")
 
 [node name="Stone" type="Node3D" parent="StoneWest"]
 position = Vector3(0, 0.03, 0)
@@ -8338,6 +8340,7 @@ script = ExtResource("plate")
 pressed_flag = &"plate_east"
 latch_in_solo = false
 resets = Array[NodePath]([NodePath("../StoneSouth"), NodePath("../StoneNorth")])
+wrong_gate = NodePath("../Sluice")
 
 [node name="Stone" type="Node3D" parent="StoneEast"]
 position = Vector3(0, 0.03, 0)

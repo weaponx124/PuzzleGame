@@ -974,6 +974,7 @@ size = Vector3(0.16, 0.2, 0.03)
 [node name="DiningHall" type="Node3D"]
 script = ExtResource("level")
 title = "The Dining Hall"
+tier = 5
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")

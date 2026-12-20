@@ -44,19 +44,26 @@ func get_hint(player: Node) -> String:
 func press(player: Node) -> void:
 	if found or not can_use():
 		return
+	var set_ := get_parent() as MovedSet
+	var guard: GuessGuard = set_.get_guard() if set_ else null
+	if guard and not guard.allow(player, self):
+		return
 	if not moved:
+		if guard and guard.wrong(player, self):
+			return
 		Sfx.play_at(&"deny", self, -8.0)
 		if player:
 			player.notify("That looks just as it does in the photograph.")
 		return
 	found = true
+	if guard:
+		guard.right()
 	Sfx.play_at(&"spot_found", self)
 	if player:
 		player.notify("That's moved! Back where it belongs.")
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(self, "position", home_position, 0.8)
 	t.tween_property(self, "rotation_degrees", home_rotation, 0.8)
-	var set_ := get_parent() as MovedSet
 	if set_:
 		set_.check()
 

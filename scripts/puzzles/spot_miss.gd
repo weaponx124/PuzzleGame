@@ -11,5 +11,18 @@ func get_hint(player: Node) -> String:
 
 
 func press(player: Node) -> void:
+	var sd := _picture()
+	if sd and not sd.allow(player):
+		return
+	if sd and sd.missed(player, self):
+		return  # too many misses: the picture jammed, and said so
 	Sfx.play_at(&"deny", self, -6.0)
-	player.notify(miss_text)
+	if player:
+		player.notify(miss_text)
+
+
+func _picture() -> SpotDifference:
+	var n := get_parent()
+	while n and not (n is SpotDifference):
+		n = n.get_parent()
+	return n as SpotDifference

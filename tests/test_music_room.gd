@@ -59,11 +59,16 @@ func test_mantel_clock_gives_cabinet_key() -> void:
 	await tap(p, &"back")
 	await inspect(p, node("MantelClock"))
 	check(p.inspecting == node("MantelClock"), "inspecting the mantel clock")
+	hands.nudge(p, 1)
+	hands.crown.press(p)
+	check(not hands.is_solved, "the wrong time won't set")
 	var guard := 0
-	while not hands.is_solved and guard < 200:
+	while hands.minutes != hands.target and guard < 200:
 		hands.nudge(p, 1)
 		guard += 1
-	check(GameState.get_flag(&"parlour_clock_set"), "the clock is set (%s)" % hands.time_text())
+	check(not hands.is_solved, "passing over the right time doesn't set it by itself")
+	hands.crown.press(p)
+	check(GameState.get_flag(&"parlour_clock_set"), "the crown sets the clock (%s)" % hands.time_text())
 	await tap(p, &"back")
 	await tree.create_timer(2.8).timeout
 	check(key.is_pickable(), "the base door opens on the key")
@@ -403,8 +408,9 @@ func test_music_room_solo_playthrough() -> void:
 	(node("PortraitSlide") as Swing).nudge(p, 1)
 	await tree.create_timer(0.5).timeout
 	var hands: ClockHands = node("MantelClock/Hands")
-	while not hands.is_solved:
+	while hands.minutes != hands.target:
 		hands.nudge(p, 1)
+	hands.crown.press(p)
 	(node("CabinetKey") as Pickup).press(p)
 	(node("Cabinet/Drawer/Moving/Keyhole") as ItemSocket).press(p)
 	(node("Cabinet/Drawer") as Drawer).nudge(p, 1)

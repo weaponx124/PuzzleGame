@@ -211,6 +211,35 @@ func test_spot_the_difference() -> void:
 	check((node("Forgery/NotePiece1") as Pickup).is_pickable(), "and a corner of the note")
 
 
+func test_guessing_jams() -> void:
+	await _enter()
+	var p := player(0)
+	# The globe: three wrong presses are free in the Study; the fourth jams the catch.
+	var globe: GlobeBox = node("GlobeBox")
+	globe.step(globe.target_step + 1 - globe.value)
+	for i in 3:
+		globe.try_open(p)
+	check(not globe.guard.jammed(), "three wrong tries are free")
+	globe.try_open(p)
+	check(globe.guard.jammed(), "the fourth jams the catch")
+	globe.step(-1)
+	check_eq(globe.value, globe.target_step, "turned to the right city")
+	globe.try_open(p)
+	check(not globe.is_open, "while jammed even the right city won't open it")
+	# The forgery: clicking all over the canvas jams the picture too.
+	var pic: SpotDifference = node("Forgery/Door/Picture")
+	var miss: SpotMiss = pic.get_node("Miss")
+	for i in 4:
+		miss.press(p)
+	check(pic.guard.jammed(), "spamming the canvas jams the picture")
+	pic.spots[0].press(p)
+	check_eq(pic.found_count(), 0, "a click on a difference doesn't count while jammed")
+	GuessGuard.enabled = false
+	pic.spots[0].press(p)
+	GuessGuard.enabled = true
+	check_eq(pic.found_count(), 1, "once it clears, differences can be circled again")
+
+
 func test_hovering_gives_nothing_away() -> void:
 	await _enter()
 	var p := player(0)
@@ -314,6 +343,7 @@ func test_door_clock_opens_at_five() -> void:
 	while hands.minutes != 300 and guard < 160:
 		await tap(p, &"nudge_right")
 		guard += 1
+	hands.crown.press(p)
 	check(GameState.get_flag(&"exit_open"), "the door opens at five")
 
 
@@ -434,4 +464,5 @@ func test_solo_whole_room() -> void:
 	while hands.minutes != 300 and guard < 160:
 		await tap(p, &"nudge_right")
 		guard += 1
+	hands.crown.press(p)
 	check(GameState.get_flag(&"exit_open"), "solo player gets out of the Study")

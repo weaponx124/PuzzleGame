@@ -81,7 +81,7 @@ def main():
     for node, kind, (x, z), flag, right in STONES:
         if not right:
             b.N(node, "Area3D", ".", position=(x, 0.0, z), script=E("plate"), pressed_flag=Raw(f'&"{flag}"'),
-                latch_in_solo=False,
+                latch_in_solo=False, wrong_gate=Raw('NodePath("../Sluice")'),
                 resets=Raw("Array[NodePath]([%s])" % ", ".join(f'NodePath("../{s[0]}")' for s in STONES if s[4])))
             st = b.N("Stone", "Node3D", node, position=(0, 0.03, 0))
             b.N("Disc", "MeshInstance3D", f"{node}/Stone", mesh=Raw('SubResource("stone_disc")'))

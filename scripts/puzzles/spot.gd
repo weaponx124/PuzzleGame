@@ -50,11 +50,13 @@ func get_hint(player: Node) -> String:
 	return glyph(player) + "Circle a difference"
 
 
-func press(_player: Node) -> void:
+func press(player: Node) -> void:
 	if is_found:
 		return
-	mark(true)
 	var sd := _owner_picture()
+	if sd and not sd.allow(player):
+		return
+	mark(true)
 	if sd:
 		sd.spot_found(self)
 

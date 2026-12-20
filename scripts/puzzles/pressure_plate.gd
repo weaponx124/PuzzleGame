@@ -16,6 +16,8 @@ signal changed(pressed: bool)
 ## A wrong stone: stepping on it lets the stones named here spring back up, latched or not
 ## (so a solo player can't simply latch every stone in turn).
 @export var resets: Array[NodePath] = []
+## A wrong stone also counts as a wrong try against this FlagGate's GuessGuard.
+@export var wrong_gate: NodePath
 
 var latched := false
 var _sprung := false  # sprung back by a wrong stone: no latching until stepped on afresh
@@ -68,6 +70,10 @@ func _update(animate: bool) -> void:
 	if now == is_pressed:
 		return
 	is_pressed = now
+	if now and animate and not wrong_gate.is_empty():
+		var gate := get_node_or_null(wrong_gate) as FlagGate
+		if gate:
+			gate.wrong(_on[0] if not _on.is_empty() else null)
 	if now and animate:
 		for path in resets:
 			var other := get_node_or_null(path) as PressurePlate

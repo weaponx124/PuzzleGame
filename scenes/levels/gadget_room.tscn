@@ -710,6 +710,7 @@ rings = 8
 [node name="GadgetRoom" type="Node3D"]
 script = ExtResource("1")
 title = "The Gadget Room"
+tier = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")

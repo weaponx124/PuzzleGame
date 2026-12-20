@@ -9,6 +9,49 @@ no solving at all." Every puzzle in the heist, rated by how much thinking its cl
 
 All three "given away" puzzles and three of the four "one step" ones are now fixed (✔).
 
+## The difficulty curve
+
+Playtest note: easy is fine for the first room, but the heist must get harder room by room or it
+gets boring. Every room has a `tier` on its Level node, and new rooms are planned against it:
+
+| Tier | Room | What its puzzles ask | Free wrong tries before a jam |
+|---|---|---|---|
+| 1 | Study | One inference each, clues close to their lock, lots of feedback. Teaches the verbs: trace, compare, dial, turn. | 3 |
+| 2 | Gadget Room | Two-step chains (find parts → assemble → use), light co-op calling (Simon, the beam). | 3 |
+| 3 | Music Wing | Deduction (whist), "something's wrong" noticing (gramophone speed), ear skill, clues in the other room. | 2 |
+| 4 | Courtyard & Greenhouse | Riddles with traps (gnomes, pond stones), cross-references three deep (flower clock), clues spread over a big outdoor map, partner-only views (maze, pipes). | 2 |
+| 5 | Dining Hall | Logic grid (seating), decoding (Morse), spatial (shadow, gears), a meta-puzzle drawing on the whole heist (the bells). | 2 |
+
+Rules for climbing the curve:
+- **More steps between clue and lock** in later rooms: a clue that needs another clue to read it.
+- **Clues further away**: same object (tier 1), same room (2), the other half of the area (3-4),
+  earlier rooms or the whole heist (5).
+- **Traps**: from tier 3 on, a riddle should have a tempting wrong answer (the heron, New York).
+- **Less hand-holding text**: early notes say what to do; later ones only hint.
+- The Gadget Room is the room nearest the floor of its tier; if it feels flat after the Study,
+  tighten it first (e.g. make the planet signs need the star chart *and* the telescope's orbit
+  reading, or hide which mirror is which).
+
+## Guessing and spamming
+
+Playtest note: "several puzzles can be solved by guessing": try every city on the globe, or click
+all over the forgery until the differences select. Finishing the last few options by elimination is
+fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guard.gd):
+
+- A part takes an **attempt** only on a deliberate commit (press the globe's pole, the clock's
+  crown, wind the mouse, step on a stone, click the canvas). Clocks no longer open by themselves
+  when the hands pass the right time: you press the crown to set it.
+- A few wrong attempts in a row are free (3 in tiers 1-2, then 2). The next one **jams** the
+  mechanism for 10 s, then 20, 40, 60. A right answer gives one free try back.
+- Guarded now: the globe, both clocks (door, mantel), the forgery's canvas, the mouse's runs, the
+  dining-room photograph's objects, the pond's wrong stones (the sluice jams).
+- Not guarded, because the answer space is too big to brute-force (or the trying is the game):
+  number and letter locks (1000+ combinations), the seating plan, the gnomes (512, no per-gnome
+  feedback), pairs and Simon (memory games), the pipes, mirrors, tiles and gears (live feedback is
+  the puzzle), the harp (a 4-note window over 5 strings).
+- **New puzzles**: if the answer has fewer than about a hundred options, or wrong clicks are free,
+  give it a commit step and a GuessGuard.
+
 ## Fixed
 
 | Room | Puzzle | Before | Now |

@@ -646,6 +646,7 @@ size = Vector3(0.96, 0.66, 0.04)
 [node name="Study" type="Node3D"]
 script = ExtResource("1")
 title = "The Study"
+tier = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -2547,7 +2548,7 @@ spot = NodePath("../../PhoneStand")
 script = ExtResource("15")
 title = "The door out"
 done_flag = &"exit_open"
-tiers = PackedStringArray("The exit door has a clock on it: “At the hour of invention I open.”", "The hour of Whitlock's great idea is on the other end of a telephone line. Piece together the torn note to find the number.", "The cuckoo calls six times, but Mrs. Pell says it runs an hour fast: set the door clock to five o'clock.")
+tiers = PackedStringArray("The exit door has a clock on it: “At the hour of invention I open.”", "The hour of Whitlock's great idea is on the other end of a telephone line. Piece together the torn note to find the number.", "The cuckoo calls six times, but Mrs. Pell says it runs an hour fast: set the door clock to five o'clock and press the crown on top.")
 spot = NodePath("../../ExitDoor/DoorClock")
 
 [node name="FillLight" type="OmniLight3D" parent="."]

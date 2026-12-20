@@ -118,6 +118,14 @@ silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_
 per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`, `swivel` (a stone gnome grinding round). Parlour: `glass_0`..`glass_5` (musical glasses, an octave above the organ's `organ_0`..`organ_5`), `pour`. Study: `book`, `clock_chime`, `lamp_on`, `mouse_wind`, `mouse_skitter`, `mouse_squeak`, `mouse_trap`, `mouse_poof`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
+## Guessing
+
+`GuessGuard` (scripts/core/guess_guard.gd) stops brute force: call `allow(player, at)` before an
+attempt and `wrong(player, at)` after a wrong one; a few are free, then the part jams for longer each
+time (`Level.tier` sets how many are free). `GlobeBox`, `ClockHands` (press its `Crown`; `confirm`
+is on by default), `SpotDifference`, `MouseRun`, `MovedSet` and `FlagGate.wrong()` (via
+`PressurePlate.wrong_gate`) use it. Tests that mean to brute-force set `GuessGuard.enabled = false`.
+
 ## Solo variants
 
 Two-person parts check `GameState.solo`. Today: `Lever.latch_in_solo` (a spring lever clicks into

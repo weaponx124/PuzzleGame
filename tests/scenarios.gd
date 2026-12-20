@@ -52,6 +52,11 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(1.2, 1.35, 2.39))
 			await physics_frames(2)
 			await frames(4)
+		"new_study_clocks":  # P1 close up on the door clock (its crown); P2 at the globe
+			await inspect(player(0), L.get_node("ExitDoor/DoorClock"))
+			await inspect(player(1), L.get_node("GlobeBox"))
+			await tree.create_timer(2.6).timeout
+			await frames(2)
 		"new_study_phone":  # P1 answering R.'s call; P2 at the lockbox lid
 			var phone: Telephone = L.get_node("PhoneStand/Telephone")
 			await inspect(player(0), L.get_node("PhoneStand"))
@@ -258,6 +263,10 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).global_position = Vector3(-5.6, 0, -0.6)
 			player(1).face_point(Vector3(-4.2, 1.5, -1.0))
 			await tree.create_timer(2.8).timeout
+			await frames(2)
+		"music_clock_close":  # P1 close up on the mantel clock and its crown
+			await inspect(player(0), L.get_node("MantelClock"))
+			await tree.create_timer(2.6).timeout
 			await frames(2)
 		"music_gramophone":  # P1 at the gramophone close up (speed knob, record label); P2 looks over the pond stones
 			GameState.set_flag(&"needle_fitted")
@@ -572,7 +581,7 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await tree.create_timer(0.5).timeout
 		"door_clock":
 			var hands: ClockHands = level().get_node("ExitDoor/DoorClock/Hands")
-			hands.set_minutes(600)
+			hands.set_minutes(600)  # ten o'clock; the crown isn't pressed
 			await inspect(player(0), level().get_node("ExitDoor/DoorClock"))
 			player(1).global_position = Vector3(-1.0, 0, 0.6)
 			player(1).face_point(Vector3(-1.3, 1.9, 2.47))

@@ -46,11 +46,29 @@ func get_hint(player: Node) -> String:
 	return glyph(player) + "Wind the mouse and let it go"
 
 
-func press(_player: Node) -> void:
-	run()
+var guard: GuessGuard
+var _by: Node
 
 
-func nudge(_player: Node, _steps: int) -> void:
+func press(player: Node) -> void:
+	_go(player)
+
+
+func nudge(player: Node, _steps: int) -> void:
+	_go(player)
+
+
+## A run that misses the goal counts against a GuessGuard, so working through every lever
+## setting in turn soon wears the spring out for a while.
+func _go(player: Node) -> void:
+	if running or not can_use():
+		return
+	if guard == null:
+		guard = GuessGuard.for_node(self)
+		guard.jam_text = "The mouse's spring is worn out. Let it rest %d seconds."
+	if not guard.allow(player, self):
+		return
+	_by = player
 	run()
 
 
@@ -111,7 +129,10 @@ func run() -> void:
 	Sfx.play_at(&"mouse_squeak", self, -6.0, 0.2)
 	running = false
 	ran.emit(end)
-	if end == goal and solved_flag != &"":
+	if end != goal:
+		if guard:
+			guard.wrong(_by if is_instance_valid(_by) else null, self)
+	elif solved_flag != &"":
 		GameState.set_flag(solved_flag, true)
 
 

@@ -207,7 +207,9 @@ func test_door_clock_opens_the_exit() -> void:
 	for i in 14:
 		await tap(p, &"nudge_left")
 	check_eq(hands.time_text(), "10:50", "set to ten to eleven")
-	check(GameState.get_flag(&"exit_open"), "the door unlocks")
+	check(not GameState.get_flag(&"exit_open"), "turning the hands alone doesn't open it")
+	await click_part(p, hands.crown)
+	check(GameState.get_flag(&"exit_open"), "pressing the crown sets the time: the door unlocks")
 	await tree.create_timer(2.6).timeout
 	check((node("ExitDoor") as FlagMover).done, "and swings open")
 
@@ -238,6 +240,7 @@ func test_two_players_share_the_finale() -> void:
 	await aim_cursor_at(b, hands)
 	for i in 14:
 		await tap(b, &"nudge_left")
+	hands.crown.press(b)
 	check(GameState.get_flag(&"exit_open"), "door opens")
 
 
@@ -283,6 +286,7 @@ func test_solo_player_finishes_the_finale() -> void:
 	await aim_cursor_at(p, hands)
 	for i in 14:
 		await tap(p, &"nudge_left")
+	hands.crown.press(p)
 	check(GameState.get_flag(&"exit_open"), "solo player opens the door")
 
 
