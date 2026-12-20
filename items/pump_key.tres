@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_def.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/pump_key.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"pump_key"
+display_name = "Pump house key"
+description = "A heavy iron garden key on a wooden tag that says PUMP. The cherub in the middle of the hedge maze was holding it."
+model = ExtResource("2")

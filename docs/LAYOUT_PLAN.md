@@ -11,7 +11,7 @@ ones make you cross from one area to another.
 | 1 | The Study | One cozy room | 7 × 6 m | 8 | The opener: learn the controls, everything within a few steps |
 | 2 | The Gadget Room | Small, split by a glass partition with a pass-through hatch | 5.6 × 5 m | 6, dense | Cramped and busy; split up for the first half, talking through the glass |
 | 3 | The Music Wing | Open floor plan: music room + parlour through a wide archway, vestibule beyond | 8.4 × 8.8 m + 5 × 7 m | 10 | Roaming: clues and objects in one room solve things in the other |
-| 4 | The Courtyard | Outdoors: a walled garden around the glasshouse | about 24 × 22 m | 13 | Big and airy, open sky, long walks, calling across the garden |
+| 4 | The Courtyard | Outdoors: a walled garden around the glasshouse | 22 × 17 m garden + glasshouse | 13 | Big and airy, open sky, long walks, calling across the garden |
 
 The rules in docs/ROOM_REDESIGN.md still hold: an open web, both players busy, trades, a huddle
 puzzle with its hint elsewhere, a finale, no mechanic twice in an area, solo completable, three
@@ -77,7 +77,7 @@ the courtyard stays north-east. Puzzles move between the two rooms so you keep c
 New: `TuneGlass` + `GlassSet` (pour by drag or steps, pitch from level), a parlour `ClockHands`
 (already a part), cards as readables.
 
-## 4. The Courtyard: outdoors
+## 4. The Courtyard: outdoors (built)
 
 The greenhouse becomes the **glasshouse** at the north end of a walled garden. You come in through
 the iron gate in the south wall. Open sky, sun, gravel paths and lawn.
@@ -88,7 +88,7 @@ the iron gate in the south wall. Open sky, sun, gravel paths and lawn.
 | West lawn | | The pond and its stepping stones (moved outdoors) |
 | Centre | | The fountain and the iron flower (moved outdoors): the finale |
 | East | | The hedge maze [new] with a cherub at its heart |
-| South-west | | The gazebo on a mound [new]: you see over the hedges from it |
+| South-east | | The gazebo on a mound [new]: you see over the hedges from it |
 | Glasshouse (north) | | Pump house + pipe panel, flower clock, briars, orchid house, marigold bed, marble maze |
 
 - **Garden gnomes [new, spatial]:** three gnomes on swivel plinths round the lawn. A rhyme on the

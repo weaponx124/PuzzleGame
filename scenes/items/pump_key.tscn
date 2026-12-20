@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="mat_wood"]
+[ext_resource type="Script" path="res://scripts/art/bevel_box_mesh.gd" id="bevel"]
+[ext_resource type="FontFile" path="res://assets/fonts/LibreBaskerville-Regular.ttf" id="font_serif"]
+
+[sub_resource type="CylinderMesh" id="shaft"]
+material = ExtResource("mat_iron")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.1
+radial_segments = 12
+
+[sub_resource type="TorusMesh" id="bow"]
+material = ExtResource("mat_iron")
+inner_radius = 0.014
+outer_radius = 0.025
+rings = 20
+ring_segments = 8
+
+[sub_resource type="ArrayMesh" id="bit"]
+script = ExtResource("bevel")
+material = ExtResource("mat_iron")
+size = Vector3(0.02, 0.026, 0.006)
+bevel = 0.0008
+
+[sub_resource type="ArrayMesh" id="tag"]
+script = ExtResource("bevel")
+material = ExtResource("mat_wood")
+size = Vector3(0.05, 0.03, 0.006)
+bevel = 0.002
+
+[node name="PumpKey" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+position = Vector3(0.012, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("shaft")
+
+[node name="Bow" type="MeshInstance3D" parent="."]
+position = Vector3(-0.058, 0, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("bow")
+
+[node name="Bit" type="MeshInstance3D" parent="."]
+position = Vector3(0.05, -0.016, 0)
+mesh = SubResource("bit")
+
+[node name="Tag" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1, -0.012, 0)
+rotation_degrees = Vector3(0, 0, -20)
+mesh = SubResource("tag")
+
+[node name="TagText" type="Label3D" parent="Tag"]
+position = Vector3(0, 0, 0.0035)
+pixel_size = 0.0002
+text = "PUMP"
+font = ExtResource("font_serif")
+font_size = 64
+outline_size = 0
+modulate = Color(0.2, 0.12, 0.06, 1)

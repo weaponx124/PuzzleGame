@@ -164,6 +164,27 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(3.4, 1.2, -1.0))
 			await physics_frames(2)
 			await frames(4)
+		"greenhouse_yard":  # from the gate: the fountain, glasshouse beyond; P2 looks at the maze and gazebo
+			player(0).global_position = Vector3(-0.6, 0, 19.6)
+			player(0).face_point(Vector3(-1.0, 1.2, 4.0))
+			player(1).global_position = Vector3(-1.5, 0, 13.5)
+			player(1).face_point(Vector3(8.0, 1.0, 14.0))
+			await physics_frames(2)
+			await frames(4)
+		"greenhouse_west":  # the pond and the potting shed; P2 at the gnomes
+			player(0).global_position = Vector3(-1.5, 0, 14.0)
+			player(0).face_point(Vector3(-7.5, 0.8, 11.5))
+			player(1).global_position = Vector3(-0.5, 0, 18.5)
+			player(1).face_point(Vector3(-7.0, 1.0, 16.5))
+			await physics_frames(2)
+			await frames(4)
+		"greenhouse_deck":  # P1 up on the gazebo deck looking over the maze; P2 inside the maze
+			player(0).global_position = Vector3(8.0, 2.25, 17.4)
+			player(0).face_point(Vector3(6.0, 0.0, 10.0))
+			player(1).global_position = Vector3(4.4, 0, 13.3)
+			player(1).face_point(Vector3(4.4, 1.0, 9.0))
+			await physics_frames(2)
+			await frames(4)
 		"greenhouse_north":  # the flower clock and the briars on the trellis; P2 at the planting plan
 			player(0).global_position = Vector3(0.4, 0, -1.6)
 			player(0).face_point(Vector3(1.0, 1.0, -3.6))

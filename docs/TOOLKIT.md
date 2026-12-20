@@ -53,6 +53,7 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `SequenceGame` (buttons: `SequenceButton`) | Simon says. The first press starts the show: a lamp elsewhere (`lamp_path`, children `Lens0..N`) flashes the first `rounds[0]` notes of `sequence`, and the buttons must repeat them; each round adds notes. A wrong press buzzes and replays the round. In co-op the buttons stay dark, so one player watches the lamp and calls out; solo (or `show_on_buttons`) the button caps flash too. Each button has a `Cap` mesh with its own emissive material | `sequence`, `rounds`, `lamp_path`, `sound_prefix`, `flash_time`, `gap`, `solved_flag`; button: `index`, `colour_name` | flag |
 | `PairsGame` (cards: `PairsCard`) | A memory game. Each card has a `Flip` child (back on +Z, face turned 180°) and a `pair` name; turn two over, a match stays up, a miss flips back after `show_time`. All matched: `solved_flag`. Matched cards are saved | `solved_flag`, `show_time`; card: `pair` | flag |
 | `WhackGame` (targets: `WhackTarget`; starter: `WhackStart`) | Whack-a-mole, on foot. `WhackStart` (hold its `tool`) starts a round: targets pop up one by one (their `Visual` child grows in) and anyone swats them; `need` hits within `time_limit` sets `solved_flag`, else "grows back" and the starter works again. Solo, targets stay up longer (`solo_pop_time`). A counter floats above. The starter takes the tool on a win | `need`, `time_limit`, `pop_time`, `solo_pop_time`, `interval`, `solved_flag`; start: `game_path`, `tool`, `start_text` | `solved`, `lost`, flag |
+| `Swivel` (a set: `SwivelSet`, a Node3D) | Something that turns on the spot in `steps` (a garden gnome on its plinth): click turns it one step, nudge either way, even while walking. Its `Turn` child rotates; step 0 faces local +Z, steps go anticlockwise seen from above. `SwivelSet` watches every Swivel under it: all on `target` → they lock and `solved_flag` is set | `steps`, `step`, `target`; set: `solved_flag` | `turned`; set: `solved`, flag |
 | `Mirror` | Turns in steps around Y (click while walking, or nudge); reflects beams. Needs a `Pivot` child holding a body on layer 3 ("light") | `steps`, `step` | — |
 
 A filled `ItemSocket` turns its `Hitbox` off, so whatever it's mounted on can be used afterwards.
@@ -108,7 +109,7 @@ item needs no icon art.
 
 `Sfx.play_at(&"name", node)` plays `audio/sfx/name.ogg` or `.wav` at that node; missing files are
 silently skipped. Pitched sets: `note_0`..`note_5` (music box bells) and `organ_0`..`organ_5`, one
-per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`. Study: `book`, `clock_chime`, `lamp_on`, `mouse_wind`, `mouse_skitter`, `mouse_squeak`, `mouse_trap`, `mouse_poof`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
+per gem key. Greenhouse: `plate`, `pipe_turn`, `water_flow`, `drain`, `snip`, `swivel` (a stone gnome grinding round). Study: `book`, `clock_chime`, `lamp_on`, `mouse_wind`, `mouse_skitter`, `mouse_squeak`, `mouse_trap`, `mouse_poof`. Music room: `harp_0`..`harp_4`, `piano_0`..`piano_5`, `gramophone` (the record: crackle, a murmur, then the harp phrase hummed). Current files are synthesized placeholders from `tools/gen_placeholder_sfx.py`;
 drop a real recording in with the same name to replace one.
 
 ## Solo variants
@@ -127,25 +128,35 @@ room from that snapshot (later progress is undone) or starts a new heist. Give e
 `title` for that list. Taken pickups are removed by path; dropped items are
 saved with their position. FlagMovers and locks restore themselves from flags in `_ready`.
 
-## Example chain (greenhouse)
+## Example chain (greenhouse and courtyard)
 
-Open from the start: the stepping stones, the marble maze, the pump house. Both stand on the
+The greenhouse is a walled garden (22 × 17 m, outdoors) with the glasshouse along its north side;
+you come in at the iron gate in the south wall. Open from the start, spread over the garden: the
+stepping stones (west lawn), the three gnomes, the hedge maze (east) and the marble maze (in the
+glasshouse). Gnomes: a rhyme on the potting shed says where each looks (the Fisher at his pond,
+the Reader up at the gazebo, Sleepy home at the glasshouse); turn all three (`Swivel`s in a
+`SwivelSet`, `gnomes_minded`) and the shed door swings open on the potting bench and the planting
+plan. Hedge maze: walk it while a partner on the gazebo deck calls the turns (solo: read the maze
+plan on the deck's wall first); the cherub at its heart holds the pump house key → the pump house
+gate's lock (`ItemSocket`, `pump_unlocked`) → the pipe panel and the valve stem. Both stand on the
 stepping stones at once (`plate_south` + `plate_north` → `FlagGate` → `pond_drained`; solo, they
 latch) → pruning shears and the water lily's label (a `Readable` with `requires_flag`) on the pond
 bed; the shears snip the briars' stem and the briars thrash: swat eight shoots in 25 seconds
 (`WhackGame`, `briars_cut`) and they fall away from the morning glory's label. The marble maze (`TiltMaze`, `maze_solved`) opens a drawer on the sprinkler rose → the
-marigold bed's standpipe (`rose_fitted`). The pipework (`PipeGrid`) trickles from the start; its
-outlets are stamped only I and II, so the person at the panel needs a partner watching: pipe I
-(`beds_flowing`, live) dribbles at the standpipe, and with the rose `FlagGate` → `beds_watered`
-rinses the mud off the marigold's label. Huddle: the flower clock's rings have lost their paint;
-the planting plan over the potting bench paints which flower grows in which ring (outer morning
-glory V, middle marigold IX, inner water lily VII) → flower clock (`RingStack` + `CodeLock`,
-`flower_clock_open`) → valve wheel → water main (`valve_fitted`, full pressure, the grid's
-`solve_requires`) → route to pipe II (`pipes_connected`) → the fountain fills and the iron flower
-opens → orchid key → orchid house door (`orchid_unlocked`). Valuables: jade frog (pond bed),
-gilded scarab (pump house shelf), dewdrop pendant (orchid house). Reached from the music room's
-vestibule once its card is read (`music_card_read`). The planting plan comes from
-`tools/gen_greenhouse_textures.py`.
+marigold bed's standpipe (`rose_fitted`). The pipework (`PipeGrid`) trickles once the pump house
+is open; its outlets are stamped only I and II, so the person at the panel needs a partner
+watching: pipe I (`beds_flowing`, live) dribbles at the standpipe in the glasshouse, and with the
+rose `FlagGate` → `beds_watered` rinses the mud off the marigold's label. Huddle: the flower
+clock's rings have lost their paint; the planting plan in the shed paints which flower grows in
+which ring (outer morning glory V, middle marigold IX, inner water lily VII) → flower clock
+(`RingStack` + `CodeLock`, `flower_clock_open`) → valve wheel → water main (`valve_fitted`, full
+pressure, the grid's `solve_requires`) → route to pipe II (`pipes_connected`) → the fountain out in
+the middle of the garden fills and the iron flower opens → orchid key → orchid house door
+(`orchid_unlocked`). Valuables: jade frog (pond bed), gilded scarab (pump house shelf), dewdrop
+pendant (orchid house). Reached from the music room's vestibule once its card is read
+(`music_card_read`). The planting plan comes from `tools/gen_greenhouse_textures.py`; the
+courtyard (walls, shed, gnomes, maze, gazebo) from the one-off `tools/convert_courtyard.py`, which
+also draws the maze plan.
 
 ## Example chain (music room)
 
@@ -247,7 +258,8 @@ bursts at the Hint's `spot` node. Give every Hint a `spot`.
   the object-triplanar ones (`wood`, `wood_polished`, `brass`, `iron`, `leather`). Plain:
   `copper`, `iron_painted`, `terracotta`, and the transparent `glass` and `water`.
 - **Rooms** are written by generators (`tools/gen_music_room.py`, `tools/gen_greenhouse.py`:
-  `python3 tools/gen_greenhouse.py scenes/levels/greenhouse.tscn`). Re-run after editing; add
+  `python3 tools/gen_greenhouse.py scenes/levels/greenhouse.tscn`, then
+  `python3 tools/convert_courtyard.py` for the garden around it). Re-run after editing; add
   nodes freely but never rename one in a shipped room.
 - **Decor** (furniture, clutter) is in `scenes/decor/`: wrappers around Sketchfab models in
   `assets/models/`, scaled to real size, facing +Z, base centre at the origin, big ones with a

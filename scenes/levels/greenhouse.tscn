@@ -57,6 +57,11 @@
 [ext_resource type="Script" path="res://scripts/puzzles/whack_game.gd" id="whack_game"]
 [ext_resource type="Script" path="res://scripts/puzzles/whack_target.gd" id="whack_target"]
 [ext_resource type="Script" path="res://scripts/puzzles/whack_start.gd" id="whack_start"]
+[ext_resource type="Script" path="res://scripts/puzzles/swivel.gd" id="swivel"]
+[ext_resource type="Script" path="res://scripts/puzzles/swivel_set.gd" id="swivel_set"]
+[ext_resource type="Resource" path="res://items/pump_key.tres" id="it_pump_key"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/maze_plan.png" id="tex_maze_plan"]
+[ext_resource type="Material" path="res://materials/hedge.tres" id="mat_hedge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.36, 0.55, 0.78, 1)
@@ -939,6 +944,791 @@ radial_segments = 6
 [sub_resource type="SphereShape3D" id="shoot_shape"]
 radius = 0.15
 
+
+[sub_resource type="StandardMaterial3D" id="gravel_mat"]
+albedo_color = Color(0.74, 0.67, 0.55, 1)
+roughness = 1
+
+[sub_resource type="BoxShape3D" id="yard_ground"]
+size = Vector3(22.4, 0.2, 17.2)
+
+[sub_resource type="BoxMesh" id="West_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(0.4, 2.4, 17.2)
+
+[sub_resource type="BoxShape3D" id="West_shape"]
+size = Vector3(0.4, 2.4, 17.2)
+
+[sub_resource type="BoxMesh" id="coping_West"]
+material = ExtResource("mat_stone")
+size = Vector3(0.48, 0.08, 17.28)
+
+[sub_resource type="BoxMesh" id="East_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(0.4, 2.4, 17.2)
+
+[sub_resource type="BoxShape3D" id="East_shape"]
+size = Vector3(0.4, 2.4, 17.2)
+
+[sub_resource type="BoxMesh" id="coping_East"]
+material = ExtResource("mat_stone")
+size = Vector3(0.48, 0.08, 17.28)
+
+[sub_resource type="BoxMesh" id="SouthW_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(10.4, 2.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="SouthW_shape"]
+size = Vector3(10.4, 2.4, 0.4)
+
+[sub_resource type="BoxMesh" id="coping_SouthW"]
+material = ExtResource("mat_stone")
+size = Vector3(10.48, 0.08, 0.48)
+
+[sub_resource type="BoxMesh" id="SouthE_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(10.4, 2.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="SouthE_shape"]
+size = Vector3(10.4, 2.4, 0.4)
+
+[sub_resource type="BoxMesh" id="coping_SouthE"]
+material = ExtResource("mat_stone")
+size = Vector3(10.48, 0.08, 0.48)
+
+[sub_resource type="BoxMesh" id="NorthW_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(6.3, 2.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="NorthW_shape"]
+size = Vector3(6.3, 2.4, 0.4)
+
+[sub_resource type="BoxMesh" id="coping_NorthW"]
+material = ExtResource("mat_stone")
+size = Vector3(6.38, 0.08, 0.48)
+
+[sub_resource type="BoxMesh" id="NorthE_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(6.3, 2.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="NorthE_shape"]
+size = Vector3(6.3, 2.4, 0.4)
+
+[sub_resource type="BoxMesh" id="coping_NorthE"]
+material = ExtResource("mat_stone")
+size = Vector3(6.38, 0.08, 0.48)
+
+[sub_resource type="BoxMesh" id="PierW_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(0.5, 2.8, 0.6)
+
+[sub_resource type="BoxShape3D" id="PierW_shape"]
+size = Vector3(0.5, 2.8, 0.6)
+
+[sub_resource type="SphereMesh" id="pier_cap"]
+material = ExtResource("mat_stone")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="BoxMesh" id="PierE_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(0.5, 2.8, 0.6)
+
+[sub_resource type="BoxShape3D" id="PierE_shape"]
+size = Vector3(0.5, 2.8, 0.6)
+
+[sub_resource type="CylinderMesh" id="gate_bar_c"]
+material = ExtResource("mat_iron_painted")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 2
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="gate_rail_c"]
+material = ExtResource("mat_iron_painted")
+size = Vector3(1.9, 0.05, 0.04)
+
+[sub_resource type="BoxShape3D" id="gate_shape"]
+size = Vector3(1.9, 2.2, 0.12)
+
+[sub_resource type="BoxMesh" id="path_0"]
+material = SubResource("gravel_mat")
+size = Vector3(1.4, 0.02, 8.8)
+
+[sub_resource type="BoxMesh" id="path_1"]
+material = SubResource("gravel_mat")
+size = Vector3(1.4, 0.02, 5.6)
+
+[sub_resource type="BoxMesh" id="path_2"]
+material = SubResource("gravel_mat")
+size = Vector3(4, 0.02, 1.4)
+
+[sub_resource type="BoxMesh" id="path_3"]
+material = SubResource("gravel_mat")
+size = Vector3(1.4, 0.02, 3.3)
+
+[sub_resource type="BoxMesh" id="path_4"]
+material = SubResource("gravel_mat")
+size = Vector3(4.8, 0.02, 1.4)
+
+[sub_resource type="BoxMesh" id="path_5"]
+material = SubResource("gravel_mat")
+size = Vector3(6.5, 0.02, 1.4)
+
+[sub_resource type="BoxMesh" id="path_6"]
+material = SubResource("gravel_mat")
+size = Vector3(1.4, 0.02, 2.4)
+
+[sub_resource type="BoxMesh" id="path_7"]
+material = SubResource("gravel_mat")
+size = Vector3(8.8, 0.02, 1.4)
+
+[sub_resource type="CylinderMesh" id="fountain_ring"]
+material = SubResource("gravel_mat")
+top_radius = 1.9
+bottom_radius = 1.9
+height = 0.02
+radial_segments = 40
+
+[sub_resource type="BoxMesh" id="WallW_mesh"]
+material = ExtResource("mat_wood_world")
+size = Vector3(0.12, 2.3, 3)
+
+[sub_resource type="BoxShape3D" id="WallW_shape"]
+size = Vector3(0.12, 2.3, 3)
+
+[sub_resource type="BoxMesh" id="WallN_mesh"]
+material = ExtResource("mat_wood_world")
+size = Vector3(3.2, 2.3, 0.12)
+
+[sub_resource type="BoxShape3D" id="WallN_shape"]
+size = Vector3(3.2, 2.3, 0.12)
+
+[sub_resource type="BoxMesh" id="WallS_mesh"]
+material = ExtResource("mat_wood_world")
+size = Vector3(3.2, 2.3, 0.12)
+
+[sub_resource type="BoxShape3D" id="WallS_shape"]
+size = Vector3(3.2, 2.3, 0.12)
+
+[sub_resource type="BoxMesh" id="WallE_N_mesh"]
+material = ExtResource("mat_wood_world")
+size = Vector3(0.12, 2.3, 1)
+
+[sub_resource type="BoxShape3D" id="WallE_N_shape"]
+size = Vector3(0.12, 2.3, 1)
+
+[sub_resource type="BoxMesh" id="WallE_S_mesh"]
+material = ExtResource("mat_wood_world")
+size = Vector3(0.12, 2.3, 1)
+
+[sub_resource type="BoxShape3D" id="WallE_S_shape"]
+size = Vector3(0.12, 2.3, 1)
+
+[sub_resource type="BoxMesh" id="Lintel_mesh"]
+material = ExtResource("mat_wood_world")
+size = Vector3(0.12, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="Lintel_shape"]
+size = Vector3(0.12, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="shed_roof"]
+material = ExtResource("mat_wood")
+size = Vector3(2.0654, 0.06, 3.5)
+
+[sub_resource type="BoxMesh" id="shed_door_leaf"]
+material = ExtResource("mat_wood")
+size = Vector3(0.05, 2.08, 0.98)
+
+[sub_resource type="BoxMesh" id="shed_door_brace"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.03, 0.1, 0.9)
+
+[sub_resource type="BoxMesh" id="shed_latch"]
+material = ExtResource("mat_iron_painted")
+size = Vector3(0.03, 0.05, 0.14)
+
+[sub_resource type="BoxShape3D" id="shed_door_shape"]
+size = Vector3(0.06, 2.08, 0.98)
+
+[sub_resource type="BoxMesh" id="rhyme_board"]
+material = ExtResource("mat_wood")
+size = Vector3(0.6, 0.38, 0.03)
+
+[sub_resource type="BoxShape3D" id="rhyme_shape"]
+size = Vector3(0.6, 0.38, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="gnome_skin"]
+albedo_color = Color(0.96, 0.76, 0.62, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="gnome_beard"]
+albedo_color = Color(0.97, 0.97, 0.95, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="gnome_dark"]
+albedo_color = Color(0.12, 0.08, 0.06, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="gnome_plinth"]
+material = ExtResource("mat_stone")
+top_radius = 0.26
+bottom_radius = 0.3
+height = 0.35
+radial_segments = 20
+
+[sub_resource type="CylinderShape3D" id="gnome_plinth_shape"]
+radius = 0.3
+height = 0.35
+
+[sub_resource type="BoxShape3D" id="gnome_hit"]
+size = Vector3(0.5, 0.75, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="coat_Fisher"]
+albedo_color = Color(0.2, 0.42, 0.8, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="hat_Fisher"]
+albedo_color = Color(0.85, 0.16, 0.12, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="gnome_coat_Fisher"]
+material = SubResource("coat_Fisher")
+top_radius = 0.1
+bottom_radius = 0.17
+height = 0.3
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="gnome_belt"]
+material = SubResource("gnome_dark")
+top_radius = 0.142
+bottom_radius = 0.142
+height = 0.03
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="gnome_head"]
+material = SubResource("gnome_skin")
+radius = 0.09
+height = 0.18
+
+[sub_resource type="SphereMesh" id="gnome_nose"]
+material = SubResource("gnome_skin")
+radius = 0.032
+height = 0.064
+
+[sub_resource type="CylinderMesh" id="gnome_beard_c"]
+material = SubResource("gnome_beard")
+top_radius = 0
+bottom_radius = 0.085
+height = 0.2
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="gnome_hat_Fisher"]
+material = SubResource("hat_Fisher")
+top_radius = 0
+bottom_radius = 0.095
+height = 0.28
+radial_segments = 14
+
+[sub_resource type="SphereMesh" id="gnome_eye"]
+material = SubResource("gnome_dark")
+radius = 0.012
+height = 0.024
+
+[sub_resource type="CylinderMesh" id="gnome_rod"]
+material = SubResource("gnome_dark")
+top_radius = 0.005
+bottom_radius = 0.009
+height = 0.6
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="gnome_line"]
+material = SubResource("gnome_beard")
+top_radius = 0.0015
+bottom_radius = 0.0015
+height = 0.3
+radial_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="coat_Reader"]
+albedo_color = Color(0.3, 0.62, 0.3, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="hat_Reader"]
+albedo_color = Color(0.85, 0.16, 0.12, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="gnome_coat_Reader"]
+material = SubResource("coat_Reader")
+top_radius = 0.1
+bottom_radius = 0.17
+height = 0.3
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="gnome_hat_Reader"]
+material = SubResource("hat_Reader")
+top_radius = 0
+bottom_radius = 0.095
+height = 0.28
+radial_segments = 14
+
+[sub_resource type="StandardMaterial3D" id="gnome_book"]
+albedo_color = Color(0.6, 0.12, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="gnome_page"]
+material = ExtResource("mat_paper")
+size = Vector3(0.08, 0.1, 0.01)
+
+[sub_resource type="BoxMesh" id="gnome_cover"]
+material = SubResource("gnome_book")
+size = Vector3(0.18, 0.11, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="coat_Sleepy"]
+albedo_color = Color(0.55, 0.3, 0.7, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="hat_Sleepy"]
+albedo_color = Color(0.85, 0.16, 0.12, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="gnome_coat_Sleepy"]
+material = SubResource("coat_Sleepy")
+top_radius = 0.1
+bottom_radius = 0.17
+height = 0.3
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="gnome_hat_Sleepy"]
+material = SubResource("hat_Sleepy")
+top_radius = 0
+bottom_radius = 0.09
+height = 0.3
+radial_segments = 14
+
+[sub_resource type="SphereMesh" id="gnome_pompom"]
+material = SubResource("gnome_beard")
+radius = 0.035
+height = 0.07
+
+[sub_resource type="BoxMesh" id="gnome_eye_shut"]
+material = SubResource("gnome_dark")
+size = Vector3(0.03, 0.006, 0.01)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_0"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(7.35, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_0"]
+size = Vector3(7.35, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_1"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(1.75, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_1"]
+size = Vector3(1.75, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_2"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(1.75, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_2"]
+size = Vector3(1.75, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_3"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(1.75, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_3"]
+size = Vector3(1.75, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_4"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(1.75, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_4"]
+size = Vector3(1.75, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_5"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(1.75, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_5"]
+size = Vector3(1.75, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_6"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(1.75, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_6"]
+size = Vector3(1.75, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_7"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(1.75, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_7"]
+size = Vector3(1.75, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_8"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(4.55, 1.9, 0.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_8"]
+size = Vector3(4.55, 1.9, 0.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_9"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 7.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_9"]
+size = Vector3(0.35, 1.9, 7.35)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_10"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 1.75)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_10"]
+size = Vector3(0.35, 1.9, 1.75)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_11"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 1.75)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_11"]
+size = Vector3(0.35, 1.9, 1.75)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_12"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 1.75)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_12"]
+size = Vector3(0.35, 1.9, 1.75)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_13"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 3.15)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_13"]
+size = Vector3(0.35, 1.9, 3.15)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_14"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 1.75)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_14"]
+size = Vector3(0.35, 1.9, 1.75)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_15"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 5.95)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_15"]
+size = Vector3(0.35, 1.9, 5.95)
+
+[sub_resource type="ArrayMesh" id="maze_hedge_16"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.35, 1.9, 7.35)
+bevel = 0.08
+
+[sub_resource type="BoxShape3D" id="maze_hedge_shape_16"]
+size = Vector3(0.35, 1.9, 7.35)
+
+[sub_resource type="StandardMaterial3D" id="cherub_marble"]
+albedo_color = Color(0.9, 0.9, 0.86, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="cherub_pedestal"]
+material = ExtResource("mat_stone")
+top_radius = 0.22
+bottom_radius = 0.27
+height = 0.8
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="cherub_body"]
+material = SubResource("cherub_marble")
+radius = 0.15
+height = 0.34
+
+[sub_resource type="SphereMesh" id="cherub_head"]
+material = SubResource("cherub_marble")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="SphereMesh" id="cherub_wing"]
+material = SubResource("cherub_marble")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="CylinderMesh" id="cherub_arm"]
+material = SubResource("cherub_marble")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="CylinderShape3D" id="cherub_shape"]
+radius = 0.27
+height = 1.3
+
+[sub_resource type="BoxMesh" id="Mound_mesh"]
+material = ExtResource("mat_brick")
+size = Vector3(4, 2.2, 5.2)
+
+[sub_resource type="BoxShape3D" id="Mound_shape"]
+size = Vector3(4, 2.2, 5.2)
+
+[sub_resource type="BoxMesh" id="deck_planks"]
+material = ExtResource("mat_wood_world")
+size = Vector3(4, 0.04, 5.2)
+
+[sub_resource type="BoxMesh" id="Ramp_mesh"]
+material = ExtResource("mat_wood_world")
+size = Vector3(5.7626, 1, 1.2)
+
+[sub_resource type="BoxShape3D" id="Ramp_shape"]
+size = Vector3(5.7626, 1, 1.2)
+
+[sub_resource type="BoxMesh" id="deck_RailN"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(4, 0.06, 0.06)
+
+[sub_resource type="BoxShape3D" id="deck_RailN_shape"]
+size = Vector3(4, 1, 0.06)
+
+[sub_resource type="BoxMesh" id="deck_RailW"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.06, 0.06, 4)
+
+[sub_resource type="BoxShape3D" id="deck_RailW_shape"]
+size = Vector3(0.06, 1, 4)
+
+[sub_resource type="BoxMesh" id="deck_RailE"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.06, 0.06, 5.2)
+
+[sub_resource type="BoxShape3D" id="deck_RailE_shape"]
+size = Vector3(0.06, 1, 5.2)
+
+[sub_resource type="BoxMesh" id="deck_baluster"]
+material = ExtResource("mat_wood_polished")
+size = Vector3(0.07, 0.85, 0.07)
+
+[sub_resource type="CylinderMesh" id="gazebo_post"]
+material = ExtResource("mat_wood_polished")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 2.5
+radial_segments = 10
+
+[sub_resource type="CylinderShape3D" id="gazebo_post_shape"]
+radius = 0.07
+height = 2.5
+
+[sub_resource type="StandardMaterial3D" id="gazebo_roof_mat"]
+albedo_color = Color(0.42, 0.55, 0.5, 1)
+roughness = 0.5
+metallic = 0.3
+
+[sub_resource type="CylinderMesh" id="gazebo_roof"]
+material = SubResource("gazebo_roof_mat")
+top_radius = 0
+bottom_radius = 3.3
+height = 1.2
+radial_segments = 4
+
+[sub_resource type="SphereMesh" id="gazebo_finial"]
+material = ExtResource("mat_brass")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxMesh" id="maze_plan_board"]
+material = ExtResource("mat_wood")
+size = Vector3(0.78, 0.78, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="maze_plan_mat"]
+albedo_texture = ExtResource("tex_maze_plan")
+roughness = 0.8
+
+[sub_resource type="QuadMesh" id="maze_plan_quad"]
+material = SubResource("maze_plan_mat")
+size = Vector2(0.7, 0.7)
+
+[sub_resource type="BoxShape3D" id="maze_plan_shape"]
+size = Vector3(0.78, 0.78, 0.04)
+
+[sub_resource type="BoxMesh" id="pump_lock_plate"]
+material = ExtResource("mat_brass_dark")
+size = Vector3(0.1, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="pump_lock_hole"]
+material = ExtResource("mat_void")
+size = Vector3(0.014, 0.04, 0.004)
+
+[sub_resource type="BoxShape3D" id="pump_lock_shape"]
+size = Vector3(0.2, 0.25, 0.1)
+
+[sub_resource type="ArrayMesh" id="border_hedge_0"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(0.7, 0.6, 10.4)
+bevel = 0.06
+
+[sub_resource type="BoxShape3D" id="border_shape_0"]
+size = Vector3(0.7, 0.6, 10.4)
+
+[sub_resource type="ArrayMesh" id="border_hedge_1"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(3.2, 0.6, 0.55)
+bevel = 0.06
+
+[sub_resource type="BoxShape3D" id="border_shape_1"]
+size = Vector3(3.2, 0.6, 0.55)
+
+[sub_resource type="ArrayMesh" id="border_hedge_2"]
+script = ExtResource("bevel")
+material = ExtResource("mat_hedge")
+size = Vector3(6.05, 0.6, 0.6)
+bevel = 0.06
+
+[sub_resource type="BoxShape3D" id="border_shape_2"]
+size = Vector3(6.05, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="bloom_mat_0"]
+albedo_color = Color(0.95, 0.3, 0.35, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="bloom_0"]
+material = SubResource("bloom_mat_0")
+radius = 0.06
+height = 0.1
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="bloom_mat_1"]
+albedo_color = Color(0.98, 0.8, 0.25, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="bloom_1"]
+material = SubResource("bloom_mat_1")
+radius = 0.06
+height = 0.1
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="bloom_mat_2"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="bloom_2"]
+material = SubResource("bloom_mat_2")
+radius = 0.06
+height = 0.1
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="bloom_mat_3"]
+albedo_color = Color(0.7, 0.45, 0.9, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="bloom_3"]
+material = SubResource("bloom_mat_3")
+radius = 0.06
+height = 0.1
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="bloom_mat_4"]
+albedo_color = Color(0.98, 0.55, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="bloom_4"]
+material = SubResource("bloom_mat_4")
+radius = 0.06
+height = 0.1
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="stalk_mat"]
+albedo_color = Color(0.3, 0.55, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="bloom_stalk"]
+material = SubResource("stalk_mat")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.3
+radial_segments = 5
+
+[sub_resource type="BoxMesh" id="flower_soil_0"]
+material = ExtResource("mat_soil")
+size = Vector3(1.8, 0.12, 0.9)
+
+[sub_resource type="BoxMesh" id="flower_edge_0"]
+material = ExtResource("mat_stone")
+size = Vector3(1.92, 0.1, 1.02)
+
+[sub_resource type="BoxMesh" id="flower_soil_1"]
+material = ExtResource("mat_soil")
+size = Vector3(1.6, 0.12, 0.9)
+
+[sub_resource type="BoxMesh" id="flower_edge_1"]
+material = ExtResource("mat_stone")
+size = Vector3(1.72, 0.1, 1.02)
+
+[sub_resource type="BoxMesh" id="flower_soil_2"]
+material = ExtResource("mat_soil")
+size = Vector3(2, 0.12, 0.9)
+
+[sub_resource type="BoxMesh" id="flower_edge_2"]
+material = ExtResource("mat_stone")
+size = Vector3(2.12, 0.1, 1.02)
+
+[sub_resource type="SphereMesh" id="topiary_ball"]
+material = ExtResource("mat_hedge")
+radius = 0.32
+height = 0.64
+
+[sub_resource type="CylinderMesh" id="topiary_stem"]
+material = ExtResource("mat_wood")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.5
+radial_segments = 6
+
 [node name="Greenhouse" type="Node3D"]
 script = ExtResource("level")
 title = "The Greenhouse"
@@ -1409,7 +2199,7 @@ rotation_degrees = Vector3(-32, 62, 0)
 light_color = Color(1, 0.92, 0.78, 1)
 light_energy = 2.0
 shadow_enabled = true
-directional_shadow_max_distance = 30
+directional_shadow_max_distance = 45
 light_volumetric_fog_energy = 1.5
 light_specular = 0.5
 
@@ -1442,23 +2232,6 @@ cull_mask = 1023
 [node name="EntryDoor" type="Node3D" parent="."]
 position = Vector3(-2.6, 0, 4.06)
 
-[node name="Slab" type="MeshInstance3D" parent="EntryDoor"]
-position = Vector3(0, 1.075, 0)
-mesh = SubResource("entry_door")
-
-[node name="Moulding" type="Node3D" parent="EntryDoor"]
-position = Vector3(0, 1.075, -0.035)
-rotation_degrees = Vector3(0, 180, 0)
-script = ExtResource("panel_frame")
-size = Vector2(0.86, 2)
-width = 0.05
-depth = 0.015
-material = ExtResource("mat_wood_polished")
-
-[node name="Knob" type="MeshInstance3D" parent="EntryDoor"]
-position = Vector3(0.38, 1, -0.06)
-mesh = SubResource("knob")
-
 [node name="JambL" type="MeshInstance3D" parent="EntryDoor"]
 position = Vector3(-0.55, 1.125, -0.04)
 mesh = SubResource("jamb")
@@ -1471,18 +2244,12 @@ mesh = SubResource("jamb")
 position = Vector3(0, 2.25, -0.04)
 mesh = SubResource("door_head")
 
-[node name="Body" type="StaticBody3D" parent="EntryDoor"]
-
-[node name="Shape" type="CollisionShape3D" parent="EntryDoor/Body"]
-position = Vector3(0, 1.075, 0)
-shape = SubResource("entry_door_shape")
-
 [node name="EntryCan" parent="." instance=ExtResource("decor_watering_can")]
 position = Vector3(-2, 0, 3.8)
 rotation_degrees = Vector3(0, -30, 0)
 
 [node name="SeedCrate" type="Node3D" parent="."]
-position = Vector3(-3.75, 0, 3.6)
+position = Vector3(1.85, 0.0, 20.0)
 rotation_degrees = Vector3(0, 10, 0)
 
 [node name="Box" type="MeshInstance3D" parent="SeedCrate"]
@@ -1496,7 +2263,7 @@ position = Vector3(0, 0.25, 0)
 shape = SubResource("crate_shape")
 
 [node name="CallingCard" type="Node3D" parent="."]
-position = Vector3(-3.75, 0.45, 3.6)
+position = Vector3(1.85, 0.45, 20.0)
 script = ExtResource("readable")
 title = "Calling card"
 text = "Charming greenhouse. Shame about the briars all over the trellis: I'd have cut them back for you, but I dropped the shears in the lily pond.
@@ -1518,7 +2285,7 @@ position = Vector3(0, 0.07, 0)
 shape = SubResource("card_shape")
 
 [node name="Pond" type="CSGCombiner3D" parent="."]
-position = Vector3(-2.9, 0, -0.6)
+position = Vector3(-6.5, 0.0, 11.0)
 use_collision = true
 
 [node name="Rim" type="CSGBox3D" parent="Pond"]
@@ -1533,11 +2300,11 @@ size = Vector3(1.5, 0.5, 2.3)
 material = ExtResource("mat_stone")
 
 [node name="PondBed" type="MeshInstance3D" parent="."]
-position = Vector3(-2.9, 0.055, -0.6)
+position = Vector3(-6.5, 0.055, 11.0)
 mesh = SubResource("pond_bed")
 
 [node name="PondWater" type="Node3D" parent="."]
-position = Vector3(-2.9, 0.42, -0.6)
+position = Vector3(-6.5, 0.42, 11.0)
 script = ExtResource("mover")
 flag = &"pond_drained"
 move_by = Vector3(0, -0.37, 0)
@@ -1582,7 +2349,7 @@ position = Vector3(0.13, 0.035, 0.08)
 mesh = SubResource("lily_flower")
 
 [node name="PruningShears" type="Node3D" parent="."]
-position = Vector3(-2.65, 0.075, -0.25)
+position = Vector3(-6.25, 0.075, 11.35)
 rotation_degrees = Vector3(0, 35, 0)
 scale = Vector3(1.7, 1.7, 1.7)
 script = ExtResource("pickup")
@@ -1591,7 +2358,7 @@ item = ExtResource("it_shears")
 pick_radius = 0.09
 
 [node name="JadeFrog" type="Node3D" parent="."]
-position = Vector3(-3.1, 0.066, -1.3)
+position = Vector3(-6.7, 0.066, 10.3)
 rotation_degrees = Vector3(0, 150, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 script = ExtResource("pickup")
@@ -1600,7 +2367,7 @@ item = ExtResource("it_frog")
 pick_radius = 0.08
 
 [node name="SluicePlaque" type="Node3D" parent="."]
-position = Vector3(-2.9, 0.3, 0.756)
+position = Vector3(-6.5, 0.3, 12.356)
 script = ExtResource("readable")
 title = "The sluice"
 text = "THE SLUICE
@@ -1634,7 +2401,7 @@ position = Vector3(0, 0, 0.02)
 shape = SubResource("plaque_shape")
 
 [node name="StoneSouth" type="Area3D" parent="."]
-position = Vector3(-2.9, 0, 2.15)
+position = Vector3(-6.5, 0.0, 13.75)
 script = ExtResource("plate")
 pressed_flag = &"plate_south"
 
@@ -1653,7 +2420,7 @@ position = Vector3(0, 0.3, 0)
 shape = SubResource("plate_shape")
 
 [node name="StoneNorth" type="Area3D" parent="."]
-position = Vector3(-2.9, 0, -3.3)
+position = Vector3(-6.5, 0.0, 8.3)
 script = ExtResource("plate")
 pressed_flag = &"plate_north"
 
@@ -1672,13 +2439,13 @@ position = Vector3(0, 0.3, 0)
 shape = SubResource("plate_shape")
 
 [node name="Sluice" type="Node3D" parent="."]
-position = Vector3(-2.9, 0.2, -0.6)
+position = Vector3(-6.5, 0.2, 11.0)
 script = ExtResource("flag_gate")
 flags = Array[StringName]([&"plate_south", &"plate_north"])
 result_flag = &"pond_drained"
 
 [node name="LilyLabel" type="Node3D" parent="."]
-position = Vector3(-2.55, 0.13, -0.85)
+position = Vector3(-6.15, 0.13, 10.75)
 rotation_degrees = Vector3(0, 20, 0)
 script = ExtResource("readable")
 title = "Plant label"
@@ -1760,7 +2527,7 @@ position = Vector3(-4, 0, 3)
 rotation_degrees = Vector3(0, 30, 0)
 
 [node name="Fountain" type="CSGCombiner3D" parent="."]
-position = Vector3(0.2, 0, 0.3)
+position = Vector3(0.0, 0.0, 12.0)
 use_collision = true
 
 [node name="Rim" type="CSGCylinder3D" parent="Fountain"]
@@ -1779,7 +2546,7 @@ sides = 40
 material = ExtResource("mat_stone")
 
 [node name="FountainWater" type="Node3D" parent="."]
-position = Vector3(0.2, 0.12, 0.3)
+position = Vector3(0.0, 0.12, 12.0)
 script = ExtResource("mover")
 flag = &"pipes_connected"
 move_by = Vector3(0, 0.24, 0)
@@ -1792,7 +2559,7 @@ cast_shadow = 0
 mesh = SubResource("basin_water")
 
 [node name="IronFlower" type="Node3D" parent="."]
-position = Vector3(0.2, 0, 0.3)
+position = Vector3(0.0, 0.0, 12.0)
 
 [node name="Base" type="MeshInstance3D" parent="IronFlower"]
 position = Vector3(0, 0.2, 0)
@@ -1928,13 +2695,7 @@ item = ExtResource("it_orchid_key")
 pick_radius = 0.07
 
 [node name="FeedPipe" type="Node3D" parent="."]
-position = Vector3(0, 0, 0.8)
-
-[node name="Run" type="MeshInstance3D" parent="FeedPipe"]
-position = Vector3(1.625, 0.05, 0)
-rotation_degrees = Vector3(0, 0, 90)
-scale = Vector3(1, 0.95, 1)
-mesh = SubResource("feed_pipe")
+position = Vector3(-0.2, 0.0, 12.5)
 
 [node name="Riser" type="MeshInstance3D" parent="FeedPipe"]
 position = Vector3(1.15, 0.3, 0)
@@ -1980,7 +2741,8 @@ cast_shadow = 0
 mesh = SubResource("trickle")
 
 [node name="PottingBench" type="Node3D" parent="."]
-position = Vector3(0.9, 0, 3.7)
+position = Vector3(-10.18, 0, 17.0)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="Top" type="MeshInstance3D" parent="PottingBench"]
 position = Vector3(0, 0.875, 0)
@@ -2143,8 +2905,8 @@ position = Vector3(0.8, 0.9, -0.1)
 rotation_degrees = Vector3(0, 200, 0)
 
 [node name="PlantingPlan" type="Node3D" parent="."]
-position = Vector3(1.15, 1.62, 3.975)
-rotation_degrees = Vector3(0, 180, 0)
+position = Vector3(-10.515, 1.62, 17.0)
+rotation_degrees = Vector3(0, 90, 0)
 script = ExtResource("inspectable")
 view_offset = Vector3(0, 0, 0.55)
 prompt = "Look at the planting plan"
@@ -2765,7 +3527,12 @@ rotation_degrees = Vector3(0, 231, 0)
 
 [node name="PumpGate" type="Node3D" parent="."]
 position = Vector3(2.15, 0, 2.02)
-rotation_degrees = Vector3(0, 100, 0)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("mover")
+flag = &"pump_unlocked"
+rotate_by_degrees = Vector3(0, 100, 0)
+duration = 1.0
+sfx = &"door"
 
 [node name="Bar0" type="MeshInstance3D" parent="PumpGate"]
 position = Vector3(0, 1, 0.06)
@@ -4957,6 +5724,7 @@ title = "The marigold bed"
 done_flag = &"beds_watered"
 tiers = PackedStringArray("The label in the marigold bed is caked in mud. The bed's standpipe needs a sprinkler rose, and water.", "The sprinkler rose is in the drawer under the marble maze. Screw it onto the standpipe.", "The standpipe is fed by pipe I of the pipework in the pump house. Turn the sections so water leaves by I: whoever is at the bed will see it dribble.")
 spot = NodePath("../../MarigoldBed")
+requires_flag = &"pump_unlocked"
 
 [node name="Briars" type="Node" parent="Hints"]
 script = ExtResource("hint")
@@ -4999,12 +5767,12 @@ spot = NodePath("../../OrchidDoor")
 [node name="Spawns" type="Node3D" parent="."]
 
 [node name="Spawn1" type="Marker3D" parent="Spawns"]
-position = Vector3(-2.9, 0, 3.3)
+position = Vector3(-0.6, 0, 19.6)
 rotation_degrees = Vector3(0, 0, 0)
 
 [node name="Spawn2" type="Marker3D" parent="Spawns"]
-position = Vector3(-1.9, 0, 3.1)
-rotation_degrees = Vector3(0, 20, 0)
+position = Vector3(0.6, 0, 19.6)
+rotation_degrees = Vector3(0, 0, 0)
 
 [node name="Snip" type="Node3D" parent="Briars"]
 position = Vector3(-0.06, 1.15, 0)
@@ -5381,3 +6149,1888 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="Briars/Thrash/Shoot8/Hitbox"]
 position = Vector3(-0.2, 0, 0)
 shape = SubResource("shoot_shape")
+
+[node name="Courtyard" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Courtyard"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Ground"]
+position = Vector3(0, -0.1, 12.6)
+shape = SubResource("yard_ground")
+
+[node name="Walls" type="Node3D" parent="Courtyard"]
+
+[node name="West" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(-11.2, 1.2, 12.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/West"]
+mesh = SubResource("West_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/West"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/West/Body"]
+shape = SubResource("West_shape")
+
+[node name="WestCoping" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(-11.2, 2.44, 12.6)
+mesh = SubResource("coping_West")
+
+[node name="East" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(11.2, 1.2, 12.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/East"]
+mesh = SubResource("East_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/East"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/East/Body"]
+shape = SubResource("East_shape")
+
+[node name="EastCoping" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(11.2, 2.44, 12.6)
+mesh = SubResource("coping_East")
+
+[node name="SouthW" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(-6.1, 1.2, 21.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/SouthW"]
+mesh = SubResource("SouthW_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/SouthW"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/SouthW/Body"]
+shape = SubResource("SouthW_shape")
+
+[node name="SouthWCoping" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(-6.1, 2.44, 21.2)
+mesh = SubResource("coping_SouthW")
+
+[node name="SouthE" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(6.1, 1.2, 21.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/SouthE"]
+mesh = SubResource("SouthE_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/SouthE"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/SouthE/Body"]
+shape = SubResource("SouthE_shape")
+
+[node name="SouthECoping" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(6.1, 2.44, 21.2)
+mesh = SubResource("coping_SouthE")
+
+[node name="NorthW" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(-7.85, 1.2, 4.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/NorthW"]
+mesh = SubResource("NorthW_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/NorthW"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/NorthW/Body"]
+shape = SubResource("NorthW_shape")
+
+[node name="NorthWCoping" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(-7.85, 2.44, 4.2)
+mesh = SubResource("coping_NorthW")
+
+[node name="NorthE" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(7.85, 1.2, 4.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/NorthE"]
+mesh = SubResource("NorthE_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/NorthE"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/NorthE/Body"]
+shape = SubResource("NorthE_shape")
+
+[node name="NorthECoping" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(7.85, 2.44, 4.2)
+mesh = SubResource("coping_NorthE")
+
+[node name="PierW" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(-1.2, 1.4, 21.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/PierW"]
+mesh = SubResource("PierW_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/PierW"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/PierW/Body"]
+shape = SubResource("PierW_shape")
+
+[node name="PierWCap" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(-1.2, 3, 21.2)
+mesh = SubResource("pier_cap")
+
+[node name="PierE" type="Node3D" parent="Courtyard/Walls"]
+position = Vector3(1.2, 1.4, 21.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Walls/PierE"]
+mesh = SubResource("PierE_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Walls/PierE"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Walls/PierE/Body"]
+shape = SubResource("PierE_shape")
+
+[node name="PierECap" type="MeshInstance3D" parent="Courtyard/Walls"]
+position = Vector3(1.2, 3, 21.2)
+mesh = SubResource("pier_cap")
+
+[node name="Gate" type="Node3D" parent="Courtyard"]
+position = Vector3(0, 0, 21.1)
+
+[node name="Bar0" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(-0.9, 0.9941, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar1" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(-0.75, 1.0263, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar2" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(-0.6, 1.0566, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar3" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(-0.45, 1.0827, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar4" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(-0.3, 1.1029, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar5" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(-0.15, 1.1157, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar6" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(-0, 1.12, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar7" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0.15, 1.1157, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar8" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0.3, 1.1029, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar9" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0.45, 1.0827, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar10" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0.6, 1.0566, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar11" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0.75, 1.0263, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="Bar12" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0.9, 0.9941, 0)
+mesh = SubResource("gate_bar_c")
+
+[node name="RailLow" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("gate_rail_c")
+
+[node name="RailHigh" type="MeshInstance3D" parent="Courtyard/Gate"]
+position = Vector3(0, 1.7, 0)
+mesh = SubResource("gate_rail_c")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Gate"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gate/Body"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("gate_shape")
+
+[node name="Paths" type="Node3D" parent="Courtyard"]
+
+[node name="Path0" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(0, 0, 17.3)
+mesh = SubResource("path_0")
+
+[node name="Path1" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(0, 0, 8.3)
+mesh = SubResource("path_1")
+
+[node name="Path2" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(-1.3, 0, 6.2)
+mesh = SubResource("path_2")
+
+[node name="Path3" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(-2.6, 0, 5.25)
+mesh = SubResource("path_3")
+
+[node name="Path4" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(-3.3, 0, 12)
+mesh = SubResource("path_4")
+
+[node name="Path5" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(2.55, 0, 15)
+mesh = SubResource("path_5")
+
+[node name="Path6" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(5.1, 0, 14.5)
+mesh = SubResource("path_6")
+
+[node name="Path7" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(-3.7, 0, 17)
+mesh = SubResource("path_7")
+
+[node name="FountainRing" type="MeshInstance3D" parent="Courtyard/Paths"]
+position = Vector3(0, 0, 12)
+mesh = SubResource("fountain_ring")
+
+[node name="Shed" type="Node3D" parent="Courtyard"]
+
+[node name="WallW" type="Node3D" parent="Courtyard/Shed"]
+position = Vector3(-10.6, 1.15, 17)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Shed/WallW"]
+mesh = SubResource("WallW_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Shed/WallW"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Shed/WallW/Body"]
+shape = SubResource("WallW_shape")
+
+[node name="WallN" type="Node3D" parent="Courtyard/Shed"]
+position = Vector3(-9, 1.15, 15.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Shed/WallN"]
+mesh = SubResource("WallN_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Shed/WallN"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Shed/WallN/Body"]
+shape = SubResource("WallN_shape")
+
+[node name="WallS" type="Node3D" parent="Courtyard/Shed"]
+position = Vector3(-9, 1.15, 18.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Shed/WallS"]
+mesh = SubResource("WallS_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Shed/WallS"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Shed/WallS/Body"]
+shape = SubResource("WallS_shape")
+
+[node name="WallE_N" type="Node3D" parent="Courtyard/Shed"]
+position = Vector3(-7.4, 1.15, 16)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Shed/WallE_N"]
+mesh = SubResource("WallE_N_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Shed/WallE_N"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Shed/WallE_N/Body"]
+shape = SubResource("WallE_N_shape")
+
+[node name="WallE_S" type="Node3D" parent="Courtyard/Shed"]
+position = Vector3(-7.4, 1.15, 18)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Shed/WallE_S"]
+mesh = SubResource("WallE_S_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Shed/WallE_S"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Shed/WallE_S/Body"]
+shape = SubResource("WallE_S_shape")
+
+[node name="Lintel" type="Node3D" parent="Courtyard/Shed"]
+position = Vector3(-7.4, 2.2, 17)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Shed/Lintel"]
+mesh = SubResource("Lintel_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Shed/Lintel"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Shed/Lintel/Body"]
+shape = SubResource("Lintel_shape")
+
+[node name="RoofW" type="MeshInstance3D" parent="Courtyard/Shed"]
+position = Vector3(-9.8, 2.65, 17)
+rotation_degrees = Vector3(0, 0, 25)
+mesh = SubResource("shed_roof")
+
+[node name="RoofE" type="MeshInstance3D" parent="Courtyard/Shed"]
+position = Vector3(-8.2, 2.65, 17)
+rotation_degrees = Vector3(0, 0, -25)
+mesh = SubResource("shed_roof")
+
+[node name="ShedLight" type="OmniLight3D" parent="Courtyard/Shed"]
+position = Vector3(-9, 2, 17)
+light_color = Color(1, 0.86, 0.64, 1)
+light_energy = 1.2
+omni_range = 3.5
+shadow_enabled = false
+
+[node name="ShedDoor" type="Node3D" parent="Courtyard"]
+position = Vector3(-7.38, 0, 16.5)
+script = ExtResource("mover")
+flag = &"gnomes_minded"
+rotate_by_degrees = Vector3(0, 100, 0)
+duration = 1.2
+delay = 0.6
+sfx = &"door"
+
+[node name="Leaf" type="MeshInstance3D" parent="Courtyard/ShedDoor"]
+position = Vector3(0, 1.04, 0.5)
+mesh = SubResource("shed_door_leaf")
+
+[node name="Brace0" type="MeshInstance3D" parent="Courtyard/ShedDoor"]
+position = Vector3(0.04, 0.4, 0.5)
+mesh = SubResource("shed_door_brace")
+
+[node name="Brace1" type="MeshInstance3D" parent="Courtyard/ShedDoor"]
+position = Vector3(0.04, 1.7, 0.5)
+mesh = SubResource("shed_door_brace")
+
+[node name="Latch" type="MeshInstance3D" parent="Courtyard/ShedDoor"]
+position = Vector3(0.05, 1.05, 0.88)
+mesh = SubResource("shed_latch")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/ShedDoor"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/ShedDoor/Body"]
+position = Vector3(0, 1.04, 0.5)
+shape = SubResource("shed_door_shape")
+
+[node name="GnomeRhyme" type="Node3D" parent="Courtyard"]
+position = Vector3(-7.32, 1.45, 15.95)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.6)
+prompt = "Read the sign"
+clue_title = "The gnome rhyme"
+clue_text = "Shed's locked till my gnomes are minded: the Fisher keeps watch on his pond, the Reader looks up to the gazebo, and Sleepy faces home, the warm glasshouse. — W."
+
+[node name="Board" type="MeshInstance3D" parent="Courtyard/GnomeRhyme"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("rhyme_board")
+
+[node name="Text" type="Label3D" parent="Courtyard/GnomeRhyme"]
+font = ExtResource("font_hand")
+position = Vector3(0, 0, 0.032)
+pixel_size = 0.0004
+text = "Shed's locked till my gnomes are minded:
+the Fisher keeps watch on his pond,
+the Reader looks up to the gazebo,
+and Sleepy faces home, the warm glasshouse.
+— W."
+font_size = 40
+outline_size = 0
+modulate = Color(0.98, 0.94, 0.84, 1)
+
+[node name="Shell" type="StaticBody3D" parent="Courtyard/GnomeRhyme"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/GnomeRhyme/Shell"]
+position = Vector3(0, 0, 0.015)
+shape = SubResource("rhyme_shape")
+
+[node name="Gnomes" type="Node3D" parent="Courtyard"]
+script = ExtResource("swivel_set")
+solved_flag = &"gnomes_minded"
+
+[node name="Fisher" type="Node3D" parent="Courtyard/Gnomes"]
+position = Vector3(-3.4, 0, 15.6)
+script = ExtResource("swivel")
+target = 5
+step = 1
+prompt = "Turn the Fisher"
+
+[node name="Plinth" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher"]
+position = Vector3(0, 0.175, 0)
+mesh = SubResource("gnome_plinth")
+
+[node name="Name" type="Label3D" parent="Courtyard/Gnomes/Fisher"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.2, 0.29)
+pixel_size = 0.0006
+text = "THE FISHER"
+font_size = 48
+outline_size = 0
+modulate = Color(0.25, 0.2, 0.15, 1)
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Gnomes/Fisher"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gnomes/Fisher/Body"]
+position = Vector3(0, 0.175, 0)
+shape = SubResource("gnome_plinth_shape")
+
+[node name="Turn" type="Node3D" parent="Courtyard/Gnomes/Fisher"]
+position = Vector3(0, 0.35, 0)
+
+[node name="Coat" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("gnome_coat_Fisher")
+
+[node name="Belt" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("gnome_belt")
+
+[node name="Head" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0, 0.37, 0)
+mesh = SubResource("gnome_head")
+
+[node name="Nose" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0, 0.36, 0.085)
+mesh = SubResource("gnome_nose")
+
+[node name="Beard" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0, 0.25, 0.05)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("gnome_beard_c")
+
+[node name="Hat" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("gnome_hat_Fisher")
+
+[node name="Eye0" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(-0.035, 0.395, 0.08)
+mesh = SubResource("gnome_eye")
+
+[node name="Eye1" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0.035, 0.395, 0.08)
+mesh = SubResource("gnome_eye")
+
+[node name="Rod" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0.1, 0.32, 0.25)
+rotation_degrees = Vector3(65, 0, 0)
+mesh = SubResource("gnome_rod")
+
+[node name="Line" type="MeshInstance3D" parent="Courtyard/Gnomes/Fisher/Turn"]
+position = Vector3(0.1, 0.3, 0.52)
+mesh = SubResource("gnome_line")
+
+[node name="Hitbox" type="StaticBody3D" parent="Courtyard/Gnomes/Fisher"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gnomes/Fisher/Hitbox"]
+position = Vector3(0, 0.72, 0)
+shape = SubResource("gnome_hit")
+
+[node name="Reader" type="Node3D" parent="Courtyard/Gnomes"]
+position = Vector3(-2.4, 0, 18.6)
+script = ExtResource("swivel")
+target = 2
+step = 6
+prompt = "Turn the Reader"
+
+[node name="Plinth" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader"]
+position = Vector3(0, 0.175, 0)
+mesh = SubResource("gnome_plinth")
+
+[node name="Name" type="Label3D" parent="Courtyard/Gnomes/Reader"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.2, 0.29)
+pixel_size = 0.0006
+text = "THE READER"
+font_size = 48
+outline_size = 0
+modulate = Color(0.25, 0.2, 0.15, 1)
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Gnomes/Reader"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gnomes/Reader/Body"]
+position = Vector3(0, 0.175, 0)
+shape = SubResource("gnome_plinth_shape")
+
+[node name="Turn" type="Node3D" parent="Courtyard/Gnomes/Reader"]
+position = Vector3(0, 0.35, 0)
+
+[node name="Coat" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("gnome_coat_Reader")
+
+[node name="Belt" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("gnome_belt")
+
+[node name="Head" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0, 0.37, 0)
+mesh = SubResource("gnome_head")
+
+[node name="Nose" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0, 0.36, 0.085)
+mesh = SubResource("gnome_nose")
+
+[node name="Beard" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0, 0.25, 0.05)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("gnome_beard_c")
+
+[node name="Hat" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("gnome_hat_Reader")
+
+[node name="Eye0" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(-0.035, 0.395, 0.08)
+mesh = SubResource("gnome_eye")
+
+[node name="Eye1" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0.035, 0.395, 0.08)
+mesh = SubResource("gnome_eye")
+
+[node name="Page0" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(-0.042, 0.3, 0.16)
+rotation_degrees = Vector3(-20, 18, 0)
+mesh = SubResource("gnome_page")
+
+[node name="Page1" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0.042, 0.3, 0.16)
+rotation_degrees = Vector3(-20, -18, 0)
+mesh = SubResource("gnome_page")
+
+[node name="Cover" type="MeshInstance3D" parent="Courtyard/Gnomes/Reader/Turn"]
+position = Vector3(0, 0.3, 0.15)
+rotation_degrees = Vector3(-20, 0, 0)
+mesh = SubResource("gnome_cover")
+
+[node name="Hitbox" type="StaticBody3D" parent="Courtyard/Gnomes/Reader"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gnomes/Reader/Hitbox"]
+position = Vector3(0, 0.72, 0)
+shape = SubResource("gnome_hit")
+
+[node name="Sleepy" type="Node3D" parent="Courtyard/Gnomes"]
+position = Vector3(-4.2, 0, 6.6)
+script = ExtResource("swivel")
+target = 3
+step = 0
+prompt = "Turn Sleepy"
+
+[node name="Plinth" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy"]
+position = Vector3(0, 0.175, 0)
+mesh = SubResource("gnome_plinth")
+
+[node name="Name" type="Label3D" parent="Courtyard/Gnomes/Sleepy"]
+font = ExtResource("font_serif")
+position = Vector3(0, 0.2, 0.29)
+pixel_size = 0.0006
+text = "SLEEPY"
+font_size = 48
+outline_size = 0
+modulate = Color(0.25, 0.2, 0.15, 1)
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Gnomes/Sleepy"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gnomes/Sleepy/Body"]
+position = Vector3(0, 0.175, 0)
+shape = SubResource("gnome_plinth_shape")
+
+[node name="Turn" type="Node3D" parent="Courtyard/Gnomes/Sleepy"]
+position = Vector3(0, 0.35, 0)
+
+[node name="Coat" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("gnome_coat_Sleepy")
+
+[node name="Belt" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("gnome_belt")
+
+[node name="Head" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0, 0.37, 0)
+mesh = SubResource("gnome_head")
+
+[node name="Nose" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0, 0.36, 0.085)
+mesh = SubResource("gnome_nose")
+
+[node name="Beard" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0, 0.25, 0.05)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("gnome_beard_c")
+
+[node name="Hat" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0, 0.5, -0.07)
+rotation_degrees = Vector3(-50, 0, 0)
+mesh = SubResource("gnome_hat_Sleepy")
+
+[node name="Pompom" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0, 0.55, -0.22)
+mesh = SubResource("gnome_pompom")
+
+[node name="Eye0" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(-0.035, 0.395, 0.083)
+mesh = SubResource("gnome_eye_shut")
+
+[node name="Eye1" type="MeshInstance3D" parent="Courtyard/Gnomes/Sleepy/Turn"]
+position = Vector3(0.035, 0.395, 0.083)
+mesh = SubResource("gnome_eye_shut")
+
+[node name="Hitbox" type="StaticBody3D" parent="Courtyard/Gnomes/Sleepy"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gnomes/Sleepy/Hitbox"]
+position = Vector3(0, 0.72, 0)
+shape = SubResource("gnome_hit")
+
+[node name="HedgeMaze" type="Node3D" parent="Courtyard"]
+
+[node name="Hedge0" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(6.5, 0.95, 7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge0"]
+mesh = SubResource("maze_hedge_0")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge0"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge0/Body"]
+shape = SubResource("maze_hedge_shape_0")
+
+[node name="Hedge1" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(3.7, 0.95, 8.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge1"]
+mesh = SubResource("maze_hedge_1")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge1"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge1/Body"]
+shape = SubResource("maze_hedge_shape_1")
+
+[node name="Hedge2" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(6.5, 0.95, 8.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge2"]
+mesh = SubResource("maze_hedge_2")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge2"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge2/Body"]
+shape = SubResource("maze_hedge_shape_2")
+
+[node name="Hedge3" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(5.1, 0.95, 9.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge3"]
+mesh = SubResource("maze_hedge_3")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge3"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge3/Body"]
+shape = SubResource("maze_hedge_shape_3")
+
+[node name="Hedge4" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(5.1, 0.95, 11.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge4"]
+mesh = SubResource("maze_hedge_4")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge4"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge4/Body"]
+shape = SubResource("maze_hedge_shape_4")
+
+[node name="Hedge5" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(7.9, 0.95, 11.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge5"]
+mesh = SubResource("maze_hedge_5")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge5"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge5/Body"]
+shape = SubResource("maze_hedge_shape_5")
+
+[node name="Hedge6" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(6.5, 0.95, 12.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge6"]
+mesh = SubResource("maze_hedge_6")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge6"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge6/Body"]
+shape = SubResource("maze_hedge_shape_6")
+
+[node name="Hedge7" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(3.7, 0.95, 14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge7"]
+mesh = SubResource("maze_hedge_7")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge7"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge7/Body"]
+shape = SubResource("maze_hedge_shape_7")
+
+[node name="Hedge8" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(7.9, 0.95, 14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge8"]
+mesh = SubResource("maze_hedge_8")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge8"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge8/Body"]
+shape = SubResource("maze_hedge_shape_8")
+
+[node name="Hedge9" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(3, 0.95, 10.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge9"]
+mesh = SubResource("maze_hedge_9")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge9"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge9/Body"]
+shape = SubResource("maze_hedge_shape_9")
+
+[node name="Hedge10" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(4.4, 0.95, 10.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge10"]
+mesh = SubResource("maze_hedge_10")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge10"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge10/Body"]
+shape = SubResource("maze_hedge_shape_10")
+
+[node name="Hedge11" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(4.4, 0.95, 13.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge11"]
+mesh = SubResource("maze_hedge_11")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge11"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge11/Body"]
+shape = SubResource("maze_hedge_shape_11")
+
+[node name="Hedge12" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(5.8, 0.95, 9.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge12"]
+mesh = SubResource("maze_hedge_12")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge12"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge12/Body"]
+shape = SubResource("maze_hedge_shape_12")
+
+[node name="Hedge13" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(5.8, 0.95, 12.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge13"]
+mesh = SubResource("maze_hedge_13")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge13"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge13/Body"]
+shape = SubResource("maze_hedge_shape_13")
+
+[node name="Hedge14" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(7.2, 0.95, 9.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge14"]
+mesh = SubResource("maze_hedge_14")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge14"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge14/Body"]
+shape = SubResource("maze_hedge_shape_14")
+
+[node name="Hedge15" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(8.6, 0.95, 9.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge15"]
+mesh = SubResource("maze_hedge_15")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge15"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge15/Body"]
+shape = SubResource("maze_hedge_shape_15")
+
+[node name="Hedge16" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(10, 0.95, 10.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Hedge16"]
+mesh = SubResource("maze_hedge_16")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/HedgeMaze/Hedge16"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Hedge16/Body"]
+shape = SubResource("maze_hedge_shape_16")
+
+[node name="Cherub" type="Node3D" parent="Courtyard/HedgeMaze"]
+position = Vector3(6.5, 0, 10.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("cherub_pedestal")
+
+[node name="Body" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(0, 0.98, 0)
+mesh = SubResource("cherub_body")
+
+[node name="Head" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(0, 1.24, 0)
+mesh = SubResource("cherub_head")
+
+[node name="Wing0" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(-0.13, 1.06, -0.1)
+rotation_degrees = Vector3(0, -30, -20)
+scale = Vector3(0.35, 1, 0.7)
+mesh = SubResource("cherub_wing")
+
+[node name="Arm0" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(-0.07, 1, 0.2)
+rotation_degrees = Vector3(80, 0, 15)
+scale = Vector3(1, 1.6, 1)
+mesh = SubResource("cherub_arm")
+
+[node name="Wing1" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(0.13, 1.06, -0.1)
+rotation_degrees = Vector3(0, 30, 20)
+scale = Vector3(0.35, 1, 0.7)
+mesh = SubResource("cherub_wing")
+
+[node name="Arm1" type="MeshInstance3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(0.07, 1, 0.2)
+rotation_degrees = Vector3(80, 0, -15)
+scale = Vector3(1, 1.6, 1)
+mesh = SubResource("cherub_arm")
+
+[node name="Solid" type="StaticBody3D" parent="Courtyard/HedgeMaze/Cherub"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/HedgeMaze/Cherub/Solid"]
+position = Vector3(0, 0.65, 0)
+shape = SubResource("cherub_shape")
+
+[node name="PumpKey" type="Node3D" parent="Courtyard/HedgeMaze/Cherub"]
+position = Vector3(0, 1, 0.33)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("pickup")
+item = ExtResource("it_pump_key")
+pick_radius = 0.09
+
+[node name="Gazebo" type="Node3D" parent="Courtyard"]
+
+[node name="Mound" type="Node3D" parent="Courtyard/Gazebo"]
+position = Vector3(8.5, 1.1, 18.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Gazebo/Mound"]
+mesh = SubResource("Mound_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Gazebo/Mound"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/Mound/Body"]
+shape = SubResource("Mound_shape")
+
+[node name="Planks" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(8.5, 2.21, 18.4)
+mesh = SubResource("deck_planks")
+
+[node name="Ramp" type="Node3D" parent="Courtyard/Gazebo"]
+position = Vector3(4.2014, 0.6423, 16.4)
+rotation_degrees = Vector3(0, 0, 23.749)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/Gazebo/Ramp"]
+mesh = SubResource("Ramp_mesh")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/Gazebo/Ramp"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/Ramp/Body"]
+shape = SubResource("Ramp_shape")
+
+[node name="RailN" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(8.5, 3.05, 15.83)
+mesh = SubResource("deck_RailN")
+
+[node name="RailNBody" type="StaticBody3D" parent="Courtyard/Gazebo"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/RailNBody"]
+position = Vector3(8.5, 2.7, 15.83)
+shape = SubResource("deck_RailN_shape")
+
+[node name="RailW" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(6.53, 3.05, 19)
+mesh = SubResource("deck_RailW")
+
+[node name="RailWBody" type="StaticBody3D" parent="Courtyard/Gazebo"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/RailWBody"]
+position = Vector3(6.53, 2.7, 19)
+shape = SubResource("deck_RailW_shape")
+
+[node name="RailE" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(10.47, 3.05, 18.4)
+mesh = SubResource("deck_RailE")
+
+[node name="RailEBody" type="StaticBody3D" parent="Courtyard/Gazebo"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/RailEBody"]
+position = Vector3(10.47, 2.7, 18.4)
+shape = SubResource("deck_RailE_shape")
+
+[node name="Baluster0" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(6.53, 2.625, 15.83)
+mesh = SubResource("deck_baluster")
+
+[node name="Baluster1" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(10.47, 2.625, 15.83)
+mesh = SubResource("deck_baluster")
+
+[node name="Baluster2" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(6.53, 2.625, 17)
+mesh = SubResource("deck_baluster")
+
+[node name="Baluster3" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(6.53, 2.625, 20.97)
+mesh = SubResource("deck_baluster")
+
+[node name="Baluster4" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(10.47, 2.625, 20.97)
+mesh = SubResource("deck_baluster")
+
+[node name="Baluster5" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(8.5, 2.625, 15.83)
+mesh = SubResource("deck_baluster")
+
+[node name="Post0" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(7.1, 3.45, 16.4)
+mesh = SubResource("gazebo_post")
+
+[node name="Post0Body" type="StaticBody3D" parent="Courtyard/Gazebo"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/Post0Body"]
+position = Vector3(7.1, 3.45, 16.4)
+shape = SubResource("gazebo_post_shape")
+
+[node name="Post1" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(9.9, 3.45, 16.4)
+mesh = SubResource("gazebo_post")
+
+[node name="Post1Body" type="StaticBody3D" parent="Courtyard/Gazebo"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/Post1Body"]
+position = Vector3(9.9, 3.45, 16.4)
+shape = SubResource("gazebo_post_shape")
+
+[node name="Post2" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(7.1, 3.45, 20.4)
+mesh = SubResource("gazebo_post")
+
+[node name="Post2Body" type="StaticBody3D" parent="Courtyard/Gazebo"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/Post2Body"]
+position = Vector3(7.1, 3.45, 20.4)
+shape = SubResource("gazebo_post_shape")
+
+[node name="Post3" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(9.9, 3.45, 20.4)
+mesh = SubResource("gazebo_post")
+
+[node name="Post3Body" type="StaticBody3D" parent="Courtyard/Gazebo"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/Gazebo/Post3Body"]
+position = Vector3(9.9, 3.45, 20.4)
+shape = SubResource("gazebo_post_shape")
+
+[node name="Roof" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(8.5, 5.3, 18.4)
+rotation_degrees = Vector3(0, 45, 0)
+scale = Vector3(0.95, 1, 1.15)
+mesh = SubResource("gazebo_roof")
+
+[node name="Finial" type="MeshInstance3D" parent="Courtyard/Gazebo"]
+position = Vector3(8.5, 5.95, 18.4)
+mesh = SubResource("gazebo_finial")
+
+[node name="MazePlan" type="Node3D" parent="Courtyard"]
+position = Vector3(8.5, 3.7, 20.96)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.75)
+prompt = "Look at the plan"
+clue_title = "The yew maze"
+clue_text = "Whitlock's plan of the hedge maze, pinned up in the gazebo: five rows of five, the way in at the bottom, a cherub in the middle."
+
+[node name="Board" type="MeshInstance3D" parent="Courtyard/MazePlan"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("maze_plan_board")
+
+[node name="Face" type="MeshInstance3D" parent="Courtyard/MazePlan"]
+position = Vector3(0, 0, 0.031)
+mesh = SubResource("maze_plan_quad")
+
+[node name="Shell" type="StaticBody3D" parent="Courtyard/MazePlan"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/MazePlan/Shell"]
+position = Vector3(0, 0, 0.015)
+shape = SubResource("maze_plan_shape")
+
+[node name="PumpLock" type="Node3D" parent="."]
+position = Vector3(2.08, 1.05, 1.86)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("socket")
+accepts = &"pump_key"
+filled_flag = &"pump_unlocked"
+empty_hint = "A padlocked gate: the pump house"
+prompt = "Unlock the gate"
+require_inspect = false
+
+[node name="Plate" type="MeshInstance3D" parent="PumpLock"]
+position = Vector3(0, 0, 0.01)
+mesh = SubResource("pump_lock_plate")
+
+[node name="Hole" type="MeshInstance3D" parent="PumpLock"]
+position = Vector3(0, -0.02, 0.021)
+mesh = SubResource("pump_lock_hole")
+
+[node name="Anchor" type="Node3D" parent="PumpLock"]
+position = Vector3(0, -0.02, 0.06)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hitbox" type="StaticBody3D" parent="PumpLock"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PumpLock/Hitbox"]
+position = Vector3(0, 0, 0.03)
+shape = SubResource("pump_lock_shape")
+
+[node name="GardenDecor" type="Node3D" parent="Courtyard"]
+
+[node name="Thing0" parent="Courtyard/GardenDecor" instance=ExtResource("decor_garden_bench")]
+position = Vector3(-5, 0, 19.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Thing1" parent="Courtyard/GardenDecor" instance=ExtResource("decor_garden_bench")]
+position = Vector3(-9.3, 0, 11)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Thing2" parent="Courtyard/GardenDecor" instance=ExtResource("decor_shrub")]
+position = Vector3(10.3, 0, 14.6)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="Thing3" parent="Courtyard/GardenDecor" instance=ExtResource("decor_shrub")]
+position = Vector3(-10.3, 0, 20.3)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="Thing4" parent="Courtyard/GardenDecor" instance=ExtResource("decor_terracotta_pot")]
+position = Vector3(-6.8, 0, 4.7)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Thing5" parent="Courtyard/GardenDecor" instance=ExtResource("decor_potted_plant")]
+position = Vector3(4, 0, 20.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Border0" type="Node3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-10.6, 0.3, 9.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/GardenDecor/Border0"]
+mesh = SubResource("border_hedge_0")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/GardenDecor/Border0"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/GardenDecor/Border0/Body"]
+shape = SubResource("border_shape_0")
+
+[node name="Border1" type="Node3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-7.8, 0.3, 20.675)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/GardenDecor/Border1"]
+mesh = SubResource("border_hedge_1")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/GardenDecor/Border1"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/GardenDecor/Border1/Body"]
+shape = SubResource("border_shape_1")
+
+[node name="Border2" type="Node3D" parent="Courtyard/GardenDecor"]
+position = Vector3(7.925, 0.3, 4.9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/GardenDecor/Border2"]
+mesh = SubResource("border_hedge_2")
+
+[node name="Body" type="StaticBody3D" parent="Courtyard/GardenDecor/Border2"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Courtyard/GardenDecor/Border2/Body"]
+shape = SubResource("border_shape_2")
+
+[node name="FlowerBed0" type="Node3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-3.4, 0, 9.6)
+
+[node name="Soil" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("flower_soil_0")
+
+[node name="Edge" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("flower_edge_0")
+
+[node name="Stalk0" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.076, 0.294, 0.042)
+scale = Vector3(1, 1.16, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom0" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.076, 0.468, 0.042)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk1" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.077, 0.235, 0.249)
+scale = Vector3(1, 0.768, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom1" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.077, 0.35, 0.249)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk2" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.039, 0.235, 0.08)
+scale = Vector3(1, 0.766, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom2" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.039, 0.35, 0.08)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk3" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.315, 0.285, -0.287)
+scale = Vector3(1, 1.098, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom3" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.315, 0.45, -0.287)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk4" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.153, 0.256, -0.073)
+scale = Vector3(1, 0.908, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom4" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.153, 0.392, -0.073)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk5" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.24, 0.287, 0.086)
+scale = Vector3(1, 1.11, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom5" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.24, 0.453, 0.086)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk6" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.705, 0.239, -0.217)
+scale = Vector3(1, 0.796, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom6" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.705, 0.359, -0.217)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk7" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.445, 0.267, -0.122)
+scale = Vector3(1, 0.982, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom7" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.445, 0.415, -0.122)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk8" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.031, 0.26, 0.098)
+scale = Vector3(1, 0.933, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom8" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.031, 0.4, 0.098)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk9" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.068, 0.3, -0.155)
+scale = Vector3(1, 1.199, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom9" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.068, 0.48, -0.155)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk10" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.332, 0.238, -0.129)
+scale = Vector3(1, 0.789, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom10" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.332, 0.357, -0.129)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk11" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.752, 0.229, 0.044)
+scale = Vector3(1, 0.724, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom11" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.752, 0.337, 0.044)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk12" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.555, 0.297, -0.079)
+scale = Vector3(1, 1.178, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom12" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.555, 0.473, -0.079)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk13" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.458, 0.224, 0.299)
+scale = Vector3(1, 0.695, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom13" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.458, 0.328, 0.299)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk14" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.769, 0.226, -0.072)
+scale = Vector3(1, 0.706, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom14" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.769, 0.332, -0.072)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk15" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.446, 0.227, -0.161)
+scale = Vector3(1, 0.713, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom15" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.446, 0.334, -0.161)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk16" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.776, 0.294, -0.063)
+scale = Vector3(1, 1.159, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom16" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.776, 0.468, -0.063)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk17" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.406, 0.225, -0.279)
+scale = Vector3(1, 0.699, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom17" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.406, 0.33, -0.279)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk18" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.516, 0.256, 0.042)
+scale = Vector3(1, 0.905, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom18" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.516, 0.392, 0.042)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk19" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.776, 0.254, 0.189)
+scale = Vector3(1, 0.89, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom19" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.776, 0.387, 0.189)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk20" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.614, 0.237, -0.055)
+scale = Vector3(1, 0.78, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom20" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(-0.614, 0.354, -0.055)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk21" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.583, 0.267, 0.332)
+scale = Vector3(1, 0.983, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom21" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed0"]
+position = Vector3(0.583, 0.415, 0.332)
+mesh = SubResource("bloom_0")
+
+[node name="FlowerBed1" type="Node3D" parent="Courtyard/GardenDecor"]
+position = Vector3(2.6, 0, 18.6)
+
+[node name="Soil" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("flower_soil_1")
+
+[node name="Edge" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("flower_edge_1")
+
+[node name="Stalk0" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.405, 0.288, -0.074)
+scale = Vector3(1, 1.122, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom0" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.405, 0.457, -0.074)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk1" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.56, 0.237, 0.343)
+scale = Vector3(1, 0.78, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom1" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.56, 0.354, 0.343)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk2" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.687, 0.286, 0.077)
+scale = Vector3(1, 1.109, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom2" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.687, 0.453, 0.077)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk3" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.597, 0.267, -0.287)
+scale = Vector3(1, 0.977, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom3" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.597, 0.413, -0.287)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk4" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.678, 0.27, -0.092)
+scale = Vector3(1, 0.998, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom4" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.678, 0.42, -0.092)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk5" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.643, 0.266, -0.011)
+scale = Vector3(1, 0.973, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom5" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.643, 0.412, -0.011)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk6" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.444, 0.293, -0.242)
+scale = Vector3(1, 1.151, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom6" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.444, 0.465, -0.242)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk7" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.351, 0.279, -0.217)
+scale = Vector3(1, 1.061, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom7" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.351, 0.438, -0.217)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk8" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.425, 0.291, 0.315)
+scale = Vector3(1, 1.137, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom8" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.425, 0.461, 0.315)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk9" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.59, 0.229, -0.317)
+scale = Vector3(1, 0.725, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom9" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.59, 0.337, -0.317)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk10" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.648, 0.276, -0.183)
+scale = Vector3(1, 1.042, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom10" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.648, 0.433, -0.183)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk11" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.111, 0.259, 0.283)
+scale = Vector3(1, 0.929, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom11" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.111, 0.399, 0.283)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk12" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.454, 0.226, 0.154)
+scale = Vector3(1, 0.703, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom12" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.454, 0.331, 0.154)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk13" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.029, 0.269, 0.107)
+scale = Vector3(1, 0.995, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom13" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.029, 0.419, 0.107)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk14" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.308, 0.236, 0.292)
+scale = Vector3(1, 0.775, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom14" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.308, 0.353, 0.292)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk15" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.603, 0.24, -0.062)
+scale = Vector3(1, 0.8, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom15" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.603, 0.36, -0.062)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk16" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.453, 0.266, -0.092)
+scale = Vector3(1, 0.972, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom16" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.453, 0.412, -0.092)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk17" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.571, 0.256, -0.253)
+scale = Vector3(1, 0.907, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom17" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(-0.571, 0.392, -0.253)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk18" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.22, 0.267, 0.134)
+scale = Vector3(1, 0.978, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom18" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.22, 0.414, 0.134)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk19" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.126, 0.258, 0.297)
+scale = Vector3(1, 0.92, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom19" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed1"]
+position = Vector3(0.126, 0.396, 0.297)
+mesh = SubResource("bloom_2")
+
+[node name="FlowerBed2" type="Node3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-7.6, 0, 6.2)
+
+[node name="Soil" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("flower_soil_2")
+
+[node name="Edge" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("flower_edge_2")
+
+[node name="Stalk0" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.362, 0.222, 0.324)
+scale = Vector3(1, 0.678, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom0" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.362, 0.323, 0.324)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk1" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.032, 0.246, 0.161)
+scale = Vector3(1, 0.837, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom1" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.032, 0.371, 0.161)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk2" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.765, 0.279, 0.032)
+scale = Vector3(1, 1.06, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom2" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.765, 0.438, 0.032)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk3" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.528, 0.248, 0.291)
+scale = Vector3(1, 0.854, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom3" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.528, 0.376, 0.291)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk4" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.722, 0.253, 0.26)
+scale = Vector3(1, 0.889, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom4" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.722, 0.387, 0.26)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk5" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.654, 0.27, 0.051)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom5" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.654, 0.42, 0.051)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk6" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.217, 0.226, -0.341)
+scale = Vector3(1, 0.705, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom6" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.217, 0.332, -0.341)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk7" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.251, 0.29, 0.345)
+scale = Vector3(1, 1.136, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom7" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.251, 0.461, 0.345)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk8" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.201, 0.266, 0.165)
+scale = Vector3(1, 0.977, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom8" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.201, 0.413, 0.165)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk9" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.067, 0.261, 0.029)
+scale = Vector3(1, 0.943, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom9" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.067, 0.403, 0.029)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk10" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.846, 0.258, 0.071)
+scale = Vector3(1, 0.923, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom10" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.846, 0.397, 0.071)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk11" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.823, 0.282, -0.271)
+scale = Vector3(1, 1.083, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom11" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.823, 0.445, -0.271)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk12" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.44, 0.244, -0.342)
+scale = Vector3(1, 0.827, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom12" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.44, 0.368, -0.342)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk13" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.535, 0.292, -0.231)
+scale = Vector3(1, 1.15, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom13" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.535, 0.465, -0.231)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk14" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.003, 0.252, -0.181)
+scale = Vector3(1, 0.883, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom14" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.003, 0.385, -0.181)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk15" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.543, 0.284, -0.048)
+scale = Vector3(1, 1.097, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom15" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.543, 0.449, -0.048)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk16" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.684, 0.267, -0.081)
+scale = Vector3(1, 0.978, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom16" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.684, 0.413, -0.081)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk17" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.522, 0.248, -0.256)
+scale = Vector3(1, 0.854, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom17" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.522, 0.376, -0.256)
+mesh = SubResource("bloom_0")
+
+[node name="Stalk18" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.38, 0.242, 0.315)
+scale = Vector3(1, 0.814, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom18" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.38, 0.364, 0.315)
+mesh = SubResource("bloom_1")
+
+[node name="Stalk19" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.697, 0.294, -0.02)
+scale = Vector3(1, 1.16, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom19" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.697, 0.468, -0.02)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk20" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.211, 0.274, 0.014)
+scale = Vector3(1, 1.025, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom20" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.211, 0.428, 0.014)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk21" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.086, 0.223, -0.298)
+scale = Vector3(1, 0.683, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom21" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.086, 0.325, -0.298)
+mesh = SubResource("bloom_4")
+
+[node name="Stalk22" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.825, 0.266, 0.146)
+scale = Vector3(1, 0.971, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom22" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.825, 0.411, 0.146)
+mesh = SubResource("bloom_2")
+
+[node name="Stalk23" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.269, 0.271, 0.045)
+scale = Vector3(1, 1.009, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom23" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(0.269, 0.423, 0.045)
+mesh = SubResource("bloom_3")
+
+[node name="Stalk24" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.081, 0.286, -0.333)
+scale = Vector3(1, 1.109, 1)
+mesh = SubResource("bloom_stalk")
+
+[node name="Bloom24" type="MeshInstance3D" parent="Courtyard/GardenDecor/FlowerBed2"]
+position = Vector3(-0.081, 0.453, -0.333)
+mesh = SubResource("bloom_1")
+
+[node name="Topiary0" type="MeshInstance3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-3.5, 0.95, 4.7)
+mesh = SubResource("topiary_ball")
+
+[node name="TopiaryStem0" type="MeshInstance3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-3.5, 0.55, 4.7)
+mesh = SubResource("topiary_stem")
+
+[node name="Topiary1" type="MeshInstance3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-1.7, 0.95, 4.7)
+mesh = SubResource("topiary_ball")
+
+[node name="TopiaryStem1" type="MeshInstance3D" parent="Courtyard/GardenDecor"]
+position = Vector3(-1.7, 0.55, 4.7)
+mesh = SubResource("topiary_stem")
+
+[node name="Gnomes" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The garden gnomes"
+done_flag = &"gnomes_minded"
+tiers = PackedStringArray("Three garden gnomes stand round the lawn on plinths that turn. The sign by the potting shed door has a rhyme about them.", "Each gnome should face the thing the rhyme gives it: the Fisher his pond, the Reader the gazebo, Sleepy the glasshouse.", "Click a gnome to turn it an eighth of the way round. Turn each until it looks straight at its thing.")
+spot = NodePath("../../Courtyard/Gnomes/Fisher")
+
+[node name="HedgeMaze" type="Node" parent="Hints"]
+script = ExtResource("hint")
+title = "The hedge maze"
+done_flag = &"pump_unlocked"
+tiers = PackedStringArray("There's a hedge maze on the east side of the garden, with something in the middle.", "From the gazebo on the raised deck you can see over the hedges, and Whitlock's plan of the maze hangs there too. One of you can stand up there and guide the other.", "Take the key from the cherub in the middle: it unlocks the gate of the pump house in the glasshouse.")
+spot = NodePath("../../Courtyard/HedgeMaze/Cherub")

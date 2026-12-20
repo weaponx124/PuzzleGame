@@ -191,6 +191,11 @@ def main():
     soot = lowpass([noise() for _ in range(int(0.9 * RATE))], 0.1)
     save("mouse_poof", [0.6 * soot[i] * env(i / RATE, 0.01, 0.25) for i in range(len(soot))])
 
+    # The courtyard: a garden gnome grinding round on its stone plinth.
+    grind = lowpass([noise() for _ in range(int(0.3 * RATE))], 0.2)
+    save("swivel", [0.5 * grind[i] * math.sin(math.pi * i / len(grind)) * (0.6 + 0.4 * tone(31, i / RATE))
+                    for i in range(len(grind))])
+
 
 def babble():
     """Voice syllables for the telephone: a soft, rounded murmur (a few harmonics through two

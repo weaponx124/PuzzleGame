@@ -4,6 +4,8 @@ extends TestCase
 ## the room starts and with every door and panel open. Props must never wall a corner off.
 ## Reach is measured as a straight line (through glass), so a locked glass room still counts.
 ## List floor spots (pressure plates) per room: they must be stood on, not just reached.
+## The fill follows ramps and raised decks (a step up of at most CLIMB per cell). Things behind a
+## door that starts locked (GATED) only have to be in reach once everything is open.
 
 const ROOMS := {
 	"res://scenes/levels/test_room.tscn": [],
@@ -12,13 +14,17 @@ const ROOMS := {
 	"res://scenes/levels/music_room.tscn": [],
 	"res://scenes/levels/greenhouse.tscn": ["StoneSouth", "StoneNorth"],
 }
+const GATED := {
+	"res://scenes/levels/greenhouse.tscn": ["PipePanel", "ValveStem", "GildedScarab", "PottingBench", "PlantingPlan"],
+}
 const STEP := 0.1
-const SPAN := 9.0
+const SPAN := 26.0
+const CLIMB := 0.25
 const RADIUS := 0.3
 const LIFT := 0.12  # small lips (rugs, sills of doorways) are stepped over
 
 var _free := {}
-var _reach := {}
+var _reach := {}  ## cell -> floor height there
 
 
 func _flood(start: Vector3) -> void:
@@ -31,27 +37,38 @@ func _flood(start: Vector3) -> void:
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = shape
 	q.collision_mask = 1
+	var ray := PhysicsRayQueryParameters3D.new()
+	ray.collision_mask = 1
 	var origin := Vector2i(roundi(start.x / STEP), roundi(start.z / STEP))
 	var todo: Array[Vector2i] = [origin]
-	_reach[origin] = true
+	_reach[origin] = start.y
 	var lim := roundi(SPAN / STEP)
 	while not todo.is_empty():
 		var c: Vector2i = todo.pop_back()
+		var y: float = _reach[c]
 		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			var n: Vector2i = c + d
 			if _reach.has(n) or absi(n.x - origin.x) > lim or absi(n.y - origin.y) > lim:
 				continue
-			if not _free.has(n):
-				q.transform = Transform3D(Basis(), Vector3(n.x * STEP, LIFT + shape.height / 2.0, n.y * STEP))
-				_free[n] = space.intersect_shape(q, 1).is_empty()
-			if _free[n]:
-				_reach[n] = true
+			# The floor under the next cell, looked for just above and below where we stand.
+			ray.from = Vector3(n.x * STEP, y + CLIMB + 0.05, n.y * STEP)
+			ray.to = Vector3(n.x * STEP, y - CLIMB - 0.05, n.y * STEP)
+			var hit := space.intersect_ray(ray)
+			var ny := y if hit.is_empty() else float(hit.position.y)
+			if hit.is_empty() and y > 0.05:
+				continue  # off the edge of a deck
+			var key := Vector3i(n.x, n.y, roundi(ny * 20.0))
+			if not _free.has(key):
+				q.transform = Transform3D(Basis(), Vector3(n.x * STEP, ny + LIFT + shape.height / 2.0, n.y * STEP))
+				_free[key] = space.intersect_shape(q, 1).is_empty()
+			if _free[key]:
+				_reach[n] = ny
 				todo.append(n)
 
 
 func _can_reach(target: Vector3, reach: float) -> bool:
 	for c: Vector2i in _reach:
-		var eye := Vector3(c.x * STEP, 1.6, c.y * STEP)
+		var eye := Vector3(c.x * STEP, float(_reach[c]) + 1.6, c.y * STEP)
 		if eye.distance_to(target) <= reach:
 			return true
 	return false
@@ -106,9 +123,13 @@ func _check_room(path: String, at_start: Array) -> void:
 	for name: String in at_start:
 		check(_stand_on(level().get_node(name).global_position), "%s: you can stand on %s" % [path.get_file(), name])
 	var blocked: Array[String] = []
+	var gated: Array = GATED.get(path, [])
 	for t in _walk_targets():
+		var at := String(level().get_path_to(t))
+		if gated.any(func(g: String) -> bool: return at == g or at.begins_with(g + "/")):
+			continue
 		if not _can_reach(t.global_position, reach):
-			blocked.append(String(level().get_path_to(t)))
+			blocked.append(at)
 	check(blocked.is_empty(), "%s: out of reach at the start: %s" % [path.get_file(), blocked])
 	await _open_everything()
 	_flood(spawn)

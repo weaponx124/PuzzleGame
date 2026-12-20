@@ -1,6 +1,8 @@
 extends TestCase
-## The fourth room: the pond's stepping stones, the marble maze, the marigold sprinklers, the
-## briars, the flower clock (with its planting plan), the pipework's two outlets, the iron flower.
+## The fourth area, the courtyard round the glasshouse: the pond's stepping stones, the gnomes
+## and the potting shed, the hedge maze and the pump house key, the marble maze, the marigold
+## sprinklers, the briars, the flower clock (with its planting plan), the pipework's two outlets,
+## the iron flower.
 
 const GREENHOUSE := "res://scenes/levels/greenhouse.tscn"
 ## Quarter turns from the starting layout, by tile index (row by row): water out of pipe I (the
@@ -85,22 +87,22 @@ func test_pond_drains_only_for_two() -> void:
 	var b := player(1)
 	var shears: Pickup = node("PruningShears")
 	check(not shears.is_pickable(), "shears under water")
-	await _stand(a, Vector3(-1.6, 0, -0.6), node("LilyLabel").global_position)
+	await _stand(a, Vector3(-5.2, 0.0, 11.0), node("LilyLabel").global_position)
 	await tap(a, &"interact")
 	check(not a.reading_text.contains("seven"), "the lily label can't be read under water")
 	await tap(a, &"back")
-	a.global_position = Vector3(-2.9, 0, 2.15)
+	a.global_position = Vector3(-6.5, 0.0, 13.75)
 	await physics_frames(4)
 	check(GameState.get_flag(&"plate_south"), "south stone sinks under P1")
 	check(not GameState.get_flag(&"pond_drained"), "one stone isn't enough")
 	a.global_position = Vector3(-1.0, 0, 2.6)
 	await physics_frames(4)
 	check(not GameState.get_flag(&"plate_south"), "two players: the stone rises again when you step off")
-	b.global_position = Vector3(-2.9, 0, -3.3)
+	b.global_position = Vector3(-6.5, 0.0, 8.3)
 	await physics_frames(4)
 	check(GameState.get_flag(&"plate_north"), "north stone sinks under P2")
 	check(not GameState.get_flag(&"pond_drained"), "still only one stone")
-	a.global_position = Vector3(-2.9, 0, 2.15)
+	a.global_position = Vector3(-6.5, 0.0, 13.75)
 	await physics_frames(4)
 	check(GameState.get_flag(&"pond_drained"), "both stones at once: the sluice opens")
 	await tree.create_timer(4.2).timeout
@@ -111,17 +113,17 @@ func test_pond_drains_only_for_two() -> void:
 	await physics_frames(4)
 	check(GameState.get_flag(&"pond_drained"), "drained for good")
 	var lily: Readable = node("LilyLabel")
-	await _stand(a, Vector3(-1.6, 0, -0.6), lily.global_position)
+	await _stand(a, Vector3(-5.2, 0.0, 11.0), lily.global_position)
 	check(a.focused == lily, "the water lily's label on the pond bed (focus %s)" % [a.focused])
 	await tap(a, &"interact")
 	check(a.reading_text.contains("seven"), "readable once the pond is drained: opens at seven")
 	await tap(a, &"back")
-	await _stand(a, Vector3(-1.6, 0, -0.25), shears.global_position)
+	await _stand(a, Vector3(-5.2, 0.0, 11.35), shears.global_position)
 	check(a.focused == shears, "shears in reach from the pond's edge (focus %s)" % [a.focused])
 	await tap(a, &"interact")
 	check(a.inventory.has(&"pruning_shears"), "took the shears")
 	var frog: Pickup = node("JadeFrog")
-	await _stand(a, Vector3(-1.6, 0, -1.3), frog.global_position)
+	await _stand(a, Vector3(-5.2, 0.0, 10.3), frog.global_position)
 	check(a.focused == frog, "jade frog in reach (focus %s)" % [a.focused])
 	await tap(a, &"interact")
 	check_eq(GameState.take, 140, "jade frog in the take")
@@ -133,13 +135,13 @@ func test_pond_solo_stones_latch() -> void:
 	await frames(3)
 	await _to_greenhouse()
 	var p := player(0)
-	p.global_position = Vector3(-2.9, 0, 2.15)
+	p.global_position = Vector3(-6.5, 0.0, 13.75)
 	await physics_frames(4)
 	p.global_position = Vector3(-1.0, 0, 2.6)
 	await physics_frames(4)
 	check(GameState.get_flag(&"plate_south"), "solo: the stone catches and stays down")
 	check((node("StoneSouth") as PressurePlate).latched, "latched")
-	p.global_position = Vector3(-2.9, 0, -3.3)
+	p.global_position = Vector3(-6.5, 0.0, 8.3)
 	await physics_frames(4)
 	check(GameState.get_flag(&"pond_drained"), "solo: both stones down, the pond drains")
 
@@ -223,14 +225,79 @@ func test_glory_label_hidden_until_cut() -> void:
 		"nothing in the journal")
 
 
-func test_pump_house_open_from_the_start() -> void:
+func test_pump_house_locked_until_the_maze_key() -> void:
 	await _to_greenhouse()
 	var p := player(0)
-	p.global_position = Vector3(1.5, 0, 2.5)
+	await _walk_east_into_pump_house(p)
+	check(p.global_position.x < 2.3, "the pump house gate is shut (x %.2f)" % p.global_position.x)
+	var key: Pickup = node("Courtyard/HedgeMaze/Cherub/PumpKey")
+	check(key.is_pickable(), "the key waits with the cherub in the middle of the maze")
+	await walk_to(p, key, 0.7, 0.0)
+	check(p.focused == key, "the key in the cherub's hands is in reach (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check(p.inventory.has(&"pump_key"), "took the pump house key")
+	_hold(p, &"pump_key")
+	var lock: ItemSocket = node("PumpLock")
+	await walk_to(p, lock, 0.7, 0.0)
+	check(p.focused == lock, "looking at the pump house lock (focus %s)" % [p.focused])
+	await tap(p, &"interact")
+	check(GameState.get_flag(&"pump_unlocked"), "the key opens the gate")
+	await tree.create_timer(1.3).timeout
+	await _walk_east_into_pump_house(p)
+	check(p.global_position.x > 2.6, "now you can walk into the pump house (x %.2f)" % p.global_position.x)
+
+
+func _walk_east_into_pump_house(p: Player) -> void:
+	p.global_position = Vector3(1.0, 0, 2.5)
+	p.velocity = Vector3.ZERO
 	await physics_frames(2)
-	p.global_position = Vector3(3.0, 0, 2.5)
-	await physics_frames(6)
-	check(p.global_position.x > 2.6, "you can walk straight into the pump house")
+	p.face_point(Vector3(6.0, 1.6, 2.5))
+	p.input.v_move = Vector2(0, 1)
+	await tree.create_timer(1.0).timeout
+	p.input.v_move = Vector2.ZERO
+	await physics_frames(2)
+
+
+func test_gnomes_open_the_shed() -> void:
+	await _to_greenhouse()
+	var gnomes: SwivelSet = node("Courtyard/Gnomes")
+	check_eq(gnomes.swivels.size(), 3, "three gnomes")
+	check(not gnomes.is_solved(), "none of them minded at first")
+	var door: FlagMover = node("Courtyard/ShedDoor")
+	var p := player(0)
+	for g in gnomes.swivels:
+		check(not g.is_right(), "%s starts facing the wrong way" % g.name)
+		await walk_to(p, g, 1.1, 0.7)
+		check(p.focused == g, "%s is in focus (focus %s)" % [g.name, p.focused])
+		var guard := 0
+		while not g.is_right() and guard < 8:
+			await tap(p, &"interact")
+			await tree.create_timer(0.3).timeout
+			guard += 1
+		check(g.is_right(), "clicking turns %s round to face its thing" % g.name)
+	check(GameState.get_flag(&"gnomes_minded"), "all three right: the shed unlatches")
+	var fisher: Swivel = node("Courtyard/Gnomes/Fisher")
+	var was := fisher.step
+	fisher.press(p)
+	check_eq(fisher.step, was, "minded gnomes stay put")
+	await tree.create_timer(2.2).timeout
+	check(door.done, "the shed door swings open")
+	await walk_to(p, node("PlantingPlan"), 0.8, 0.0)
+	check(p.focused == node("PlantingPlan"), "the planting plan hangs inside (focus %s)" % [p.focused])
+
+
+func test_gnomes_face_what_the_rhyme_says() -> void:
+	await _to_greenhouse()
+	var looks := {"Fisher": node("Pond"), "Reader": node("Courtyard/Gazebo/Mound"), "Sleepy": node("EntryDoor")}
+	for nm: String in looks:
+		var g: Swivel = node("Courtyard/Gnomes/" + nm)
+		g.step = g.target
+		var face: Vector3 = (g.get_node("Turn") as Node3D).global_basis.z
+		var to: Vector3 = (looks[nm] as Node3D).global_position - g.global_position
+		face.y = 0.0
+		to.y = 0.0
+		check(rad_to_deg(face.angle_to(to)) < 25.0, "%s at its target looks at its thing (%.0f degrees off)"
+			% [nm, rad_to_deg(face.angle_to(to))])
 
 
 func test_marble_maze() -> void:
@@ -397,7 +464,7 @@ func test_orchid_house_and_the_last_card() -> void:
 	await tree.create_timer(0.2).timeout
 	var p := player(0)
 	var key: Pickup = node("IronFlower/OrchidKey")
-	await _stand(p, Vector3(1.4, 0, 0.3), key.global_position)
+	await _stand(p, Vector3(1.2, 0.0, 12.0), key.global_position)
 	await tree.create_timer(4.6).timeout
 	check(p.focused == key, "orchid key in reach over the fountain rim (focus %s)" % [p.focused])
 	await tap(p, &"interact")
@@ -439,9 +506,9 @@ func test_greenhouse_solo_playthrough() -> void:
 	await frames(3)
 	await _to_greenhouse()
 	var p := player(0)
-	p.global_position = Vector3(-2.9, 0, 2.15)
+	p.global_position = Vector3(-6.5, 0.0, 13.75)
 	await physics_frames(4)
-	p.global_position = Vector3(-2.9, 0, -3.3)
+	p.global_position = Vector3(-6.5, 0.0, 8.3)
 	await physics_frames(4)
 	check(GameState.get_flag(&"pond_drained"), "solo drains the pond")
 	await tree.create_timer(0.3).timeout
@@ -453,6 +520,9 @@ func test_greenhouse_solo_playthrough() -> void:
 	thrash.time_scale = 3.0
 	await _swat_shoots(p, thrash)
 	check(GameState.get_flag(&"briars_cut"), "briars cut solo")
+	(node("Courtyard/HedgeMaze/Cherub/PumpKey") as Pickup).press(p)
+	(node("PumpLock") as ItemSocket).press(p)
+	check(GameState.get_flag(&"pump_unlocked"), "solo: the maze key opens the pump house")
 	await _solve_maze()
 	await tree.create_timer(1.9).timeout
 	(node("MazeStand/Drawer/SprinklerRose") as Pickup).press(p)
@@ -478,7 +548,7 @@ func test_save_and_continue_in_greenhouse() -> void:
 	await frames(3)
 	await _to_greenhouse()
 	var p := player(0)
-	p.global_position = Vector3(-2.9, 0, 2.15)
+	p.global_position = Vector3(-6.5, 0.0, 13.75)
 	await physics_frames(4)
 	p.global_position = Vector3(-1.0, 0, 2.6)
 	await physics_frames(4)
