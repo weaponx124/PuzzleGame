@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/interaction/flag_mover.gd" id="mover"]
 [ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
 [ext_resource type="Script" path="res://scripts/interaction/drawer.gd" id="drawer"]
+[ext_resource type="Script" path="res://scripts/interaction/swing.gd" id="swing"]
 [ext_resource type="Script" path="res://scripts/interaction/readable.gd" id="readable"]
 [ext_resource type="Script" path="res://scripts/interaction/hint.gd" id="hint"]
 [ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="level_exit"]
@@ -517,14 +518,12 @@ size = Vector3(0.5, 0.4, 0.12)
 material = ExtResource("mat_velvet")
 size = Vector3(0.02, 0.34, 0.28)
 
-[sub_resource type="ArrayMesh" id="rail"]
-script = ExtResource("bevel")
-material = ExtResource("mat_brass_dark")
-size = Vector3(0.03, 0.03, 1.4)
-bevel = 0.004
+[sub_resource type="BoxMesh" id="portrait_back"]
+material = ExtResource("mat_wood")
+size = Vector3(0.012, 0.7, 0.6)
 
 [sub_resource type="BoxShape3D" id="portrait_shape"]
-size = Vector3(0.08, 0.95, 0.8)
+size = Vector3(0.08, 0.85, 0.72)
 
 [sub_resource type="BoxShape3D" id="harp_shell"]
 size = Vector3(0.5, 1.45, 0.85)
@@ -1965,32 +1964,30 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="MusicStand/Desk/Programme/Hitbox"]
 shape = SubResource("stand_shape")
 
-[node name="PortraitRail" type="MeshInstance3D" parent="."]
-position = Vector3(-4.235, 1.99, -1.42)
-mesh = SubResource("rail")
-
 [node name="PortraitSlide" type="Node3D" parent="."]
-position = Vector3(-4.28, 1.5, -1.0)
-script = ExtResource("drawer")
-require_inspect = false
-axis = Vector3(0, 0, 1)
-travel = 0.85
-drag_direction = Vector2(1, 0)
-open_flag = &"portrait_moved"
+position = Vector3(-4.27, 1.5, -0.65)
 rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("swing")
+open_degrees = Vector3(0, 105, 0)
+duration = 0.9
+open_flag = &"portrait_moved"
+prompt = "Swing the portrait open"
 
-[node name="Moving" type="Node3D" parent="PortraitSlide"]
-
-[node name="Portrait" parent="PortraitSlide/Moving" instance=ExtResource("decor_portrait")]
-position = Vector3(0, -0.3, 0)
+[node name="Portrait" parent="PortraitSlide" instance=ExtResource("decor_portrait")]
+position = Vector3(0, -0.33, 0.35)
 rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.12, 1.12, 1.12)
 
-[node name="Hitbox" type="StaticBody3D" parent="PortraitSlide/Moving"]
+[node name="Backing" type="MeshInstance3D" parent="PortraitSlide"]
+position = Vector3(-0.07, 0.08, 0.35)
+mesh = SubResource("portrait_back")
+
+[node name="Hitbox" type="StaticBody3D" parent="PortraitSlide"]
 collision_layer = 2
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape3D" parent="PortraitSlide/Moving/Hitbox"]
-position = Vector3(0.02, 0.05, 0)
+[node name="Shape" type="CollisionShape3D" parent="PortraitSlide/Hitbox"]
+position = Vector3(0.02, 0.06, 0.35)
 shape = SubResource("portrait_shape")
 
 [node name="CabinetKey" type="Node3D" parent="."]
@@ -2395,11 +2392,11 @@ requires_flag = &"glasses_tuned"
 position = Vector3(-4.216, 1.55, -1.0)
 rotation_degrees = Vector3(0, -90, 0)
 script = ExtResource("inspectable")
-view_offset = Vector3(0, 0, 0.8)
+view_offset = Vector3(0, 0, 0.62)
 prompt = "Look at the print"
 clue_title = "Birds of the garden at dusk"
 clue_text = "A natural-history print of three birds, each named beneath: the owl, the nightingale, the lark."
-scale = Vector3(0.75, 0.75, 0.75)
+scale = Vector3(0.62, 0.62, 0.62)
 
 [node name="Frame" type="MeshInstance3D" parent="BirdPrint"]
 mesh = SubResource("print_frame")
@@ -2459,7 +2456,7 @@ spot = NodePath("../../MantelClock")
 script = ExtResource("hint")
 title = "The piano bench"
 done_flag = &"bench_open"
-tiers = PackedStringArray("The piano bench lid hides six cards, face down. It's a memory game: turn two over at a time.", "Three cards show a bird's shape, three show a bird's name. A shape pairs with its own name.", "The bird print hangs in the parlour, behind the portrait: slide the portrait aside. One of you look at the print while the other turns cards.", "Top row: OWL, lark shape, NIGHTINGALE. Bottom row: owl shape, LARK, nightingale shape.")
+tiers = PackedStringArray("The piano bench lid hides six cards, face down. It's a memory game: turn two over at a time.", "Three cards show a bird's shape, three show a bird's name. A shape pairs with its own name.", "The bird print hangs in the parlour, behind the portrait: swing the portrait open on its hinge. One of you look at the print while the other turns cards.", "Top row: OWL, lark shape, NIGHTINGALE. Bottom row: owl shape, LARK, nightingale shape.")
 spot = NodePath("../../Bench")
 
 [node name="Gramophone" type="Node" parent="Hints"]

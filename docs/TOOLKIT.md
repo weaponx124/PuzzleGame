@@ -167,7 +167,7 @@ card table and mantel clock, the musical glasses, the bench, the music box (to l
 playing cards lie on the card table, each with a little clock pencilled on it; Lady Whitlock's note
 says the King keeps the hours and the Jack the minutes → set the mantel clock (`ClockHands`, 4:45,
 `parlour_clock_set`) → its base opens on the cabinet key → cabinet keyhole (`cabinet_unlocked`) →
-drawer → winding key. The portrait on the parlour wall slides aside (`portrait_moved`) and uncovers
+drawer → winding key. The portrait on the parlour wall swings open on a hinge (`Swing`, `portrait_moved`) and uncovers
 the bird print. The piano bench is a memory game (`PairsGame`): three cards show a bird's shape,
 three a bird's name, and only the bird print in the parlour says which shape is which
 (`bench_open`): a call-out through the arch → music cylinder. Glasses: three of the six glasses on

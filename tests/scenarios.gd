@@ -150,7 +150,7 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			for f in [&"bench_open", &"cabinet_unlocked", &"portrait_moved", &"organ_solved"]:
 				GameState.set_flag(f)
 			(L.get_node("Cabinet/Drawer") as Drawer).nudge(player(0), 1)
-			(L.get_node("PortraitSlide") as Drawer).nudge(player(1), 1)
+			(L.get_node("PortraitSlide") as Swing).nudge(player(1), 1)
 			player(0).global_position = Vector3(1.9, 0, 0.6)
 			player(0).face_point(Vector3(3.3, 0.6, 0.6))
 			player(1).global_position = Vector3(-5.8, 0, 0.2)
@@ -164,6 +164,21 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(-4.2, 1.3, -1.6))
 			await physics_frames(2)
 			await frames(4)
+		"music_portrait":  # P1 at the portrait, shut; P2 at the same spot after it swings open
+			player(0).global_position = Vector3(-5.4, 0, -0.3)
+			player(0).face_point(Vector3(-4.2, 1.45, -1.0))
+			player(1).global_position = Vector3(-5.6, 0, 0.1)
+			player(1).face_point(Vector3(-4.2, 1.45, -1.0))
+			await physics_frames(2)
+			await frames(4)
+		"music_portrait_open":
+			(L.get_node("PortraitSlide") as Swing).nudge(player(1), 1)
+			player(0).global_position = Vector3(-5.4, 0, -0.3)
+			player(0).face_point(Vector3(-4.2, 1.45, -1.0))
+			player(1).global_position = Vector3(-5.6, 0, -1.6)
+			player(1).face_point(Vector3(-4.2, 1.45, -0.9))
+			await tree.create_timer(1.5).timeout
+			await frames(2)
 		"music_parlour_close":  # P1 at the glasses, P2 at the card table; clock set, cabinet open
 			GameState.set_flag(&"parlour_clock_set")
 			GameState.set_flag(&"portrait_moved")
@@ -175,7 +190,7 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 		"music_mantel":  # P1 at the set mantel clock, door open on the key; P2 at the bird print
 			GameState.set_flag(&"parlour_clock_set")
 			GameState.set_flag(&"glasses_tuned")
-			(L.get_node("PortraitSlide") as Drawer).nudge(player(1), 1)
+			(L.get_node("PortraitSlide") as Swing).nudge(player(1), 1)
 			player(0).global_position = Vector3(-7.6, 0, -0.4)
 			player(0).face_point(Vector3(-8.6, 1.4, -0.4))
 			player(1).global_position = Vector3(-5.6, 0, -0.6)

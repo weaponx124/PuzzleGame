@@ -94,7 +94,7 @@ func test_portrait_hides_the_bird_print() -> void:
 	check(p.focused == portrait, "the portrait comes first (focus %s)" % [p.focused])
 	await tap(p, &"interact")
 	await tree.create_timer(0.8).timeout
-	check(GameState.get_flag(&"portrait_moved"), "portrait slides aside")
+	check(GameState.get_flag(&"portrait_moved"), "the portrait swings open")
 	var print_: Inspectable = node("BirdPrint")
 	await walk_to(p, print_, 0.9, 0.0)
 	check(p.focused == print_, "the bird print behind it is uncovered (focus %s)" % [p.focused])
@@ -218,7 +218,7 @@ func test_programme_points_at_the_bench_and_print() -> void:
 	for want in ["Lark", "Owl", "Nightingale", "shape", "name", "print"]:
 		check(want in prog.text, "programme mentions %s" % want)
 	var p := player(0)
-	(node("PortraitSlide") as Drawer).nudge(p, 1)
+	(node("PortraitSlide") as Swing).nudge(p, 1)
 	await tree.create_timer(0.8).timeout
 	await inspect(p, node("BirdPrint"))
 	check(p.inspecting == node("BirdPrint"), "the bird print can be studied")
@@ -391,7 +391,7 @@ func test_music_room_solo_playthrough() -> void:
 	await frames(3)
 	await _to_music()
 	var p := player(0)
-	(node("PortraitSlide") as Drawer).nudge(p, 1)
+	(node("PortraitSlide") as Swing).nudge(p, 1)
 	await tree.create_timer(0.5).timeout
 	var hands: ClockHands = node("MantelClock/Hands")
 	while not hands.is_solved:
@@ -445,7 +445,7 @@ func test_save_and_continue_in_music_room() -> void:
 	var a := player(0)
 	(node("MusicBox/CylinderBed") as ItemSocket).place(item("music_cylinder"))
 	(node("MusicBox/Winder/Crank/KeyHole") as ItemSocket).place(item("winding_key"))
-	(node("PortraitSlide") as Drawer).nudge(a, 1)
+	(node("PortraitSlide") as Swing).nudge(a, 1)
 	(node("SilverBaton") as Pickup).press(a)
 	_solve_cards()
 	await tree.create_timer(0.6).timeout
@@ -457,7 +457,7 @@ func test_save_and_continue_in_music_room() -> void:
 	check_eq(level().scene_file_path, MUSIC, "continues in the music room")
 	check((node("MusicBox/CylinderBed") as ItemSocket).placed != null, "cylinder still in the box")
 	check((node("MusicBox/Winder") as MusicBox).is_pickable(), "winding key still fitted")
-	check((node("PortraitSlide") as Drawer).amount > 0.9, "portrait still slid aside")
+	check((node("PortraitSlide") as Swing).is_open, "portrait still swung open")
 	check((node("Bench/LidHinge") as FlagMover).done, "bench still open")
 	check(level().get_node_or_null("SilverBaton") == null, "baton stays taken")
 	check_eq(GameState.take, 90, "baton in the take")
