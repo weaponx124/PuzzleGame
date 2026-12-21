@@ -38,6 +38,9 @@ Rules for climbing the curve:
 - Courtyard & Greenhouse: the gnomes and pond stones were already riddles with traps. The flower
   clock's labels used to print each hour; now they time each flower against another, and the
   anchor (the gazebo cockerel crows at five) is only in the almanac: plan → labels → almanac.
+- Dining Hall: the telegraph tapped the bureau's word in plain Morse. Now R. shifts every letter one
+  place per room he had already robbed (the clerk's pad gives the rule, not the count): the wire is
+  FIPP, and four rooms back it's BELL. Two layers of decoding, and the key is the whole heist.
 
 ## Guessing and spamming
 
@@ -103,7 +106,7 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 | Dining | Photograph (moved things) | Real solve | |
 | Dining | Gear train | Real solve | |
 | Dining | Seating plan | Real solve | Logic grid. |
-| Dining | Telegraph Morse → bureau | Real solve | |
+| Dining | Telegraph Morse → shift by rooms robbed → bureau | Real solve | FIPP → BELL; counting five rooms gives a K the wheels lack. |
 | Dining | Shadow sculpture | Real solve | |
 | Dining | Bell engine tune | Real solve | Order of the rooms robbed. |
 

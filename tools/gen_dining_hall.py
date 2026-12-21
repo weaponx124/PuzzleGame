@@ -7,7 +7,9 @@ The puzzle web (see docs/DINING_HALL_REVIEW.md for the solutions and the knobs t
   photograph  four things moved since the old photo on the east wall -> sideboard drawer: large gear
   gear train  the pantry's dumbwaiter crank, three empty pegs -> dumbwaiter: the butler's notes
   seating     eight place cards, rules split over two notes -> the epergne: starting handle
-  telegraph   taps a word in Morse; the chart is by the fire -> bureau letter lock: R.'s letter
+  telegraph   taps a word in Morse; the chart is by the fire. R. wires it shifted one letter on for each
+              room he had already robbed (the clerk's pad says so): FIPP, four back, is BELL
+              -> bureau letter lock: R.'s letter
   shadows     turn the sculpture under the lamp until its shadow reads -> wine cabinet: marbles
   bell engine finale: handle + marbles, flip the gates so the marbles ring R.'s tune
 """
@@ -576,6 +578,12 @@ body("Shell", "Photograph", "photo_shape", layer=3)
 # The bureau: a four-letter lock; R.'s letter inside.
 LETTERS = list("ABDEGILNORST")
 WORD = "BELL"
+# R. never wires plain: each letter moves on one place per room he had already robbed (Study, Gadget
+# Room, Music Wing, garden). Counting the Dining Hall too gives letters the wheels don't carry.
+ROBBED = 4
+WIRE = "".join(chr((ord(c) - 65 + ROBBED) % 26 + 65) for c in WORD)
+assert WIRE == "FIPP"
+assert any(chr((ord(c) - 65 - ROBBED - 1) % 26 + 65) not in "ABDEGILNORST" for c in WIRE)
 CODE = [LETTERS.index(c) for c in WORD]
 bevel("bureau_body", E("mat_wood_polished"), (1.0, 0.8, 0.5), 0.02)
 bevel("bureau_top", E("mat_wood_polished"), (1.0, 0.25, 0.22), 0.015)
@@ -841,7 +849,7 @@ sub("tg_knob", "SphereMesh", material=E("mat_velvet"), radius=0.018, height=0.03
 emissive("tg_lamp_mat", (1.0, 0.85, 0.5, 1), 0.1)
 sub("tg_lamp", "SphereMesh", material=S("tg_lamp_mat"), radius=0.03, height=0.06)
 boxshape("tg_shape", (0.4, 0.25, 0.3))
-N("Telegraph", "Node3D", position=(TG_X - 0.1, 0.78, -3.15), script=E("telegraph"), message=q("BELL"),
+N("Telegraph", "Node3D", position=(TG_X - 0.1, 0.78, -3.15), script=E("telegraph"), message=q(WIRE),
   lamp_path=Raw('NodePath("Lamp")'), heard_flag=sn("telegraph_heard"), tape_item=E("it_tape"),
   tape_anchor=Raw('NodePath("TapeAnchor")'))
 mesh("Base", "Telegraph", "tg_base", (0, 0.02, 0))
@@ -856,6 +864,11 @@ N("TapeAnchor", "Marker3D", "Telegraph", position=(0.3, 0.0, 0.08))
 body("Hitbox", "Telegraph", "tg_shape", (0, 0.1, 0), layer=2)
 label("Card", "TelegraphDesk", "WIRE FROM R.", (0.35, 0.785, 0.1), 0.00035, font="font_hand", fs=64,
       color=(0.15, 0.1, 0.08, 1), rot=(-90, 0, 0))
+readable("ClerkPad", "TelegraphDesk", (0.33, 0.782, -0.12), (0, -6, 0), "The telegraph clerk's pad",
+         "Note for his Lordship. The gentleman who signs himself R. never wires plain. He was quite "
+         "cheerful about it on the line: \"Every letter I send moves on down the alphabet, one place for "
+         "each of Whitlock's rooms I have already emptied.\" Past Z he starts again at A.\n\n"
+         "— A. Pratt, clerk", mesh_id="pad_mesh")
 
 # ================================================================ pantry: the shadow sculpture
 # A lamp on the west wall throws the sculpture's shadow on the east wall. Only at one angle of its
@@ -999,7 +1012,11 @@ hints = [
       "Pull the lever on the telegraph in the pantry. The Morse chart hangs by the fireplace.",
       "One of you watches the telegraph's lamp and calls out short and long; the other reads the chart. "
       "Playing alone? The telegraph prints a ticker tape you can carry to the chart.",
-      "The word is BELL."]),
+      "The wire comes out as nonsense, and the wheels don't even carry its letters: R. never wires plain. "
+      "Read the clerk's pad on the telegraph desk.",
+      "One place per room R. had already emptied: the study, the gadget room, the music wing and the "
+      "garden. Move each letter four places back.",
+      "The wire is FIPP; four letters back, the word is BELL."]),
     ("Shadow", "The wine cabinet", "", "wine_open", "WineCabinet",
      ["The wine cabinet in the pantry wants three figures. \"Ask the lamp.\"",
       "The lamp on the pantry's west wall throws the brass sculpture's shadow on the east wall.",

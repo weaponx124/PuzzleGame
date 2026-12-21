@@ -153,7 +153,9 @@ gear → the pantry's gear train, with the small gear from the pantry counter an
 the mantel (`GearBoard`, `gears_turned`) → the dumbwaiter rises with the butler's notes. Her
 Ladyship's seating note (mantel) + the butler's notes → the place cards (`SeatingPlan`,
 `seating_done`) → the épergne's lid lifts on the starting handle. The telegraph in the pantry taps
-BELL (`Telegraph`; solo it prints a tape) and the Morse chart hangs by the fire → the bureau's
+FIPP (`Telegraph`; solo it prints a tape) and the Morse chart hangs by the fire; the clerk's pad on
+the telegraph desk says R. shifts each letter one place per room he had already robbed, so four
+back → BELL → the bureau's
 letter lock (`Dial`s with `symbols` + `CodeLock`, `bureau_open`) → R.'s letter with the tune.
 Huddle: the shadow of the brass sculpture under the pantry lamp reads 742 at one angle of its
 turntable (`Swivel` in a `SwivelSet`, `shadow_aligned`) → the wine cabinet's keypad (`wine_open`)

@@ -742,6 +742,15 @@ height = 0.06
 [sub_resource type="BoxShape3D" id="tg_shape"]
 size = Vector3(0.4, 0.25, 0.3)
 
+[sub_resource type="ArrayMesh" id="pad_mesh"]
+script = ExtResource("bevel")
+material = ExtResource("mat_paper")
+size = Vector3(0.16, 0.002, 0.11)
+bevel = 0.0003
+
+[sub_resource type="BoxShape3D" id="pad_mesh_shape"]
+size = Vector3(0.24, 0.08, 0.19)
+
 [sub_resource type="CylinderMesh" id="pedestal"]
 material = ExtResource("mat_stone")
 top_radius = 0.16
@@ -3105,7 +3114,7 @@ shape = SubResource("desk_shape")
 [node name="Telegraph" type="Node3D" parent="."]
 position = Vector3(8.2, 0.78, -3.15)
 script = ExtResource("telegraph")
-message = "BELL"
+message = "FIPP"
 lamp_path = NodePath("Lamp")
 heard_flag = &"telegraph_heard"
 tape_item = ExtResource("it_tape")
@@ -3163,6 +3172,26 @@ font_size = 160
 outline_size = 13
 modulate = Color(0.09, 0.06, 0.048, 1)
 outline_modulate = Color(0.09, 0.06, 0.048, 1)
+
+[node name="ClerkPad" type="Node3D" parent="TelegraphDesk"]
+position = Vector3(0.33, 0.782, -0.12)
+rotation_degrees = Vector3(0, -6, 0)
+script = ExtResource("readable")
+title = "The telegraph clerk's pad"
+text = "Note for his Lordship. The gentleman who signs himself R. never wires plain. He was quite cheerful about it on the line: \"Every letter I send moves on down the alphabet, one place for each of Whitlock's rooms I have already emptied.\" Past Z he starts again at A.
+
+— A. Pratt, clerk"
+
+[node name="Paper" type="MeshInstance3D" parent="TelegraphDesk/ClerkPad"]
+mesh = SubResource("pad_mesh")
+
+[node name="Hitbox" type="StaticBody3D" parent="TelegraphDesk/ClerkPad"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="TelegraphDesk/ClerkPad/Hitbox"]
+position = Vector3(0, 0.03, 0)
+shape = SubResource("pad_mesh_shape")
 
 [node name="Pedestal" type="Node3D" parent="."]
 position = Vector3(7, 0, -1.7)
@@ -3466,7 +3495,7 @@ spot = NodePath("../../Epergne")
 script = ExtResource("hint")
 title = "The bureau lock"
 done_flag = &"bureau_open"
-tiers = PackedStringArray("The bureau by the pantry door has four letter wheels: \"The wired word\".", "Pull the lever on the telegraph in the pantry. The Morse chart hangs by the fireplace.", "One of you watches the telegraph's lamp and calls out short and long; the other reads the chart. Playing alone? The telegraph prints a ticker tape you can carry to the chart.", "The word is BELL.")
+tiers = PackedStringArray("The bureau by the pantry door has four letter wheels: \"The wired word\".", "Pull the lever on the telegraph in the pantry. The Morse chart hangs by the fireplace.", "One of you watches the telegraph's lamp and calls out short and long; the other reads the chart. Playing alone? The telegraph prints a ticker tape you can carry to the chart.", "The wire comes out as nonsense, and the wheels don't even carry its letters: R. never wires plain. Read the clerk's pad on the telegraph desk.", "One place per room R. had already emptied: the study, the gadget room, the music wing and the garden. Move each letter four places back.", "The wire is FIPP; four letters back, the word is BELL.")
 spot = NodePath("../../Bureau")
 
 [node name="Shadow" type="Node" parent="Hints"]

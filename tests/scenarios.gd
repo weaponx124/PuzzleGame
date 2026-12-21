@@ -213,6 +213,13 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(9.0, 1.5, -1.7))
 			await physics_frames(2)
 			await frames(4)
+		"dining_clerk":  # P1 looks down at the telegraph desk (pad, card); P2 reads the clerk's pad
+			player(0).global_position = Vector3(8.2, 0, -2.3)
+			player(0).face_point(Vector3(8.4, 0.78, -3.25))
+			L.get_node("TelegraphDesk/ClerkPad").interact(player(1))
+			await physics_frames(2)
+			await tree.create_timer(1.0).timeout
+			await frames(2)
 		"dining_shadow":  # the sculpture turned to its mark: the digits on the east wall
 			var sc := L.get_node("ShadowSet/Sculpture") as Swivel
 			sc.step = sc.target

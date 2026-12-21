@@ -25,7 +25,7 @@ Open from the start, so both players have work straight away: the photograph, th
 photograph ──► sideboard drawer: LARGE GEAR ─┐
 mantel: medium gear, pantry: small gear ─────┴─► gear train ──► dumbwaiter: butler's notes ─┐
 mantel: her Ladyship's note ─────────────────────────────────────────────────────────────────┴─► seating ──► épergne: STARTING HANDLE ─┐
-telegraph (pantry) + Morse chart (by the fire) ──► bureau letter lock ──► R.'s letter: THE TUNE ───────────────────────────────────────┤
+telegraph (pantry) + Morse chart + clerk's pad ──► bureau letter lock ──► R.'s letter: THE TUNE ───────────────────────────────────────┤
 shadow sculpture (pantry) ──► wine cabinet keypad ──► MARBLES ─────────────────────────────────────────────────────────────────────────┴─► bell engine (finale)
 ```
 
@@ -137,7 +137,13 @@ the fireplace in the dining room. Pull the lever and it taps a word twice: the s
 short and long, and a lamp flashes with each. The word goes into the **bureau's letter lock**
 (four wheels, "The wired word").
 
-**Answer:** BELL (− · · · / · / · − · · / · − · ·).
+**The twist:** R. never wires plain. The telegraph taps **FIPP**. The clerk's pad on the telegraph
+desk says each letter "moves on down the alphabet, one place for each of Whitlock's rooms I have
+already emptied": the Study, the Gadget Room, the Music Wing and the garden, so four places. Counting
+the Dining Hall as well gives ADKK, and the wheels carry no K, so the trap corrects itself. FIPP is
+also undiallable (no F or P), which tells players the raw wire isn't the word.
+
+**Answer:** BELL. The wire is FIPP (· · − · / · · / · − − · / · − − ·).
 
 **Reward:** the bureau's flap drops: **R.'s letter**, with the finale's tune ("Ring my bells in
 the order I robbed you, and finish where we began").

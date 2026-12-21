@@ -255,6 +255,25 @@ func test_telegraph_prints_tape_solo() -> void:
 	check(get_tree_dropped(&"ticker_tape").is_empty(), "none while one is in the pocket")
 
 
+func test_wire_is_shifted_one_place_per_room_robbed() -> void:
+	await _to_dining()
+	var tg: Telegraph = node("Telegraph")
+	check_eq(tg.message, "FIPP", "R. never wires plain")
+	var lock: CodeLock = node("Bureau/BureauLock/Lock")
+	var wheels: PackedStringArray = lock.dials[0].symbols
+	var plain := ""
+	for ch in tg.message:
+		plain += char((ch.unicode_at(0) - 65 - 4 + 26) % 26 + 65)
+	check_eq(plain, "BELL", "four rooms robbed before: four places back")
+	var off := false
+	for ch in tg.message:
+		off = off or not wheels.has(ch)
+	check(off, "the wire as tapped can't be dialled")
+	var pad: Readable = node("TelegraphDesk/ClerkPad")
+	check("one place for" in pad.text and "already emptied" in pad.text, "the clerk's pad gives the rule, not the count")
+	check(not ("BELL" in pad.text) and not ("four" in pad.text), "and not the answer")
+
+
 func test_bureau_opens_on_the_wired_word() -> void:
 	await _to_dining()
 	var letter: Readable = node("Bureau/RLetter")
