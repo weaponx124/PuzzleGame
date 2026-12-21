@@ -4,7 +4,9 @@ extends Node3D
 ## instruments taking turns (`leader` plays notes 1, 3, 5..., `follower` 2, 4, 6...). In co-op
 ## each note must come within `window` seconds of the last, too quick to walk between the
 ## instruments, so one player sits at each and they call "you" and "me". Solo has no clock.
-## A wrong note, or the wrong instrument, starts the tune again. Sets `solved_flag`.
+## A wrong note, or the wrong instrument, starts the tune again; a few of those in a row jam the
+## duet for a while (`GuessGuard`), so the tune can't be found by trying keys note by note.
+## Sets `solved_flag`.
 
 signal solved
 signal progressed(step: int)
@@ -18,6 +20,7 @@ signal progressed(step: int)
 var step := 0
 var is_solved := false
 var _last := -1000.0
+var guard: GuessGuard
 
 
 func _ready() -> void:
@@ -39,6 +42,11 @@ func expected_keys() -> NoteKeys:
 func _on_note(i: int, player: Node, keys: NoteKeys) -> void:
 	if is_solved:
 		return
+	if guard == null:
+		guard = GuessGuard.for_node(self)
+	if not guard.allow(player, keys):
+		step = 0
+		return
 	var late := step > 0 and not GameState.solo and _now() - _last > window
 	if late:
 		step = 0
@@ -50,11 +58,13 @@ func _on_note(i: int, player: Node, keys: NoteKeys) -> void:
 		progressed.emit(step)
 		if step == tune.size():
 			is_solved = true
+			guard.right()
 			get_tree().create_timer(0.9).timeout.connect(_announce)
 		return
 	var restart := keys == get_node(leader) and i == tune[0]
 	if step > 0 and not restart:
 		Sfx.play_at(&"deny", keys, -6.0)
+		guard.wrong(player, keys)
 	step = 1 if restart else 0
 	_last = _now()
 

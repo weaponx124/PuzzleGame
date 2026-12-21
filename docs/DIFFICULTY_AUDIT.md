@@ -32,6 +32,9 @@ Rules for climbing the curve:
   shows the plaque upside down (read naively the signs give 7 6 8 1, not 1867), and the sliding
   tiles carry letters with no picture to match. The tag above them says "PROPERTY OF ________",
   so players must work out that the eight letters spell WHITLOCK.
+- The Music Wing was tightened next: the music box used to play the duet exactly as it had to be
+  played. Now it has a "patent retrograde movement" (engraved in its lid, crank turning the wrong
+  way) and plays the tune last note first. Copied as heard, the duet fails on its first note.
 
 ## Guessing and spamming
 
@@ -45,7 +48,8 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 - A few wrong attempts in a row are free (3 in tiers 1-2, then 2). The next one **jams** the
   mechanism for 10 s, then 20, 40, 60. A right answer gives one free try back.
 - Guarded now: the globe, both clocks (door, mantel), the forgery's canvas, the mouse's runs, the
-  dining-room photograph's objects, the pond's wrong stones (the sluice jams).
+  dining-room photograph's objects, the pond's wrong stones (the sluice jams), the duet (a wrong note
+  mid-tune counts).
 - Not guarded, because the answer space is too big to brute-force (or the trying is the game):
   number and letter locks (1000+ combinations), the seating plan, the gnomes (512, no per-gnome
   feedback), pairs and Simon (memory games), the pipes, mirrors, tiles and gears (live feedback is
@@ -86,7 +90,7 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 | Music | Bird memory cards | Real solve | |
 | Music | Glasses by ear | Real solve | The card says which pipe goes with which glass; the work is matching pitch. |
 | Music | Harp from the record | Real solve | ✔ Second pass. |
-| Music | Organ/piano duet | Real solve | |
+| Music | Organ/piano duet | Real solve | The box plays it backwards (retrograde): reverse, then split organ/piano. Guarded. |
 | Courtyard | Stepping stones | Real solve | ✔ Second pass. |
 | Courtyard | Hedge maze with a caller | Real solve | |
 | Greenhouse | Marble maze | Real solve | |

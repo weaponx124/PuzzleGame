@@ -74,6 +74,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_ten.png" id="tex_card_ten"]
 [ext_resource type="Script" path="res://scripts/puzzles/gramophone_speed.gd" id="gramophone_speed"]
 
+
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.02, 0.03, 0.07, 1)
@@ -1180,6 +1181,8 @@ radial_segments = 12
 [sub_resource type="BoxShape3D" id="speed_shape"]
 size = Vector3(0.11, 0.11, 0.04)
 
+
+
 [node name="MusicRoom" type="Node3D"]
 script = ExtResource("level")
 title = "The Music Room"
@@ -1808,7 +1811,7 @@ view_offset = Vector3(0.14, 0.27, 0.32)
 focus_offset = Vector3(0.03, 0.06, 0)
 prompt = "Inspect music box"
 clue_title = "The music box"
-clue_text = "An inlaid music box with a row of six jewels across its front. Its pinned cylinder is gone, and so is the key that winds it."
+clue_text = "An inlaid music box with a row of six jewels across its front. Engraved inside the lid: \"Whitlock's Patent Retrograde Movement\". Its pinned cylinder is gone, and so is the key that winds it."
 
 [node name="Base" type="MeshInstance3D" parent="MusicBox"]
 position = Vector3(0, 0.05, 0)
@@ -1870,9 +1873,10 @@ mesh = SubResource("mb_shaft")
 position = Vector3(0.17, 0.05, 0)
 script = ExtResource("music_box")
 requires_flag = &"crank_fitted"
-tune = PackedInt32Array(4, 2, 3, 1, 2, 0)
+tune = PackedInt32Array(0, 2, 1, 3, 2, 4)
 cylinder_flag = &"cylinder_placed"
 heard_flag = &"tune_heard"
+crank_turn = 720.0
 
 [node name="Crank" type="Node3D" parent="MusicBox/Winder"]
 
@@ -2516,7 +2520,7 @@ script = ExtResource("hint")
 title = "The duet"
 requires_flag = &"tune_heard"
 done_flag = &"organ_solved"
-tiers = PackedStringArray("The organ's keys are the colours of the music box jewels, and so are the piano's.", "\"The organ leads; the piano answers\": the tune alternates, organ first, then piano, then organ.", "Amethyst (organ), emerald (piano), sapphire (organ), amber (piano), emerald (organ), ruby (piano).", "Together, each note follows quickly on the last. Playing alone? Take your time: walk between them.")
+tiers = PackedStringArray("The organ's keys are the colours of the music box jewels, and so are the piano's.", "\"The organ leads; the piano answers\": the tune alternates, organ first, then piano, then organ.", "Read the engraving inside the music box lid. A retrograde movement runs backwards, like a planet that seems to wander back across the sky.", "The box plays the duet last note first. Turn its tune round, then share it out: organ, piano, organ, piano...", "Amethyst (organ), emerald (piano), sapphire (organ), amber (piano), emerald (organ), ruby (piano).", "Together, each note follows quickly on the last. Playing alone? Take your time: walk between them.")
 spot = NodePath("../../Duet")
 
 [node name="Spawns" type="Node3D" parent="."]
@@ -3148,7 +3152,7 @@ view_offset = Vector3(0, 1.5, 0.78)
 focus_offset = Vector3(0, 1, 0)
 prompt = "Look at the glasses"
 clue_title = "Lady Whitlock's musical glasses"
-clue_text = "Six crystal glasses on the drinks cabinet, three tied with ribbons: ruby, emerald, sapphire. A card: \"Each ribbon sings with the organ pipe of its own colour.\" More water, lower note."
+clue_text = "Six crystal glasses on the drinks cabinet, three tied with ribbons: ruby, emerald, sapphire. A card: \"Each ribbon sings with the organ pipe of its own colour.\""
 
 [node name="Top" type="MeshInstance3D" parent="DrinksCabinet"]
 position = Vector3(0, 0.9, 0)
@@ -3600,3 +3604,14 @@ text = "r.p.m."
 font_size = 64
 outline_size = 0
 modulate = Color(0.96, 0.86, 0.5, 1)
+
+[node name="Maker" type="Label3D" parent="MusicBox/LidHinge"]
+font = ExtResource("font_serif")
+position = Vector3(0, -0.0045, 0.09)
+rotation_degrees = Vector3(90, 0, 0)
+pixel_size = 0.0002
+text = "WHITLOCK'S PATENT
+RETROGRADE MOVEMENT"
+font_size = 64
+outline_size = 0
+modulate = Color(0.95, 0.78, 0.4, 1)

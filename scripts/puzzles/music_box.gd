@@ -17,6 +17,9 @@ signal played
 @export var jewel_spacing := 0.032
 @export var missing_crank_hint := "The winding key is missing"
 @export var journal_title := "The music box tune"
+## Degrees the `Crank` child turns per play. Positive turns it the "wrong" way round: the music
+## wing's box has a retrograde movement and plays its tune last note first.
+@export var crank_turn := -720.0
 ## Where to build the row of jewels (an empty Node3D on the box's front).
 @export var jewels_path: NodePath = ^"../Jewels"
 
@@ -90,7 +93,7 @@ func play() -> void:
 	_tween = create_tween()
 	var crank := get_node_or_null("Crank") as Node3D
 	if crank:
-		_tween.tween_property(crank, "rotation_degrees:x", crank.rotation_degrees.x - 720.0, 0.6)
+		_tween.tween_property(crank, "rotation_degrees:x", crank.rotation_degrees.x + crank_turn, 0.6)
 	for n in tune:
 		_tween.tween_callback(_ring.bind(n))
 		_tween.tween_interval(note_gap)

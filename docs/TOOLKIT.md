@@ -216,11 +216,14 @@ pipe of its own colour": play the organ key, pour until the glass matches (`Tune
 cabinet's cupboard opens on the needle tin → gramophone (`needle_fitted`) → Whitlock's record
 (`record_heard`; only at 78 r.p.m. on its `GramophoneSpeed` knob, which starts at 45 so Whitlock drawls) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case
 at the harp's foot → fallboard key → piano fallboard (`fallboard_open`). Cylinder + winding key in
-the music box → its tune (`tune_heard`) → `Duet`: organ leads, piano answers, quickly in co-op
-(`organ_solved`) → conservatory doors. Valuables: pearls (music box drawer), emerald brooch (organ
+the music box → its tune (`tune_heard`). The box is engraved "Whitlock's Patent Retrograde
+Movement" inside the lid and its crank turns the wrong way (`MusicBox.crank_turn`): it plays the duet
+last note first, so the tune as heard is a trap → turn it round → `Duet`: organ leads, piano answers,
+quickly in co-op, with a `GuessGuard` against key-by-key hunting (`organ_solved`) → conservatory doors. Valuables: pearls (music box drawer), emerald brooch (organ
 drawer), silver baton (on the piano). Reached by the ladder in the gadget vault once the vault
 card is read (`final_card_read`). The bird textures come from `tools/gen_music_textures.py`; the
-parlour, its cards and glasses from the one-off `tools/convert_music_wing.py`.
+parlour, its cards and glasses from the one-off `tools/convert_music_wing.py`; the retrograde
+music box from `tools/convert_music_tighten.py`.
 
 ## Example chain (gadget room)
 

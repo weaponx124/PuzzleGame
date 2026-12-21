@@ -5,6 +5,8 @@ extends TestCase
 
 const MUSIC := "res://scenes/levels/music_room.tscn"
 const TUNE := [4, 2, 3, 1, 2, 0]
+## What the music box plays: its "retrograde movement" runs the duet last note first.
+const HEARD := [0, 2, 1, 3, 2, 4]
 const HARP := [2, 4, 0, 3]
 
 
@@ -252,7 +254,9 @@ func test_music_box_needs_cylinder_and_key() -> void:
 	var entry: Array = GameState.journal.filter(func(e: Dictionary) -> bool: return e.title == "The music box tune")
 	check_eq(entry.size(), 1, "tune written to the journal")
 	if entry.size() == 1:
-		check("Amethyst, Emerald, Sapphire, Amber, Emerald, Ruby" in String(entry[0].text), "jewels named in order")
+		check("Ruby, Emerald, Amber, Sapphire, Emerald, Amethyst" in String(entry[0].text),
+			"jewels named in the order heard (the duet backwards): %s" % entry[0].text)
+	check_eq(Array(box.tune), HEARD, "the box plays the duet back to front")
 	var pearls: Pickup = node("MusicBox/TuneDrawer/PearlNecklace")
 	check(pearls.is_pickable(), "the little drawer's pearls are reachable")
 	await click_part(p, pearls)
@@ -387,6 +391,29 @@ func test_wrong_notes_dont_open() -> void:
 	await _duet(null, null, 0.05)
 	await tree.create_timer(1.2).timeout
 	check(GameState.get_flag(&"organ_solved"), "then the whole duet counts")
+
+
+func test_duet_as_heard_fails_and_spamming_jams() -> void:
+	await _to_music()
+	GameState.set_flag(&"fallboard_open")
+	var duet: Duet = node("Duet")
+	var organ: NoteKeys = node("OrganKeys/Keys")
+	var piano: NoteKeys = node("PianoKeys/Keys")
+	# Copied straight from the music box, the duet never gets going.
+	for k in HEARD.size():
+		(organ if k % 2 == 0 else piano).key_pressed(HEARD[k], null)
+	check_eq(duet.step, 0, "the tune as heard is the trap")
+	# Hunting for the second note key by key jams the duet.
+	for i in [0, 1, 3, 4, 5]:
+		organ.key_pressed(TUNE[0], null)
+		piano.key_pressed(i, null)
+	check(duet.guard != null and duet.guard.jammed(), "trying every key jams it")
+	organ.key_pressed(TUNE[0], null)
+	check_eq(duet.step, 0, "jammed: notes don't count")
+	duet.guard = null
+	await _duet(null, null, 0.05)
+	await tree.create_timer(1.2).timeout
+	check(GameState.get_flag(&"organ_solved"), "once it frees up, the right tune opens the doors")
 
 
 func test_three_valuables() -> void:
