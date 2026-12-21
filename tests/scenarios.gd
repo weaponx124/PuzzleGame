@@ -302,6 +302,12 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(-7.4, 0.0, 9.6))
 			await physics_frames(2)
 			await frames(4)
+		"greenhouse_almanac":  # P1 reads the almanac; P2 reads the marigold label
+			L.get_node("PottingBench/Almanac").interact(player(0))
+			GameState.set_flag(&"beds_watered")
+			L.get_node("MarigoldBed/MarigoldLabel").interact(player(1))
+			await tree.create_timer(1.0).timeout
+			await frames(2)
 		"greenhouse_gnomes":  # P1 by Sleepy looking up at the gazebo's cockerel; P2 by the Reader and the shadows
 			player(0).global_position = Vector3(-3.0, 0, 9.0)
 			player(0).face_point(Vector3(8.5, 6.4, 18.4))

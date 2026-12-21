@@ -89,7 +89,7 @@ func test_pond_drains_only_for_two() -> void:
 	check(not shears.is_pickable(), "shears under water")
 	await _stand(a, Vector3(-5.2, 0.0, 11.0), node("LilyLabel").global_position)
 	await tap(a, &"interact")
-	check(not a.reading_text.contains("seven"), "the lily label can't be read under water")
+	check(not a.reading_text.contains("two hours"), "the lily label can't be read under water")
 	await tap(a, &"back")
 	a.global_position = Vector3(-6.5, 0.0, 13.75)
 	await physics_frames(4)
@@ -116,7 +116,7 @@ func test_pond_drains_only_for_two() -> void:
 	await _stand(a, Vector3(-5.2, 0.0, 11.0), lily.global_position)
 	check(a.focused == lily, "the water lily's label on the pond bed (focus %s)" % [a.focused])
 	await tap(a, &"interact")
-	check(a.reading_text.contains("seven"), "readable once the pond is drained: opens at seven")
+	check(a.reading_text.contains("two hours before the marigold"), "readable once the pond is drained")
 	await tap(a, &"back")
 	await _stand(a, Vector3(-5.2, 0.0, 11.35), shears.global_position)
 	check(a.focused == shears, "shears in reach from the pond's edge (focus %s)" % [a.focused])
@@ -226,7 +226,7 @@ func test_briars_whack_game() -> void:
 	await _stand(p, Vector3(1.45, 0, -2.85), glory.global_position)
 	check(p.focused == glory, "the morning glory's label, uncovered (focus %s)" % [p.focused])
 	await tap(p, &"interact")
-	check(p.reading_text.contains("five"), "morning glory opens at five")
+	check(p.reading_text.contains("cock-crow"), "morning glory opens at cock-crow")
 
 
 func test_briars_grow_back_if_too_slow() -> void:
@@ -255,7 +255,7 @@ func test_glory_label_hidden_until_cut() -> void:
 	var p := player(0)
 	(node("GloryLabel") as Readable).interact(p)
 	check_eq(p.state, Player.State.READ, "you can try to read it")
-	check(not p.reading_text.contains("five"), "but the briars hide the hour")
+	check(not p.reading_text.contains("cock-crow"), "but the briars hide the hour")
 	check(GameState.journal.filter(func(e: Dictionary) -> bool: return String(e.get("text", "")).contains("Ipomoea")).is_empty(),
 		"nothing in the journal")
 
@@ -380,7 +380,7 @@ func test_sprinklers_wash_the_marigold_label() -> void:
 	var p := player(0)
 	var label: Readable = node("MarigoldBed/MarigoldLabel")
 	label.interact(p)
-	check(not p.reading_text.contains("nine"), "the marigold label is caked in mud")
+	check(not p.reading_text.contains("four hours"), "the marigold label is caked in mud")
 	await tap(p, &"back")
 	var sock: ItemSocket = node("MarigoldBed/Socket")
 	p.inventory.add(item("sprinkler_rose"))
@@ -401,7 +401,7 @@ func test_sprinklers_wash_the_marigold_label() -> void:
 	await tree.create_timer(3.6).timeout
 	check((node("MarigoldBed/Mud") as FlagMover).done, "the mud washes off")
 	label.interact(p)
-	check(p.reading_text.contains("nine"), "pot marigold opens at nine")
+	check(p.reading_text.contains("four hours after the morning glory"), "pot marigold: four hours after the glory")
 	await tap(p, &"back")
 	await _set_pipes({})
 	check(not GameState.get_flag(&"beds_flowing"), "turn the pipes away and the bed's water stops")
@@ -424,9 +424,13 @@ func test_flower_clock_gives_the_valve_wheel() -> void:
 	await _to_greenhouse()
 	var lock: CodeLock = node("FlowerClock/Rings/Lock")
 	var rings: Array = (node("FlowerClock/Rings") as RingStack).rings
-	check(String((node("MarigoldBed/MarigoldLabel") as Readable).text).contains("nine"), "marigold opens at nine")
-	check(String((node("LilyLabel") as Readable).text).contains("seven"), "water lily at seven")
-	check(String((node("GloryLabel") as Readable).text).contains("five"), "morning glory at five")
+	# No label gives a plain hour: they chain from cock-crow, and the almanac says when that is.
+	check(String((node("MarigoldBed/MarigoldLabel") as Readable).text).contains("four hours after the morning glory"), "marigold: glory + 4")
+	check(String((node("LilyLabel") as Readable).text).contains("two hours before the marigold"), "water lily: marigold - 2")
+	check(String((node("GloryLabel") as Readable).text).contains("cock-crow"), "morning glory at cock-crow")
+	check(String((node("PottingBench/Almanac") as Readable).text).contains("crows at five"), "the almanac anchors cock-crow")
+	for path in ["MarigoldBed/MarigoldLabel", "LilyLabel", "GloryLabel"]:
+		check(not String((node(path) as Readable).text).contains("o'clock"), "%s gives no plain hour" % path)
 	check_eq([rings[0][lock.code[0]], rings[1][lock.code[1]], rings[2][lock.code[2]]], ["V", "IX", "VII"],
 		"by the planting plan: outer morning glory V, middle marigold IX, inner water lily VII")
 	check(not level().has_node("FlowerClock/Key"), "the clock itself doesn't say which flower is which")

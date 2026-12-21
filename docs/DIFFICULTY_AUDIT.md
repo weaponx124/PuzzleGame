@@ -35,6 +35,9 @@ Rules for climbing the curve:
 - The Music Wing was tightened next: the music box used to play the duet exactly as it had to be
   played. Now it has a "patent retrograde movement" (engraved in its lid, crank turning the wrong
   way) and plays the tune last note first. Copied as heard, the duet fails on its first note.
+- Courtyard & Greenhouse: the gnomes and pond stones were already riddles with traps. The flower
+  clock's labels used to print each hour; now they time each flower against another, and the
+  anchor (the gazebo cockerel crows at five) is only in the almanac: plan → labels → almanac.
 
 ## Guessing and spamming
 
@@ -96,7 +99,7 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 | Greenhouse | Marble maze | Real solve | |
 | Greenhouse | Briars (whack game) | Action | |
 | Greenhouse | Pipes I / II | Real solve | |
-| Greenhouse | Flower clock (plan → labels → rings) | Real solve | Three-way cross-reference. |
+| Greenhouse | Flower clock (plan → labels → almanac → rings) | Real solve | Labels give relative hours (cock-crow, +4 h, −2 h); the almanac anchors cock-crow at five. |
 | Dining | Photograph (moved things) | Real solve | |
 | Dining | Gear train | Real solve | |
 | Dining | Seating plan | Real solve | Logic grid. |

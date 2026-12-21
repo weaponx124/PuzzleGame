@@ -2593,7 +2593,7 @@ title = "Plant label"
 text = "Nymphaea alba
 White water lily
 
-Opens at seven o'clock."
+Opens two hours before the marigold."
 requires_flag = &"pond_drained"
 locked_text = "A slate plant label lies on the bottom of the pond. Through the ripples you can't make out a word."
 
@@ -3015,7 +3015,9 @@ with notes by Lord Whitlock
 
 \"A flower clock keeps time without a spring: each bloom opens at its own hour of the morning.\"
 
-In the margin: \"Mine keeps the valve wheel for the water main. Set each ring to the hour its flower opens. Which flower grows in which ring I painted on the planting plan, and the hours are on the labels in the beds: a burglar would need both.\""
+In the margin: \"Mine keeps the valve wheel for the water main. Set each ring to the hour its flower opens. Which flower grows in which ring I painted on the planting plan; the labels in the beds keep the hours, after a fashion. A burglar would need all of it.\"
+
+Lower down: \"The old cockerel on the gazebo crows at five sharp, and the whole garden wakes by him.\""
 
 [node name="Cover" type="MeshInstance3D" parent="PottingBench/Almanac"]
 mesh = SubResource("almanac")
@@ -3583,7 +3585,7 @@ title = "Plant label"
 text = "Ipomoea purpurea
 Morning glory
 
-Opens at five o'clock."
+Opens at cock-crow."
 requires_flag = &"briars_cut"
 locked_text = "There's a plant label on the trellis, but the briars are too thick to read it through."
 
@@ -5771,7 +5773,7 @@ title = "Plant label"
 text = "Calendula officinalis
 Pot marigold
 
-Opens at nine o'clock."
+Opens four hours after the morning glory."
 requires_flag = &"beds_watered"
 locked_text = "A plant label stuck in the marigold bed, caked in dried mud. It could do with a good watering."
 
@@ -5883,7 +5885,7 @@ spot = NodePath("../../Briars")
 script = ExtResource("hint")
 title = "The flower clock"
 done_flag = &"flower_clock_open"
-tiers = PackedStringArray("The flower clock's rings have lost their paint. Which flower belongs to which ring?", "The planting plan over the potting bench paints the clock bed: purple trumpets outside, orange in the middle, white lilies inside. The almanac says the hours are on the plant labels.", "Purple trumpets: the morning glory on the trellis. Orange: the marigold bed. White: the water lily in the pond.", "Outer ring V, middle ring IX, inner ring VII.")
+tiers = PackedStringArray("The flower clock's rings have lost their paint. Which flower belongs to which ring?", "The planting plan over the potting bench paints the clock bed: purple trumpets outside, orange in the middle, white lilies inside.", "Purple trumpets: the morning glory on the trellis. Orange: the marigold bed. White: the water lily in the pond.", "The labels time each flower against another. Start from the one that opens at cock-crow: the almanac on the potting bench says when the cockerel crows.", "Cock-crow is five: morning glory V. The marigold four hours later, IX. The lily two hours before the marigold, VII.", "Outer ring V, middle ring IX, inner ring VII.")
 spot = NodePath("../../FlowerClock")
 
 [node name="Valve" type="Node" parent="Hints"]

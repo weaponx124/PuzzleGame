@@ -186,7 +186,10 @@ is open; its outlets are stamped only I and II, so the person at the panel needs
 watching: pipe I (`beds_flowing`, live) dribbles at the standpipe in the glasshouse, and with the
 rose `FlagGate` → `beds_watered` rinses the mud off the marigold's label. Huddle: the flower
 clock's rings have lost their paint; the planting plan in the shed paints which flower grows in
-which ring (outer morning glory V, middle marigold IX, inner water lily VII) → flower clock
+which ring, and the labels time each flower against another: the morning glory opens at cock-crow,
+the marigold four hours after it, the lily two hours before the marigold; only the almanac says the
+cockerel on the gazebo crows at five (outer morning glory V, middle marigold IX, inner water lily
+VII, `tools/convert_flower_clock_chain.py`) → flower clock
 (`RingStack` + `CodeLock`, `flower_clock_open`) → valve wheel → water main (`valve_fitted`, full
 pressure, the grid's `solve_requires`) → route to pipe II (`pipes_connected`) → the fountain out in
 the middle of the garden fills and the iron flower opens → orchid key → orchid house door
