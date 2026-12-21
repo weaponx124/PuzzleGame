@@ -7,6 +7,7 @@ extends PuzzlePart
 ## whose height is 1 m at scale 1, standing on its base at `water_base`.
 
 signal poured(water: int)
+signal resonating
 
 @export var max_water := 5
 @export var water := 0:
@@ -101,19 +102,47 @@ func pour(s: int) -> void:
 
 func ring() -> void:
 	Sfx.play_at(StringName(sound_prefix + str(note())), self)
-	if water_mesh and is_inside_tree():
+	if water_mesh and is_inside_tree() and water > 0:
+		# A brief shimmer on the water's surface. Always measured from the resting size, so quick
+		# taps can't compound it.
 		if _tween:
 			_tween.kill()
-		var base := water_mesh.scale
 		_tween = create_tween()
-		_tween.tween_property(water_mesh, "scale", Vector3(base.x * 1.06, base.y, base.z * 1.06), 0.06)
-		_tween.tween_property(water_mesh, "scale", Vector3(1, base.y, 1), 0.3).set_trans(Tween.TRANS_ELASTIC)
+		_tween.tween_method(_shimmer, 0.0, 1.0, 0.35)
+
+
+## Hum along with an instrument sounding this glass's note (see GlassSet.organ): a soft ring and
+## a longer shimmer, a moment after the note.
+func resonate() -> void:
+	if not is_inside_tree():
+		return
+	resonating.emit()
+	await get_tree().create_timer(0.2).timeout
+	Sfx.play_at(StringName(sound_prefix + str(note())), self, -12.0)
+	if water_mesh and water > 0:
+		if _tween:
+			_tween.kill()
+		_tween = create_tween()
+		_tween.tween_method(_shimmer, 0.0, 1.0, 1.2)
+
+
+func _shimmer(t: float) -> void:
+	if water_mesh == null:
+		return
+	var k := 1.0 + 0.04 * sin(t * PI * 3.0) * (1.0 - t)
+	water_mesh.scale = Vector3(k, _height(), k)
+
+
+func _height() -> float:
+	return maxf(0.004, water_height * water / float(max_water))
 
 
 func _apply() -> void:
 	if water_mesh == null:
 		return
-	var h := maxf(0.004, water_height * water / float(max_water))
+	if _tween:
+		_tween.kill()
+	var h := _height()
 	water_mesh.visible = water > 0
 	water_mesh.scale = Vector3(1, h, 1)
 	water_mesh.position.y = water_base + h / 2.0

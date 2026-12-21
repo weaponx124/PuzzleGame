@@ -49,6 +49,7 @@ var examine_stage: Node3D  ## Holds the examined item's model, in front of the e
 var examine_light: OmniLight3D  ## Soft key light so held items are always readable.
 var reading_title := ""
 var reading_text := ""
+var _read_return := State.WALK  ## Where closing the reader goes: back to the close-up, or walking.
 var journal_index := 0  ## Selected entry while the journal is open.
 var drop_progress := -1.0  ## 0..1 while Back is held in the inventory panel; -1 when not.
 
@@ -237,6 +238,8 @@ func ping() -> void:
 func begin_reading(title: String, text: String) -> void:
 	reading_title = title
 	reading_text = text
+	# Read from inside a close-up (a NotePart): put the reader back in the close-up afterwards.
+	_read_return = State.INSPECT if state == State.INSPECT and inspecting != null else State.WALK
 	_set_state(State.READ)
 
 
@@ -337,7 +340,7 @@ func _process(delta: float) -> void:
 			_process_inventory(delta)
 		State.READ:
 			if input.just_pressed(&"back") or input.just_pressed(&"interact") or input.just_pressed(&"journal"):
-				_set_state(State.WALK)
+				_set_state(_read_return if inspecting != null else State.WALK)
 		State.JOURNAL:
 			_process_journal()
 	if input.just_pressed(&"ping") and state in [State.WALK, State.INSPECT, State.EXAMINE]:
@@ -640,6 +643,10 @@ func pick_part(screen_pos: Vector2) -> PuzzlePart:
 	return null
 
 
+## How far from an inspected object a loose Pickup can lie and still be taken from its close-up.
+const LOOSE_ITEM_REACH := 0.8
+
+
 func _pick_at(screen_pos: Vector2) -> PuzzlePart:
 	var root: Node = inspecting if state == State.INSPECT else examine_stage
 	if view == null or root == null:
@@ -654,6 +661,11 @@ func _pick_at(screen_pos: Vector2) -> PuzzlePart:
 			return null
 		var it := Interactable.find_from(hit.collider)
 		if it is PuzzlePart and root.is_ancestor_of(it) and (it as PuzzlePart).is_pickable():
+			return it
+		# A loose item lying right at the thing in the close-up (a key in a clock's base) is
+		# takeable from the close-up too, even though it isn't part of that object.
+		if it is Pickup and state == State.INSPECT and (it as Pickup).is_pickable() \
+				and (it as Node3D).global_position.distance_to(inspecting.global_position) < LOOSE_ITEM_REACH:
 			return it
 		exclude.append(hit.rid)
 	return null

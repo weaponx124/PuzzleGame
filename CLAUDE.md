@@ -36,3 +36,6 @@
 - Difficulty rises room by room (`Level.tier`, docs/DIFFICULTY_AUDIT.md). No puzzle may be solvable
   by guessing or spamming: small answer spaces need a deliberate commit and a `GuessGuard`
   (scripts/core/guess_guard.gd). Never auto-solve the moment a dial or hand passes the answer.
+- Writing in a close-up is often too small to read: give every multi-line note or card inside an
+  Inspectable a `NotePart` child (click to read full-screen). A loose Pickup within 0.8 m of the
+  inspected object can be taken from its close-up, so keys in drawers and bases needn't be children.

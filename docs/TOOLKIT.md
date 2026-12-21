@@ -92,6 +92,7 @@ Their textures (globe map, coat of arms, book spines, projected slides) come fro
 | Script | Behaviour | Key settings |
 |---|---|---|
 | `Readable` | A note or card. Read it full-screen; it's copied to the shared journal (J / D-pad ↓). Needs a layer-2 hitbox. Until `requires_flag` is on it shows `locked_text` instead (a label under water, caked in mud, behind briars) and goes in no journal | `title`, `text`, `add_to_journal`, `read_flag` (set when first read), `requires_flag`, `locked_text` |
+| `NotePart` | Writing inside a close-up (a note, card or label) that's small on screen: a child of its Label3D. Click it in the close-up to read it full-screen; closing the reader goes back to the close-up. Builds its own hitbox over the label and takes the label's text. Any multi-line writing in a close-up should have one (`tools/convert_note_parts.py`) | `title`, `text` (defaults to the label's), `add_to_journal` (off: the close-up's clue usually covers it) |
 | `Hint` (plain Node, put them under a `Hints` node) | Tiered hints in the pause menu while the puzzle is open: `requires_flag` set and `done_flag` not | `title`, `tiers`, `requires_flag`, `done_flag` |
 | `Ping` | Placed by players (F / D-pad ↑); the partner sees it through walls and as an edge arrow | — |
 
@@ -216,7 +217,8 @@ the bird print. The piano bench is a memory game (`PairsGame`): three cards show
 three a bird's name, and only the bird print in the parlour says which shape is which
 (`bench_open`): a call-out through the arch → music cylinder. Glasses: three of the six glasses on
 the drinks cabinet wear ribbons (ruby, emerald, sapphire) and "each ribbon sings with the organ
-pipe of its own colour": play the organ key, pour until the glass matches (`TuneGlass` +
+key of its own colour": play the organ key, pour until the glass matches; a glass tuned to the note
+being played hums along and shivers (`GlassSet.organ`, `TuneGlass.resonate`) (`TuneGlass` +
 `GlassSet`, `glasses_tuned`; one at the organ, one at the glasses, or walk between them solo) → the
 cabinet's cupboard opens on the needle tin → gramophone (`needle_fitted`) → Whitlock's record
 (`record_heard`; only at 78 r.p.m. on its `GramophoneSpeed` knob, which starts at 45 so Whitlock drawls) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case

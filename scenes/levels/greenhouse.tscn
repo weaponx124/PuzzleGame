@@ -67,6 +67,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/generated/pond_dragonfly.png" id="tex_pond_dragonfly"]
 [ext_resource type="Texture2D" path="res://assets/textures/generated/pond_heron.png" id="tex_pond_heron"]
 [ext_resource type="Texture2D" path="res://assets/textures/generated/pond_fish.png" id="tex_pond_fish"]
+[ext_resource type="Script" path="res://scripts/interaction/note_part.gd" id="note_part"]
 
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
@@ -1865,6 +1866,8 @@ roughness = 0.9
 [sub_resource type="QuadMesh" id="pond_fish_quad"]
 material = SubResource("pond_fish_mat")
 size = Vector2(0.4, 0.4)
+
+
 
 [node name="Greenhouse" type="Node3D"]
 script = ExtResource("level")
@@ -8362,3 +8365,7 @@ shape = SubResource("plate_shape")
 position = Vector3(0, 0.0315, 0)
 rotation_degrees = Vector3(-90, 90, 0)
 mesh = SubResource("pond_fish_quad")
+
+[node name="Read" type="Node3D" parent="Courtyard/GnomeRhyme/Text"]
+script = ExtResource("note_part")
+title = "The sign on the shed"

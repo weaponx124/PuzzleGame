@@ -238,6 +238,22 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			player(1).face_point(Vector3(1.6, 0.6, -3.2))
 			await tree.create_timer(3.0).timeout
 			await frames(2)
+		"music_glasses":  # P1 at the glasses, tapping one quickly (the water shouldn't balloon); P2 at the card table
+			await inspect(player(0), L.get_node("DrinksCabinet"))
+			await inspect(player(1), L.get_node("CardTable"))
+			var g: TuneGlass = L.get_node("DrinksCabinet/Glasses/Glass0")
+			for i in 8:
+				g.press(player(0))
+				await tree.create_timer(0.05).timeout
+			await tree.create_timer(0.15).timeout
+			await frames(2)
+		"music_cardnote":  # P1 hovering Lady W.'s note in the card-table close-up; P2 has clicked it open
+			await inspect(player(0), L.get_node("CardTable"))
+			await inspect(player(1), L.get_node("CardTable"))
+			await aim_cursor_at(player(0), L.get_node("CardTable/NoteText/Read"))
+			(L.get_node("CardTable/NoteText/Read") as NotePart).press(player(1))
+			await tree.create_timer(2.6).timeout
+			await frames(2)
 		"music_portrait":  # P1 at the portrait, shut; P2 at the same spot after it swings open
 			player(0).global_position = Vector3(-5.4, 0, -0.3)
 			player(0).face_point(Vector3(-4.2, 1.45, -1.0))

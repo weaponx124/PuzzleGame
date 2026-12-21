@@ -93,6 +93,67 @@ func test_mantel_clock_gives_cabinet_key() -> void:
 	check(p.inventory.has(&"winding_key"), "winding key from the drawer")
 
 
+func test_clock_key_taken_from_the_close_up() -> void:
+	await _to_music()
+	var p := player(0)
+	var hands: ClockHands = node("MantelClock/Hands")
+	await inspect(p, node("MantelClock"))
+	hands.minutes = hands.target
+	hands.crown.press(p)
+	await tree.create_timer(2.8).timeout
+	var key: Pickup = node("CabinetKey")
+	check(key.is_pickable(), "the base door is open")
+	check(p.state == Player.State.INSPECT, "still in the close-up")
+	await click_part(p, key)
+	check(p.inventory.has(&"cabinet_key"), "the key comes straight out of the clock's base, no stepping back")
+
+
+func test_card_table_note_reads_full_screen() -> void:
+	await _to_music()
+	var p := player(0)
+	await inspect(p, node("CardTable"))
+	var note: NotePart = node("CardTable/NoteText/Read")
+	check(note.text.contains("Mrs. Pell held the highest card"), "the note part reads its label")
+	await click_part(p, note)
+	check(p.state == Player.State.READ, "clicking the note opens the reader")
+	check(p.reading_text.contains("Hobbs and I held the same colour"), "with the whole note")
+	await tap(p, &"back")
+	check(p.state == Player.State.INSPECT and p.inspecting == node("CardTable"), "closing it goes back to the cards")
+
+
+func test_tapping_a_glass_quickly_doesnt_swell_it() -> void:
+	await _to_music()
+	var g: TuneGlass = node("DrinksCabinet/Glasses/Glass0")
+	for i in 12:
+		g.press(null)
+		await tree.create_timer(0.03).timeout
+	await tree.create_timer(0.5).timeout
+	var w := g.get_node("Water") as Node3D
+	check(absf(w.scale.x - 1.0) < 0.001 and absf(w.scale.z - 1.0) < 0.001, "water back to its size (%s)" % [w.scale])
+	var mid_max := 0.0
+	g.press(null)
+	for i in 10:
+		await frames(1)
+		mid_max = maxf(mid_max, w.scale.x)
+	check(mid_max < 1.05, "a tap is only a shimmer (%.3f)" % mid_max)
+
+
+func test_glasses_hum_along_with_the_organ() -> void:
+	await _to_music()
+	var ruby: TuneGlass = node("DrinksCabinet/Glasses/Glass1")
+	var organ: NoteKeys = node("OrganKeys/Keys")
+	var hummed := [0]
+	ruby.resonating.connect(func() -> void: hummed[0] += 1)
+	ruby.water = ruby.target_water
+	organ.key_pressed(ruby.note(), null)
+	check_eq(hummed[0], 1, "tuned to the ruby key, the ruby glass hums along")
+	organ.key_pressed((ruby.note() + 2) % 6, null)
+	check_eq(hummed[0], 1, "another key leaves it quiet")
+	ruby.water = ruby.target_water - 1
+	organ.key_pressed(ruby.note() + 1, null)
+	check_eq(hummed[0], 1, "out of tune, the ruby key leaves it quiet")
+
+
 func test_portrait_hides_the_bird_print() -> void:
 	await _to_music()
 	var p := player(0)

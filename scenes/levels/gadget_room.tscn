@@ -59,6 +59,7 @@
 [ext_resource type="Resource" path="res://items/jewelled_monocle.tres" id="item_monocle"]
 [ext_resource type="Script" path="res://scripts/puzzles/sequence_game.gd" id="sequence_game"]
 [ext_resource type="Script" path="res://scripts/puzzles/sequence_button.gd" id="sequence_button"]
+[ext_resource type="Script" path="res://scripts/interaction/note_part.gd" id="note_part"]
 
 
 
@@ -712,6 +713,8 @@ rings = 8
 [sub_resource type="BoxMesh" id="tile_tag"]
 material = ExtResource("mat_brass")
 size = Vector3(0.26, 0.05, 0.004)
+
+
 
 [node name="GadgetRoom" type="Node3D"]
 script = ExtResource("1")
@@ -2305,3 +2308,7 @@ text = "PROPERTY OF ________"
 font_size = 64
 outline_size = 0
 modulate = Color(0.06, 0.035, 0.01, 1)
+
+[node name="Read" type="Node3D" parent="SafePanel/NoteText"]
+script = ExtResource("note_part")
+title = "The note on the safe"
