@@ -12,6 +12,7 @@ harp_song.png        - Whitlock's painting in the parlour (the harp's song): bir
 
 The birds are drawn by the same code on both, so the shapes match exactly.
 """
+import math
 import os
 import sys
 
@@ -131,6 +132,27 @@ PERCH = [(0, 180, False), (2, 325, True), (3, 435, False), (1, 555, False), (4, 
 SONG = [w for w, _x, crow in PERCH if not crow]
 
 
+# A treble clef as one bent iron rod, in stave spaces around its G line (y down).
+CLEF = [(0.1, 0.5), (-0.42, 0.2), (-0.32, -0.5), (0.25, -0.78), (0.95, -0.3), (0.92, 0.6), (0.2, 1.08), (-0.8, 0.85),
+        (-1.3, 0.0), (-1.05, -1.1), (-0.2, -2.2), (0.5, -3.1), (0.62, -4.0), (0.3, -4.6), (-0.15, -4.0), (-0.22, -2.9),
+        (0.05, -1.0), (0.35, 1.2), (0.42, 2.2), (0.05, 2.85), (-0.5, 2.75), (-0.6, 2.35)]
+
+
+def clef(d, x, y, unit, fill):
+    """The clef's G line at (x, y): thick on its long strokes, thin where it turns."""
+    pts = [CLEF[0]] + CLEF + [CLEF[-1]]
+    for i in range(1, len(pts) - 2):
+        p0, p1, p2, p3 = pts[i - 1:i + 3]
+        for step in range(40):
+            t = step / 40.0
+            px, py = (0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - e) * t * t + (3 * b - a - 3 * c + e) * t ** 3)
+                      for a, b, c, e in zip(p0, p1, p2, p3))
+            r = unit * (0.11 + 0.05 * abs(p2[1] - p1[1]) / math.hypot(p2[0] - p1[0], p2[1] - p1[1]))
+            d.ellipse([x + px * unit - r, y + py * unit - r, x + px * unit + r, y + py * unit + r], fill=fill)
+    ex, ey, r = x + CLEF[-1][0] * unit, y + CLEF[-1][1] * unit, 0.3 * unit
+    d.ellipse([ex - r, ey - r, ex + r, ey + r], fill=fill)
+
+
 def harp_song(w=1280, h=768):
     assert [x for _w, x, _c in PERCH] == sorted(x for _w, x, _c in PERCH)
     img = Image.new("RGB", (w, h))
@@ -155,6 +177,11 @@ def harp_song(w=1280, h=768):
         d.line([a + slope * (y0 - wire_y(0)), y0, a + slope * (y1 - wire_y(0)), y1], fill=wood, width=20)
     for i, (x0, x1) in enumerate(WIRES):
         d.line([x0, wire_y(i), x1, wire_y(i)], fill=line, width=6)
+    # wrought iron on the left mast: these wires are a stave, and this is the end it starts from
+    for y in (418, 462):
+        mast_x = WIRES[0][0] + (WIRES[4][0] - WIRES[0][0]) * (wire_y(0) - y) / float(wire_y(0) - wire_y(4))
+        d.line([142, y, mast_x, y], fill=line, width=9)
+    clef(d, 135, 345, 48, line)
     s = 52
     for i, x, crow in PERCH:
         layer = Image.new("RGBA", img.size, (0, 0, 0, 0))

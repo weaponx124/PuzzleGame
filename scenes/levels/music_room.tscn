@@ -2407,7 +2407,7 @@ script = ExtResource("gramophone")
 requires_flag = &"needle_fitted"
 heard_flag = &"record_heard"
 journal_title = "Whitlock's record"
-transcript = "A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my needles, so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she opens only for her own song. I never wrote it down. One morning it simply settled outside my window, and I painted it before it could fly away. I let the crows stay in the picture, though no crow ever sang a note in his life.\""
+transcript = "A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my needles, so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she opens only for her own song. I never wrote it down. One morning it simply settled outside my window, and I painted it just as I'd have written it down, before it could fly away. I let the crows stay in the picture, though no crow ever sang a note in his life.\""
 speed_knob = NodePath("../SpeedKnob")
 slow_transcript = "A crackle, then a voice so slow and deep it could be a foghorn: Lord Whitlock, dragged through treacle. \"If... you... can... hear... this...\" The rest is one long groan. Something's not right with the playing."
 fast_transcript = "A crackle, then Lord Whitlock's voice, squeaky and gabbling like a mouse's, far too quick to catch a word. Something's not right with the playing."
@@ -2518,7 +2518,7 @@ spot = NodePath("../../Gramophone")
 script = ExtResource("hint")
 title = "The harp"
 done_flag = &"fallboard_open"
-tiers = PackedStringArray("The harp opens for her own song. Whitlock's record on the gramophone says where he kept it.", "He painted the song. The picture hangs in the parlour, beside the drinks cabinet: one of you can call it out from there.", "Five wires, five strings. The lowest wire is the longest, and so is the red string. The birds are the notes, read from left to right.", "Leave out the two crows: no crow ever sang a note.", "Pluck red, blue, silver, green, silver. The key in the case at the harp's foot opens the piano's fallboard.")
+tiers = PackedStringArray("The harp opens for her own song. Whitlock's record on the gramophone says where he kept it.", "He painted the song. The picture hangs in the parlour, beside the drinks cabinet: one of you can call it out from there.", "Five wires, five strings. The lowest wire is the longest, and so is the red string. The iron curl on the left is a treble clef: the birds are the notes, read from left to right like any music.", "Leave out the two crows: no crow ever sang a note.", "Pluck red, blue, silver, green, silver. The key in the case at the harp's foot opens the piano's fallboard.")
 spot = NodePath("../../Harp")
 
 [node name="MusicBox" type="Node" parent="Hints"]
@@ -3644,7 +3644,7 @@ script = ExtResource("inspectable")
 view_offset = Vector3(0, 0, 0.72)
 prompt = "Look at the painting"
 clue_title = "Her Song, One Morning"
-clue_text = "A painting signed W., hung in the parlour: birds resting on five wires between two leaning masts, the lowest wire the longest. Most are little brown songbirds; two are crows."
+clue_text = "A painting signed W., hung in the parlour: birds resting on five wires between two leaning masts, the lowest wire the longest. A curl of wrought iron like a treble clef hangs at their left end. Most are little brown songbirds; two are crows."
 
 [node name="Frame" type="MeshInstance3D" parent="HarpSong"]
 mesh = SubResource("print_frame")

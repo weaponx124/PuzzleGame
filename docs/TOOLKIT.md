@@ -224,7 +224,7 @@ cabinet's cupboard opens on the needle tin → gramophone (`needle_fitted`) → 
 (`record_heard`; only at 78 r.p.m. on its `GramophoneSpeed` knob, which starts at 45 so Whitlock drawls):
 he painted the harp's song when it "settled outside my window", and no crow ever sang a note → the
 painting in the parlour (`HarpSong`): birds on five wires, longest at the bottom, are the harp's five
-strings on their side; read the songbirds left to right and skip the two crows → `HarpStrings` red,
+strings on their side; a wrought-iron treble clef marks the left end as the start, so read the songbirds left to right and skip the two crows → `HarpStrings` red,
 blue, silver, green, silver (`harp_solved`, `tools/convert_harp_song.py`) → the case
 at the harp's foot → fallboard key → piano fallboard (`fallboard_open`). Cylinder + winding key in
 the music box → its tune (`tune_heard`). The box is engraved "Whitlock's Patent Retrograde

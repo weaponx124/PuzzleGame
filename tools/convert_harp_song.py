@@ -37,7 +37,7 @@ n = b.N("HarpSong", "Node3D", position=(-5.05, 1.62, -3.48), script=E("inspectab
         view_offset=(0, 0, 0.72), prompt=q("Look at the painting"),
         clue_title=q("Her Song, One Morning"),
         clue_text=q("A painting signed W., hung in the parlour: birds resting on five wires between two "
-                    "leaning masts, the lowest wire the longest. Most are little brown songbirds; two are "
+                    "leaning masts, the lowest wire the longest. A curl of wrought iron like a treble clef hangs at their left end. Most are little brown songbirds; two are "
                     "crows."))
 b.mesh("Frame", n, "print_frame")
 b.mesh("Face", n, "harp_song_face", pos=(0, 0, 0.0155))
@@ -51,7 +51,7 @@ t = set_prop(t, crank, "transcript", q(
     "A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my "
     "needles, so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she "
     "opens only for her own song. I never wrote it down. One morning it simply settled outside my "
-    "window, and I painted it before it could fly away. I let the crows stay in the picture, though no "
+    "window, and I painted it just as I'd have written it down, before it could fly away. I let the crows stay in the picture, though no "
     "crow ever sang a note in his life.\""))
 t = set_prop(t, crank, "slow_transcript", q(
     "A crackle, then a voice so slow and deep it could be a foghorn: Lord Whitlock, dragged through "
