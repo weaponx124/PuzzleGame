@@ -59,7 +59,7 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 - Not guarded, because the answer space is too big to brute-force (or the trying is the game):
   number and letter locks (1000+ combinations), the seating plan, the gnomes (512, no per-gnome
   feedback), pairs and Simon (memory games), the pipes, mirrors, tiles and gears (live feedback is
-  the puzzle), the harp (a 4-note window over 5 strings).
+  the puzzle), the harp (a 5-note window over 5 strings, 3125 songs).
 - **New puzzles**: if the answer has fewer than about a hundred options, or wrong clicks are free,
   give it a commit step and a GuessGuard.
 
@@ -77,6 +77,7 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 |---|---|---|---|
 | Study | Door clock | The cuckoo called five: set 5:00. | ✔ **The cuckoo is an hour fast.** It calls six, and Mrs. Pell mentions it has run an hour fast ever since Whitlock took it apart. Door still 5:00. |
 | Music | Harp from the record | Hum four notes, pluck them by ear. | ✔ **Wrong speed.** A speed knob on the gramophone (33 / 45 / 78) starts at 45, so Whitlock drawls like a foghorn and the notes sag below the harp's range. The record's label says 78; only at 78 does the tune match and `record_heard` set (`GramophoneSpeed`, `tools/convert_gramophone_speed.py`). |
+| Music | Harp (third pass) | Match a hummed tune by ear. | ✔ **Birds on the wires.** The record now only talks: the song settled outside the window and Whitlock painted it. Three things to link: painting = harp on its side, birds = notes, crows don't count (`tools/convert_harp_song.py`). |
 | Courtyard | Stepping stones | Both stand on the two stones. | ✔ **A riddle.** Four stones are carved with a frog, a dragonfly, a heron and a fish. The pond drains for "the frog, and the one he'd sooner have for supper": frog and dragonfly. The heron (which would eat the frog) and the fish are traps. Anyone on a wrong stone holds the sluice shut (`FlagGate.forbid`); solo, a wrong stone lets the latched ones spring up (`PressurePlate.resets`, `tools/convert_pond_stones.py`). |
 | Study | Switchboard cords | Kept | Tracing six identical tangled cords is already a small game, not a clue that names the answer. |
 
@@ -95,7 +96,7 @@ fine; trying everything is not. The fix is `GuessGuard` (scripts/core/guess_guar
 | Gadget | Arc lamp + mirrors | Real solve | |
 | Music | Bird memory cards | Real solve | |
 | Music | Glasses by ear | Real solve | The card says which pipe goes with which glass; the work is matching pitch. |
-| Music | Harp from the record | Real solve | ✔ Second pass. |
+| Music | Harp from the painting | Real solve | ✔ Third pass. Playtest: "hard to make out the tone and it doesn't feel like solving anything". No longer by ear: birds on five wires (longest at the bottom) are the notes, and the record says to ignore the crows. |
 | Music | Organ/piano duet | Real solve | The box plays it backwards (retrograde): reverse, then split organ/piano. Guarded. |
 | Courtyard | Stepping stones | Real solve | ✔ Second pass. |
 | Courtyard | Hedge maze with a caller | Real solve | |

@@ -41,7 +41,7 @@ puzzle asks for and build our own version in the Whitlock mansion, never a copy 
 | **Memory** | Signal lamp Simon-says, one watches and calls (`SequenceGame`) | Gadget Room |
 | | Bird memory cards matched to a print (`PairsGame`) | Music Room |
 | **Music / sound** | Tune the glasses to the organ (`TuneGlass`) | Parlour |
-| | Hum the record's notes on the harp (`HarpStrings`) | Music Room |
+| | Read birds on wires as the harp's strings (`HarpStrings`) | Music Room |
 | | Organ-and-piano duet (`Duet`) | Music Room |
 | **Time / dials** | Whist deduction: whose card sets the clock (`ClockHands`) | Parlour, Study door |
 | | Ring stack painted by a planting plan (`RingStack`) | Greenhouse |

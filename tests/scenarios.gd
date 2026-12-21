@@ -123,6 +123,12 @@ func run(scenario: String, scene_tree: SceneTree) -> void:
 			await aim_cursor_at(player(0), L.get_node("Harp/Strings/String2"))
 			await inspect(player(1), L.get_node("Gramophone"))
 			await aim_cursor_at(player(1), L.get_node("Gramophone/Crank"))
+		"music_harp_song":  # P1 studies the painting of the harp's song; P2 sees where it hangs in the parlour
+			await inspect(player(0), L.get_node("HarpSong"))
+			player(1).global_position = Vector3(-6.6, 0, 0.0)
+			player(1).face_point(Vector3(-5.5, 1.4, -3.5))
+			await tree.create_timer(1.5).timeout
+			await frames(2)
 		"music_piano":  # P1 at the open piano keys, P2 at the bird print
 			GameState.set_flag(&"fallboard_open")
 			await tree.create_timer(1.5).timeout

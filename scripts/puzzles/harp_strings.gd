@@ -2,8 +2,8 @@ class_name HarpStrings
 extends Node3D
 ## A row of plucked strings built in code (a harp, a lyre). String i plays sound
 ## `sound_prefix` + i and gives a little shiver. Plucking `tune` (string indices) in a row sets
-## `solved_flag`: an ear puzzle when the tune is only ever heard (a gramophone, a partner
-## humming). Strings run from `bottoms[i]` to `tops[i]` in local space; colours are optional.
+## `solved_flag`, then the strings play it back by themselves. Give the tune as something to work
+## out (birds perched on five wires), not only something to hear. Strings run from `bottoms[i]` to `tops[i]` in local space; colours are optional.
 
 signal solved
 
@@ -53,3 +53,9 @@ func _announce() -> void:
 	if solved_flag != &"":
 		GameState.set_flag(solved_flag, true)
 	solved.emit()
+	for i in tune:  # an encore: the strings play the song by themselves
+		await get_tree().create_timer(0.28).timeout
+		if not is_inside_tree():
+			return
+		strings[i].shiver()
+		Sfx.play_at(StringName(sound_prefix + str(i)), strings[i], -3.0, 0.0)

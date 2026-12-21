@@ -51,6 +51,11 @@ func get_hint(player: Node) -> String:
 
 
 func press(player: Node) -> void:
+	shiver()
+	strings.pluck(index, player)
+
+
+func shiver() -> void:
 	if _tween:
 		_tween.kill()
 	_mesh.position = Vector3.ZERO
@@ -59,7 +64,6 @@ func press(player: Node) -> void:
 		var amp := 0.006 * (1.0 - k / 6.0) * (1 if k % 2 == 0 else -1)
 		_tween.tween_property(_mesh, "position:x", amp, 0.035)
 	_tween.tween_property(_mesh, "position:x", 0.0, 0.035)
-	strings.pluck(index, player)
 
 
 func nudge(player: Node, _steps: int) -> void:

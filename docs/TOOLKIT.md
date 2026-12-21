@@ -38,7 +38,7 @@ and with **steps** (scroll wheel / LB-RB / d-pad), so it's fine on a controller.
 | `SlidingTiles` | N×N sliding-tile puzzle, seeded legal shuffle | `size`, `labels`, `tile_size`, `shuffle_seed`, `solved_flag` | `solved`, flag |
 | `NoteKeys` | A row of six gem-coloured keys (Ruby, Amber, Emerald, Sapphire, Amethyst, Pearl), built in code; each press plays `sound_prefix`+index. Solved when the last notes played match `tune`; with no `tune` it just plays (for a `Duet`) | `tune` (key indices), `solved_flag`, `requires_flag` (keys are mute until set), `silent_hint` | `note_played`, flag |
 | `Duet` (a Node3D, not a part) | Listens to two `NoteKeys` rows and wants `tune` played across them in turns, `leader` first. In co-op each note must come within `window` seconds of the last, so one player sits at each; solo has no clock. A wrong note or turn starts again | `leader`, `follower` (paths to NoteKeys), `tune`, `window`, `solved_flag` | `solved`, `progressed`, flag |
-| `HarpStrings` (strings: `HarpString`) | Plucked strings built in code between `bottoms[i]` and `tops[i]`; each plays `sound_prefix`+index and shivers. Solved when the last plucks match `tune`: an ear puzzle when the tune is only ever heard | `tune`, `bottoms`, `tops`, `colors`, `names`, `sound_prefix`, `solved_flag` | `solved`, flag |
+| `HarpStrings` (strings: `HarpString`) | Plucked strings built in code between `bottoms[i]` and `tops[i]`; each plays `sound_prefix`+index and shivers. Solved when the last plucks match `tune`: then the strings play it back. Show the tune as something to work out (birds on wires), not only to hear | `tune`, `bottoms`, `tops`, `colors`, `names`, `sound_prefix`, `solved_flag` | `solved`, flag |
 | `Gramophone` (the crank) | Once its needle socket is filled (`requires_flag`) a press plays the `record` sound, spins a `../Turntable`, then writes `transcript` into the journal and sets `heard_flag` | `record`, `duration`, `transcript`, `heard_flag` | `played`, flag |
 | `MusicBox` (the winding crank) | Click or nudge to play `tune`: rings `note_<i>`, spins a `Crank` child and flashes the matching jewel in a row built at `jewels_path`. Plays nothing until `cylinder_flag` is set. First full play writes the tune into the journal | `tune`, `cylinder_flag`, `heard_flag`, `note_gap`, `jewels_path` | `played`, flag |
 | `PipeGrid` (tiles: `PipeTile`) | A panel of pipe sections, built in code; click turns a section a quarter turn, nudge turns either way. Water enters at the source once `water_flag` is set (empty: from the start); sight glasses light where it reaches; solved when it flows out of the sink and `solve_requires` is on. Extra `outlets` hold a live flag on while water leaves through them (and off when it stops) | `layout` (rows of I/L/T/+, lower case = fixed), `rotations`, `source_cell`/`source_side`, `sink_cell`/`sink_side` (N 1, E 2, S 4, W 8), `water_flag`, `solve_requires`, `solved_flag`, `outlets`/`outlet_sides`/`outlet_flags` | `solved`, flags |
@@ -221,7 +221,11 @@ key of its own colour": play the organ key, pour until the glass matches; a glas
 being played hums along and shivers (`GlassSet.organ`, `TuneGlass.resonate`) (`TuneGlass` +
 `GlassSet`, `glasses_tuned`; one at the organ, one at the glasses, or walk between them solo) → the
 cabinet's cupboard opens on the needle tin → gramophone (`needle_fitted`) → Whitlock's record
-(`record_heard`; only at 78 r.p.m. on its `GramophoneSpeed` knob, which starts at 45 so Whitlock drawls) hums four notes → `HarpStrings` gold, green, red, blue (`harp_solved`) → the case
+(`record_heard`; only at 78 r.p.m. on its `GramophoneSpeed` knob, which starts at 45 so Whitlock drawls):
+he painted the harp's song when it "settled outside my window", and no crow ever sang a note → the
+painting in the parlour (`HarpSong`): birds on five wires, longest at the bottom, are the harp's five
+strings on their side; read the songbirds left to right and skip the two crows → `HarpStrings` red,
+blue, silver, green, silver (`harp_solved`, `tools/convert_harp_song.py`) → the case
 at the harp's foot → fallboard key → piano fallboard (`fallboard_open`). Cylinder + winding key in
 the music box → its tune (`tune_heard`). The box is engraved "Whitlock's Patent Retrograde
 Movement" inside the lid and its crank turns the wrong way (`MusicBox.crank_turn`): it plays the duet

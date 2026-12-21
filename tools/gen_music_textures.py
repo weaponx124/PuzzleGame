@@ -6,6 +6,10 @@ bird_silhouettes.png - three bird silhouettes side by side (lark, owl, nightinga
 bird_print.png       - the framed natural-history print on the south wall (the bench's huddle
                        hint): the same three birds, painted and named, in a different order.
 
+harp_song.png        - Whitlock's painting in the parlour (the harp's song): birds on five wires that
+                       lengthen toward the bottom, like the harp's strings laid on their side. The
+                       brown songbirds, left to right, are the tune; the crows are traps.
+
 The birds are drawn by the same code on both, so the shapes match exactly.
 """
 import os
@@ -54,6 +58,15 @@ def bird(d, kind, cx, cy, s, body, dark=None, eye=None):
         d.line(P([(-0.15, 0.25), (-0.15, 0.6)]), fill=dark, width=max(1, int(s * 0.05)))
         if eye:
             d.ellipse(P([(0.47, -0.32), (0.55, -0.24)]), fill=eye)
+    elif kind == "crow":
+        d.ellipse(P([(-0.75, -0.28), (0.5, 0.42)]), fill=body)             # long heavy body
+        d.ellipse(P([(0.2, -0.55), (0.72, -0.05)]), fill=body)             # flat smooth head
+        d.polygon(P([(0.62, -0.44), (1.08, -0.2), (0.62, -0.12)]), fill=(70, 70, 78))  # stout beak
+        d.polygon(P([(-0.5, -0.05), (-1.25, 0.2), (-1.15, 0.45), (-0.45, 0.3)]), fill=dark)  # tail
+        for lx in (-0.1, 0.1):
+            d.line(P([(lx, 0.38), (lx, 0.72)]), fill=dark, width=max(1, int(s * 0.06)))
+        if eye:
+            d.ellipse(P([(0.46, -0.38), (0.56, -0.28)]), fill=eye)
     else:  # nightingale: plump, round head, tail cocked up
         d.ellipse(P([(-0.55, -0.3), (0.45, 0.45)]), fill=body)             # plump body
         d.ellipse(P([(0.2, -0.6), (0.7, -0.1)]), fill=body)                # round head
@@ -110,8 +123,59 @@ def plate(w=1280, h=768):
     img.save(os.path.join(OUT, "bird_print.png"))
 
 
+# The harp's song: (string/wire, x, is it a crow?), left to right. Wire 0 is the longest, at the
+# bottom, as string 0 is the harp's longest. tools/convert_harp_song.py takes the tune from here.
+WIRES = [(90, 1190), (170, 1110), (260, 1020), (360, 920), (470, 810)]
+PERCH = [(0, 180, False), (2, 325, True), (3, 435, False), (1, 555, False), (4, 665, False),
+         (3, 800, True), (1, 960, False)]
+SONG = [w for w, _x, crow in PERCH if not crow]
+
+
+def harp_song(w=1280, h=768):
+    assert [x for _w, x, _c in PERCH] == sorted(x for _w, x, _c in PERCH)
+    img = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(img)
+    top, low = (150, 190, 205), (250, 214, 160)  # a dawn sky
+    for y in range(h):
+        k = min(1.0, y / 620.0)
+        d.line([0, y, w, y], fill=tuple(int(a + (b - a) * k) for a, b in zip(top, low)))
+    d.ellipse([-300, 610, 760, 1100], fill=(134, 156, 104))
+    d.ellipse([480, 630, 1650, 1150], fill=(112, 138, 90))
+    img = img.filter(ImageFilter.GaussianBlur(3))
+    d = ImageDraw.Draw(img)
+
+    def wire_y(i):
+        return 610 - i * 105
+
+    wood, line = (92, 62, 40), (48, 38, 34)
+    for side in (0, 1):  # two masts leaning in, so each wire up is shorter than the one below
+        a, b = WIRES[0][side], WIRES[4][side]
+        slope = (b - a) / float(wire_y(4) - wire_y(0))
+        y0, y1 = 690, 140
+        d.line([a + slope * (y0 - wire_y(0)), y0, a + slope * (y1 - wire_y(0)), y1], fill=wood, width=20)
+    for i, (x0, x1) in enumerate(WIRES):
+        d.line([x0, wire_y(i), x1, wire_y(i)], fill=line, width=6)
+    s = 52
+    for i, x, crow in PERCH:
+        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
+        cy = wire_y(i) - 0.72 * s
+        if crow:
+            bird(ld, "crow", x, wire_y(i) - 0.72 * s * 1.15, s * 1.15, (22, 22, 28, 255), (10, 10, 14, 255), (235, 235, 220))
+        else:
+            bird(ld, "nightingale", x, cy, s, (164, 98, 52, 255), (104, 58, 30, 255), (20, 14, 10))
+            ld.ellipse([x + 0.05 * s, cy - 0.1 * s, x + 0.42 * s, cy + 0.36 * s], fill=(238, 206, 160, 255))
+        img.paste(layer, (0, 0), layer)
+    font = ImageFont.truetype(SERIF, 38)
+    text = "Her Song, One Morning  \u2014  W."
+    l, t, r, b = d.textbbox((0, 0), text, font=font)
+    d.text(((w - (r - l)) / 2, 706), text, font=font, fill=(40, 34, 22))
+    img.filter(ImageFilter.SMOOTH).save(os.path.join(OUT, "harp_song.png"))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     silhouettes()
     plate()
+    harp_song()
     print("ok")

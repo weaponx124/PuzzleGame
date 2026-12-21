@@ -1,13 +1,15 @@
 extends TestCase
 ## The third room, a puzzle web: portrait → cabinet → winding key; bird silhouettes + programme +
-## bird print → bench → cylinder; needles → gramophone → hummed phrase → harp → fallboard key;
+## bird print → bench → cylinder; needles → gramophone → painting of birds on wires → harp → fallboard key;
 ## music box tune → organ and piano duet → conservatory.
 
 const MUSIC := "res://scenes/levels/music_room.tscn"
 const TUNE := [4, 2, 3, 1, 2, 0]
 ## What the music box plays: its "retrograde movement" runs the duet last note first.
 const HEARD := [0, 2, 1, 3, 2, 4]
-const HARP := [2, 4, 0, 3]
+const HARP := [0, 3, 1, 4, 1]
+## Every bird in the painting left to right, crows and all: the trap.
+const HARP_WITH_CROWS := [0, 2, 3, 1, 4, 3, 1]
 
 
 func _to_music() -> void:
@@ -353,22 +355,29 @@ func test_needles_and_gramophone_play_the_record() -> void:
 	crank.press(p)
 	await tree.create_timer(crank.duration + 0.5).timeout
 	check(GameState.get_flag(&"record_heard"), "record heard")
-	check(GameState.journal.any(func(e: Dictionary) -> bool: return "hums four notes" in String(e.text)), "transcript in the journal")
+	check(GameState.journal.any(func(e: Dictionary) -> bool: return "no crow ever sang a note" in String(e.text)), "transcript in the journal")
 
 
-func test_harp_answers_to_the_hummed_phrase() -> void:
+func test_harp_answers_to_the_painted_song() -> void:
 	await _to_music()
 	var p := player(0)
 	var harp: HarpStrings = node("Harp/Strings")
 	check_eq(harp.strings.size(), 5, "five coloured strings")
 	check(not (node("HarpCase/FallboardKey") as Pickup).is_pickable(), "key shut in the case")
+	await inspect(p, node("HarpSong"))
+	check(p.inspecting == node("HarpSong"), "the painting can be studied (focus %s)" % [p.focused])
+	await tap(p, &"back")
+	for k in range(1, 5):  # the painting's lowest wire is the longest, as string 0 is
+		check(harp.bottoms[k].distance_to(harp.tops[k]) < harp.bottoms[k - 1].distance_to(harp.tops[k - 1]),
+			"string %d is shorter than the one before" % k)
 	await inspect(p, node("Harp"))
-	for i in [0, 1, 2]:  # a wrong start
-		await click_part(p, harp.strings[i])
+	for i in HARP_WITH_CROWS:
+		harp.strings[i].press(p)
+	check(not harp.is_solved, "playing the crows too doesn't open it")
 	for i in HARP:
 		await click_part(p, harp.strings[i])
 	await tree.create_timer(1.2).timeout
-	check(GameState.get_flag(&"harp_solved"), "the phrase opens the harp's case")
+	check(GameState.get_flag(&"harp_solved"), "the song opens the harp's case")
 	await tap(p, &"back")
 	await tree.create_timer(0.8).timeout
 	(node("HarpCase/FallboardKey") as Pickup).press(p)

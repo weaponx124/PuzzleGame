@@ -74,6 +74,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/generated/card_whist_ten.png" id="tex_card_ten"]
 [ext_resource type="Script" path="res://scripts/puzzles/gramophone_speed.gd" id="gramophone_speed"]
 [ext_resource type="Script" path="res://scripts/interaction/note_part.gd" id="note_part"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/harp_song.png" id="tex_harp_song"]
 
 
 [sub_resource type="Environment" id="env"]
@@ -1186,6 +1187,15 @@ size = Vector3(0.11, 0.11, 0.04)
 
 
 
+
+[sub_resource type="StandardMaterial3D" id="harp_song_mat"]
+albedo_texture = ExtResource("tex_harp_song")
+roughness = 0.85
+
+[sub_resource type="QuadMesh" id="harp_song_face"]
+material = SubResource("harp_song_mat")
+size = Vector2(0.8, 0.48)
+
 [node name="MusicRoom" type="Node3D"]
 script = ExtResource("level")
 title = "The Music Room"
@@ -2048,7 +2058,7 @@ clue_text = "A concert harp. Five of its strings are coloured: red, silver, gold
 
 [node name="Strings" type="Node3D" parent="Harp"]
 script = ExtResource("harp_strings")
-tune = PackedInt32Array(2, 4, 0, 3)
+tune = PackedInt32Array(0, 3, 1, 4, 1)
 solved_flag = &"harp_solved"
 bottoms = PackedVector3Array(0.012, 0.16, -0.16, 0.012, 0.28, -0.07, 0.012, 0.44, 0.02, 0.012, 0.62, 0.11, 0.012, 0.8, 0.2)
 tops = PackedVector3Array(0.012, 1.08, -0.16, 0.012, 0.98, -0.07, 0.012, 0.9, 0.02, 0.012, 0.88, 0.11, 0.012, 0.96, 0.2)
@@ -2397,10 +2407,10 @@ script = ExtResource("gramophone")
 requires_flag = &"needle_fitted"
 heard_flag = &"record_heard"
 journal_title = "Whitlock's record"
-transcript = "A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my needles, so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she opens only for her own song. Listen.\" Then he hums four notes, and the record runs out."
+transcript = "A crackle, then Lord Whitlock's voice, thin and far away: \"If you can hear this, you found my needles, so you are my apprentice or a thief. Either way: my harp keeps the piano's key, and she opens only for her own song. I never wrote it down. One morning it simply settled outside my window, and I painted it before it could fly away. I let the crows stay in the picture, though no crow ever sang a note in his life.\""
 speed_knob = NodePath("../SpeedKnob")
-slow_transcript = "A crackle, then a voice so slow and deep it could be a foghorn: Lord Whitlock, dragged through treacle. \"If... you... can... hear... this...\" Four low, groaning notes, far below anything the harp can play, and the record runs out. Something's not right with the playing."
-fast_transcript = "A crackle, then Lord Whitlock's voice, squeaky and gabbling like a mouse's. Four shrill notes, higher than any of the harp's strings, and the record whirls to its end. Something's not right with the playing."
+slow_transcript = "A crackle, then a voice so slow and deep it could be a foghorn: Lord Whitlock, dragged through treacle. \"If... you... can... hear... this...\" The rest is one long groan. Something's not right with the playing."
+fast_transcript = "A crackle, then Lord Whitlock's voice, squeaky and gabbling like a mouse's, far too quick to catch a word. Something's not right with the playing."
 
 [node name="Hitbox" type="StaticBody3D" parent="Gramophone/Crank"]
 collision_layer = 2
@@ -2508,7 +2518,7 @@ spot = NodePath("../../Gramophone")
 script = ExtResource("hint")
 title = "The harp"
 done_flag = &"fallboard_open"
-tiers = PackedStringArray("The harp has five coloured strings. The gramophone record tells you what to play.", "Listen to the four notes Whitlock hums, then pluck them on the coloured strings (longest is lowest).", "The notes are: gold, green, red, blue. The key in the case at the harp's foot opens the piano's fallboard.")
+tiers = PackedStringArray("The harp opens for her own song. Whitlock's record on the gramophone says where he kept it.", "He painted the song. The picture hangs in the parlour, beside the drinks cabinet: one of you can call it out from there.", "Five wires, five strings. The lowest wire is the longest, and so is the red string. The birds are the notes, read from left to right.", "Leave out the two crows: no crow ever sang a note.", "Pluck red, blue, silver, green, silver. The key in the case at the harp's foot opens the piano's fallboard.")
 spot = NodePath("../../Harp")
 
 [node name="MusicBox" type="Node" parent="Hints"]
@@ -3627,3 +3637,25 @@ title = "Lady Whitlock's note"
 [node name="Read" type="Node3D" parent="DrinksCabinet/CardText"]
 script = ExtResource("note_part")
 title = "The card by the glasses"
+
+[node name="HarpSong" type="Node3D" parent="."]
+position = Vector3(-5.05, 1.62, -3.48)
+script = ExtResource("inspectable")
+view_offset = Vector3(0, 0, 0.72)
+prompt = "Look at the painting"
+clue_title = "Her Song, One Morning"
+clue_text = "A painting signed W., hung in the parlour: birds resting on five wires between two leaning masts, the lowest wire the longest. Most are little brown songbirds; two are crows."
+
+[node name="Frame" type="MeshInstance3D" parent="HarpSong"]
+mesh = SubResource("print_frame")
+
+[node name="Face" type="MeshInstance3D" parent="HarpSong"]
+position = Vector3(0, 0, 0.0155)
+mesh = SubResource("harp_song_face")
+
+[node name="Shell" type="StaticBody3D" parent="HarpSong"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="HarpSong/Shell"]
+shape = SubResource("print_shape")
